@@ -114,7 +114,7 @@ export default async function Image() {
                 color: '#3B82F6',
               }}
             >
-              21 Courses
+              58 Masterclasses
             </span>
             <span
               style={{
