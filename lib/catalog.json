@@ -1731,7 +1731,7 @@
     {
      "title": "Turn on the real thing: Agensh on a rented machine",
      "theory": "What Microsoft built, what it measured, and what it didn't",
-     "build": "Start four agents on the sample for one hour and watch them work"
+     "build": "Start a small team on the sample with the class kit, and watch them work"
     },
     {
      "title": "House rules for a team with no boss",
@@ -1741,7 +1741,7 @@
     {
      "title": "A locked room and a spending limit",
      "theory": "What a busy team of agents can break, leak or spend while you sleep",
-     "build": "Run offline, keep the keys out of reach, and stop the run when the budget's gone"
+     "build": "Keep the keys out of reach, close off the internet, and watch the run stop itself when the budget's gone"
     },
     {
      "title": "More agents, or more hours?",
@@ -1756,7 +1756,7 @@
     {
      "title": "Capstone: Your project, your team, your scaling chart",
      "theory": "How to tell a boss what scale really buys",
-     "build": "Run your own project with your own team and show one chart: team size, score and cost"
+     "build": "Point Agensh at your own project, then show one chart: team size, score and cost"
     }
    ]
   },
@@ -2934,6 +2934,80 @@
    ]
   },
   {
+   "id": "cc101",
+   "slug": "claude-code-from-zero",
+   "name": "Claude Code from Zero",
+   "subtitle": "An intro to Claude Code for vibe coders: stop pasting code out of a chat and get something live",
+   "formerly": null,
+   "track": "software",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "Something small that works, saved safely and live on the internet, plus the setup to build the next one faster.",
+   "own": "the little tool or page you wish existed",
+   "need": "If you've made anything by chatting with AI, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Out of the chat window",
+     "theory": "Why copy and paste wears you out, and what changes when AI can open the files itself",
+     "build": "Open Claude Code and have it make a page about something you love"
+    },
+    {
+     "title": "What it's doing while you watch",
+     "theory": "Look, change, check, repeat: the loop behind every job",
+     "build": "Follow one job and say out loud what it read, changed and ran"
+    },
+    {
+     "title": "Say it so you get it",
+     "theory": "A builder needs to know what done looks like",
+     "build": "Ask for the same feature twice, vague and then clear, and compare"
+    },
+    {
+     "title": "Plan first, then build",
+     "theory": "Measure twice, cut once",
+     "build": "Get a plan, change one thing in it, then let it build"
+    },
+    {
+     "title": "Yes, no and undo",
+     "theory": "What it asks permission for, and how to go back",
+     "build": "Break your project on purpose, then bring it back"
+    },
+    {
+     "title": "Write it down once",
+     "theory": "Why it forgets between visits, and the note that fixes that",
+     "build": "Write the CLAUDE.md that tells it how you like things done"
+    },
+    {
+     "title": "When it breaks",
+     "theory": "An error message is a clue, not a scolding",
+     "build": "Fix three real bugs with a screenshot, an error and a good question"
+    },
+    {
+     "title": "Save your work for real",
+     "theory": "Git is a save button that remembers every save",
+     "build": "Save your project, try something wild, and go back if you hate it"
+    },
+    {
+     "title": "Put it on the internet",
+     "theory": "What happens between your laptop and a link you can text",
+     "build": "Publish it, open it on your phone, and send it to a friend"
+    },
+    {
+     "title": "Don't burn the budget",
+     "theory": "Long chats cost more, because it rereads all of it",
+     "build": "Start fresh at the right moment and watch what it saves you"
+    },
+    {
+     "title": "Capstone: Small, live and yours",
+     "theory": "How to pick a first project you will finish",
+     "build": "Build it, publish it, and write down the next three things you will add"
+    }
+   ]
+  },
+  {
    "id": "vibe",
    "slug": "the-10x-developer",
    "name": "Say It, Ship It",
@@ -2944,7 +3018,7 @@
    "level": "vibe",
    "leaveWith": "A real app, shipped, with the project setup that made it fast.",
    "own": "the app you keep wishing existed",
-   "need": "If you can vibe code, you're ready.",
+   "need": "If you can vibe code, you're ready. New to Claude Code? Start with Claude Code from Zero.",
    "runsOn": "Laptop or browser",
    "hours": 20,
    "price": {
@@ -3134,6 +3208,139 @@
      "title": "Capstone: Spec to release",
      "theory": "The page was the product all along",
      "build": "Take your own feature from blank page to released"
+    }
+   ]
+  },
+  {
+   "id": "claude101",
+   "slug": "put-claude-on-the-payroll",
+   "name": "Put Claude on the Payroll",
+   "subtitle": "An intro to Claude for decision makers: hand off real work this week, and know when to trust it",
+   "formerly": null,
+   "track": "leaders",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "One real decision worked through, and one weekly job Claude does for you from now on.",
+   "own": "the decision on your desk right now, and the report you dread every week",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Stop searching, start handing off",
+     "theory": "Asking a question is one thing. Giving a colleague a job is another",
+     "build": "Hand Claude one job off today's list, start to finish"
+    },
+    {
+     "title": "What it knows and what it guesses",
+     "theory": "Why a confident answer can be wrong, and how to check one in a minute",
+     "build": "Catch Claude in a mistake about your own field, then make it show its sources"
+    },
+    {
+     "title": "Give it your world",
+     "theory": "Nobody does good work on day one without reading the file",
+     "build": "Set up a project with your own documents and ask something only those files can answer"
+    },
+    {
+     "title": "Work you can send",
+     "theory": "A good draft starts with a clear ask: who reads it and what they decide",
+     "build": "Turn messy notes into a one-page memo and a small spreadsheet"
+    },
+    {
+     "title": "Plug it into your day",
+     "theory": "What it can see, what it can do, and why you hold the yes",
+     "build": "Connect your email or calendar and get a brief for tomorrow"
+    },
+    {
+     "title": "Teach it once, then let it repeat",
+     "theory": "Write down how you like it done, like training a new hire",
+     "build": "Save your way of doing one report, then put it on a schedule"
+    },
+    {
+     "title": "Make it argue with you",
+     "theory": "Why an AI that always agrees is the expensive kind",
+     "build": "Bring a real decision and have Claude build the best case against it"
+    },
+    {
+     "title": "House rules for your team",
+     "theory": "What to share, what to keep out, and who checks the work",
+     "build": "Write one page of rules your team can follow on Monday"
+    },
+    {
+     "title": "Capstone: One decision and one weekly job",
+     "theory": "How to show what it saved you without fooling yourself",
+     "build": "Present the decision, show the weekly job running, and count the hours you got back"
+    }
+   ]
+  },
+  {
+   "id": "copilot101",
+   "slug": "make-copilot-earn-its-seat",
+   "name": "Make Copilot Earn Its Seat",
+   "subtitle": "An intro to Microsoft Copilot for decision makers: real work in Outlook, Teams, Word and Excel, measured in hours",
+   "formerly": null,
+   "track": "leaders",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "One week of your own work done with Copilot, and a one-page call on who on your team should get a license.",
+   "own": "your own inbox, your own meetings and your own numbers",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser, with a work Microsoft 365 account",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Which Copilot do you have?",
+     "theory": "One name, several products, and your license decides what opens",
+     "build": "Find out which one you have, then write down what it can and cannot see"
+    },
+    {
+     "title": "Ask like a boss, not a search box",
+     "theory": "Say the goal, the background, the source and the shape you want",
+     "build": "Take three weak requests, fix them, and compare the answers"
+    },
+    {
+     "title": "Get your inbox back",
+     "theory": "A summary is a map, not the trip. Know when to read the original",
+     "build": "Catch up on one long thread and draft the reply you would send"
+    },
+    {
+     "title": "Meetings that end with a list",
+     "theory": "What Copilot hears, what it misses, and why you tell people",
+     "build": "Turn one meeting into decisions, owners and dates"
+    },
+    {
+     "title": "From blank page to first draft",
+     "theory": "Why the first draft is cheap now and your judgment is not",
+     "build": "Turn a rough note into a memo, then turn the memo into slides"
+    },
+    {
+     "title": "Talk to your spreadsheet",
+     "theory": "How to ask about numbers, and why you check one by hand",
+     "build": "Ask your own numbers three questions and prove one answer yourself"
+    },
+    {
+     "title": "Hand off the big job",
+     "theory": "When to chat, when to delegate, and when to stay in the room",
+     "build": "Give Copilot a job with several steps and grade what comes back"
+    },
+    {
+     "title": "Build a helper for your team",
+     "theory": "An agent is Copilot with one job and the right files",
+     "build": "Make a helper that answers from your own documents, with no code"
+    },
+    {
+     "title": "Who can see what",
+     "theory": "Copilot shows people what they can already open, so old sharing mistakes come out",
+     "build": "Find one file that is shared too widely and fix it"
+    },
+    {
+     "title": "Capstone: The week that decides the seats",
+     "theory": "How to tell hours saved from hours moved",
+     "build": "Run one real week, count the hours, and write one page: who gets a seat and why"
     }
    ]
   },

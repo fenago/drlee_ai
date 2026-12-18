@@ -11,6 +11,8 @@ import { classes, getClass, levelLabel } from "@/lib/catalog";
 
 const wants: [string, string][] = [
   ["an AI nobody else can read", "private-ai-lab"],
+  ["something that writes my weekly report", "put-claude-on-the-payroll"],
+  ["my very first web page", "claude-code-from-zero"],
   ["an app for my phone", "talk-it-into-the-app-store"],
   ["a helper that does my chores", "agentic-systems"],
   ["answers from my own documents", "graphrag"],
