@@ -1,0 +1,3749 @@
+{
+ "tracks": [
+  {
+   "id": "mind",
+   "name": "The signature class",
+   "description": "Build one private AI that remembers, learns from you and lives on your phone."
+  },
+  {
+   "id": "pocket",
+   "name": "AI in your pocket",
+   "description": "Put AI on your own phone and computer, where nobody else can read it."
+  },
+  {
+   "id": "agents",
+   "name": "Agents that do the work",
+   "description": "Build helpers that finish the job, remember it, and get better at it."
+  },
+  {
+   "id": "software",
+   "name": "Build software with AI",
+   "description": "Describe it, ship it, and understand what you shipped."
+  },
+  {
+   "id": "leaders",
+   "name": "For leaders and creators",
+   "description": "No coding needed. Bring a real problem and leave with it handled."
+  },
+  {
+   "id": "models",
+   "name": "Build the models",
+   "description": "Open the box. Train your own small versions of the models everyone else rents."
+  },
+  {
+   "id": "own",
+   "name": "Own and shape models",
+   "description": "Take an open model and make it yours: your data, your rules, your size."
+  },
+  {
+   "id": "data",
+   "name": "Knowledge and data",
+   "description": "Give AI the right facts, and get answers you can check."
+  },
+  {
+   "id": "trust",
+   "name": "Prove it and protect it",
+   "description": "Test it, run it, and keep it safe when real people depend on it."
+  },
+  {
+   "id": "more",
+   "name": "More classes",
+   "description": "Shorter or overlapping classes you can still take on their own."
+  }
+ ],
+ "classes": [
+  {
+   "id": "mind",
+   "slug": "the-making-of-a-mind",
+   "name": "The Making of a Mind",
+   "subtitle": "Build an AI that remembers, learns from you, and gets better at its job without sending your life to the cloud",
+   "formerly": null,
+   "track": "mind",
+   "status": "soon",
+   "level": "deep",
+   "leaveWith": "Your own mind app, private and on your phone. It keeps its own graph, feeds itself through loops, and comes with a score and a zoomable map of how it works.",
+   "own": "a subject you love: family history, a sport, a hobby, a small business",
+   "need": "You can vibe code. Think in Graphs and AI in Your Pocket first make it easier.",
+   "runsOn": "Your phone and laptop, plus a rented GPU on Lambda",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "The graph is the mind, the AI is only the voice",
+     "theory": "Take the chatbot away and everything the app knows is still there",
+     "build": "Pick what your mind will know about, put You in the middle, and draw its map"
+    },
+    {
+     "title": "Two halves: what it knows, and who you are",
+     "theory": "Why a textbook doesn't know you, and a diary doesn't know math",
+     "build": "Split your map in two, the subject and you, and mark the spot where they meet"
+    },
+    {
+     "title": "Memory: what happened, when, and where it came from",
+     "theory": "Why a pile of chat messages isn't a memory",
+     "build": "Save your first ten records in one locked file on your phone"
+    },
+    {
+     "title": "Understanding: turn records into dots and lines",
+     "theory": "Why a medicine, a condition and a doctor say more once they're connected",
+     "build": "Turn ten notes into links, and keep the words that prove each one"
+    },
+    {
+     "title": "Associations: find it even when you use the wrong word",
+     "theory": "How \"sugar\" lands near \"glucose\" without anyone telling it",
+     "build": "Search for something by the wrong name and still find it"
+    },
+    {
+     "title": "Identity: \"this is me,\" \"not mine,\" \"same thing\"",
+     "theory": "How an AI gets you wrong, and why your fix has to stick",
+     "build": "Add fix buttons, rebuild the graph, and check your fix survived"
+    },
+    {
+     "title": "Story: how do you know that?",
+     "theory": "The ladder of trust, from a guess to something you decided yourself",
+     "build": "Tap any dot to see why it's there, then undo one"
+    },
+    {
+     "title": "Voice: let Gemma speak, but never decide",
+     "theory": "Why the AI gets a short list of facts and nothing else",
+     "build": "Follow one question all the way through and get an answer that shows its proof"
+    },
+    {
+     "title": "The missing piece: questions only both halves can answer",
+     "theory": "Why you're stuck on one thing because of something underneath it",
+     "build": "Ask your app a question neither half can answer alone, and make it show why"
+    },
+    {
+     "title": "Intuition: a graph neural network that gets a hunch",
+     "theory": "How you can guess a lot about a person from their friends",
+     "build": "Train a tiny graph network on your laptop in about a minute"
+    },
+    {
+     "title": "A million pretend lives on a rented GPU",
+     "theory": "Why you never need real people's data to teach a machine about people",
+     "build": "Have Claude write the pretend people, train on Lambda, then shut the machine off"
+    },
+    {
+     "title": "Beat the plain rule or stay quiet",
+     "theory": "Why a simple rule often beats a fancy model, and how to find out fairly",
+     "build": "Race your model against a plain rule, then switch parts off one at a time and keep what earns its place"
+    },
+    {
+     "title": "Loops: every chat and every fix feeds the mind",
+     "theory": "How a mind grows from talking, being corrected and thinking things over",
+     "build": "Have the app spot a new fact in a chat, ask you, and save it only on a yes"
+    },
+    {
+     "title": "Curiosity: a gap becomes the next step",
+     "theory": "Why knowing what's missing is half of being smart",
+     "build": "Have your graph find a gap, offer one next step, and save what comes back"
+    },
+    {
+     "title": "The wheel: show, score, adjust, show something better",
+     "theory": "How a thermostat fixes itself, and how your app can too",
+     "build": "Wire up yes, no and a scoreboard, so whatever keeps getting a no goes quiet"
+    },
+    {
+     "title": "Check its own predictions",
+     "theory": "Why being wrong out loud is how you get better",
+     "build": "Save a forecast, wait for the real result, and let the app correct itself"
+    },
+    {
+     "title": "The teacher and the student: distill a big model into Gemma",
+     "theory": "How a great teacher helps a small student, and why that isn't guaranteed",
+     "build": "Train a small Gemma on a big model's answers, race it against the original, and keep whichever wins"
+    },
+    {
+     "title": "The mirror: yesterday's best version teaches today's",
+     "theory": "How practicing on your own best work helps, and why grading yourself makes you drift",
+     "build": "Let the best version teach the next one, with an outside judge, and roll back the moment it slips"
+    },
+    {
+     "title": "Stakes: what does it have to lose?",
+     "theory": "Why having something to lose changes behavior",
+     "build": "Give your AI a budget it can run out of, and see what it does differently"
+    },
+    {
+     "title": "Capstone: A mind in your pocket, and the map that proves it",
+     "theory": "What stays on the phone, what leaves, and who gets to decide",
+     "build": "Run your app in airplane mode, show the before-and-after score, and share a zoomable map of your own mind"
+    }
+   ]
+  },
+  {
+   "id": "llm",
+   "slug": "large-language-models",
+   "name": "Build Your Own LLM from an Empty File",
+   "subtitle": "Write every piece, train it on a rented GPU, and know for good what is inside ChatGPT",
+   "formerly": "Build Your Own LLM",
+   "track": "models",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A working GPT-style model you trained yourself, from tokenizer to chat.",
+   "own": "writing you love and have the right to use: old letters, recipes, your own journals",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What a language model does all day: guess the next word",
+     "theory": "Your phone's keyboard already does this, just badly",
+     "build": "Build a word guesser in a few lines and laugh at what it writes"
+    },
+    {
+     "title": "Turn words into numbers without losing the meaning",
+     "theory": "How a computer reads: chop it up, number it, place it on a map",
+     "build": "Make your own chopper and see how it splits your name"
+    },
+    {
+     "title": "Attention, drawn by hand before you code it",
+     "theory": "How a word decides which other words matter, with sticky notes first",
+     "build": "Build attention on one sentence and color in what it looks at"
+    },
+    {
+     "title": "Stack the blocks: your first GPT that talks nonsense",
+     "theory": "Why stacking simple pieces gives you something smart",
+     "build": "Snap the pieces into a small GPT and let it babble"
+    },
+    {
+     "title": "Train it on Lambda until the nonsense stops",
+     "theory": "What \"learning\" means: guess, check, nudge, repeat",
+     "build": "Train on Lambda and save its writing at every stage"
+    },
+    {
+     "title": "Borrow good weights and skip the million-dollar bill",
+     "theory": "Why starting from good weights is like buying a used car",
+     "build": "Load free weights and compare them with yours"
+    },
+    {
+     "title": "Make it sort, label and decide",
+     "theory": "Same brain, new job: sorting instead of writing",
+     "build": "Turn it into a spam catcher that scores itself"
+    },
+    {
+     "title": "Make it follow instructions",
+     "theory": "Why a raw model rambles, and how examples teach it manners",
+     "build": "Feed it question-and-answer pairs until it answers instead of rambles"
+    },
+    {
+     "title": "Tune it cheaply with LoRA",
+     "theory": "How to teach an old model a trick without redoing all of it",
+     "build": "Add LoRA and train on your own topic for pocket change"
+    },
+    {
+     "title": "Capstone: Your model, your data, your demo",
+     "theory": "How to explain what you built to someone who's never coded",
+     "build": "Put your model in a chat page and send the link to a friend"
+    }
+   ]
+  },
+  {
+   "id": "reason",
+   "slug": "reasoning-models",
+   "name": "Teach a Model to Think First",
+   "subtitle": "Build a small reasoning model that works the problem, checks its answer, and beats its own old score",
+   "formerly": "Build Your Own Reasoning Model",
+   "track": "models",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "A small model that works through your kind of problem in steps, checks itself, and beats its old score.",
+   "own": "the kind of problem you solve at work or for fun",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Answering versus thinking: see the difference in one prompt",
+     "theory": "Fast thinking and slow thinking, in people and in machines",
+     "build": "Ask one puzzle both ways and compare"
+    },
+    {
+     "title": "Set up a small model and watch it guess",
+     "theory": "What's going on when a model writes one word at a time",
+     "build": "Get a small open model running and change how bold it is"
+    },
+    {
+     "title": "Write the test before the training",
+     "theory": "How to tell a right answer from a confident one",
+     "build": "Build an answer checker that grades a hundred math problems"
+    },
+    {
+     "title": "More thinking time: try many answers, keep the best",
+     "theory": "Why asking five times and voting often works",
+     "build": "Try many answers, let it fix its own mistakes, and chart the gain"
+    },
+    {
+     "title": "Reward what's right: reinforcement learning in plain code",
+     "theory": "Treats for right answers: how rewards shape a model",
+     "build": "Ask Claude to set up a reward loop on ten easy problems"
+    },
+    {
+     "title": "Train it on Lambda and watch the score move",
+     "theory": "Why training takes patience, and what a good curve looks like",
+     "build": "Run the full training on Lambda and watch the score"
+    },
+    {
+     "title": "Pack the skill into a smaller model",
+     "theory": "How a big thinker passes the habit to a small one",
+     "build": "Train a smaller student from your model's worked answers"
+    },
+    {
+     "title": "When thinking longer makes it worse",
+     "theory": "When extra thinking wastes money or talks itself out of the truth",
+     "build": "Find the questions where short beats long"
+    },
+    {
+     "title": "Put it behind an app and control the cost",
+     "theory": "What thinking costs, in seconds and cents",
+     "build": "Add a \"think harder\" switch with a spending limit"
+    },
+    {
+     "title": "Capstone: Your thinking model, inside an app",
+     "theory": "How to show a skeptic that it's reasoning and not reciting",
+     "build": "Put it in a small app built on problems from your own field, and challenge people to stump it"
+    }
+   ]
+  },
+  {
+   "id": "frontier",
+   "slug": "frontier-model-architecture",
+   "name": "Frontier AI, Built Small",
+   "subtitle": "Build a mini version of the tricks behind today's big open models, and measure what each one saves",
+   "formerly": "Build Your Own Frontier AI",
+   "track": "models",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "A mini mixture-of-experts model with modern attention, trained end to end.",
+   "own": "text from the field you care about",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 55,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why the big labs stopped just making models bigger",
+     "theory": "Why bigger stopped being the whole answer",
+     "build": "Run two open models, big and small, and compare the bill"
+    },
+    {
+     "title": "Find the bottleneck: where the time goes",
+     "theory": "Why the model slows down as it talks",
+     "build": "Time every step and find the slowest one"
+    },
+    {
+     "title": "Remember instead of recompute: the key-value cache",
+     "theory": "Why you don't reread the whole book for each new word",
+     "build": "Add a memory cache and time it again"
+    },
+    {
+     "title": "Share the work: lighter kinds of attention",
+     "theory": "Five people sharing one set of notes",
+     "build": "Swap in shared attention and measure the memory saved"
+    },
+    {
+     "title": "Squeeze the memory: latent attention",
+     "theory": "Packing a suitcase: keep what matters, squeeze the rest",
+     "build": "Add the squeeze and check the answers still hold up"
+    },
+    {
+     "title": "Teach it order: where each word sits",
+     "theory": "Why \"dog bites man\" and \"man bites dog\" need different math",
+     "build": "Give your model a sense of order and break it to see why"
+    },
+    {
+     "title": "A room full of specialists: mixture of experts",
+     "theory": "A clinic with specialists instead of one tired doctor",
+     "build": "Build a small team of experts and watch who gets called, plus a trick that guesses several words at once"
+    },
+    {
+     "title": "Train the whole thing on Lambda",
+     "theory": "How the big labs keep a long run from falling over",
+     "build": "Train the whole thing on Lambda with safe restarts"
+    },
+    {
+     "title": "From raw model to assistant",
+     "theory": "How a raw model becomes helpful, then thoughtful",
+     "build": "Teach it to answer, then shrink the skill into a smaller model"
+    },
+    {
+     "title": "The scorecard: what each trick bought you",
+     "theory": "How to compare fairly when everything changed at once",
+     "build": "Turn each trick on and off and fill in the chart"
+    },
+    {
+     "title": "Capstone: Your mini model and its scorecard",
+     "theory": "Which trick was worth the trouble",
+     "build": "Show your model and one chart, on the subject you picked"
+    }
+   ]
+  },
+  {
+   "id": "image",
+   "slug": "diffusion-models",
+   "name": "Build the Machine That Paints",
+   "subtitle": "Train your own text-to-image model and follow every step from static to picture",
+   "formerly": "Build Your Own Image Generator",
+   "track": "models",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "A text-to-image model you trained, not one you rented.",
+   "own": "photos or art you made, in the style you want",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 50,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Two ways to make a picture from words",
+     "theory": "Painting from noise versus writing a picture piece by piece",
+     "build": "Try both kinds of tool with the same prompt"
+    },
+    {
+     "title": "Let a model see: pictures as patches",
+     "theory": "How a picture becomes a sentence the computer can read",
+     "build": "Build a small sorter that tells cats from dogs"
+    },
+    {
+     "title": "Describe a picture in words",
+     "theory": "How a machine matches what it sees with what it says",
+     "build": "Make it write captions for your own photos"
+    },
+    {
+     "title": "Make noise, then take it away",
+     "theory": "How you learn to clean a picture by first making it messy",
+     "build": "Add noise to a photo, then train a model to take it off"
+    },
+    {
+     "title": "Steer it: ask for what you want",
+     "theory": "How you tell the model what you want and how hard to push",
+     "build": "Add a \"more like this\" dial"
+    },
+    {
+     "title": "Connect words and pictures in one space",
+     "theory": "How words and pictures end up on the same map",
+     "build": "Build a photo search that works from plain words"
+    },
+    {
+     "title": "Work small, finish big: latent diffusion",
+     "theory": "Why painting a thumbnail first saves a fortune",
+     "build": "Move the work to small size and time the difference"
+    },
+    {
+     "title": "Train on Lambda and watch it learn to draw",
+     "theory": "What a long training run looks like and when to stop",
+     "build": "Train on Lambda and save a picture every hour"
+    },
+    {
+     "title": "Spot a fake, including your own",
+     "theory": "How fakes are made, and the fingerprints they leave",
+     "build": "Build a fake spotter and test it on your own pictures"
+    },
+    {
+     "title": "Capstone: Your image model and a gallery it made",
+     "theory": "Who owns a picture a machine made",
+     "build": "Curate a gallery and tell the story behind it"
+    }
+   ]
+  },
+  {
+   "id": "papers",
+   "slug": "the-papers-that-made-ai",
+   "name": "The Papers That Made AI",
+   "subtitle": "Rebuild ten breakthroughs in small code, so the next one makes sense the day it lands",
+   "formerly": null,
+   "track": "models",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "Tiny working versions of about ten landmark papers, plus the skill of reading the next one yourself.",
+   "own": "the one question about AI you can't let go of",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "How to read a paper in three passes",
+     "theory": "Why papers look scary and how to skip most of the page",
+     "build": "Read one in twenty minutes and write it up in five lines"
+    },
+    {
+     "title": "The network that learned to see",
+     "theory": "The day computers started to see",
+     "build": "Build a mini version and test it on your photos"
+    },
+    {
+     "title": "The network that learned to remember",
+     "theory": "Why order and memory matter in language",
+     "build": "Build a tiny memory network that finishes your sentences"
+    },
+    {
+     "title": "Attention is the whole trick",
+     "theory": "The idea under nearly everything you use today",
+     "build": "Build attention small enough to print on one page"
+    },
+    {
+     "title": "Bigger gets better, until it doesn't",
+     "theory": "Why companies spent billions on bigger",
+     "build": "Train three sizes and draw the curve yourself"
+    },
+    {
+     "title": "Pictures out of noise",
+     "theory": "How noise turns into a picture",
+     "build": "Make a tiny picture maker that draws digits"
+    },
+    {
+     "title": "Learning what people prefer",
+     "theory": "Why helpful had to be taught",
+     "build": "Rate twenty answers and train a small judge"
+    },
+    {
+     "title": "A big model teaches a small one",
+     "theory": "Why small models got good so fast",
+     "build": "Teach a little model with a big one's answers"
+    },
+    {
+     "title": "Seven million parameters that punch up",
+     "theory": "How a tiny looping network beat giants at puzzles",
+     "build": "Build a small loop that solves a maze"
+    },
+    {
+     "title": "The paper that came out this month",
+     "theory": "How to tell a breakthrough from hype",
+     "build": "Pick this month's paper and rebuild one piece"
+    },
+    {
+     "title": "Capstone: Explain one to a room of strangers",
+     "theory": "How to make a room say \"oh, that's all it is\"",
+     "build": "Give a five-minute talk on the paper that answers your own question"
+    }
+   ]
+  },
+  {
+   "id": "gpu",
+   "slug": "gpu-kernels",
+   "name": "Own the GPU",
+   "subtitle": "Write your own attention kernel in Python and prove how much faster it runs",
+   "formerly": "Make AI Run 10x Faster",
+   "track": "models",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "Your own fast attention kernel, measured against the stock one.",
+   "own": "a model or job you want to run faster",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 40,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What a GPU is good at, and what it hates",
+     "theory": "A chef versus a thousand line cooks",
+     "build": "Run the same job on both and time it"
+    },
+    {
+     "title": "Your first kernel: add two lists, fast",
+     "theory": "How one instruction gets done thousands of times at once",
+     "build": "Ask Claude for your first kernel, then change it yourself"
+    },
+    {
+     "title": "Feed it right: memory in the order it likes",
+     "theory": "Why fetching costs more than cooking",
+     "build": "Rearrange the data and watch it speed up"
+    },
+    {
+     "title": "Share, add up, finish: reductions",
+     "theory": "How a thousand cooks add up one total",
+     "build": "Build a fast sum and check it against the slow one"
+    },
+    {
+     "title": "Fuse the steps into one",
+     "theory": "Why fewer trips to the pantry wins",
+     "build": "Merge three steps into one and time it"
+    },
+    {
+     "title": "Build a fast attention kernel",
+     "theory": "Why attention is slow and what fixes it",
+     "build": "Build fast attention, one small piece at a time"
+    },
+    {
+     "title": "Skip the zeros: sparse work",
+     "theory": "Why you shouldn't multiply by zero",
+     "build": "Skip the empty parts and measure the gain"
+    },
+    {
+     "title": "Profile it on Lambda and show the before and after",
+     "theory": "How to find the real slow spot instead of guessing",
+     "build": "Profile on Lambda and fix the top offender"
+    },
+    {
+     "title": "Capstone: Your kernel and its before-and-after chart",
+     "theory": "How to report speed without fooling anyone",
+     "build": "Publish your chart with the code that made it"
+    }
+   ]
+  },
+  {
+   "id": "custom",
+   "slug": "make-the-model-yours",
+   "name": "Make the Model Yours",
+   "subtitle": "Turn a generic open model into one that knows your business, and prove it on your own test",
+   "formerly": null,
+   "track": "own",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "One open model tuned on your own data, served, and beating the generic version on your test set.",
+   "own": "examples of the job you want done your way",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 35,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Do you even need to tune? Decide in an hour",
+     "theory": "Four ways to fix a model, from free to expensive",
+     "build": "Walk your own problem through a one-page decision chart"
+    },
+    {
+     "title": "Build the test first, and score the stock model",
+     "theory": "Why you can't improve what you haven't measured",
+     "build": "Write fifty test questions and score the plain model"
+    },
+    {
+     "title": "Try the cheap fixes: prompts and documents",
+     "theory": "How much you can fix without any training",
+     "build": "Add better prompts and your own documents, then score again"
+    },
+    {
+     "title": "Make training data you're allowed to use",
+     "theory": "Where good examples come from and who has to say yes",
+     "build": "Build a clean training set with Claude and check it by hand"
+    },
+    {
+     "title": "LoRA and QLoRA on one rented GPU",
+     "theory": "Teaching a new skill without touching the whole brain",
+     "build": "Tune with LoRA on Lambda in one sitting"
+    },
+    {
+     "title": "When to tune the whole model",
+     "theory": "When a small patch isn't enough",
+     "build": "Decide, with numbers, whether a full tune is worth it"
+    },
+    {
+     "title": "Let a big model teach yours",
+     "theory": "How a big model can tutor a small one, and learn your taste",
+     "build": "Train from a strong model's answers and your own thumbs up and down"
+    },
+    {
+     "title": "Export without losing what you taught it",
+     "theory": "How shrinking a model can erase what it learned",
+     "build": "Save it three ways and test each one"
+    },
+    {
+     "title": "Ship it, watch it, roll it back",
+     "theory": "What goes wrong a month after launch",
+     "build": "Add a health check and an undo button"
+    },
+    {
+     "title": "Capstone: Your model, live, with a rollback button",
+     "theory": "How to show the boss it was worth it",
+     "build": "Put your before-and-after score on one page"
+    }
+   ]
+  },
+  {
+   "id": "finetune",
+   "slug": "the-art-of-adaptation",
+   "name": "One GPU, One Weekend, One Expert Model",
+   "subtitle": "Fine-tune your first open model on your own examples with LoRA",
+   "formerly": "Fine-Tune Your Own Models",
+   "track": "more",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A LoRA adapter trained on one GPU.",
+   "own": "a job you want a model to be great at",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 25,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Should you tune at all?",
+     "theory": "When tuning helps and when a better prompt will do",
+     "build": "Score your idea with five quick questions"
+    },
+    {
+     "title": "Two hundred good examples beat two thousand bad ones",
+     "theory": "What a good example looks like",
+     "build": "Write and clean two hundred of them with Claude's help"
+    },
+    {
+     "title": "How LoRA teaches without touching the whole model",
+     "theory": "How a small add-on changes a big model",
+     "build": "Set up LoRA and read every setting in plain English"
+    },
+    {
+     "title": "Train on Lambda, then shut it off",
+     "theory": "What the training numbers mean",
+     "build": "Run it on Lambda and shut the machine off"
+    },
+    {
+     "title": "Did it work? Blind test it",
+     "theory": "Why you shouldn't grade your own work",
+     "build": "Have three people pick the better answer, blind"
+    },
+    {
+     "title": "Take it home and run it",
+     "theory": "What you need to run it at home",
+     "build": "Get it going on your own computer"
+    },
+    {
+     "title": "Capstone: Your expert model, running on your own machine",
+     "theory": "How to keep it useful as things change",
+     "build": "Show it off with one before-and-after example"
+    }
+   ]
+  },
+  {
+   "id": "surgery",
+   "slug": "model-surgery",
+   "name": "Model Surgery",
+   "subtitle": "Cut, shrink and rewire open models, and measure what you kept and what you lost",
+   "formerly": null,
+   "track": "own",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "An open model you cut down yourself, with a chart of what it lost and saved, and a clear-eyed test of an abliterated one.",
+   "own": "an open model you already use and the job you need it for",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 40,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Open the patient: map what's inside a model",
+     "theory": "What's inside a model, drawn like a building",
+     "build": "Open one up and label the floors"
+    },
+    {
+     "title": "Vital signs: the tests you run before you cut",
+     "theory": "How to check a patient before and after",
+     "build": "Build a short test you'll run after every cut"
+    },
+    {
+     "title": "Prune it: remove layers it doesn't need",
+     "theory": "Why most models carry dead weight",
+     "build": "Remove a few layers and see what breaks"
+    },
+    {
+     "title": "Prune it fairly: check who gets hurt",
+     "theory": "How a cut can hurt some people more than others",
+     "build": "Compare answers for different groups before and after"
+    },
+    {
+     "title": "Distill it: pass the skill to a smaller model",
+     "theory": "Why a small model learns more from a teacher than a textbook",
+     "build": "Train a small one on Lambda from a big one's answers"
+    },
+    {
+     "title": "Rebuild it into a pipeline you can repeat",
+     "theory": "Why one lucky cut isn't a method",
+     "build": "Turn your steps into a button you can press again"
+    },
+    {
+     "title": "The refusal switch: how abliterated models are made",
+     "theory": "Where \"no\" lives inside a model, and how researchers found it",
+     "build": "See the refusal signal light up on a chart"
+    },
+    {
+     "title": "Abliterated models on the table: what they gain, what breaks, who is responsible",
+     "theory": "What you gain, what breaks, and who answers for it",
+     "build": "Test a plain model and an abliterated one side by side"
+    },
+    {
+     "title": "Guardrails that live outside the weights",
+     "theory": "Why safety can't live only inside the model",
+     "build": "Add checks around the model and try to slip past them"
+    },
+    {
+     "title": "Swap out the paid API for your own model",
+     "theory": "What you save, and what you take on, when you leave a paid API",
+     "build": "Swap your own model into a small app"
+    },
+    {
+     "title": "Capstone: A before-and-after chart of one operation",
+     "theory": "How to tell the truth about trade-offs",
+     "build": "Finish your chart: size, speed, skill, fairness"
+    }
+   ]
+  },
+  {
+   "id": "align",
+   "slug": "human-feedback-alignment",
+   "name": "Teach Your AI What People Want",
+   "subtitle": "Turn human judgment into a model people pick in a blind test",
+   "formerly": "Teach Your AI What Humans Want",
+   "track": "own",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "A reward model and a tuned model that people prefer in a blind test.",
+   "own": "your own idea of a good answer, for the people you serve",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 40,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Smart isn't the same as helpful",
+     "theory": "Why the smartest answer can still be the wrong one",
+     "build": "Collect ten answers that are right but unhelpful"
+    },
+    {
+     "title": "Collect opinions without collecting bias",
+     "theory": "Why people disagree, and what to do about it",
+     "build": "Build a simple \"which is better?\" page and get real votes"
+    },
+    {
+     "title": "Build the judge: a reward model",
+     "theory": "How a machine learns taste",
+     "build": "Train a small judge from your votes"
+    },
+    {
+     "title": "Train toward the judge",
+     "theory": "How the model learns to please the judge",
+     "build": "Run the loop on Lambda and watch it change"
+    },
+    {
+     "title": "Skip the judge: learn straight from preferences",
+     "theory": "A shortcut that skips the judge",
+     "build": "Train straight from the votes and compare"
+    },
+    {
+     "title": "Let AI help with the feedback",
+     "theory": "How an AI can help grade, using rules you wrote",
+     "build": "Write ten rules and let a model grade by them"
+    },
+    {
+     "title": "The full recipe, start to finish",
+     "theory": "How the pieces fit, start to finish",
+     "build": "Run the whole recipe on one small model"
+    },
+    {
+     "title": "When the model games the score",
+     "theory": "Why models learn to flatter, and how to stop it",
+     "build": "Catch yours cheating, then fix the score"
+    },
+    {
+     "title": "Run the blind test",
+     "theory": "How to run a fair taste test",
+     "build": "Get twenty people to choose, blind"
+    },
+    {
+     "title": "Capstone: A tuned model and its blind-test results",
+     "theory": "What you'd tell a company that wants this",
+     "build": "Share the results and the model together"
+    }
+   ]
+  },
+  {
+   "id": "rlhf",
+   "slug": "ai-alignment",
+   "name": "Good Behavior",
+   "subtitle": "A short course on AI alignment for engineers who need the ideas before the code",
+   "formerly": "AI Alignment and RLHF",
+   "track": "more",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A written set of behavior rules for your own AI, with a test for each one.",
+   "own": "the people your AI will talk to",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What \"aligned\" means, and to whom",
+     "theory": "What we mean by \"good,\" and who gets to say",
+     "build": "Write down what your AI should never do"
+    },
+    {
+     "title": "Whose preferences count?",
+     "theory": "Why one group's polite is another group's rude",
+     "build": "Ask five different people to judge the same answers"
+    },
+    {
+     "title": "How training bends behavior",
+     "theory": "How rewards shape behavior, in kids and in models",
+     "build": "Change one reward and predict what happens"
+    },
+    {
+     "title": "Rules the model can read: constitutional AI",
+     "theory": "How a written rule can guide a model",
+     "build": "Draft five rules and test each one"
+    },
+    {
+     "title": "Alignment at answer time",
+     "theory": "What you can fix at answer time without training",
+     "build": "Add a second look before the answer goes out"
+    },
+    {
+     "title": "Watch it after launch",
+     "theory": "How good behavior drifts",
+     "build": "Set up a weekly check with ten questions"
+    },
+    {
+     "title": "Capstone: Your own written rules for good behavior, with a test for each",
+     "theory": "How to make rules people will use",
+     "build": "Finish your rule book, with a test for every rule"
+    }
+   ]
+  },
+  {
+   "id": "rl",
+   "slug": "the-machine-that-learns-by-trying",
+   "name": "The Machine That Learns by Trying",
+   "subtitle": "Build an agent that takes on the pricing, routing or scheduling rule you use today",
+   "formerly": null,
+   "track": "own",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "An agent that learns a decision you make all the time by trying it, then the same method used to tune an LLM.",
+   "own": "a decision you make over and over: prices, routes, a schedule, a game",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Try, score, try again",
+     "theory": "How a toddler learns to walk",
+     "build": "Teach a little agent to cross a room"
+    },
+    {
+     "title": "Explore or stick with what works?",
+     "theory": "New restaurant or your usual?",
+     "build": "Build a slot machine test and find the best balance"
+    },
+    {
+     "title": "Build a safe practice world",
+     "theory": "Why you practice in a simulator first",
+     "build": "Have Claude build a pretend version of your business"
+    },
+    {
+     "title": "Set the reward, and see how it backfires",
+     "theory": "Be careful what you reward",
+     "build": "Set a bad reward on purpose and watch it backfire"
+    },
+    {
+     "title": "Price, route, schedule: pick your problem",
+     "theory": "What makes a good first problem",
+     "build": "Choose prices, routes or schedules and set the rules"
+    },
+    {
+     "title": "Train it on Lambda",
+     "theory": "Why practice takes thousands of tries",
+     "build": "Train it overnight on Lambda"
+    },
+    {
+     "title": "Race it against your current rule",
+     "theory": "How to run a fair race",
+     "build": "Run your agent and your old rule on the same week"
+    },
+    {
+     "title": "The same idea inside a language model",
+     "theory": "How the same trick trains chatbots",
+     "build": "Reward a small language model for better answers"
+    },
+    {
+     "title": "Capstone: Your agent against your old rule, on one chart",
+     "theory": "What you'd need before you trust it for real",
+     "build": "Put your agent against the rule you use today, show the chart and make the call"
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "slug": "talk-it-into-the-app-store",
+   "name": "Talk It into the App Store",
+   "subtitle": "Build and ship a real iPhone and Android app by talking to Claude, with Expo doing the heavy lifting and Mobbin showing you what great looks like",
+   "formerly": null,
+   "track": "pocket",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A real app on your phone, sent to testers through TestFlight and ready for the App Store and Google Play.",
+   "own": "the app you've been talking about building",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop and phone; builds run in Expo's cloud",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "One person, one promise: decide what the app is for",
+     "theory": "Why apps fail: too many features, no clear promise",
+     "build": "Write one sentence that says who it's for and what it does"
+    },
+    {
+     "title": "Set up the shop: Claude, the Expo plugin and your accounts",
+     "theory": "What each tool does, in plain English",
+     "build": "Install the Expo plugin, connect Claude and set up your accounts"
+    },
+    {
+     "title": "Your first screen, live on your own phone",
+     "theory": "How an app gets from your laptop to your hand",
+     "build": "Open your first screen on your own phone"
+    },
+    {
+     "title": "Study the best: find real screens and flows on Mobbin",
+     "theory": "Why the best designers collect before they create",
+     "build": "Use Mobbin to gather ten screens you love and say why"
+    },
+    {
+     "title": "Turn what you found into your own look",
+     "theory": "What makes an app feel like one app",
+     "build": "Pick your colors, type and buttons, and have Claude remember them"
+    },
+    {
+     "title": "Build the screens, one flow at a time",
+     "theory": "How people move through an app without thinking",
+     "build": "Build sign-up, home and one main task"
+    },
+    {
+     "title": "Motion and polish: ideas from 21st.dev and React Bits, rebuilt for phones",
+     "theory": "When motion helps and when it's in the way",
+     "build": "Add one moment of delight that makes people smile"
+    },
+    {
+     "title": "Save it on the phone, and sign people in",
+     "theory": "What stays on the phone and what doesn't",
+     "build": "Save their work, then add sign-in"
+    },
+    {
+     "title": "Camera, location, health and reminders",
+     "theory": "Why people say yes or no when an app asks permission",
+     "build": "Add the camera or location and ask for it politely"
+    },
+    {
+     "title": "Give it a private brain with Gemma",
+     "theory": "What AI on the phone can do with no internet",
+     "build": "Drop in Gemma and give it one useful job"
+    },
+    {
+     "title": "Your AI review team: usability, security, words, testing",
+     "theory": "Why fresh eyes find what you can't",
+     "build": "Run your AI review team and fix the top five things"
+    },
+    {
+     "title": "Ship it: TestFlight, App Store, Google Play",
+     "theory": "What Apple and Google look for",
+     "build": "Send it to TestFlight and Google's test track"
+    },
+    {
+     "title": "After launch: crashes, feedback, updates and getting paid",
+     "theory": "What to watch in the first week",
+     "build": "Read your first crash, fix it, send an update"
+    },
+    {
+     "title": "Capstone: Your app, in the store or in testers' hands",
+     "theory": "How to tell the story of your app in thirty seconds",
+     "build": "Put it in someone's hands and watch them use it"
+    }
+   ]
+  },
+  {
+   "id": "gemma",
+   "slug": "ai-in-your-pocket",
+   "name": "AI in Your Pocket",
+   "subtitle": "Put a private assistant inside your own phone app: no internet, no monthly bill, no data leaving",
+   "formerly": null,
+   "track": "pocket",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A private assistant running inside an app on your own phone, with no internet connection.",
+   "own": "the assistant you wish you had with you all day",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your phone and laptop",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why the phone is the best place for AI",
+     "theory": "Private, fast, free to run, works on a plane",
+     "build": "Turn on airplane mode and talk to an AI"
+    },
+    {
+     "title": "Pick the right Gemma for the phones people own",
+     "theory": "Big brain or small phone: how to choose",
+     "build": "Try two sizes of Gemma on your own phone"
+    },
+    {
+     "title": "First words, offline",
+     "theory": "What happens between your question and its answer",
+     "build": "Get your first answer with no internet"
+    },
+    {
+     "title": "Make it feel fast",
+     "theory": "Why waiting feels longer than it is",
+     "build": "Show words as they arrive and time it"
+    },
+    {
+     "title": "Give it a job and a personality",
+     "theory": "How instructions shape a personality",
+     "build": "Write its job description and test it on a friend"
+    },
+    {
+     "title": "Let it use the phone: sensors as tools",
+     "theory": "How an AI asks the phone for help",
+     "build": "Let it check your steps, the weather or your calendar"
+    },
+    {
+     "title": "Give it a memory: PocketGraph inside the app",
+     "theory": "Why it forgets you, and how to fix that",
+     "build": "Add PocketGraph so it remembers last week"
+    },
+    {
+     "title": "Teach it your subject: tune on Lambda, run on the phone",
+     "theory": "When teaching beats prompting",
+     "build": "Tune Gemma on Lambda for your subject and bring it home"
+    },
+    {
+     "title": "Old phones, full storage and other real life",
+     "theory": "What goes wrong on real people's phones",
+     "build": "Handle no space, low battery and an old phone"
+    },
+    {
+     "title": "Ship it to a tester's phone",
+     "theory": "How testers think",
+     "build": "Send it to three people and fix what confuses them"
+    },
+    {
+     "title": "Capstone: Your private assistant, on your phone",
+     "theory": "What makes a private AI worth switching to",
+     "build": "Demo your assistant in airplane mode"
+    }
+   ]
+  },
+  {
+   "id": "senses",
+   "slug": "the-phone-that-sees-hears-and-remembers",
+   "name": "The Phone That Sees, Hears and Remembers",
+   "subtitle": "Build an app that answers questions about what is in front of it, from notes that never leave the device",
+   "formerly": null,
+   "track": "pocket",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "An app that answers questions about what the camera and microphone pick up, using notes stored only on the device.",
+   "own": "something you look at or listen to: birds, plants, car engines, kids reading",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your phone and laptop",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "One model, three senses",
+     "theory": "How one model can look, listen and read",
+     "build": "Try all three on your own phone"
+    },
+    {
+     "title": "Snap it, ask it",
+     "theory": "What the AI sees when you take a picture",
+     "build": "Snap something and ask three questions about it"
+    },
+    {
+     "title": "Hear it, sum it up",
+     "theory": "How sound becomes words, then meaning",
+     "build": "Record a minute and get a three-line summary"
+    },
+    {
+     "title": "Read a messy document: rules first, model second",
+     "theory": "Why plain rules often beat AI on paperwork",
+     "build": "Read a messy receipt and get the total right"
+    },
+    {
+     "title": "Search by meaning, on the device",
+     "theory": "How search can find what you meant, not what you typed",
+     "build": "Search your own notes by idea"
+    },
+    {
+     "title": "Join it all up in a graph",
+     "theory": "Why joining things up beats piling them up",
+     "build": "Link photos, recordings and notes about one thing"
+    },
+    {
+     "title": "See the graph: 3D you turn with a finger",
+     "theory": "How a picture of your memory helps you think",
+     "build": "Spin your graph with a finger and find a surprise"
+    },
+    {
+     "title": "Ask before you listen: consent and privacy",
+     "theory": "What's fair to record, and how to ask",
+     "build": "Build the ask-first screen"
+    },
+    {
+     "title": "Battery, heat and storage",
+     "theory": "What drains a phone",
+     "build": "Measure it, then cut the biggest drain"
+    },
+    {
+     "title": "Capstone: Your app that sees, hears and remembers",
+     "theory": "How to show it without a single slide",
+     "build": "Let someone point your app at something and ask"
+    }
+   ]
+  },
+  {
+   "id": "small",
+   "slug": "small-fast-and-still-smart",
+   "name": "Small, Fast and Still Smart",
+   "subtitle": "Shrink a model to fit a laptop or phone, and prove it still does the job",
+   "formerly": null,
+   "track": "pocket",
+   "status": "soon",
+   "level": "deep",
+   "leaveWith": "The same model at three sizes, with speed, memory and accuracy side by side.",
+   "own": "the job you need a fast, small model to do",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why smaller numbers still work",
+     "theory": "Why rounding numbers doesn't ruin the answer",
+     "build": "Round a model's numbers and see what changes"
+    },
+    {
+     "title": "Measure speed, memory and quality before you touch it",
+     "theory": "Why you measure first",
+     "build": "Build a three-number dashboard: speed, memory, quality"
+    },
+    {
+     "title": "Eight bits, then four",
+     "theory": "How far you can shrink before it hurts",
+     "build": "Make two smaller copies and test both"
+    },
+    {
+     "title": "The trap: shrinking away what you taught it",
+     "theory": "Why a smaller file can forget your training",
+     "build": "Catch it happening, then fix it"
+    },
+    {
+     "title": "Train it to survive the squeeze",
+     "theory": "How to prepare a model for being small",
+     "build": "Train it on Lambda with shrinking in mind"
+    },
+    {
+     "title": "Guess ahead: faster answers with a helper model",
+     "theory": "How a quick helper speeds up a slow expert",
+     "build": "Add a helper model and time it"
+    },
+    {
+     "title": "Laptop, phone, browser: three targets",
+     "theory": "Why each device wants something different",
+     "build": "Run one model in three places"
+    },
+    {
+     "title": "The one-page comparison your boss will ask for",
+     "theory": "How bosses read charts",
+     "build": "Put all three versions on one page"
+    },
+    {
+     "title": "Capstone: One model at three sizes, with the comparison page",
+     "theory": "When small is the smart business choice",
+     "build": "Make your case: which one ships, and why"
+    }
+   ]
+  },
+  {
+   "id": "slm",
+   "slug": "small-language-models",
+   "name": "The Small Model That Knows Your Field",
+   "subtitle": "Build a specialist that beats a big generalist on one job, and own it outright",
+   "formerly": "Build Your Own Domain Specific Small Language Model (SLM)",
+   "track": "pocket",
+   "status": "open",
+   "level": "deep",
+   "leaveWith": "A small specialist that beats a big generalist on one job.",
+   "own": "a job you know better than most people",
+   "need": "You can vibe code. Build Your Own LLM first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Pick one job worth owning",
+     "theory": "Why a specialist beats a generalist at one job",
+     "build": "Choose a job you know better than most people"
+    },
+    {
+     "title": "Set the bar: how good is the big model at it?",
+     "theory": "What you're up against",
+     "build": "Test a big model on your job and write down the score"
+    },
+    {
+     "title": "Gather text from your field, with permission",
+     "theory": "What you're allowed to use",
+     "build": "Gather and clean your field's writing"
+    },
+    {
+     "title": "Choose a small model to start from",
+     "theory": "How to choose a starting point",
+     "build": "Try three small models and pick one"
+    },
+    {
+     "title": "Train the specialist on Lambda",
+     "theory": "How tuning turns a generalist into a specialist",
+     "build": "Train it on Lambda"
+    },
+    {
+     "title": "Shrink it for where it will live",
+     "theory": "How to make it small enough to live anywhere",
+     "build": "Save it in a portable format and shrink it"
+    },
+    {
+     "title": "Give it documents to look things up in",
+     "theory": "When to remember and when to look it up",
+     "build": "Give it your documents"
+    },
+    {
+     "title": "Let it think longer on hard ones",
+     "theory": "When slow thinking pays off",
+     "build": "Add a \"take your time\" mode"
+    },
+    {
+     "title": "Put it on a laptop and a phone",
+     "theory": "What changes when it leaves your laptop",
+     "build": "Run it on a laptop and a phone"
+    },
+    {
+     "title": "Show the win: cost, speed, accuracy",
+     "theory": "How to compare cost fairly",
+     "build": "Fill in the chart against the big model"
+    },
+    {
+     "title": "Capstone: Your specialist model, on your laptop and phone",
+     "theory": "What it's worth to own it",
+     "build": "Show your specialist to someone in the field"
+    }
+   ]
+  },
+  {
+   "id": "lab",
+   "slug": "private-ai-lab",
+   "name": "Your Private AI Lab",
+   "subtitle": "Run a ChatGPT-style assistant on your own machine, then grow it into a small private cloud",
+   "formerly": null,
+   "track": "pocket",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A private chat assistant on your own computer that reads your files, and a first OpenNebula cloud if you have a Linux machine.",
+   "own": "the files you'd never upload anywhere",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Your own computer; a spare Linux machine for the last two",
+   "hours": 15,
+   "price": {
+    "selfPaced": 497,
+    "cohort": 1997,
+    "founder": 6997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why keep it at home: privacy, cost, control",
+     "theory": "What you give away every time you use a free chatbot",
+     "build": "List what you'd never paste into one"
+    },
+    {
+     "title": "Your first local model, running in minutes",
+     "theory": "What a local model is, in one picture",
+     "build": "Install it and have your first private chat"
+    },
+    {
+     "title": "Pick the model that fits your machine",
+     "theory": "Big, small, fast, smart: what fits your machine",
+     "build": "Try three and keep your favorite"
+    },
+    {
+     "title": "A chat window of your own",
+     "theory": "What a chat app is made of",
+     "build": "Describe the one you want and let Claude build it"
+    },
+    {
+     "title": "Let it read your files",
+     "theory": "How an AI answers from your papers",
+     "build": "Ask questions about your own files"
+    },
+    {
+     "title": "Give it a role and a voice",
+     "theory": "How a few lines of instruction change everything",
+     "build": "Make three helpers with different jobs"
+    },
+    {
+     "title": "Prove nothing leaves: unplug it and test",
+     "theory": "How to prove a promise",
+     "build": "Pull the plug on the internet and keep chatting"
+    },
+    {
+     "title": "From one computer to a private cloud with OpenNebula",
+     "theory": "What a \"cloud\" is, and why you can own one",
+     "build": "Set up a small OpenNebula cloud on a spare Linux machine"
+    },
+    {
+     "title": "Share it with your family or your team",
+     "theory": "What changes when other people use it",
+     "build": "Give two people their own access"
+    },
+    {
+     "title": "Capstone: Your private assistant, and a plan for your own cloud",
+     "theory": "What to do when a better model comes out next month",
+     "build": "Show your lab and your plan for growing it"
+    }
+   ]
+  },
+  {
+   "id": "harness",
+   "slug": "make-the-agent-finish-the-job",
+   "name": "Make the Agent Finish the Job",
+   "subtitle": "Harness engineering for anyone tired of AI that says \"done\" when it isn't",
+   "formerly": null,
+   "track": "agents",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A working harness around a coding agent: rules, memory between sessions, tests it can't skip, and a clean handoff.",
+   "own": "a project of your own that you want an agent to finish",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Same model, two setups, two results",
+     "theory": "Why a smart helper still needs a good workplace",
+     "build": "Give an AI the same job twice, with and without rules"
+    },
+    {
+     "title": "What a harness is made of",
+     "theory": "The five parts: goal, rules, setup, tests, handoff",
+     "build": "Draw yours on one page"
+    },
+    {
+     "title": "Put the memory in the project, not the chat",
+     "theory": "Why chat is a terrible filing cabinet",
+     "build": "Move everything important into the project folder"
+    },
+    {
+     "title": "Small rules beat one giant file",
+     "theory": "Why nobody reads a forty-page manual, not even an AI",
+     "build": "Write three short rules that get followed"
+    },
+    {
+     "title": "Survive the next session",
+     "theory": "What gets lost overnight",
+     "build": "Stop halfway, start fresh, and pick up where you left off"
+    },
+    {
+     "title": "Start clean every time",
+     "theory": "Why a clean desk saves an hour",
+     "build": "Make one command that gets everything ready"
+    },
+    {
+     "title": "One thing at a time: keep it in scope",
+     "theory": "Why helpers wander off",
+     "build": "Give it a list and make it do one thing at a time"
+    },
+    {
+     "title": "Proof before \"done\"",
+     "theory": "Why \"looks good to me\" isn't proof",
+     "build": "Make it run the real thing before it says done"
+    },
+    {
+     "title": "Watch it work",
+     "theory": "How to see what it did while you were away",
+     "build": "Keep a simple log you can read in a minute"
+    },
+    {
+     "title": "Let it run in a loop",
+     "theory": "What happens when you let it keep going",
+     "build": "Set up a loop with a clear place to stop"
+    },
+    {
+     "title": "Draw the loop as a graph",
+     "theory": "When a straight line isn't enough",
+     "build": "Draw the job as boxes and arrows, then run it"
+    },
+    {
+     "title": "Capstone: Your own harness, tested against no harness",
+     "theory": "How to prove the setup made the difference",
+     "build": "Run your harness against no harness and count the wins"
+    }
+   ]
+  },
+  {
+   "id": "agent",
+   "slug": "agentic-systems",
+   "name": "Build an Agent You'd Trust with the Keys",
+   "subtitle": "Tools, memory, planning and brakes, all written by you with no framework in the way",
+   "formerly": "Build Your Own Autonomous AI Agent",
+   "track": "agents",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "An agent with tools, memory and planning, built without a framework.",
+   "own": "a chore you'd love to hand off",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Chatbot or agent? Draw the line",
+     "theory": "A chatbot talks, an agent does",
+     "build": "Sort ten products into chatbot or agent"
+    },
+    {
+     "title": "Give it hands: tools",
+     "theory": "How an AI \"presses a button\"",
+     "build": "Give it a calculator and a web search"
+    },
+    {
+     "title": "The loop: think, act, look, repeat",
+     "theory": "The loop behind every agent",
+     "build": "Build the loop and read its thoughts out loud"
+    },
+    {
+     "title": "Give it something to read",
+     "theory": "Why it makes things up when it has nothing to read",
+     "build": "Let it search your files"
+    },
+    {
+     "title": "Give it a memory",
+     "theory": "What to remember and what to let go",
+     "build": "Make it remember your name and your last project"
+    },
+    {
+     "title": "Plan first, then move",
+     "theory": "Why a plan beats a guess",
+     "build": "Have it plan, check itself, and try again"
+    },
+    {
+     "title": "Plug into everything with MCP",
+     "theory": "One plug that fits everything",
+     "build": "Connect it to a tool you already use"
+    },
+    {
+     "title": "Brakes: ask a human before it matters",
+     "theory": "Why some steps need a person",
+     "build": "Add an \"are you sure?\" before anything risky"
+    },
+    {
+     "title": "Run it where others can use it",
+     "theory": "How to know it works",
+     "build": "Let it write and run small bits of code in a safe box, then test it on twenty jobs"
+    },
+    {
+     "title": "Capstone: An agent that takes a real chore off your plate",
+     "theory": "Where agents earn their keep",
+     "build": "Hand it the chore you picked and check its work"
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "slug": "multi-agent-systems",
+   "name": "When One Agent Isn't Enough",
+   "subtitle": "Build a team of agents, and learn when to send the team home",
+   "formerly": "Build Your Own Multi-Agent AI Teams",
+   "track": "agents",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A team of agents that hands work along, and a test showing when one agent does it better.",
+   "own": "a project too big for one helper",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 45,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "One agent or a team? Test it, don't guess",
+     "theory": "Why more helpers can mean more mess",
+     "build": "Run the same job with one agent and with three"
+    },
+    {
+     "title": "Give each one a job description",
+     "theory": "What a good job description has",
+     "build": "Write three and see who steps on whose toes"
+    },
+    {
+     "title": "Shared tools, separate desks",
+     "theory": "Why they need the same tools but not the same desk",
+     "build": "Share one tool safely between two agents"
+    },
+    {
+     "title": "Pass the work without losing it",
+     "theory": "How things get lost in a handoff",
+     "build": "Build a handoff note and test it"
+    },
+    {
+     "title": "Shared memory without the mess",
+     "theory": "What everyone needs to know, and what they don't",
+     "build": "Give the team one shared notebook"
+    },
+    {
+     "title": "Who is in charge? Three ways to organize",
+     "theory": "Boss, assembly line or round table",
+     "build": "Try all three on the same job"
+    },
+    {
+     "title": "Stop the argument: settle disagreements",
+     "theory": "Why agents argue in circles",
+     "build": "Add a tie-breaker and a time limit"
+    },
+    {
+     "title": "What it costs, per answer",
+     "theory": "Every extra helper costs money",
+     "build": "Put a price on each answer"
+    },
+    {
+     "title": "Capstone: A report team versus one good agent",
+     "theory": "How to make the call honestly",
+     "build": "Race your team against one good agent, on your own project"
+    }
+   ]
+  },
+  {
+   "id": "scale",
+   "slug": "a-thousand-agents-no-boss",
+   "name": "A Thousand Agents, No Boss",
+   "subtitle": "Run a team of agents that splits the work, checks itself, and shows you when more help stops helping",
+   "formerly": null,
+   "track": "agents",
+   "status": "soon",
+   "level": "deep",
+   "leaveWith": "A team of agents with no boss, working on your own project, and a chart of what each extra agent bought you.",
+   "own": "a project too big for one agent, or even five",
+   "need": "You can vibe code. Take When One Agent Isn't Enough first.",
+   "runsOn": "Your laptop, then a rented Linux machine. The agents use a paid AI model, so you'll set a budget.",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Fire the boss: why one leader slows a big team",
+     "theory": "Ten cooks, one head chef, and everybody waiting on him",
+     "build": "Pick a project too big for one agent, then run one piece with a boss and without"
+    },
+    {
+     "title": "The loop: look, claim, do, check, share",
+     "theory": "How a potluck gets made without a manager",
+     "build": "Get two agents running the loop on our sample project"
+    },
+    {
+     "title": "Claims: two agents, one job, no collision",
+     "theory": "Why you call the ball before you run for it",
+     "build": "Make two agents want the same job and watch them sort it out"
+    },
+    {
+     "title": "One shared workspace, many hands",
+     "theory": "How a whole team can edit one project without wrecking it",
+     "build": "Have three agents add to the same project, then fix the first clash"
+    },
+    {
+     "title": "The chat and the board: what the whole team knows",
+     "theory": "A group chat is for talking, a whiteboard is for what's true",
+     "build": "Give your agents both, and see how much repeat work goes away"
+    },
+    {
+     "title": "Cut your project into pieces anyone can grab",
+     "theory": "Why some jobs split well and some never will",
+     "build": "Break your own project into small jobs, each with a test that says it's done"
+    },
+    {
+     "title": "Turn on the real thing: Agensh on a rented machine",
+     "theory": "What Microsoft built, what it measured, and what it didn't",
+     "build": "Start four agents on the sample for one hour and watch them work"
+    },
+    {
+     "title": "House rules for a team with no boss",
+     "theory": "Why deadlines, nudges and a second pair of eyes still matter",
+     "build": "Turn on an independent tester and see what it catches"
+    },
+    {
+     "title": "A locked room and a spending limit",
+     "theory": "What a busy team of agents can break, leak or spend while you sleep",
+     "build": "Run offline, keep the keys out of reach, and stop the run when the budget's gone"
+    },
+    {
+     "title": "More agents, or more hours?",
+     "theory": "One painter for sixteen days or sixteen painters for one day",
+     "build": "Run one agent and four on the same total hours, then compare score, time and cost"
+    },
+    {
+     "title": "Find your number: when to stop adding agents",
+     "theory": "Why eight times the help can buy only a little more",
+     "build": "Grow your team until the score stops moving, and write down the size"
+    },
+    {
+     "title": "Capstone: Your project, your team, your scaling chart",
+     "theory": "How to tell a boss what scale really buys",
+     "build": "Run your own project with your own team and show one chart: team size, score and cost"
+    }
+   ]
+  },
+  {
+   "id": "playbook",
+   "slug": "agent-playbook",
+   "name": "The Agent Playbook",
+   "subtitle": "Choose the right design before you build, and fix the agent that keeps failing",
+   "formerly": null,
+   "track": "agents",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "Your own pattern deck: which design to use, when, and what it costs.",
+   "own": "a real workflow from your job, club or business",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 30,
+   "price": {
+    "selfPaced": 1197,
+    "cohort": 4997,
+    "founder": 12997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Start with the job, not the diagram",
+     "theory": "Why people build the wrong thing beautifully",
+     "build": "Describe the job in plain words before you pick a design"
+    },
+    {
+     "title": "The small set of patterns you'll use most",
+     "theory": "The handful of designs behind most agents",
+     "build": "Build the three simplest ones"
+    },
+    {
+     "title": "Match the pattern to the risk",
+     "theory": "Match the design to what could go wrong",
+     "build": "Sort your own ideas by risk"
+    },
+    {
+     "title": "Spend less per answer",
+     "theory": "Where the money goes",
+     "build": "Cut the cost of one agent in half and check the quality"
+    },
+    {
+     "title": "Put the human in the right spot",
+     "theory": "Where people should step in",
+     "build": "Add one stop sign in the right place"
+    },
+    {
+     "title": "The failure map: what it does against how it's wired",
+     "theory": "What it does against how it's wired",
+     "build": "Find the weak square on a failing agent"
+    },
+    {
+     "title": "Patterns that improve themselves",
+     "theory": "How an agent can tune its own instructions",
+     "build": "Let one try five versions and keep the best"
+    },
+    {
+     "title": "Capstone: Redesign one real agent",
+     "theory": "What a good design review sounds like",
+     "build": "Redesign a real agent and explain each choice"
+    }
+   ]
+  },
+  {
+   "id": "matrix",
+   "slug": "agent-architecture-matrix",
+   "name": "Why Your Agent Keeps Failing",
+   "subtitle": "Find the broken part in an afternoon with a two-way map of what it does and how it is wired",
+   "formerly": "The Agent Architecture Matrix",
+   "track": "more",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "One of your own agents, diagnosed and working again.",
+   "own": "an agent of yours that keeps breaking",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 30,
+   "price": {
+    "selfPaced": 1197,
+    "cohort": 4997,
+    "founder": 12997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Five ways agents fail",
+     "theory": "The usual suspects",
+     "build": "Match five broken agents to what broke them"
+    },
+    {
+     "title": "Draw the map",
+     "theory": "How to draw one without a computer science degree",
+     "build": "Map your own agent on one sheet"
+    },
+    {
+     "title": "Check the thinking",
+     "theory": "How to tell bad thinking from bad information",
+     "build": "Test one step at a time"
+    },
+    {
+     "title": "Check the wiring",
+     "theory": "How to tell when the layout is the problem",
+     "build": "Move one box and try again"
+    },
+    {
+     "title": "Check the bill",
+     "theory": "How a runaway bill gives the problem away",
+     "build": "Read the costs like a detective"
+    },
+    {
+     "title": "Check who can say no",
+     "theory": "Who's in charge when it's wrong",
+     "build": "Add a stop button someone will use"
+    },
+    {
+     "title": "Fix one square, then test again",
+     "theory": "Why you fix one thing at a time",
+     "build": "Make one change and measure it"
+    },
+    {
+     "title": "Capstone: A filled-in failure map and one agent that works again",
+     "theory": "How to keep it from breaking again",
+     "build": "Hand over your map and the fixed agent"
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "slug": "context-engine",
+   "name": "What Your AI Needs to Know",
+   "subtitle": "Context engineering that cuts wrong answers by fixing what you feed the model",
+   "formerly": "Master Context Engineering",
+   "track": "agents",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A context pipeline that feeds an agent only what it needs, with before-and-after failure counts.",
+   "own": "the documents your own project runs on",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 35,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "The model isn't dumb. It's uninformed.",
+     "theory": "It can only work with what you hand it",
+     "build": "Ask the same question with and without the right page"
+    },
+    {
+     "title": "Write instructions that hold up",
+     "theory": "What makes an instruction stick",
+     "build": "Rewrite one prompt three ways and score them"
+    },
+    {
+     "title": "Skills: teach it once, reuse it forever",
+     "theory": "How to stop repeating yourself",
+     "build": "Turn your best prompt into a skill"
+    },
+    {
+     "title": "Bring in the right page, not every page",
+     "theory": "Why more pages can make it worse",
+     "build": "Find the one page that matters"
+    },
+    {
+     "title": "Let it look things up",
+     "theory": "When to look it up instead of loading it all",
+     "build": "Connect one live source"
+    },
+    {
+     "title": "What to remember, what to drop",
+     "theory": "Notebook versus long-term memory",
+     "build": "Give it a short list of things to keep"
+    },
+    {
+     "title": "Hand off without losing the thread",
+     "theory": "How a good handoff works",
+     "build": "Pass a job between two helpers with nothing lost"
+    },
+    {
+     "title": "Find the line that caused the mistake",
+     "theory": "Every mistake has a cause you can find",
+     "build": "Trace three wrong answers back to the missing piece, and block what it shouldn't see"
+    },
+    {
+     "title": "Capstone: Same model, half the mistakes? Measure it",
+     "theory": "How to prove the fix wasn't luck",
+     "build": "Run before and after on fifty questions from your own project"
+    }
+   ]
+  },
+  {
+   "id": "improve",
+   "slug": "agents-that-get-better-on-the-job",
+   "name": "Agents That Get Better on the Job",
+   "subtitle": "Build one that scores its own work, changes one thing at a time, and keeps only what wins",
+   "formerly": null,
+   "track": "agents",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "An agent that scores its own runs, changes its own instructions, and keeps only the changes that test better.",
+   "own": "a job you repeat every week",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why it makes the same mistake every Tuesday",
+     "theory": "It has no idea it got it wrong",
+     "build": "Catch the same mistake three times"
+    },
+    {
+     "title": "Write down what \"better\" means",
+     "theory": "If you can't say it, you can't improve it",
+     "build": "Write a scorecard with five lines"
+    },
+    {
+     "title": "Judges you can trust",
+     "theory": "Why a friendly judge is a bad judge",
+     "build": "Build an AI judge and check it against your own grades"
+    },
+    {
+     "title": "Change one thing",
+     "theory": "Why you change one thing at a time",
+     "build": "Try one new instruction and compare"
+    },
+    {
+     "title": "Keep it or roll it back",
+     "theory": "Why undo is a superpower",
+     "build": "Save every version and add a go-back button"
+    },
+    {
+     "title": "Learn from real use, safely",
+     "theory": "What real use can teach it",
+     "build": "Turn yes and no answers into better suggestions"
+    },
+    {
+     "title": "When it cheats the test",
+     "theory": "How systems learn to game the score",
+     "build": "Catch one cheating, then close the hole"
+    },
+    {
+     "title": "Capstone: One week, one agent, one honest chart",
+     "theory": "What honest progress looks like",
+     "build": "Run it on your own weekly job and share the chart, dips and all"
+    }
+   ]
+  },
+  {
+   "id": "memory",
+   "slug": "agents-that-remember",
+   "name": "Agents That Remember",
+   "subtitle": "Give your AI a memory it can share, correct and forget, so you stop explaining yourself twice",
+   "formerly": null,
+   "track": "agents",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A shared memory that carries what one session learned into the next, and forgets what went stale.",
+   "own": "something you're tired of explaining twice",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What's worth remembering?",
+     "theory": "Why remembering everything is as bad as forgetting",
+     "build": "Sort a real chat into keep and toss"
+    },
+    {
+     "title": "Things, links and proof",
+     "theory": "A memory you can check",
+     "build": "Save ten facts with who said them"
+    },
+    {
+     "title": "Catch it as it happens",
+     "theory": "How to notice without being asked",
+     "build": "Catch useful facts while you work"
+    },
+    {
+     "title": "Same thing, two names: merge and split",
+     "theory": "Is \"Mom\" the same person as \"Linda\"?",
+     "build": "Merge two names and undo it"
+    },
+    {
+     "title": "What was true last June? Memory with dates",
+     "theory": "Why \"used to\" matters",
+     "build": "Ask what was true last summer"
+    },
+    {
+     "title": "Corrections that stick",
+     "theory": "Why it should learn from being corrected",
+     "build": "Fix a mistake and make sure it stays fixed"
+    },
+    {
+     "title": "Find it again: words, meaning and links",
+     "theory": "Three ways to find something you half remember",
+     "build": "Search by word, by idea and by connection"
+    },
+    {
+     "title": "Forget on purpose",
+     "theory": "Why a good memory lets go",
+     "build": "Give old facts an expiration date"
+    },
+    {
+     "title": "Capstone: An assistant that knows last month",
+     "theory": "What it feels like to be remembered",
+     "build": "Use it for a week and see what it saves you"
+    }
+   ]
+  },
+  {
+   "id": "graphrag",
+   "slug": "graphrag",
+   "name": "Ask the Graph",
+   "subtitle": "GraphRAG for the questions plain search gets wrong, built from your own documents",
+   "formerly": "Build Your Own GraphRAG System",
+   "track": "data",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A knowledge graph built from your own documents that answers questions plain search misses.",
+   "own": "a pile of documents you care about",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 35,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why plain search misses the answer",
+     "theory": "Why search finds the word but misses the point",
+     "build": "Ask three questions that stump it"
+    },
+    {
+     "title": "Start with good search, and score it",
+     "theory": "What \"similar\" means to a computer",
+     "build": "Build a simple search and score it"
+    },
+    {
+     "title": "Design the graph: things and how they connect",
+     "theory": "Things and the lines between them",
+     "build": "Sketch your graph on paper, then in code"
+    },
+    {
+     "title": "Turn documents into facts, with proof",
+     "theory": "How reading becomes facts",
+     "build": "Turn ten documents into links with proof"
+    },
+    {
+     "title": "Ask in plain words, query in code",
+     "theory": "How plain words become a lookup",
+     "build": "Ask a question and see the query it writes"
+    },
+    {
+     "title": "Walk the graph to the answer",
+     "theory": "Follow the string",
+     "build": "Answer a question that takes two or three hops"
+    },
+    {
+     "title": "Sum up the big picture",
+     "theory": "Seeing the forest",
+     "build": "Get a summary of a whole collection"
+    },
+    {
+     "title": "Let the agent choose how to look",
+     "theory": "Why one way of looking isn't enough",
+     "build": "Let it choose between search and graph"
+    },
+    {
+     "title": "Score it against plain search",
+     "theory": "How to keep yourself honest",
+     "build": "Run both on the same thirty questions"
+    },
+    {
+     "title": "Capstone: Your graph, answering your questions",
+     "theory": "What a graph can do for a business on Monday",
+     "build": "Show it answering what search couldn't"
+    }
+   ]
+  },
+  {
+   "id": "gnn",
+   "slug": "think-in-graphs",
+   "name": "Think in Graphs",
+   "subtitle": "Graph neural networks from zero, trained on a cheap rented GPU and small enough to run on a phone",
+   "formerly": null,
+   "track": "data",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A small graph model trained on Lambda, scored against a plain rule, that predicts missing links in a graph you care about.",
+   "own": "anything with connections: a team, a league, a family, a supply chain",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Everything you care about is connected",
+     "theory": "Friends, roads, recipes: it's all dots and lines",
+     "build": "Draw the graph of your own week"
+    },
+    {
+     "title": "Draw your first graph",
+     "theory": "How to choose the dots and the lines",
+     "build": "Describe your idea and get a graph design back"
+    },
+    {
+     "title": "How neighbors teach neighbors",
+     "theory": "You can tell a lot from someone's friends",
+     "build": "Pass messages by hand with sticky notes, then in code"
+    },
+    {
+     "title": "Your first graph network, in a minute on a laptop",
+     "theory": "What training means here",
+     "build": "Train your first one on a laptop"
+    },
+    {
+     "title": "Guess the missing link",
+     "theory": "How it knows two people should meet",
+     "build": "Hide some links and see if it finds them"
+    },
+    {
+     "title": "Same thing or different thing?",
+     "theory": "Two names, one person",
+     "build": "Build a spotter for duplicates"
+    },
+    {
+     "title": "Find or make training data you're allowed to use",
+     "theory": "What's free, what's fair, what's off limits",
+     "build": "Find a data set or have Claude make one"
+    },
+    {
+     "title": "Train the big one on Lambda",
+     "theory": "When a laptop isn't enough",
+     "build": "Train a bigger one on Lambda"
+    },
+    {
+     "title": "Does it beat a simple rule? Be honest",
+     "theory": "Why simple often wins",
+     "build": "Race it against one plain rule"
+    },
+    {
+     "title": "Put it on a phone",
+     "theory": "How a model fits in half a megabyte",
+     "build": "Run it on a phone"
+    },
+    {
+     "title": "Capstone: Your own graph model, small enough for a phone",
+     "theory": "How to explain it at dinner",
+     "build": "Show your graph, your score and what it found"
+    }
+   ]
+  },
+  {
+   "id": "rag",
+   "slug": "answers-with-receipts",
+   "name": "Answers with Receipts",
+   "subtitle": "Build a document assistant that finds the right page, shows its source, and says when it doesn't know",
+   "formerly": null,
+   "track": "data",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A document assistant with ranked search, source links, permissions and a test set.",
+   "own": "the handbook, manual or collection people always ask you about",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Fifty real questions: write the test first",
+     "theory": "Why you write the test before the tool",
+     "build": "Collect fifty questions people really ask"
+    },
+    {
+     "title": "Cut documents where the meaning breaks",
+     "theory": "Where to cut a page so it still makes sense",
+     "build": "Try three ways and compare"
+    },
+    {
+     "title": "Search by words and by meaning",
+     "theory": "Two kinds of search, better together",
+     "build": "Build both and blend them"
+    },
+    {
+     "title": "Put the best page first",
+     "theory": "Why the best page is often fifth",
+     "build": "Add a second look that moves it to the top"
+    },
+    {
+     "title": "Quote it or don't say it",
+     "theory": "Trust comes from showing your work",
+     "build": "Make every answer point to its page"
+    },
+    {
+     "title": "\"I don't know\" is a feature",
+     "theory": "Why honesty beats confidence",
+     "build": "Teach it to say so, and test it with trick questions"
+    },
+    {
+     "title": "Who's allowed to see what",
+     "theory": "The intern shouldn't see the payroll",
+     "build": "Give two people different access"
+    },
+    {
+     "title": "Keep it fresh when documents change",
+     "theory": "Yesterday's handbook is today's mistake",
+     "build": "Swap a document and see if it notices"
+    },
+    {
+     "title": "Capstone: Your own documents, answered",
+     "theory": "What makes people use it twice",
+     "build": "Give it to one of the people who always ask you, for a day"
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "slug": "ai-native-data-engineer",
+   "name": "The Pipeline That Cleans Itself",
+   "subtitle": "Put AI inside your data work, with checks that catch it when it guesses",
+   "formerly": "The AI-Native Data Engineer",
+   "track": "data",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A data pipeline where a model does the cleaning and labeling, with checks.",
+   "own": "your own messiest file",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 25,
+   "price": {
+    "selfPaced": 997,
+    "cohort": 3997,
+    "founder": 9997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Where AI helps in data work, and where it hurts",
+     "theory": "Great at messy, bad at math",
+     "build": "Give it one messy file and check its work"
+    },
+    {
+     "title": "Draw the flow before you automate it",
+     "theory": "Know the path before you pave it",
+     "build": "Sketch where your data comes from and goes"
+    },
+    {
+     "title": "Prompts that give back clean tables",
+     "theory": "How to get a table back, not an essay",
+     "build": "Write a prompt that returns clean rows every time"
+    },
+    {
+     "title": "Write SQL and Python with a second pair of eyes",
+     "theory": "Why you read before you run",
+     "build": "Have Claude write a query and explain each line"
+    },
+    {
+     "title": "Drop a model into the pipeline",
+     "theory": "Where an AI step belongs",
+     "build": "Add one to a real pipeline"
+    },
+    {
+     "title": "Clean the mess, keep the original",
+     "theory": "Why you never throw away the original",
+     "build": "Clean a file and keep a list of every change"
+    },
+    {
+     "title": "Checks that stop bad data",
+     "theory": "Garbage in, garbage everywhere",
+     "build": "Add three checks that stop a bad file"
+    },
+    {
+     "title": "Let an agent run the night shift",
+     "theory": "What you can safely hand over",
+     "build": "Let it run overnight with an alarm"
+    },
+    {
+     "title": "Capstone: A pipeline that runs on your own data",
+     "theory": "How to show what you saved",
+     "build": "Run it on your own messy file and count the hours it saved"
+    }
+   ]
+  },
+  {
+   "id": "causal",
+   "slug": "why-did-that-happen",
+   "name": "Why Did That Happen?",
+   "subtitle": "Causal AI for leaders and analysts who are done mistaking coincidence for cause",
+   "formerly": null,
+   "track": "data",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A model that separates what caused a result from what just happened alongside it.",
+   "own": "a \"why did that happen?\" that bugs them",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Ice cream doesn't cause sunburn",
+     "theory": "Two things rise together. So what?",
+     "build": "Find three silly matches in real data"
+    },
+    {
+     "title": "Draw what causes what",
+     "theory": "Arrows before numbers",
+     "build": "Draw what causes what for your own question"
+    },
+    {
+     "title": "Compare like with like",
+     "theory": "How to compare without cheating",
+     "build": "Match similar customers and look again"
+    },
+    {
+     "title": "When you can't run an experiment",
+     "theory": "What to do when you can't run a test",
+     "build": "Use a lucky accident in your data"
+    },
+    {
+     "title": "What if we had done it differently?",
+     "theory": "The road not taken",
+     "build": "Ask \"what if we'd kept the price the same?\""
+    },
+    {
+     "title": "Ask an AI, then check its story",
+     "theory": "It tells a good story. Is it true?",
+     "build": "Have AI explain a result, then try to break it"
+    },
+    {
+     "title": "Capstone: One \"why\" of your own, explained",
+     "theory": "How to say \"because\" and mean it",
+     "build": "Explain your own \"why\" on one page"
+    }
+   ]
+  },
+  {
+   "id": "forecast",
+   "slug": "forecast-anything",
+   "name": "Forecast Anything",
+   "subtitle": "Predict your own sales, traffic or demand with a ready-trained model, and know how far to trust it",
+   "formerly": null,
+   "track": "data",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A forecast of your own numbers using a pretrained model, checked against a simple baseline.",
+   "own": "a number you watch: sales, tips, weather, a favorite team",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What can be forecast, and what can't",
+     "theory": "The weather, yes. The lottery, no.",
+     "build": "Sort ten things into can and can't"
+    },
+    {
+     "title": "The dumb forecast you have to beat",
+     "theory": "Same as last week is hard to beat",
+     "build": "Make the lazy forecast and score it"
+    },
+    {
+     "title": "A forecast with no training at all",
+     "theory": "A model that's already seen millions of patterns",
+     "build": "Get a forecast with zero training"
+    },
+    {
+     "title": "Add what you know: holidays, prices, weather",
+     "theory": "What the past can't tell it",
+     "build": "Add holidays and prices"
+    },
+    {
+     "title": "Tune it to your business",
+     "theory": "When your business is different",
+     "build": "Tune it and see if it helps"
+    },
+    {
+     "title": "Say how sure you are",
+     "theory": "Why a range beats a number",
+     "build": "Show the best case, the worst case and the likely one"
+    },
+    {
+     "title": "Capstone: Your number, on one page",
+     "theory": "What people do with a forecast",
+     "build": "Forecast your own number and say what you'd do about it"
+    }
+   ]
+  },
+  {
+   "id": "recs",
+   "slug": "the-engine-that-knows-whats-next",
+   "name": "The Engine That Knows What's Next",
+   "subtitle": "Build your own recommendation engine, and the rules that keep it honest",
+   "formerly": null,
+   "track": "data",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A recommender for your own catalog, plus the ethics of steering people.",
+   "own": "something you love to recommend: books, music, recipes, products",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "How \"you might also like\" works",
+     "theory": "People like you liked this",
+     "build": "Guess what a friend will like, then check"
+    },
+    {
+     "title": "Start simple: popular and similar",
+     "theory": "Popular is a strong opponent",
+     "build": "Build the simple version first"
+    },
+    {
+     "title": "Gather, filter, score, sort",
+     "theory": "The four steps behind every \"for you\" page",
+     "build": "Build all four, small"
+    },
+    {
+     "title": "New customer, no history",
+     "theory": "What to do with a stranger",
+     "build": "Ask two good questions and recommend"
+    },
+    {
+     "title": "Let a language model explain the pick",
+     "theory": "Why \"because you liked...\" works",
+     "build": "Add a reason to every pick"
+    },
+    {
+     "title": "Use the connections: graphs",
+     "theory": "Who bought what, drawn as a web",
+     "build": "Find a pick nobody would have guessed"
+    },
+    {
+     "title": "Nudge or manipulate? Draw the line",
+     "theory": "When helpful turns into pushy",
+     "build": "Write your own rules and build them in"
+    },
+    {
+     "title": "Capstone: Your catalog, your engine",
+     "theory": "How you'd know it's working",
+     "build": "Run it on your own list and test it on people who'd use it"
+    }
+   ]
+  },
+  {
+   "id": "eval",
+   "slug": "evaluation-stack",
+   "name": "Prove Your AI Works",
+   "subtitle": "Build the test suite and scorecard that win over a boss, a buyer or a regulator",
+   "formerly": null,
+   "track": "trust",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A test suite and scorecard you can put in front of a boss or a regulator.",
+   "own": "an AI you already use or built",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 30,
+   "price": {
+    "selfPaced": 1197,
+    "cohort": 4997,
+    "founder": 12997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Decide what failure looks like",
+     "theory": "You can't catch what you haven't named",
+     "build": "List the five worst things it could do"
+    },
+    {
+     "title": "Collect questions that matter",
+     "theory": "Real questions beat clever ones",
+     "build": "Gather a hundred from real people"
+    },
+    {
+     "title": "Count what can be counted",
+     "theory": "What a machine can grade by itself",
+     "build": "Score what has a right answer"
+    },
+    {
+     "title": "Ask people, and make them agree",
+     "theory": "Two people, two opinions",
+     "build": "Get three graders to agree on ten answers"
+    },
+    {
+     "title": "Let AI grade, then grade the grader",
+     "theory": "An AI judge needs a judge too",
+     "build": "Build one and check it against people"
+    },
+    {
+     "title": "Catch it making things up",
+     "theory": "How to spot an invention",
+     "build": "Catch five made-up facts"
+    },
+    {
+     "title": "Attack your own system",
+     "theory": "Think like the person who wants it to fail",
+     "build": "Spend an hour trying to break it"
+    },
+    {
+     "title": "Test it on every change",
+     "theory": "Quality slips when nobody's looking",
+     "build": "Run your test every time something changes"
+    },
+    {
+     "title": "The one-page scorecard",
+     "theory": "One page beats a hundred charts",
+     "build": "Put it all on one page"
+    },
+    {
+     "title": "Capstone: A one-page scorecard for your own AI",
+     "theory": "What to say when the score is bad",
+     "build": "Present it to someone who can say no"
+    }
+   ]
+  },
+  {
+   "id": "proto",
+   "slug": "bulletproof-ai",
+   "name": "The Demo Was the Easy Part",
+   "subtitle": "Take one AI app from weekend prototype to something customers can count on",
+   "formerly": "From Prototype to Production",
+   "track": "trust",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "An AI app with monitoring, fallbacks and cost control that stays up when things break.",
+   "own": "a demo of yours that deserves to be real",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 40,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Six ways a good demo dies",
+     "theory": "It worked on my laptop",
+     "build": "Break your own demo six ways"
+    },
+    {
+     "title": "Same question, same answer",
+     "theory": "Why it says something new every time",
+     "build": "Get the same good answer ten times in a row"
+    },
+    {
+     "title": "Ground it in your facts",
+     "theory": "It sounds sure either way",
+     "build": "Make it answer from your facts"
+    },
+    {
+     "title": "Safe tools, safe hands",
+     "theory": "What it should never be able to do",
+     "build": "Give it tools with limits"
+    },
+    {
+     "title": "Plan B: when the model is slow, down or wrong",
+     "theory": "Everything fails sometime",
+     "build": "Unplug the model and stay up anyway"
+    },
+    {
+     "title": "Watch it like a patient",
+     "theory": "You can't fix what you can't see",
+     "build": "Add a simple dashboard"
+    },
+    {
+     "title": "Keep the bill under control",
+     "theory": "Surprise bills",
+     "build": "Put a cap on it and cache the repeats"
+    },
+    {
+     "title": "Who gets the call at 2 a.m.?",
+     "theory": "Somebody owns this",
+     "build": "Write the one-page \"what to do\" guide"
+    },
+    {
+     "title": "Capstone: Break it on purpose, live",
+     "theory": "Who it might treat unfairly, and what it might leak",
+     "build": "Break it live in front of friends, then fix it"
+    }
+   ]
+  },
+  {
+   "id": "mlops",
+   "slug": "the-ai-product-factory",
+   "name": "Build Your Own AI Platform",
+   "subtitle": "One place to train, ship, watch and roll back every model your team makes",
+   "formerly": "Production AI",
+   "track": "trust",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "Your own platform for training, shipping and watching models.",
+   "own": "a model of your own that you want to keep running",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": 45,
+   "price": {
+    "selfPaced": 997,
+    "cohort": 3997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What a platform saves you",
+     "theory": "Why ten models feel like a hundred",
+     "build": "List every step you do by hand today"
+    },
+    {
+     "title": "Package it so it runs anywhere",
+     "theory": "Pack a lunch your model can eat anywhere",
+     "build": "Wrap one model so it runs on any machine"
+    },
+    {
+     "title": "Write down every experiment",
+     "theory": "Which one was the good one?",
+     "build": "Log every try and find the winner"
+    },
+    {
+     "title": "One button from data to model",
+     "theory": "Do it once, then never by hand",
+     "build": "Build the button"
+    },
+    {
+     "title": "Put it in front of users",
+     "theory": "From file to service",
+     "build": "Put your model behind a link"
+    },
+    {
+     "title": "Feed it good data",
+     "theory": "Bad food, bad model",
+     "build": "Check the data before it gets in"
+    },
+    {
+     "title": "Bigger jobs on rented GPUs",
+     "theory": "When to rent the big machine",
+     "build": "Send one job to Lambda from your platform"
+    },
+    {
+     "title": "Know when it goes stale",
+     "theory": "The world changes and your model doesn't",
+     "build": "Set an alarm for when it slips"
+    },
+    {
+     "title": "Roll back in a minute",
+     "theory": "Undo is a feature",
+     "build": "Ship a bad version on purpose and roll it back"
+    },
+    {
+     "title": "Capstone: Your platform, with one model live on it",
+     "theory": "What you'd hand to the next person",
+     "build": "Run one real model through the whole thing"
+    }
+   ]
+  },
+  {
+   "id": "serve",
+   "slug": "your-own-ai-cloud",
+   "name": "Your Own AI Cloud",
+   "subtitle": "Serve open models to your whole team on machines you control, with OpenNebula and vLLM",
+   "formerly": null,
+   "track": "trust",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "An open model served to a whole team from your own OpenNebula cloud, with a cost per person.",
+   "own": "the team, class or club you want to share AI with",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "A Linux server with a GPU; Lambda for load tests",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Rent, buy or use what you have?",
+     "theory": "The math nobody does first",
+     "build": "Work out what you spend now and what you'd save"
+    },
+    {
+     "title": "Stand up a private cloud in an afternoon",
+     "theory": "What a private cloud is, without the jargon",
+     "build": "Set up OpenNebula on a Linux machine"
+    },
+    {
+     "title": "Give a virtual machine its own GPU",
+     "theory": "One big engine, shared fairly",
+     "build": "Hand a GPU to one virtual machine"
+    },
+    {
+     "title": "Serve your first model with vLLM",
+     "theory": "What a model server does",
+     "build": "Start one and ask it something"
+    },
+    {
+     "title": "One address for every app",
+     "theory": "One front door",
+     "build": "Point two apps at the same address"
+    },
+    {
+     "title": "How many people can it hold? Load test it",
+     "theory": "Slow is the same as broken",
+     "build": "Pretend to be fifty people and watch"
+    },
+    {
+     "title": "Who gets in, and what gets logged",
+     "theory": "Who, what and when",
+     "build": "Add logins and a log"
+    },
+    {
+     "title": "What it costs per person",
+     "theory": "The number your boss wants",
+     "build": "Work out the cost per person per month"
+    },
+    {
+     "title": "Capstone: Move one team off a paid API",
+     "theory": "What has to be true before you switch",
+     "build": "Move one team over for a day and ask them"
+    }
+   ]
+  },
+  {
+   "id": "gov",
+   "slug": "ai-rules-people-will-follow",
+   "name": "AI Rules People Will Follow",
+   "subtitle": "Build controls that protect the company without stopping the work",
+   "formerly": null,
+   "track": "trust",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "A working set of controls: who approved what, what the model saw, and what it isn't allowed to do.",
+   "own": "the place you work or volunteer",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "List every AI tool already in use",
+     "theory": "You can't manage what you don't know about",
+     "build": "Find every AI tool in one department"
+    },
+    {
+     "title": "Sort by risk, not by fear",
+     "theory": "Some mistakes are funny, some are lawsuits",
+     "build": "Sort the list into green, yellow and red"
+    },
+    {
+     "title": "Who decides, who signs, who gets told",
+     "theory": "Too many approvals and people go around you",
+     "build": "Draw a one-page \"who says yes\""
+    },
+    {
+     "title": "Keep private data private",
+     "theory": "What should never be typed in",
+     "build": "Build a simple filter that catches it"
+    },
+    {
+     "title": "Put the rule in the software",
+     "theory": "A rule nobody has to remember",
+     "build": "Turn one policy into a check that runs itself"
+    },
+    {
+     "title": "Show your work: records an auditor can read",
+     "theory": "If it isn't written down, it didn't happen",
+     "build": "Keep a record an auditor would like"
+    },
+    {
+     "title": "When it goes wrong: the first day",
+     "theory": "Panic is not a plan",
+     "build": "Practice a bad day for thirty minutes"
+    },
+    {
+     "title": "Capstone: Your one-page policy, tested on real cases",
+     "theory": "What good policy sounds like",
+     "build": "Write one page and test it on five real cases"
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "slug": "ai-red-team",
+   "name": "Break Your Own AI First",
+   "subtitle": "Build a security team of agents and a safe range, with written permission, before someone else tests you",
+   "formerly": "Build Your Own AI Red Team",
+   "track": "trust",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A safe practice range where your agents find holes in your own system.",
+   "own": "an app of your own, or one you have written permission to test",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 35,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Permission first: the rules of the game",
+     "theory": "The line between a tester and a criminal is a signature",
+     "build": "Write your permission letter and your limits"
+    },
+    {
+     "title": "How attackers use AI today",
+     "theory": "What changed when attackers got AI",
+     "build": "Match five real attacks to what stops them"
+    },
+    {
+     "title": "Build a safe practice range",
+     "theory": "Never practice on the real thing",
+     "build": "Build a safe practice system with Claude"
+    },
+    {
+     "title": "Your first security agent",
+     "theory": "What an agent can check while you sleep",
+     "build": "Build one that looks over your own setup"
+    },
+    {
+     "title": "What can a stranger learn about you?",
+     "theory": "You share more than you think",
+     "build": "Look up your own company like a stranger would"
+    },
+    {
+     "title": "Trick the chatbot: prompt injection",
+     "theory": "How a sentence can hijack a chatbot",
+     "build": "Trick your own bot, then block the trick"
+    },
+    {
+     "title": "Sort real problems from noise",
+     "theory": "A hundred alarms, three real ones",
+     "build": "Sort a pile of findings by what matters"
+    },
+    {
+     "title": "Hand the findings to the defenders",
+     "theory": "Finding it is half the job",
+     "build": "Write it so someone can fix it"
+    },
+    {
+     "title": "Fix it, then try again",
+     "theory": "Did the fix work?",
+     "build": "Run the same test again"
+    },
+    {
+     "title": "Capstone: A report your boss will act on",
+     "theory": "How to give bad news well",
+     "build": "Hand over a report with three things to do first"
+    }
+   ]
+  },
+  {
+   "id": "vibe",
+   "slug": "the-10x-developer",
+   "name": "Say It, Ship It",
+   "subtitle": "Professional vibe coding with Claude Code, for people who want real software and not just a demo",
+   "formerly": "Professional Vibe Coding with Claude Code",
+   "track": "software",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A real app, shipped, with the project setup that made it fast.",
+   "own": "the app you keep wishing existed",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 20,
+   "price": {
+    "selfPaced": 697,
+    "cohort": 2497,
+    "founder": 6997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "From a sentence to a running app",
+     "theory": "You're the director, not the typist",
+     "build": "Describe an app and watch it run"
+    },
+    {
+     "title": "Set the project up so Claude stays on track",
+     "theory": "Why Claude wanders, and how a short note fixes it",
+     "build": "Write the project note it reads every time"
+    },
+    {
+     "title": "Teach it your way: skills",
+     "theory": "Say it once",
+     "build": "Turn something you repeat into a skill"
+    },
+    {
+     "title": "Connect it to your tools",
+     "theory": "Let it reach the tools you use",
+     "build": "Connect one"
+    },
+    {
+     "title": "Give it helpers",
+     "theory": "When to bring in more helpers",
+     "build": "Give a second one the job of checking"
+    },
+    {
+     "title": "Plan, build, check, repeat",
+     "theory": "The rhythm that works",
+     "build": "Build one feature with plan, build, check"
+    },
+    {
+     "title": "Test it without reading every line",
+     "theory": "What you're responsible for even if you didn't write it",
+     "build": "Test it by using it, and have Claude try to break it"
+    },
+    {
+     "title": "Put it on the internet",
+     "theory": "What \"live\" means",
+     "build": "Put it online and open it on your phone"
+    },
+    {
+     "title": "Capstone: An app one real person uses",
+     "theory": "Real beats perfect",
+     "build": "Get one real person to use it and watch quietly"
+    }
+   ]
+  },
+  {
+   "id": "decode",
+   "slug": "decode-any-codebase",
+   "name": "Read Any Codebase",
+   "subtitle": "Map software you did not write, find what matters, and ship a change without breaking it",
+   "formerly": "Decode Any Codebase with AI",
+   "track": "software",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A one-page map of a codebase you've never seen, and a change merged into it.",
+   "own": "an open-source project you already use",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 20,
+   "price": {
+    "selfPaced": 697,
+    "cohort": 2497,
+    "founder": 6997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Don't start at line one",
+     "theory": "A city, not a novel",
+     "build": "Find the front door of a real project"
+    },
+    {
+     "title": "One page: draw the whole thing",
+     "theory": "Every app has the same few rooms",
+     "build": "Ask Claude for a one-page map and check it"
+    },
+    {
+     "title": "What was it built to do?",
+     "theory": "Clues the builders left behind",
+     "build": "Work out who it was for and why"
+    },
+    {
+     "title": "Follow one click from screen to database",
+     "theory": "Follow the package",
+     "build": "Trace one tap all the way down and back"
+    },
+    {
+     "title": "The parts that bite",
+     "theory": "Where surprises hide",
+     "build": "Find the three riskiest spots"
+    },
+    {
+     "title": "Turn the code into a map you can search",
+     "theory": "A map you can ask questions",
+     "build": "Build it and quiz it"
+    },
+    {
+     "title": "Make a small change and prove it's safe",
+     "theory": "Small, safe, reversible",
+     "build": "Change one thing and prove nothing else moved"
+    },
+    {
+     "title": "Capstone: A real fix to a real project",
+     "theory": "How to be welcome in someone else's code",
+     "build": "Send a real fix to a real project"
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "slug": "ship-ready-ai-development",
+   "name": "Say What You Mean",
+   "subtitle": "Write the spec once, let the agents build it, and know it matches",
+   "formerly": "Ship-Ready: Full-Spectrum AI Development",
+   "track": "software",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A feature taken from written spec to tested release by you and an agent.",
+   "own": "the next feature for something of yours",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 25,
+   "price": {
+    "selfPaced": 997,
+    "cohort": 3997,
+    "founder": 9997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Why \"just build it\" builds the wrong thing",
+     "theory": "It built what you said, not what you meant",
+     "build": "Compare one vague ask with one clear one"
+    },
+    {
+     "title": "One page that says what done means",
+     "theory": "Done is a picture, not a feeling",
+     "build": "Write one page before you build anything"
+    },
+    {
+     "title": "Examples are the best rules",
+     "theory": "Show, don't tell",
+     "build": "Add three examples and one \"not like this\""
+    },
+    {
+     "title": "Turn the page into small jobs",
+     "theory": "How to eat an elephant",
+     "build": "Break the page into five small jobs"
+    },
+    {
+     "title": "Let the agent build, one job at a time",
+     "theory": "Trust, then check",
+     "build": "Hand over one job and review it"
+    },
+    {
+     "title": "Tests that come from the spec",
+     "theory": "If the page says it, a test should check it",
+     "build": "Get the tests from the page, not the code"
+    },
+    {
+     "title": "Review by risk, not by line",
+     "theory": "Look hardest where it hurts most",
+     "build": "Sort changes into quick look and slow look"
+    },
+    {
+     "title": "Fix old code without fear",
+     "theory": "Old code is full of secrets",
+     "build": "Write down what it does, then change it"
+    },
+    {
+     "title": "Get a team to work this way",
+     "theory": "What changes when it's a team",
+     "build": "Run one job with a partner"
+    },
+    {
+     "title": "Capstone: Spec to release",
+     "theory": "The page was the product all along",
+     "build": "Take your own feature from blank page to released"
+    }
+   ]
+  },
+  {
+   "id": "emp",
+   "slug": "agentic-sdk",
+   "name": "Build Your Own Synthetic Employees",
+   "subtitle": "Put an AI legal, finance and operations team to work on one real decision, with you in charge",
+   "formerly": null,
+   "track": "leaders",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A small team of AI advisors that reviews a real decision of yours.",
+   "own": "a real decision you're facing",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": 45,
+   "price": {
+    "selfPaced": 997,
+    "cohort": 3997,
+    "founder": 9997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Who would you hire first?",
+     "theory": "Hire for the gap, not the fun",
+     "build": "Pick the job that eats your week"
+    },
+    {
+     "title": "Write the job description",
+     "theory": "Good bosses write it down",
+     "build": "Write a one-page job description and try it out"
+    },
+    {
+     "title": "Give it a memory of your business",
+     "theory": "New hires need to know the place",
+     "build": "Teach it your business in an hour"
+    },
+    {
+     "title": "Make it hand in work you can use",
+     "theory": "Work you can use, not chat you can read",
+     "build": "Get back a filled-in report"
+    },
+    {
+     "title": "Give it tools and limits",
+     "theory": "Keys to some doors, not all",
+     "build": "Give it one tool and one limit"
+    },
+    {
+     "title": "Build the team",
+     "theory": "Different eyes catch different things",
+     "build": "Add a second and third employee"
+    },
+    {
+     "title": "Let them disagree, then you decide",
+     "theory": "A little arguing is healthy",
+     "build": "Let them disagree and you make the call"
+    },
+    {
+     "title": "Rules, records and a manager",
+     "theory": "Every team needs a manager, even a robot one",
+     "build": "Keep a record of who did what"
+    },
+    {
+     "title": "Put it to work every week",
+     "theory": "Once is a demo, weekly is a job",
+     "build": "Put it on a schedule"
+    },
+    {
+     "title": "Capstone: Bring your team a real decision",
+     "theory": "When to call a real lawyer or accountant",
+     "build": "Take one real decision to your team and present it"
+    }
+   ]
+  },
+  {
+   "id": "leaders",
+   "slug": "ai-for-decision-makers",
+   "name": "AI for Decision Makers",
+   "subtitle": "Two days to a 90-day AI plan and your first working agent",
+   "formerly": null,
+   "track": "leaders",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A 90-day AI plan for your own team, with the first agent already running.",
+   "own": "your own team and its biggest headache",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": 16,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 3997,
+    "founder": 14997
+   },
+   "headline": {
+    "label": "Two-day bootcamp",
+    "price": 4997
+   },
+   "chapters": [
+    {
+     "title": "What AI can do for you, and what it can't",
+     "theory": "A very fast intern who never sleeps and sometimes lies",
+     "build": "Try it on one task from your real week"
+    },
+    {
+     "title": "The gold you're sitting on: your own data",
+     "theory": "You already have what it needs",
+     "build": "List three things you know that nobody else does"
+    },
+    {
+     "title": "Ask better questions",
+     "theory": "Better question, better answer",
+     "build": "Fix one bad question three ways"
+    },
+    {
+     "title": "Teach it how your organization works",
+     "theory": "It doesn't know you until you tell it",
+     "build": "Give it your mission, your people and your rules"
+    },
+    {
+     "title": "Your numbers, made clear",
+     "theory": "Numbers are a story",
+     "build": "Get your budget explained in plain words"
+    },
+    {
+     "title": "See your results",
+     "theory": "What's working?",
+     "build": "Turn scattered results into one picture"
+    },
+    {
+     "title": "Teach it how to think about your problems",
+     "theory": "Teach it how you think",
+     "build": "Save your best way of thinking as something you can reuse"
+    },
+    {
+     "title": "Pick your tools",
+     "theory": "You don't need twenty tools",
+     "build": "Choose three and cancel the rest"
+    },
+    {
+     "title": "Your 90-day plan",
+     "theory": "Small wins first",
+     "build": "Fill in your 90 days"
+    },
+    {
+     "title": "Capstone: Your 90-day plan and your first working agent",
+     "theory": "How to bring people along",
+     "build": "Share your plan and show the agent working"
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "slug": "worth-building",
+   "name": "Worth Building",
+   "subtitle": "Take an AI idea from hunch to tested prototype before you spend the real money",
+   "formerly": null,
+   "track": "leaders",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "A one-page product case, a prototype and a test with five real users.",
+   "own": "an idea you can't stop thinking about",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Whose problem is it?",
+     "theory": "Fall in love with the problem",
+     "build": "Talk to three people who have it"
+    },
+    {
+     "title": "Does it need AI at all?",
+     "theory": "Sometimes a spreadsheet wins",
+     "build": "Try solving it without AI first"
+    },
+    {
+     "title": "Sketch it in a day",
+     "theory": "Ugly and early",
+     "build": "Make a clickable version with Claude by the end of the day"
+    },
+    {
+     "title": "What happens when it's wrong?",
+     "theory": "It will be wrong, so plan for it",
+     "build": "Design what people see when it's unsure"
+    },
+    {
+     "title": "What will it cost per user?",
+     "theory": "Every answer has a price",
+     "build": "Work out the cost for a hundred users"
+    },
+    {
+     "title": "Test it with five real people",
+     "theory": "Watch, don't explain",
+     "build": "Sit with five people and say nothing"
+    },
+    {
+     "title": "Build, buy or stop",
+     "theory": "Walking away is a win too",
+     "build": "Use your notes to choose"
+    },
+    {
+     "title": "Capstone: The one-page case",
+     "theory": "How to ask for a yes",
+     "build": "Make the one-page case and pitch it"
+    }
+   ]
+  },
+  {
+   "id": "think",
+   "slug": "does-it-think",
+   "name": "Does It Think?",
+   "subtitle": "Run the experiments on a live AI yourself, and walk out with an answer you can defend",
+   "formerly": null,
+   "track": "leaders",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "Your own tested answer, with the experiments to back it up.",
+   "own": "your own hunch about whether AI thinks",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What do we mean by \"think\"?",
+     "theory": "We use the word all day. What is it?",
+     "build": "Write your answer down and seal it"
+    },
+    {
+     "title": "The test that fooled everyone",
+     "theory": "How easy we are to fool",
+     "build": "Run the famous test on your friends"
+    },
+    {
+     "title": "Look inside: guessing the next word",
+     "theory": "It guesses the next word. Is that all?",
+     "build": "Watch it guess, one word at a time"
+    },
+    {
+     "title": "Ask it something it has never seen",
+     "theory": "New is the real test",
+     "build": "Make a puzzle that isn't on the internet"
+    },
+    {
+     "title": "Is it reasoning or reciting?",
+     "theory": "Knowing it or repeating it",
+     "build": "Change one small thing and ask again"
+    },
+    {
+     "title": "What would it have to lose?",
+     "theory": "You care because you can lose",
+     "build": "Argue both sides with the person next to you"
+    },
+    {
+     "title": "Your verdict, out loud",
+     "theory": "Changing your mind is allowed",
+     "build": "Open your envelope and say what changed"
+    },
+    {
+     "title": "Capstone: Your lab notebook and your verdict",
+     "theory": "What to tell your kids, or your board",
+     "build": "Share your notebook and your verdict"
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "slug": "the-agent-that-answers-the-phone",
+   "name": "The Agent That Answers the Phone",
+   "subtitle": "Build a voice or chat agent that handles one real conversation from hello to done",
+   "formerly": null,
+   "track": "leaders",
+   "status": "soon",
+   "level": "start",
+   "leaveWith": "A phone or web agent that handles one real conversation start to finish.",
+   "own": "the phone call you're tired of answering",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Pick one call you'd love to never take again",
+     "theory": "One call, done well",
+     "build": "Choose the call and write down how it should end"
+    },
+    {
+     "title": "Listen first: how people really ask",
+     "theory": "Nobody talks like a form",
+     "build": "Listen to ten real calls or chats"
+    },
+    {
+     "title": "Write it for the ear",
+     "theory": "Writing for ears, not eyes",
+     "build": "Write it, read it aloud, cut half"
+    },
+    {
+     "title": "Give it the facts",
+     "theory": "It can only say what it knows",
+     "build": "Give it your real answers"
+    },
+    {
+     "title": "Let it book, look up and send",
+     "theory": "Talking is nice, doing is better",
+     "build": "Let it book one appointment"
+    },
+    {
+     "title": "Interruptions, accents and bad lines",
+     "theory": "Real life is loud",
+     "build": "Test it with noise, accents and interruptions"
+    },
+    {
+     "title": "Hand off to a human gracefully",
+     "theory": "Know when to step aside",
+     "build": "Hand off with a three-line summary"
+    },
+    {
+     "title": "Say it's an AI: rules and consent",
+     "theory": "People deserve to know",
+     "build": "Write the opening line and the consent"
+    },
+    {
+     "title": "Capstone: Your phone number, your agent",
+     "theory": "Would you want this call?",
+     "build": "Call it yourself, then have a stranger call"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "slug": "vibe-marketing",
+   "name": "Marketing That Runs While You Sleep",
+   "subtitle": "Build a system that plans, writes, posts and follows up, in a voice that still sounds like you",
+   "formerly": "Vibe Marketing",
+   "track": "leaders",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A running marketing system: content, email and follow-up.",
+   "own": "your own business, cause or side project",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": 35,
+   "price": {
+    "selfPaced": 2997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Who are you talking to?",
+     "theory": "Everyone is nobody",
+     "build": "Describe one real customer"
+    },
+    {
+     "title": "Teach it your voice",
+     "theory": "Why AI writing sounds like AI writing",
+     "build": "Teach it with ten things you wrote"
+    },
+    {
+     "title": "One idea, ten pieces of content",
+     "theory": "One good thought goes a long way",
+     "build": "Turn one idea into ten posts"
+    },
+    {
+     "title": "Post without babysitting",
+     "theory": "Show up without burning out",
+     "build": "Load a week and walk away"
+    },
+    {
+     "title": "Make it personal, with permission",
+     "theory": "Personal, not creepy",
+     "build": "Write three versions for three people"
+    },
+    {
+     "title": "Follow up until they answer",
+     "theory": "Most sales happen later",
+     "build": "Build a friendly follow-up"
+    },
+    {
+     "title": "See what worked",
+     "theory": "Likes don't pay rent",
+     "build": "Track one number that does"
+    },
+    {
+     "title": "Keep a human on the send button",
+     "theory": "Your name is on it",
+     "build": "Add a quick look before anything goes out"
+    },
+    {
+     "title": "Capstone: One month, planned and loaded",
+     "theory": "What a month of calm looks like",
+     "build": "Load the whole month and press go"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "slug": "ai-image-studio",
+   "name": "Your Own AI Image Studio",
+   "subtitle": "Make on-brand pictures on your own machine, with no monthly fee",
+   "formerly": null,
+   "track": "leaders",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A set of on-brand images made on your own machine.",
+   "own": "your own brand, story or product",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser, with a graphics card",
+   "hours": 15,
+   "price": {
+    "selfPaced": 497,
+    "cohort": 1997,
+    "founder": 6997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Set it up on your own machine",
+     "theory": "What's happening when it draws",
+     "build": "Install it and make your first picture"
+    },
+    {
+     "title": "Ask for a picture the way an art director would",
+     "theory": "Words are the paintbrush",
+     "build": "Rewrite one prompt five ways"
+    },
+    {
+     "title": "Pick the right model for the look",
+     "theory": "Every model has a style",
+     "build": "Try three on the same idea"
+    },
+    {
+     "title": "Same character, new scene",
+     "theory": "Keeping a face the same",
+     "build": "Put one character in three scenes"
+    },
+    {
+     "title": "Fix the hands, change the background",
+     "theory": "Fix it, don't start over",
+     "build": "Repair one corner of a picture"
+    },
+    {
+     "title": "Teach it your brand",
+     "theory": "Make it look like you",
+     "build": "Teach it your colors and your style"
+    },
+    {
+     "title": "Make a hundred at once",
+     "theory": "Stop clicking",
+     "build": "Make a batch while you get coffee"
+    },
+    {
+     "title": "What you can and can't sell",
+     "theory": "Yours, theirs and not allowed",
+     "build": "Check your pictures against a simple list"
+    },
+    {
+     "title": "Capstone: One campaign, all yours",
+     "theory": "A set beats a single",
+     "build": "Make one full campaign"
+    }
+   ]
+  },
+  {
+   "id": "twin",
+   "slug": "digital-twin",
+   "name": "Build Your Own Digital Twin",
+   "subtitle": "Make a living copy of a real machine, building or process, and test changes before they cost you",
+   "formerly": null,
+   "track": "data",
+   "status": "open",
+   "level": "vibe",
+   "leaveWith": "A live virtual copy of one real system, fed by sensors.",
+   "own": "something you own: a garden, a home, a car, a shop",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": 40,
+   "price": {
+    "selfPaced": 1497,
+    "cohort": 5997,
+    "founder": 17997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "What a twin is, and what it isn't",
+     "theory": "A map, a model and a twin: what's the difference",
+     "build": "Find the twin hiding in something you own"
+    },
+    {
+     "title": "Pick one thing worth copying",
+     "theory": "Small and useful beats big and impressive",
+     "build": "Pick one machine, room or process"
+    },
+    {
+     "title": "Build the first small twin",
+     "theory": "How a copy stays connected to the real thing",
+     "build": "Build a first version with pretend numbers"
+    },
+    {
+     "title": "Pull data out of old paperwork",
+     "theory": "There's gold in the filing cabinet",
+     "build": "Pull numbers out of old manuals and forms"
+    },
+    {
+     "title": "Add sensors",
+     "theory": "How things tell you how they feel",
+     "build": "Connect one real sensor"
+    },
+    {
+     "title": "Keep it live",
+     "theory": "Fresh or stale",
+     "build": "Make it update on its own and warn you when it stops"
+    },
+    {
+     "title": "Make it visible",
+     "theory": "Seeing beats reading",
+     "build": "Give it a screen anyone can understand"
+    },
+    {
+     "title": "Predict the failure",
+     "theory": "Things complain before they break",
+     "build": "Predict one problem before it happens"
+    },
+    {
+     "title": "Lock it down",
+     "theory": "Why a twin is a target",
+     "build": "Lock the doors and test them"
+    },
+    {
+     "title": "Capstone: Change the copy, save the original",
+     "theory": "Try it on the copy first",
+     "build": "Make one change to your own twin, then decide whether to do it for real"
+    }
+   ]
+  },
+  {
+   "id": "token",
+   "slug": "the-token-economy",
+   "name": "The Token Economy",
+   "subtitle": "Design a token people have a reason to hold, or find out early that you shouldn't launch one",
+   "formerly": null,
+   "track": "more",
+   "status": "open",
+   "level": "start",
+   "leaveWith": "A token model for a community or product.",
+   "own": "a community or product you want to reward",
+   "need": "Nothing. Come as you are.",
+   "runsOn": "Laptop or browser",
+   "hours": 28,
+   "price": {
+    "selfPaced": 1997,
+    "cohort": 6997,
+    "founder": 19997
+   },
+   "headline": null,
+   "chapters": [
+    {
+     "title": "After Bitcoin: what tokens are for",
+     "theory": "Points, tickets, shares: what a token can be",
+     "build": "Find three tokens you already use"
+    },
+    {
+     "title": "Does this need a token at all?",
+     "theory": "Most things don't need one",
+     "build": "Fill in a one-page \"why\" sheet"
+    },
+    {
+     "title": "Use it or bet on it? Know the difference",
+     "theory": "Useful or a bet?",
+     "build": "Sort ten tokens and learn when to call a lawyer"
+    },
+    {
+     "title": "Why people would show up, and stay",
+     "theory": "Why people join and why they leave",
+     "build": "Design one reason to stay"
+    },
+    {
+     "title": "Who gets a vote",
+     "theory": "Who decides",
+     "build": "Set up a small vote"
+    },
+    {
+     "title": "Test it before real money",
+     "theory": "Play money first",
+     "build": "Launch on a test network with pretend coins"
+    },
+    {
+     "title": "Launch, or don't",
+     "theory": "Walking away is a choice",
+     "build": "Run your idea through ten hard questions"
+    },
+    {
+     "title": "Keep the community alive",
+     "theory": "It's a community or it's nothing",
+     "build": "Plan the first thirty days"
+    },
+    {
+     "title": "Capstone: Your token design, or your reason not to launch",
+     "theory": "What you'd stand behind",
+     "build": "Present your design, or your reason to stop"
+    }
+   ]
+  }
+ ]
+}

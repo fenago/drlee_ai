@@ -8,9 +8,10 @@ import config from "@/config";
 import { useTheme, ThemeToggle } from "@/components/ThemeProvider";
 
 const navItems = [
-  { href: "/#intrapreneurs", label: "For Careers" },
-  { href: "/#entrepreneurs", label: "For Founders" },
-  { href: "/catalog", label: "Masterclasses" },
+  { href: "/catalog", label: "Classes" },
+  { href: "/#how", label: "How it works" },
+  { href: "/courses/the-making-of-a-mind", label: "The Making of a Mind" },
+  { href: "/founders", label: "For founders" },
   { href: "/#pricing", label: "Pricing" },
 ];
 
@@ -24,7 +25,7 @@ export default function HeaderNew() {
       setScrolled(window.scrollY > 50);
 
       // Update active section based on scroll position
-      const sections = navItems.map((item) => item.href.replace("#", ""));
+      const sections = navItems.map((item) => item.href.replace("/#", ""));
       for (const section of sections.reverse()) {
         const el = document.getElementById(section);
         if (el && el.getBoundingClientRect().top < 200) {
@@ -42,11 +43,11 @@ export default function HeaderNew() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm"
+          ? "bg-page border-b border-rule"
           : "bg-transparent"
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-6 lg:px-8">
+      <nav className="wrap">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center group">
@@ -58,7 +59,7 @@ export default function HeaderNew() {
               <Image
                 src="/DrLeeAI_Logo.png"
                 alt={config.appName}
-                className="h-10 w-auto dark:invert dark:brightness-200"
+                className="h-11 w-auto dark:[filter:invert(1)_brightness(2)]"
                 priority
                 width={160}
                 height={40}
@@ -95,14 +96,8 @@ export default function HeaderNew() {
             <ThemeToggle />
             <a
               href="/catalog"
-              className="group relative px-6 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm overflow-hidden transition-all hover:scale-105"
+              className="group relative px-6 py-2.5 rounded-full bg-cyan text-ink font-semibold text-sm overflow-hidden transition-colors hover:bg-cyan-light"
             >
-              <motion.span
-                className="absolute inset-0 bg-gradient-to-r from-blue-600 to-emerald-500"
-                initial={{ x: "-100%" }}
-                whileHover={{ x: 0 }}
-                transition={{ duration: 0.3 }}
-              />
               <span className="relative z-10 flex items-center gap-2">
                 Start Building
                 <svg
@@ -159,7 +154,7 @@ export default function HeaderNew() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-white/10"
           >
-            <div className="max-w-7xl mx-auto px-6 py-6 space-y-2">
+            <div className="wrap py-6 space-y-2">
               {navItems.map((item, i) => (
                 <motion.div
                   key={item.href}
@@ -185,7 +180,7 @@ export default function HeaderNew() {
                 <a
                   href="/catalog"
                   onClick={() => setIsOpen(false)}
-                  className="block w-full text-center px-6 py-3 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold"
+                  className="block w-full text-center px-6 py-3 rounded-full bg-cyan text-ink font-semibold"
                 >
                   Start Building
                 </a>

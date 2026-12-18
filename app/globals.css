@@ -2,6 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Brand tokens. Dark is the default; .light flips them. */
+:root {
+  --page: #0d1117;
+  --panel: #161b22;
+  --plum: #1a184c;
+  --hi: #e6edf3;
+  --mid: #c3cbd4;
+  --low: #9fa8b3;
+  --rule: rgba(240, 246, 252, 0.14);
+  --act: #61d8fe;
+  --heart: #ff5cad;
+}
+:root.light {
+  --page: #ffffff;
+  --panel: #f4f5f9;
+  --plum: #eceafd;
+  --hi: #0d1117;
+  --mid: #333b47;
+  --low: #57616e;
+  --rule: rgba(13, 17, 23, 0.14);
+  --act: #544ae9;
+  --heart: #1a184c;
+}
+.wrap {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.6vw, 56px);
+}
+.h-xl { font-size: clamp(2.5rem, 1.3rem + 4.6vw, 4.75rem); font-weight: 690; letter-spacing: -0.045em; line-height: 0.98; }
+.h-lg { font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.1rem); font-weight: 660; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
+.h-md { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 640; letter-spacing: -0.02em; line-height: 1.2; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; font-weight: 600; text-align: center; transition: background-color 0.2s, border-color 0.2s; }
+.pill-go { background: #61d8fe; color: #04121b; }
+.pill-go:hover { background: #a5e9ff; }
+.pill-line { border: 1px solid var(--rule); color: var(--hi); }
+.pill-line:hover { border-color: var(--act); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--act); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html, body { scroll-behavior: auto !important; }
+}
+
+main { overflow-x: clip; }
+
 html,
 body {
   scroll-behavior: smooth !important;
@@ -25,12 +68,12 @@ progress::-webkit-progress-value {
 .animated-gradient {
   background: linear-gradient(
     120deg,
-    #0f172a 0%,
-    #1e3a8a 20%,
-    #3b82f6 40%,
-    #4ade80 60%,
-    #fde047 80%,
-    #0f172a 100%
+    #0D1117 0%,
+    #1A184C 20%,
+    #544AE9 40%,
+    #61D8FE 60%,
+    #FF5CAD 80%,
+    #0D1117 100%
   );
   background-size: 200% 200%;
   animation: gradient-shift 15s ease infinite;
@@ -50,35 +93,35 @@ progress::-webkit-progress-value {
 
 /* Glow Effects */
 .text-glow {
-  text-shadow: 0 0 40px rgba(59, 130, 246, 0.5),
-    0 0 80px rgba(59, 130, 246, 0.3);
+  text-shadow: 0 0 40px rgba(84, 74, 233, 0.5),
+    0 0 80px rgba(84, 74, 233, 0.3);
 }
 
 .text-glow-green {
-  text-shadow: 0 0 40px rgba(74, 222, 128, 0.5),
-    0 0 80px rgba(74, 222, 128, 0.3);
+  text-shadow: 0 0 40px rgba(97, 216, 254, 0.5),
+    0 0 80px rgba(97, 216, 254, 0.3);
 }
 
 .box-glow {
-  box-shadow: 0 0 40px rgba(59, 130, 246, 0.3),
-    0 4px 60px rgba(59, 130, 246, 0.2);
+  box-shadow: 0 0 40px rgba(84, 74, 233, 0.3),
+    0 4px 60px rgba(84, 74, 233, 0.2);
 }
 
 .box-glow-green {
-  box-shadow: 0 0 40px rgba(74, 222, 128, 0.3),
-    0 4px 60px rgba(74, 222, 128, 0.2);
+  box-shadow: 0 0 40px rgba(97, 216, 254, 0.3),
+    0 4px 60px rgba(97, 216, 254, 0.2);
 }
 
 /* Gradient Text */
 .gradient-text {
-  background: linear-gradient(135deg, #3b82f6 0%, #4ade80 50%, #fde047 100%);
+  background: linear-gradient(135deg, #544AE9 0%, #61D8FE 50%, #FF5CAD 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .gradient-text-blue {
-  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  background: linear-gradient(135deg, #544AE9 0%, #60a5fa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -107,7 +150,7 @@ progress::-webkit-progress-value {
 }
 
 .hover-glow:hover {
-  box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+  box-shadow: 0 0 30px rgba(84, 74, 233, 0.4);
 }
 
 /* Glass Morphism */
@@ -128,17 +171,17 @@ progress::-webkit-progress-value {
 /* Grid Background Pattern */
 .grid-pattern {
   background-image: linear-gradient(
-      rgba(59, 130, 246, 0.03) 1px,
+      rgba(84, 74, 233, 0.03) 1px,
       transparent 1px
     ),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    linear-gradient(90deg, rgba(84, 74, 233, 0.03) 1px, transparent 1px);
   background-size: 50px 50px;
 }
 
 /* Dot Pattern */
 .dot-pattern {
   background-image: radial-gradient(
-    rgba(59, 130, 246, 0.15) 1px,
+    rgba(84, 74, 233, 0.15) 1px,
     transparent 1px
   );
   background-size: 20px 20px;
@@ -165,11 +208,11 @@ progress::-webkit-progress-value {
 
 /* Custom Scrollbar - Dark Mode */
 .dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #0D1117;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #3b82f6;
+  background: #544AE9;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
@@ -277,6 +320,6 @@ section {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #3b82f6, #4ade80);
+  background: linear-gradient(90deg, #544AE9, #61D8FE);
   border-radius: 2px;
 }

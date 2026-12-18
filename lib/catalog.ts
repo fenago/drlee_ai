@@ -1,0 +1,68 @@
+import data from "./catalog.json";
+
+// The one source of truth for every class on the site: the landing page, /catalog,
+// /courses/[slug], bundles and prices all read from lib/catalog.json.
+export type Level = "start" | "vibe" | "deep";
+
+export interface CatalogClass {
+  id: string;
+  slug: string;
+  name: string;
+  subtitle: string;
+  /** Old name, shown so returning students and search engines can match it. */
+  formerly: string | null;
+  track: string;
+  /** "open" can be bought today. "soon" takes a spot on the list and shows no price. */
+  status: "open" | "soon";
+  level: Level;
+  leaveWith: string;
+  own: string | null;
+  need: string;
+  runsOn: string;
+  hours: number | null;
+  price: { selfPaced: number; cohort: number; founder: number } | null;
+  /** A format that leads the page instead of self-paced, like a bootcamp. */
+  headline: { label: string; price: number } | null;
+  chapters: { title: string; theory: string; build: string }[];
+}
+
+export interface Track {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export const tracks = data.tracks as Track[];
+export const classes = data.classes as CatalogClass[];
+export const openClasses = classes.filter((c) => c.status === "open");
+export const soonClasses = classes.filter((c) => c.status === "soon");
+
+export const levelLabel: Record<Level, string> = {
+  start: "No coding",
+  vibe: "Vibe coding",
+  deep: "Goes deeper",
+};
+
+export const getClass = (slug: string) => classes.find((c) => c.slug === slug);
+export const classesIn = (trackId: string) => classes.filter((c) => c.track === trackId);
+export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+export const leadPrice = (c: CatalogClass) => c.headline?.price ?? c.price?.selfPaced ?? null;
+
+export function priceRange(tier: "selfPaced" | "cohort" | "founder") {
+  const all = openClasses.map((c) => c.price?.[tier] ?? 0).filter(Boolean);
+  return `${money(Math.min(...all))} to ${money(Math.max(...all))}`;
+}
+
+// Stripe isn't connected yet (config.ts still has placeholder price IDs), so every
+// enroll button opens an email that reaches a person.
+export const ENROLL_EMAIL = "support@drlee.ai";
+export function enrollLink(subject: string, body: string) {
+  return `mailto:${ENROLL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+export const joinLink = (what: string, format?: string) =>
+  enrollLink(
+    `I want in: ${what}${format ? ` (${format})` : ""}`,
+    `Hi Dr. Lee,\n\nI'd like to join ${what}${format ? `, ${format}` : ""}. Please send me the next step.\n\nWhat I want to build: `
+  );
+export const listLink = (what: string) =>
+  enrollLink(`Save me a spot: ${what}`, `Hi Dr. Lee,\n\nPlease tell me when ${what} opens.\n\nWhat I want to build: `);

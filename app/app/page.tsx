@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
-import { getCourseBySlug } from "@/lib/courses";
+import { getClass } from "@/lib/catalog";
 
 // "Get the app" page. The DrLee.ai mobile app shares links here for masterclasses
 // that don't have their own /courses/<slug> page (lib/share.ts in the app repo).
@@ -36,7 +36,7 @@ function StoreButton({ href, label, sub }: { href?: string; label: string; sub: 
 }
 
 export default function GetTheAppPage({ searchParams }: { searchParams: { c?: string } }) {
-  const course = searchParams.c ? getCourseBySlug(searchParams.c) : undefined;
+  const course = searchParams.c ? getClass(searchParams.c) : undefined;
 
   return (
     <>
@@ -56,7 +56,7 @@ export default function GetTheAppPage({ searchParams }: { searchParams: { c?: st
             )}
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">
-            {course?.hook ??
+            {course?.subtitle ??
               "Expert-led lessons from Dr. Ernesto Lee for leaders who decide and engineers who ship. Finish one between meetings and use it today."}
           </p>
 

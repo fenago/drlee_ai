@@ -6,7 +6,7 @@ const config = {
   appName: "DrLee.ai",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)
   appDescription:
-    "Master AI from first principles. Premium masterclasses for founders, engineers, and leaders who want to build—not just use—the technology reshaping the world.",
+    "Hands-on AI classes from Dr. Lee. If you can describe it, you can build it. Bring an idea you care about and leave with a working AI that's yours.",
   // REQUIRED (no https://, not trailing slash at the end, just the naked domain)
   domainName: "drlee.ai",
   crisp: {
