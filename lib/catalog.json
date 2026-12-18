@@ -63,7 +63,7 @@
    "level": "deep",
    "leaveWith": "Your own mind app, private and on your phone. It keeps its own graph, feeds itself through loops, and comes with a score and a zoomable map of how it works.",
    "own": "a subject you love: family history, a sport, a hobby, a small business",
-   "need": "You can vibe code. Think in Graphs and AI in Your Pocket first make it easier.",
+   "need": "You can vibe code. Think in Graphs and AI in Your Pocket first make it easier. Bring It to Life explains the part that learns.",
    "runsOn": "Your phone and laptop, plus a rented GPU on Lambda",
    "hours": null,
    "price": null,
@@ -172,6 +172,189 @@
    ]
   },
   {
+   "id": "ml",
+   "slug": "teach-it-by-example",
+   "name": "Teach It by Example",
+   "subtitle": "Machine learning from the ground up: show a computer enough examples and it learns to make the call",
+   "formerly": null,
+   "track": "models",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A working predictor built on your own data, tested honestly, that somebody can actually use.",
+   "own": "a question you keep guessing at, like which customers come back or what a house should cost",
+   "need": "If you can vibe code, you're ready.",
+   "runsOn": "Laptop or browser",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "Show it, don't tell it",
+     "theory": "You never taught a toddler the rules for \"dog.\" You pointed at dogs",
+     "build": "Try to write rules that catch spam, then let the computer learn them from examples and compare"
+    },
+    {
+     "title": "Draw the best line",
+     "theory": "A bigger house costs more. How much more is a line",
+     "build": "Predict a price from one number, then from five"
+    },
+    {
+     "title": "How wrong are you?",
+     "theory": "Walking down a foggy hill: feel the slope, take a small step, repeat",
+     "build": "Watch your line fix itself one step at a time, then make the step too big and see it fly off"
+    },
+    {
+     "title": "Memorizing isn't learning",
+     "theory": "The student who memorized the practice test and failed the real one",
+     "build": "Build a model that looks perfect, catch it cheating on new data, then rein it in"
+    },
+    {
+     "title": "Yes or no",
+     "theory": "From \"how much\" to \"which one,\" with a line down the middle and a level of confidence",
+     "build": "Sort good reviews from bad ones, and make it say how sure it is"
+    },
+    {
+     "title": "The mistake that costs you",
+     "theory": "A test that always says \"healthy\" is right 99 times in 100, and useless",
+     "build": "Decide which mistake hurts more in your project, then tune for that one"
+    },
+    {
+     "title": "Clues that add up",
+     "theory": "How a detective changes their mind with every new clue",
+     "build": "Build a spam catcher that shows which words tipped it off"
+    },
+    {
+     "title": "Twenty questions",
+     "theory": "A good first question cuts the mystery in half",
+     "build": "Grow a decision tree from your data and read it out loud like a story"
+    },
+    {
+     "title": "Ask the crowd",
+     "theory": "Why a hundred okay guessers can beat one expert",
+     "build": "Turn one tree into a forest, then a boosted team, and measure the gain"
+    },
+    {
+     "title": "When a straight line won't do",
+     "theory": "Some groups need a curve, or a whole new angle, to pull apart",
+     "build": "Separate two tangled groups three ways and pick the simplest that works"
+    },
+    {
+     "title": "No answer key",
+     "theory": "Sorting laundry without anybody telling you the piles",
+     "build": "Let it find groups in your data, then you decide what to call them"
+    },
+    {
+     "title": "Real data is messy",
+     "theory": "Cooking is mostly prep: missing pieces, odd labels, and answers that sneak into the questions",
+     "build": "Take your raw file from mess to a model you would defend"
+    },
+    {
+     "title": "When to use a chatbot, and when not to",
+     "theory": "A chatbot for words and ideas, a small model for a number you need every day",
+     "build": "Race a chatbot against your own model on your data, and compare score, speed and cost"
+    },
+    {
+     "title": "Capstone: Your question, answered",
+     "theory": "How to explain a prediction to somebody who has to act on it",
+     "build": "Put your predictor on a page, let someone use it, and show how often it is wrong"
+    }
+   ]
+  },
+  {
+   "id": "dl",
+   "slug": "bring-it-to-life",
+   "name": "Bring It to Life",
+   "subtitle": "Deep learning from the ground up: build a neural network by hand, one dial at a time, until it sees, reads and writes",
+   "formerly": null,
+   "track": "models",
+   "status": "soon",
+   "level": "vibe",
+   "leaveWith": "A neural network you built from nothing, with no magic left in it, trained on something you care about.",
+   "own": "something you want a computer to recognize: your plants, your handwriting, your kind of music",
+   "need": "If you can vibe code, you're ready. Teach It by Example first makes it easier.",
+   "runsOn": "Your laptop, plus a rented GPU on Lambda",
+   "hours": null,
+   "price": null,
+   "headline": null,
+   "chapters": [
+    {
+     "title": "One dial",
+     "theory": "A neuron is a guess with a dial on it. Turn the dial, change the guess",
+     "build": "Build one neuron in three lines and turn the dial by hand until it is right"
+    },
+    {
+     "title": "Guess, check, nudge",
+     "theory": "Adjusting the shower: too hot, turn it back a little",
+     "build": "Let the neuron turn its own dial and watch it find the answer"
+    },
+    {
+     "title": "Many dials at once",
+     "theory": "Baking a cake: which ingredient caused the problem?",
+     "build": "Give it ten inputs and see which ones it decides to trust"
+    },
+    {
+     "title": "Stack them up",
+     "theory": "One person sees an edge, the next sees an eye, the last sees a face",
+     "build": "Give a single layer a puzzle it can never solve, then add one layer and watch it crack"
+    },
+    {
+     "title": "Who gets the blame?",
+     "theory": "When the order comes out wrong, trace it back from the table to the kitchen",
+     "build": "Pass the blame backward by hand, with five numbers and a pencil, then in code"
+    },
+    {
+     "title": "The first spark",
+     "theory": "Nobody writes the rule for a 7. It grows out of random numbers",
+     "build": "Train your own network to read handwriting, then test it on yours"
+    },
+    {
+     "title": "Keep it honest",
+     "theory": "A team where no one person can carry the project learns better",
+     "build": "Catch your network memorizing, switch off random neurons, and watch it get smarter"
+    },
+    {
+     "title": "The bend that makes it work",
+     "theory": "Without a bend, a hundred layers are still just one straight line",
+     "build": "Swap the bends in your network and see what breaks, what speeds up and what gets confident"
+    },
+    {
+     "title": "Teach it to see",
+     "theory": "Sliding a small window across a picture, looking for one thing",
+     "build": "Build the sliding window, train it on your photos, and color in what it looks at"
+    },
+    {
+     "title": "Teach it what words mean",
+     "theory": "You know a word by the company it keeps",
+     "build": "Train word meanings from plain text, then ask it: king is to queen as uncle is to what?"
+    },
+    {
+     "title": "Give it a memory",
+     "theory": "You understand this sentence because you remember how it started",
+     "build": "Build a network that writes one letter at a time, in the style of text you own"
+    },
+    {
+     "title": "Build your own toolkit",
+     "theory": "Once you have done it by hand, let the tools do it. Now you know what they do",
+     "build": "Write a tiny PyTorch of your own, then rebuild your network in the real one on a rented GPU"
+    },
+    {
+     "title": "Learn without seeing secrets",
+     "theory": "Send the lesson, keep the diary: phones can teach a model without sharing your data",
+     "build": "Train one model from three private piles of data that never leave home"
+    },
+    {
+     "title": "Pay attention",
+     "theory": "At a loud party you still hear your own name",
+     "build": "Add attention to your network and see the idea every chatbot is built on"
+    },
+    {
+     "title": "Capstone: Something that learned from you",
+     "theory": "How to show people what it learned, and where it still gets fooled",
+     "build": "Train a network on your own subject, put it on a page, and dare a friend to fool it"
+    }
+   ]
+  },
+  {
    "id": "llm",
    "slug": "large-language-models",
    "name": "Build Your Own LLM from an Empty File",
@@ -182,7 +365,7 @@
    "level": "vibe",
    "leaveWith": "A working GPT-style model you trained yourself, from tokenizer to chat.",
    "own": "writing you love and have the right to use: old letters, recipes, your own journals",
-   "need": "If you can vibe code, you're ready.",
+   "need": "If you can vibe code, you're ready. Bring It to Life first makes it click.",
    "runsOn": "Your laptop, plus a rented GPU on Lambda",
    "hours": 45,
    "price": {
@@ -961,7 +1144,7 @@
    "level": "vibe",
    "leaveWith": "An agent that learns a decision you make all the time by trying it, then the same method used to tune an LLM.",
    "own": "a decision you make over and over: prices, routes, a schedule, a game",
-   "need": "If you can vibe code, you're ready.",
+   "need": "If you can vibe code, you're ready. Bring It to Life first makes it easier.",
    "runsOn": "Your laptop, plus a rented GPU on Lambda",
    "hours": null,
    "price": null,
@@ -2421,7 +2604,7 @@
    "level": "vibe",
    "leaveWith": "A forecast of your own numbers using a pretrained model, checked against a simple baseline.",
    "own": "a number you watch: sales, tips, weather, a favorite team",
-   "need": "If you can vibe code, you're ready.",
+   "need": "If you can vibe code, you're ready. Teach It by Example first makes it easier.",
    "runsOn": "Laptop or browser",
    "hours": null,
    "price": null,
@@ -2475,7 +2658,7 @@
    "level": "vibe",
    "leaveWith": "A recommender for your own catalog, plus the ethics of steering people.",
    "own": "something you love to recommend: books, music, recipes, products",
-   "need": "If you can vibe code, you're ready.",
+   "need": "If you can vibe code, you're ready. Teach It by Example first makes it easier.",
    "runsOn": "Laptop or browser",
    "hours": null,
    "price": null,

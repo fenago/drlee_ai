@@ -11,11 +11,12 @@ import { classes, getClass, levelLabel } from "@/lib/catalog";
 
 const wants: [string, string][] = [
   ["an AI nobody else can read", "private-ai-lab"],
-  ["something that writes my weekly report", "put-claude-on-the-payroll"],
+  ["my weekly report", "put-claude-on-the-payroll"],
   ["my very first web page", "claude-code-from-zero"],
   ["an app for my phone", "talk-it-into-the-app-store"],
   ["a helper that does my chores", "agentic-systems"],
-  ["answers from my own documents", "graphrag"],
+  ["answers from my files", "graphrag"],
+  ["a brain that learns", "bring-it-to-life"],
   ["my own ChatGPT", "large-language-models"],
   ["an AI plan for my team", "ai-for-decision-makers"],
   ["marketing that runs itself", "vibe-marketing"],
