@@ -33,6 +33,32 @@ function Feature({ c }: { c: CatalogClass }) {
   );
 }
 
+// Words people type that the class pages don't use.
+const alias: Record<string, string> = {
+  scale: "swarm swarms agensh many agents",
+  multi: "swarm team crew",
+  app: "mobile iphone android expo ios",
+  gemma: "mobile iphone android offline local",
+  senses: "mobile camera",
+  rag: "search documents pdf",
+  graphrag: "rag knowledge graph",
+  lab: "local private chatgpt",
+  ml: "machine learning beginner grokking",
+  dl: "deep learning neural network grokking",
+  cc101: "beginner intro vibe coding",
+  claude101: "beginner intro executive",
+  copilot101: "beginner intro executive microsoft office",
+  image: "diffusion midjourney pictures",
+  custom: "fine-tune fine tuning lora",
+  finetune: "fine-tune fine tuning lora",
+};
+
+/** Every word typed has to show up somewhere in the class. */
+const hits = (q: string, text: string) => {
+  const low = text.toLowerCase();
+  return q.split(/\s+/).every((w) => low.includes(w));
+};
+
 export default function CatalogClient() {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
@@ -43,11 +69,7 @@ export default function CatalogClient() {
       classes.filter(
         (c) =>
           (kind === "all" || (kind === "open" ? c.status === "open" : c.level === kind)) &&
-          (!q ||
-            [c.name, c.subtitle, c.leaveWith, c.formerly ?? "", ...c.chapters.flatMap((h) => [h.title, h.theory, h.build])]
-              .join(" ")
-              .toLowerCase()
-              .includes(q))
+          hits(q, [c.name, c.subtitle, c.leaveWith, c.formerly ?? "", alias[c.id] ?? "", ...c.chapters.flatMap((h) => [h.title, h.theory, h.build])].join(" "))
       ),
     [q, kind]
   );
