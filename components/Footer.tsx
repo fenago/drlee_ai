@@ -12,14 +12,14 @@ const Footer = () => {
       { label: "The AI Sovereignty Stack", href: "/ai-sovereignty-stack" },
     ],
     curriculum: [
-      { label: "All classes", href: "/catalog" },
+      { label: "All Masterclasses", href: "/catalog" },
       { label: "The Making of a Mind", href: "/courses/the-making-of-a-mind" },
-      { label: "AI in your pocket", href: "/catalog#pocket" },
-      { label: "No coding needed", href: "/catalog#leaders" },
+      { label: "AI in Your Pocket", href: "/catalog#pocket" },
       { label: "Bundles", href: "/#bundles" },
+      { label: "Take Assessment", href: "/#assessment" },
     ],
     company: [
-      { label: "About", href: "/#about" },
+      { label: "About", href: "/#solution" },
       { label: "Learning Modalities", href: "/modalities" },
       { label: "Financing Options", href: "/financing" },
       { label: "Pricing", href: "/#pricing" },
@@ -42,7 +42,7 @@ const Footer = () => {
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-brand-blue/5 rounded-full blur-3xl"></div>
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-green/5 rounded-full blur-3xl"></div>
 
-      <div className="relative wrap pt-20 pb-12">
+      <div className="relative max-w-7xl mx-auto px-8 pt-20 pb-12">
         {/* Main footer content */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
           {/* Brand column */}
@@ -52,14 +52,14 @@ const Footer = () => {
                 src="/DrLeeAI_Logo.png"
                 alt={`${config.appName} logo`}
                 priority={true}
-                className="h-12 w-auto [filter:invert(1)_brightness(2)]"
+                className="h-12 w-auto invert brightness-200"
                 width={180}
                 height={48}
               />
             </Link>
 
             <p className="text-white/60 max-w-sm mb-6 leading-relaxed">
-              Hands-on AI classes from Dr. Lee. If you can describe it, you can build it.
+              Premium masterclasses for founders, engineers, and leaders who want to build AI from first principles. Stop consuming the future. Start building it.
             </p>
 
             {/* Social links */}

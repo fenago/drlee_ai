@@ -1,3 +1,5 @@
+import Heading from "@/components/site/Heading";
+
 const questions: [string, string][] = [
   ["Do I need to know how to code?", "For most classes, no. If you can describe what you want to Claude and check whether you got it, you're ready. Each class says what you need on its page: No coding, Vibe coding, or Goes deeper."],
   ["What will I actually have at the end?", "Something you built that works. Every class ends with a capstone, and every class page tells you what you leave with before you sign up."],
@@ -9,19 +11,19 @@ const questions: [string, string][] = [
 
 export default function FAQ() {
   return (
-    <section id="faq" className="scroll-mt-20 bg-panel py-20 md:py-28">
-      <div className="wrap grid gap-10 lg:grid-cols-[4fr_7fr]">
-        <h2 className="h-lg text-hi">Before you ask</h2>
-        <div>
+    <section id="faq" className="scroll-mt-20 bg-slate-50 py-24 dark:bg-slate-900/50 md:py-32">
+      <div className="mx-auto max-w-3xl px-6 lg:px-8">
+        <Heading pill="FAQ" title="Before" accent="You Ask" />
+        <div className="space-y-3">
           {questions.map(([q, a]) => (
-            <details key={q} className="group border-t border-rule">
-              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold text-hi [&::-webkit-details-marker]:hidden">
+            <details key={q} className="group rounded-2xl border border-slate-200 bg-white transition-colors open:border-blue-500/50 dark:border-white/10 dark:bg-slate-800/50">
+              <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-6 px-6 py-4 text-lg font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden className="text-2xl font-normal text-act transition-transform group-open:rotate-45">
+                <span aria-hidden className="text-2xl font-normal text-blue-600 transition-transform group-open:rotate-45 dark:text-blue-400">
                   +
                 </span>
               </summary>
-              <p className="max-w-[62ch] pb-6 text-mid">{a}</p>
+              <p className="px-6 pb-6 leading-relaxed text-slate-600 dark:text-white/70">{a}</p>
             </details>
           ))}
         </div>

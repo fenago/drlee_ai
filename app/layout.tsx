@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import localFont from "next/font/local";
+import { Inter, Playfair_Display } from "next/font/google";
 import { Viewport } from "next";
 import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
@@ -7,8 +7,8 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import config from "@/config";
 import "./globals.css";
 
-// Mona Sans, the brand typeface (SIL Open Font License, see public/fonts)
-const mona = localFont({ src: "../public/fonts/mona-sans.woff2", weight: "200 900", variable: "--font-mona", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 export const viewport: Viewport = {
 	// Will use the primary color of your theme to show a nice theme color in the URL bar of supported browsers
@@ -25,11 +25,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
-			data-theme="dark"
-			className={`dark ${mona.variable} ${mona.className}`}
+			data-theme={config.colors.theme}
+			className={`${inter.variable} ${playfair.variable} ${inter.className}`}
 			suppressHydrationWarning
 		>
-			<body className="bg-page text-mid">
+			<body className="bg-white dark:bg-slate-950 text-slate-900 dark:text-white transition-colors">
 				<ThemeProvider>
 					{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}
 					<ClientLayout>{children}</ClientLayout>

@@ -2,119 +2,136 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CatalogClass, Level, classes, leadPrice, levelLabel, money, openClasses, soonClasses, tracks } from "@/lib/catalog";
+import { Search } from "lucide-react";
+import { CatalogClass, Level, classes, levelLabel, openClasses, tracks } from "@/lib/catalog";
+import Heading from "@/components/site/Heading";
+import Chips from "@/components/site/Chips";
+import Cover from "@/components/site/Cover";
+import ClassCard from "@/components/site/ClassCard";
 
-function Row({ c }: { c: CatalogClass }) {
-  const price = leadPrice(c);
+const kinds = [
+  { id: "all", name: "Everything", count: classes.length },
+  { id: "open", name: "Open now", count: openClasses.length },
+  ...(["start", "vibe", "deep"] as Level[]).map((l) => ({ id: l as string, name: levelLabel[l], count: classes.filter((c) => c.level === l).length })),
+];
+
+// The signature class gets the whole row.
+function Feature({ c }: { c: CatalogClass }) {
   return (
-    <li className="border-t border-rule">
-      <Link href={`/courses/${c.slug}`} className="group grid gap-x-10 gap-y-2 py-6 md:grid-cols-[5fr_5fr_2fr]">
-        <div>
-          <h3 className="h-md text-hi group-hover:text-act">{c.name}</h3>
-          <p className="mt-1.5">{c.subtitle}</p>
-        </div>
-        <p>
-          <span className="font-semibold text-heart">You leave with </span>
-          {c.leaveWith.charAt(0).toLowerCase() + c.leaveWith.slice(1)}
-        </p>
-        <div className="flex flex-wrap items-baseline gap-x-3 md:block md:text-right">
-          {price ? (
-            <p className="text-lg font-semibold tabular-nums text-hi">
-              {c.headline ? "" : "From "}
-              {money(price)}
-            </p>
-          ) : (
-            <p className="text-lg font-semibold text-heart">Coming soon</p>
-          )}
-          <p className="text-sm text-low">
-            {levelLabel[c.level]} · {c.chapters.length} chapters
-          </p>
-        </div>
-      </Link>
-    </li>
+    <div className="grid overflow-hidden rounded-3xl border border-violet-500/40 bg-white dark:bg-slate-900 md:grid-cols-2">
+      <Cover c={c} className="block h-full min-h-[220px] w-full" />
+      <div className="p-7 md:p-9">
+        <p className="mb-3 inline-block rounded-full bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:text-amber-300">Coming soon</p>
+        <h3 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">{c.name}</h3>
+        <p className="mt-2 font-medium text-blue-600 dark:text-blue-400">{c.subtitle}</p>
+        <p className="mt-4 leading-relaxed text-slate-600 dark:text-white/70">{c.leaveWith}</p>
+        <Link href={`/courses/${c.slug}`} className="mt-6 inline-flex rounded-full bg-slate-900 px-6 py-3 font-semibold text-white dark:bg-white dark:text-slate-900">
+          See all {c.chapters.length} chapters
+        </Link>
+      </div>
+    </div>
   );
 }
 
 export default function CatalogClient() {
   const [query, setQuery] = useState("");
-  const [level, setLevel] = useState<Level | "">("");
-  const [openOnly, setOpenOnly] = useState(false);
+  const [kind, setKind] = useState("all");
+  const q = query.trim().toLowerCase();
 
-  const shown = useMemo(() => {
-    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return classes.filter((c) => {
-      if (level && c.level !== level) return false;
-      if (openOnly && c.status !== "open") return false;
-      const text = [c.name, c.subtitle, c.leaveWith, c.formerly ?? "", ...c.chapters.map((h) => h.title)].join(" ").toLowerCase();
-      return words.every((w) => text.includes(w));
-    });
-  }, [query, level, openOnly]);
-
-  const chip = (on: boolean) =>
-    `min-h-[44px] rounded-full border px-4 text-[15px] font-medium transition-colors ${on ? "border-cyan bg-cyan text-ink" : "border-rule text-mid hover:border-act"}`;
+  const found = useMemo(
+    () =>
+      classes.filter(
+        (c) =>
+          (kind === "all" || (kind === "open" ? c.status === "open" : c.level === kind)) &&
+          (!q ||
+            [c.name, c.subtitle, c.leaveWith, c.formerly ?? "", ...c.chapters.flatMap((h) => [h.title, h.theory, h.build])]
+              .join(" ")
+              .toLowerCase()
+              .includes(q))
+      ),
+    [q, kind]
+  );
+  const groups = tracks.map((t) => ({ t, list: found.filter((c) => c.track === t.id) })).filter((g) => g.list.length);
 
   return (
-    <div className="wrap pb-24 pt-32 md:pt-40">
-      <h1 className="h-xl max-w-[14ch] text-hi">Pick what you want to build</h1>
-      <p className="mt-6 max-w-[58ch] text-xl leading-relaxed">
-        {classes.length} classes. {openClasses.length} are open now and {soonClasses.length} are on the way. Every one ends with
-        something of your own.
-      </p>
-
-      <div className="mt-10 flex flex-wrap items-center gap-2">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search: phone, agent, documents"
-          aria-label="Search classes"
-          className="min-h-[44px] w-full rounded-full border border-rule bg-panel px-5 text-hi placeholder:text-low sm:w-80"
-        />
-        {(Object.keys(levelLabel) as Level[]).map((l) => (
-          <button key={l} type="button" aria-pressed={level === l} onClick={() => setLevel(level === l ? "" : l)} className={chip(level === l)}>
-            {levelLabel[l]}
-          </button>
-        ))}
-        <button type="button" aria-pressed={openOnly} onClick={() => setOpenOnly(!openOnly)} className={chip(openOnly)}>
-          Open now
-        </button>
+    <section className="relative min-h-screen bg-slate-50 pb-24 pt-32 dark:bg-slate-950 md:pt-36">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[560px] overflow-hidden">
+        <div className="absolute -top-40 left-1/4 h-[420px] w-[420px] rounded-full bg-blue-600/15 blur-3xl" />
+        <div className="absolute -top-32 right-1/4 h-[420px] w-[420px] rounded-full bg-emerald-500/10 blur-3xl" />
       </div>
-      <p role="status" className="mt-4 text-sm text-low">
-        Showing {shown.length} of {classes.length}
-      </p>
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+        <Heading as="h1" pill="The Full Masterclass Catalog" title={`${classes.length} Masterclasses.`} accent="One Project That's Yours.">
+          Every chapter has a little theory and something to build. We do one sample together, then you do it again on your own idea.
+        </Heading>
 
-      {shown.length === 0 && (
-        <div className="border-t border-rule py-16">
-          <p className="text-lg text-hi">Nothing matches that yet.</p>
-          <button
-            type="button"
-            className="pill pill-line mt-4"
-            onClick={() => {
-              setQuery("");
-              setLevel("");
-              setOpenOnly(false);
-            }}
-          >
-            Show every class
-          </button>
+        <div className="mx-auto mb-6 max-w-xl">
+          <label className="relative block">
+            <span className="sr-only">Search masterclasses</span>
+            <Search className="absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500 dark:text-white/50" aria-hidden />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="What do you want to build?"
+              className="h-14 w-full rounded-full border border-slate-300 bg-white pl-14 pr-6 text-base text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/20 dark:border-white/15 dark:bg-slate-900 dark:text-white dark:placeholder:text-white/50"
+            />
+          </label>
         </div>
-      )}
+        <Chips items={kinds} active={kind} onPick={setKind} id="catalog-chip" label="Filter classes" />
 
-      {tracks.map((t) => {
-        const list = shown.filter((c) => c.track === t.id);
-        if (!list.length) return null;
-        return (
-          <section key={t.id} id={t.id} className="scroll-mt-24 pt-14">
-            <h2 className="h-lg text-hi">{t.name}</h2>
-            <p className="mb-6 mt-2 max-w-[58ch] text-lg">{t.description}</p>
-            <ul className="border-b border-rule">
-              {list.map((c) => (
-                <Row key={c.slug} c={c} />
+        <p role="status" className="sr-only">
+          {found.length} masterclasses shown
+        </p>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-[210px_1fr]">
+          <nav aria-label="Topics" className="hidden lg:block">
+            <ul className="sticky top-28 space-y-1 border-l border-slate-200 dark:border-white/10">
+              {groups.map(({ t, list }) => (
+                <li key={t.id}>
+                  <a
+                    href={`#${t.id}`}
+                    className="-ml-px flex justify-between gap-3 border-l-2 border-transparent py-2 pl-4 text-sm font-medium text-slate-600 hover:border-blue-500 hover:text-slate-900 dark:text-white/65 dark:hover:text-white"
+                  >
+                    {t.name}
+                    <span className="tabular-nums opacity-70">{list.length}</span>
+                  </a>
+                </li>
               ))}
             </ul>
-          </section>
-        );
-      })}
-    </div>
+          </nav>
+          <div className="space-y-20">
+            {groups.map(({ t, list }) => (
+              <div key={t.id} id={t.id} className="scroll-mt-28">
+                <div className="mb-6 border-b border-slate-200 pb-4 dark:border-white/10">
+                  <h2 className="text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">{t.name}</h2>
+                  <p className="mt-2 max-w-2xl text-slate-600 dark:text-white/65">{t.description}</p>
+                </div>
+                {t.id === "mind" ? <Feature c={list[0]} /> : null}
+                <div className={t.id === "mind" ? "hidden" : "grid gap-6 sm:grid-cols-2 xl:grid-cols-3"}>
+                  {t.id !== "mind" && list.map((c) => (
+                    <ClassCard key={c.id} c={c} />
+                  ))}
+                </div>
+              </div>
+            ))}
+            {!groups.length && (
+              <div className="py-20 text-center">
+                <p className="mb-4 text-lg text-slate-600 dark:text-white/65">Nothing matches &ldquo;{query.trim()}&rdquo; yet.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setKind("all");
+                  }}
+                  className="min-h-[44px] font-semibold text-blue-600 dark:text-blue-400"
+                >
+                  Show every class
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

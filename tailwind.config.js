@@ -9,35 +9,19 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Brand tokens (values live in app/globals.css and flip with the theme)
-        page: 'var(--page)',
-        panel: 'var(--panel)',
-        plum: 'var(--plum)',
-        hi: 'var(--hi)',
-        mid: 'var(--mid)',
-        low: 'var(--low)',
-        rule: 'var(--rule)',
-        act: 'var(--act)',
-        heart: 'var(--heart)',
-        cyan: { DEFAULT: '#61D8FE', light: '#A5E9FF' },
-        ink: '#04121B',
-        // Older pages use slate, blue and emerald. These put them in the brand colors.
-        slate: { 50: '#F6F7FA', 100: '#ECEEF3', 200: '#DCE0E8', 300: '#C3CBD4', 400: '#9FA8B3', 500: '#66707D', 600: '#4A5460', 700: '#333B47', 800: '#1C2330', 900: '#161B22', 950: '#0D1117' },
-        blue: { 50: '#EFEEFD', 100: '#E0DEFC', 200: '#C2BEF8', 300: '#A5E9FF', 400: '#61D8FE', 500: '#544AE9', 600: '#544AE9', 700: '#4239C9', 800: '#2B2477', 900: '#1A184C' },
-        emerald: { 300: '#A5E9FF', 400: '#61D8FE', 500: '#2FA9D4', 600: '#17799C', 700: '#115E7A' },
-        'brand-slate': '#0D1117',
-        'brand-blue-deep': '#1A184C',
-        'brand-blue': '#544AE9',
-        'brand-green': '#61D8FE',
-        'brand-yellow': '#FF5CAD',
+        'brand-slate': '#0f172a',
+        'brand-blue-deep': '#1e3a8a',
+        'brand-blue': '#3b82f6',
+        'brand-green': '#4ade80',
+        'brand-yellow': '#fde047',
       },
       backgroundImage: {
         gradient:
           "linear-gradient(60deg, #f79533, #f37055, #ef4e7b, #a166ab, #5073b8, #1098ad, #07b39b, #6fba82)",
         'brand-gradient':
-          "linear-gradient(120deg, #0D1117 0%, #1A184C 35%, #544AE9 65%, #61D8FE 100%)",
+          "linear-gradient(120deg, #0f172a 0%, #1e3a8a 25%, #3b82f6 50%, #4ade80 75%, #fde047 100%)",
         'brand-gradient-dark':
-          "linear-gradient(135deg, #0D1117 0%, #161B22 50%, #0D1117 100%)",
+          "linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)",
       },
       animation: {
         opacity: "opacity 0.25s ease-in-out",

@@ -3,7 +3,11 @@ import Link from "next/link";
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import Chapters from "@/components/site/Chapters";
+import ClassCard from "@/components/site/ClassCard";
+import Cover from "@/components/site/Cover";
 import Formats from "@/components/site/Formats";
+import Heading from "@/components/site/Heading";
 import MindWheel from "@/components/site/MindWheel";
 import { classes, classesIn, getClass, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 
@@ -38,88 +42,114 @@ export default function ClassPage({ params }: Props) {
     ["Where it runs", c.runsOn],
   ];
 
+  const prices: [string, number, string][] = c.price
+    ? [
+        ["Self-paced", c.price.selfPaced, "text-slate-900 dark:text-white"],
+        ["Live cohort", c.price.cohort, "text-blue-700 dark:text-blue-300"],
+        ["Founder's edition", c.price.founder, "text-amber-700 dark:text-amber-400"],
+      ]
+    : [];
+  const steps: [string, string, string, string][] = [
+    ["01", "Theory", "Just enough to get started, with an example from real life.", "text-blue-600 dark:text-blue-400"],
+    ["02", "Build", "You tell Claude what you want and check what comes back. We do one sample together.", "text-violet-600 dark:text-violet-400"],
+    ["03", "Now yours", c.own ? `You do it again on your own project. Bring ${c.own}.` : "You do it again on your own project, and that's the one you take home.", "text-emerald-700 dark:text-emerald-400"],
+  ];
+
   return (
     <>
       <HeaderNew />
-      <main className="bg-page text-mid">
-        <section
-          className="pb-16 pt-28 md:pb-20 md:pt-36"
-          style={{ backgroundImage: "radial-gradient(at 10% 20%, #544AE938, transparent 55%), radial-gradient(at 92% 30%, #61D8FE1F, transparent 55%)" }}
-        >
-          <div className="wrap">
-            <nav aria-label="Breadcrumb" className="text-[15px] text-low">
-              <Link href="/catalog" className="underline underline-offset-4 hover:text-act">
-                All classes
-              </Link>{" "}
-              /{" "}
-              <Link href={`/catalog#${track.id}`} className="underline underline-offset-4 hover:text-act">
-                {track.name}
-              </Link>
-            </nav>
-            <h1 className="h-xl mt-6 max-w-[16ch] text-hi">{c.name}</h1>
-            <p className="mt-5 max-w-[44ch] text-xl leading-relaxed text-act md:text-2xl">{c.subtitle}</p>
-            {c.formerly && <p className="mt-3 text-sm text-low">Formerly {c.formerly}</p>}
-
-            <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr]">
-              <div className="rounded-[28px] bg-panel p-7 md:p-9">
-                <h2 className="h-md text-heart">You leave with</h2>
-                <p className="mt-2 text-xl leading-relaxed text-hi">{c.leaveWith}</p>
-                {c.own && (
-                  <p className="mt-5 border-t border-rule pt-5">
-                    We build one sample together. Then you do it again on something of your own. Bring {c.own}.
-                  </p>
-                )}
+      <main className="bg-white dark:bg-slate-950">
+        <section className="relative bg-slate-50 pb-14 pt-28 dark:bg-gradient-to-br dark:from-slate-950 dark:via-blue-950 dark:to-slate-950 md:pt-36 lg:pb-20">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="max-w-3xl lg:max-w-none lg:pr-[440px]">
+              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-600 dark:text-white/60">
+                <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400">Home</Link>
+                <span className="mx-2">/</span>
+                <Link href="/catalog" className="hover:text-blue-600 dark:hover:text-blue-400">Catalog</Link>
+                <span className="mx-2">/</span>
+                <Link href={`/catalog#${track.id}`} className="hover:text-blue-600 dark:hover:text-blue-400">{track.name}</Link>
+              </nav>
+              <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
+                <span className={`rounded-full px-3 py-1 ${open ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300" : "bg-amber-500/15 text-amber-800 dark:text-amber-300"}`}>{open ? "Open now" : "Coming soon"}</span>
+                <span className="rounded-full bg-slate-900/5 px-3 py-1 text-slate-700 dark:bg-white/10 dark:text-white/80">{levelLabel[c.level]}</span>
               </div>
-              <div>
-                <dl>
-                  {facts.map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 border-t border-rule py-3">
-                      <dt className="text-low">{k}</dt>
-                      <dd className="text-hi">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {open && c.price ? (
-                  <div className="mt-6 flex flex-wrap items-center gap-5">
-                    <a href="#join" className="pill pill-go">
-                      Join this class
-                    </a>
-                    <p className="text-hi">
-                      {c.headline ? (
-                        <>
-                          <span className="text-2xl font-semibold tabular-nums">{money(c.headline.price)}</span> for the{" "}
-                          {c.headline.label.toLowerCase()}
-                        </>
-                      ) : (
-                        <>
-                          From <span className="text-2xl font-semibold tabular-nums">{money(c.price.selfPaced)}</span>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                ) : (
-                  <div className="mt-6">
-                    <a href={listLink(c.name)} className="pill pill-go">
-                      Save me a spot
-                    </a>
-                    <p className="mt-3 text-sm text-low">Coming soon. It&apos;s free to be on the list.</p>
-                  </div>
-                )}
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">{c.name}</h1>
+              <p className="mt-4 text-xl font-medium text-emerald-700 dark:text-emerald-400 md:text-2xl">{c.subtitle}</p>
+              {c.formerly && <p className="mt-3 text-sm text-slate-500 dark:text-white/55">Formerly {c.formerly}</p>}
+              <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/5">
+                <h2 className="text-sm font-semibold text-blue-700 dark:text-blue-300">You leave with</h2>
+                <p className="mt-2 text-xl leading-relaxed text-slate-900 dark:text-white">{c.leaveWith}</p>
               </div>
             </div>
           </div>
         </section>
 
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_380px] lg:px-8">
+          <aside className="relative z-10 pt-10 lg:order-2 lg:pt-0">
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-white/10 dark:bg-slate-900 dark:shadow-black/40 lg:sticky lg:top-24 lg:-mt-[420px] lg:mb-16">
+              <Cover c={c} className="block aspect-[16/9] w-full" />
+              <div className="p-6">
+                {open && c.headline && (
+                  <p className="mb-4 flex items-baseline justify-between gap-3 rounded-xl border border-blue-500/25 bg-blue-500/10 p-3 text-blue-700 dark:text-blue-300">
+                    {c.headline.label} <span className="text-xl font-bold">{money(c.headline.price)}</span>
+                  </p>
+                )}
+                {prices.length > 0 && (
+                  <dl className="mb-5 space-y-2.5">
+                    {prices.map(([k, v, tone]) => (
+                      <div key={k} className="flex items-baseline justify-between gap-3">
+                        <dt className="text-slate-600 dark:text-white/70">{k}</dt>
+                        <dd className={`text-lg font-bold ${tone}`}>{money(v)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <a
+                  href={open ? "#join" : listLink(c.name)}
+                  className="block rounded-xl bg-gradient-to-r from-blue-600 to-emerald-700 py-4 text-center font-semibold text-white transition-transform hover:scale-[1.02]"
+                >
+                  {open ? "Join this masterclass" : "Save me a spot"}
+                </a>
+                {!open && <p className="mt-3 text-center text-sm text-slate-600 dark:text-white/65">It&apos;s free to be on the list.</p>}
+                <dl className="mt-6 space-y-3 border-t border-slate-200 pt-5 text-sm dark:border-white/10">
+                  {facts.map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3">
+                      <dt className="text-slate-500 dark:text-white/55">{k}</dt>
+                      <dd className="text-slate-900 dark:text-white">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </aside>
+
+          <div className="min-w-0 pb-20 lg:order-1 lg:pt-16">
+            <h2 className="mb-6 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">How Every Chapter Works</h2>
+            <div className="mb-16 grid gap-4 sm:grid-cols-3">
+              {steps.map(([n, t, d, tone]) => (
+                <div key={n} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-white/10 dark:bg-slate-900/50">
+                  <p className={`text-3xl font-black ${tone}`}>{n}</p>
+                  <h3 className="mt-3 text-lg font-bold text-slate-900 dark:text-white">{t}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600 dark:text-white/70">{d}</p>
+                </div>
+              ))}
+            </div>
+            <section id="chapters" className="scroll-mt-28">
+              <Chapters chapters={c.chapters} />
+            </section>
+          </div>
+        </div>
+
         {c.slug === "the-making-of-a-mind" && (
-          <section className="bg-plum py-16 md:py-24">
-            <div className="wrap grid items-center gap-12 lg:grid-cols-2">
+          <section className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 py-24">
+            <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-2 lg:px-8">
               <MindWheel />
-              <div className="max-w-[52ch] space-y-4 text-lg">
-                <h2 className="h-lg text-hi">The graph is the mind. The AI is only the voice.</h2>
+              <div className="max-w-[54ch] space-y-4 text-lg leading-relaxed text-white/75">
+                <h2 className="pb-2 text-4xl font-bold tracking-tight text-white">The graph is the mind. The AI is only the voice.</h2>
                 <p>You build a mind one part at a time: memory, understanding, associations, identity, story and intuition.</p>
                 <p>
-                  It has two halves. One knows the subject and one knows you. The best answers come from where they meet, like
-                  finding the one small thing that&apos;s been holding you back.
+                  It has two halves. One knows the subject and one knows you. The best answers come from where they meet, like finding the one
+                  small thing that&apos;s been holding you back.
                 </p>
                 <p>Then you add the loops that help it grow, and test whether it really got better.</p>
               </div>
@@ -127,69 +157,41 @@ export default function ClassPage({ params }: Props) {
           </section>
         )}
 
-        <section id="chapters" className="scroll-mt-20 py-16 md:py-24">
-          <div className="wrap">
-            <h2 className="h-lg text-hi">What&apos;s inside</h2>
-            <p className="mt-3 max-w-[58ch] text-lg">{c.chapters.length} chapters. A little theory, then you build.</p>
-            <ol className="mt-10 border-b border-rule">
-              {c.chapters.map((h, i) => (
-                <li key={h.title} className="grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-rule py-6">
-                  <span className="text-lg tabular-nums text-low">{i + 1}</span>
-                  <div>
-                    <h3 className="h-md text-hi">{h.title}</h3>
-                    <div className="mt-2.5 grid gap-x-10 gap-y-2 md:grid-cols-2">
-                      <p>
-                        <span className="font-semibold text-act">Theory: </span>
-                        {h.theory}
-                      </p>
-                      <p>
-                        <span className="font-semibold text-act">Build: </span>
-                        {h.build}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="join" className="scroll-mt-20 bg-panel py-16 md:py-24">
-          <div className="wrap">
+        <section id="join" className="scroll-mt-20 bg-slate-50 py-24 dark:bg-slate-900/50">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
             {open ? (
               <>
-                <h2 className="h-lg text-hi">Ways to take it</h2>
+                <Heading pill="Join" title="Pick How You" accent="Want to Build" />
                 {c.headline && (
-                  <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-plum p-7 md:p-9">
-                    <div>
-                      <h3 className="h-md text-hi">{c.headline.label}</h3>
-                      <p className="mt-1 max-w-[48ch]">Two full days, or four half-days over two weeks. You build everything live and leave with it working.</p>
+                  <div className="mb-8 rounded-3xl bg-gradient-to-r from-blue-600 to-emerald-500 p-[2px]">
+                    <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-white p-8 dark:bg-slate-900">
+                      <div>
+                        <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{c.headline.label}</h3>
+                        <p className="mt-1 max-w-[48ch] text-slate-600 dark:text-white/70">Two full days, or four half-days over two weeks. You build everything live and leave with it working.</p>
+                      </div>
+                      <p className="text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">{money(c.headline.price)}</p>
+                      <a href={joinLink(c.name, c.headline.label)} className="rounded-xl bg-slate-900 px-8 py-4 font-semibold text-white dark:bg-white dark:text-slate-900">
+                        Join the bootcamp
+                      </a>
                     </div>
-                    <p className="text-4xl font-semibold tabular-nums text-hi">{money(c.headline.price)}</p>
-                    <a href={joinLink(c.name, c.headline.label)} className="pill pill-go">
-                      Join the bootcamp
-                    </a>
                   </div>
                 )}
-                <div className="mt-12">
-                  <Formats course={c} />
-                </div>
-                <p className="mt-10">
+                <Formats course={c} />
+                <p className="mt-10 text-center text-slate-600 dark:text-white/65">
                   {c.headline ? "Bringing your whole team?" : "Want it as a bootcamp, or for your whole team?"}{" "}
-                  <a className="text-act underline underline-offset-4" href={joinLink(c.name, "team or bootcamp")}>
+                  <a className="font-medium text-blue-600 hover:underline dark:text-blue-400" href={joinLink(c.name, "team or bootcamp")}>
                     Email us
                   </a>
                   .
                 </p>
               </>
             ) : (
-              <div className="max-w-[56ch]">
-                <h2 className="h-lg text-hi">Be first in the room</h2>
-                <p className="mt-4 text-lg">
-                  The outline is done and the class is being built. Save a spot, tell us what you want to make, and we&apos;ll
-                  write to you when it opens.
-                </p>
-                <a href={listLink(c.name)} className="pill pill-go mt-7">
+              <div className="text-center">
+                <Heading pill="Coming soon" color="amber" title="Be First" accent="in the Room">
+                  The outline is done and the class is being built. Save a spot, tell us what you want to make, and we&apos;ll write to you when it
+                  opens.
+                </Heading>
+                <a href={listLink(c.name)} className="inline-flex rounded-full bg-slate-900 px-8 py-4 text-lg font-semibold text-white transition-transform hover:scale-105 dark:bg-white dark:text-slate-900">
                   Save me a spot
                 </a>
               </div>
@@ -198,23 +200,14 @@ export default function ClassPage({ params }: Props) {
         </section>
 
         {more.length > 0 && (
-          <section className="py-16 md:py-24">
-            <div className="wrap">
-              <h2 className="h-md text-hi">More in {track.name}</h2>
-              <ul className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-3">
+          <section className="py-24">
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <h2 className="mb-8 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">More in {track.name}</h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {more.map((x) => (
-                  <li key={x.slug} className="border-t border-rule pt-4">
-                    <Link href={`/courses/${x.slug}`} className="group">
-                      <span className="text-lg font-semibold text-hi group-hover:text-act">{x.name}</span>
-                      <span className="mt-1 block">{x.subtitle}</span>
-                      <span className="mt-1 block text-sm text-low">
-                        {levelLabel[x.level]}
-                        {x.status === "soon" ? " · Coming soon" : ""}
-                      </span>
-                    </Link>
-                  </li>
+                  <ClassCard key={x.slug} c={x} />
                 ))}
-              </ul>
+              </div>
             </div>
           </section>
         )}
