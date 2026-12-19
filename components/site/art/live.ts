@@ -60,7 +60,7 @@ const llm: Live = {
       for (let n = 0; n < said.length; n++) {
         const care = n === now ? 1 : cares[now].find((q) => q[0] === n)?.[1] ?? 0;
         const hot = care * show * lit, spin = (1 - calm) * Math.sin(t * 0.3 + n * 1.7) * 1.1, cs = Math.cos(spin), sn = Math.sin(spin);
-        const a = (mix(0.42, 0.62, calm) + hot * 0.6) * even[n], w = hot * 0.45;
+        const a = (mix(0.5, 0.8, calm) + hot * 0.7) * even[n], w = hot * 0.45;
         for (let i = 0; i < PER; i++) {
           const k = (n * PER + i) * 2, u = ink[k], v = ink[k + 1], X = at[n][0] + cs * u - sn * v, Y = at[n][1] + sn * u + cs * v;
           cam.put(X, Y, at[n][2], mix(tone(X, Y, 0), 1, w), mix(tone(X, Y, 1), 1, w), mix(tone(X, Y, 2), 1, w), a, 1.5);
@@ -93,9 +93,9 @@ const deepseek: Live = {
         const cx = ((n % 7) - 3) * 0.3, cy = ((Math.floor(n / 7) % 5) - 2) * 0.28, cz = (Math.floor(n / 35) - 2) * 0.28;
         const on = mix(hash(n, slot - 1) < part ? 1 : 0, hash(n, slot) < part ? 1 : 0, f);
         if (hash(n, slot) < part && chosen.length < 8) chosen.push(n);
-        const a = 0.085 + on * mix(0.5 + 0.2 * Math.sin(t * 5 + n * 1.7), 1.1, g), w = on * g * 0.5, s = 0.075 + on * g * 0.025;
+        const a = 0.13 + on * mix(0.75 + 0.3 * Math.sin(t * 5 + n * 1.7), 2.4, g), w = on * g * 0.5, s = 0.075 + on * g * 0.025;
         const R = mix(tone(cx, cy, 0), 1, w), G = mix(tone(cx, cy, 1), 1, w), B = mix(tone(cx, cy, 2), 1, w);
-        for (let i = 0; i < 160; i++) { const p = cube[n * 160 + i]; cam.put(cx + p[0] * s, cy + p[1] * s, cz + p[2] * s, R, G, B, a, 1.4 + on * g * 0.6); }
+        for (let i = 0; i < 160; i++) { const p = cube[n * 160 + i]; cam.put(cx + p[0] * s, cy + p[1] * s, cz + p[2] * s, R, G, B, a, 1.5 + on * g * 1); }
       }
       const beam = ease(0.4, 1, grow) * f;
       for (let b = 0; b < 8; b++) {
@@ -103,7 +103,7 @@ const deepseek: Live = {
         for (let i = 0; i < 420; i++) {
           const k = (b * 420 + i) * 3, u = bits[k], out2 = i % 2 === 1, x0 = out2 ? 1.75 : -1.75, e = u * u * (3 - 2 * u);
           const run = Math.exp(-(((u - ((t * 1.1 + (out2 ? 0.5 : 0)) % 1)) * 6) ** 2));
-          cam.put(mix(x0, q[0], u) + (bits[k + 1] - 0.5) * 0.015, mix(0, q[1], e) + (bits[k + 2] - 0.5) * 0.015, mix(0, q[2], e), 0.75, 0.95, 1, n < 0 ? 0 : beam * (0.5 + 1.1 * run), 1.3 + run);
+          cam.put(mix(x0, q[0], u) + (bits[k + 1] - 0.5) * 0.015, mix(0, q[1], e) + (bits[k + 2] - 0.5) * 0.015, mix(0, q[2], e), 0.75, 0.95, 1, n < 0 ? 0 : beam * (1.1 + 1.6 * run), 1.6 + run);
         }
       }
     };
