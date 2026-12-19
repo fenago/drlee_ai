@@ -21,6 +21,7 @@ const alias: Record<string, string> = {
   copilot101: "beginner intro executive microsoft excel outlook teams meetings",
   emp: "advisor advisors board decision employees staff",
   leaders: "team company plan strategy manager boss",
+  music: "suno udio song songs music singing vocals lyrics beats audio sound melody musician band",
   image: "diffusion midjourney pictures art paint",
   studio: "logo images photos brand pictures design art poster",
   market: "vibe marketing seo traffic utm ga4 google analytics posthog lighthouse sentry tawk tawk.to gohighlevel ghl crm research agents team employees marketing social posts newsletter content ads leads sales campaign instagram tiktok",
