@@ -93,6 +93,11 @@ export default function ClassPage({ params }: Props) {
                   </a>
                 )}
               </div>
+              {c.id === "dl" && (
+                <p className="mt-6">
+                  <a href="/books/bring-it-to-life/chapter-1" className="font-semibold text-aqua underline underline-offset-4">Read chapter 1 of the book, free</a>
+                </p>
+              )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
             </div>
             {c.story ? <StoryDemo c={{ id: c.id, track: c.track, slug: c.slug, story: c.story }} /> : <MindDemo top />}
