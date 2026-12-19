@@ -10,6 +10,10 @@ const nextConfig = {
       { source: "/career-advancers", destination: "/", permanent: false },
     ];
   },
+  async rewrites() {
+    // Book chapters are plain pages in public/books.
+    return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
+  },
   images: {
     domains: [
       // NextJS <Image> component needs to whitelist domains for src={}
