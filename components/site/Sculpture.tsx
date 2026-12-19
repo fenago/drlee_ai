@@ -66,6 +66,38 @@ void main(){
   gl_PointSize=px*(1.5+1.1*clamp((q.z+.6),0.,1.2)+fire*.35);
 }`;
 
+const fract = (n: number) => n - Math.floor(n);
+
+// The same math as the shader above, for computers without graphics acceleration.
+function place(d: Float32Array, i: number, t: number, grow: number, out: Float32Array) {
+  const x = d[i];
+  const s = d[i + 3];
+  let k = Math.min(1, Math.max(0, (grow - s * 0.8) / 0.2));
+  k = k * k * (3 - 2 * k);
+  let qx = x;
+  let qy = d[i + 1];
+  let qz = d[i + 2];
+  if (k < 1) {
+    const a = fract(s * 7919.17);
+    const b = fract(s * 5099.71 + x * 31.7);
+    const c = fract(s * 3331.3 + qy * 17.3);
+    qx = ((a - 0.5) * 3.3 + Math.sin(t * 0.25 + b * 6.3) * 0.16) * (1 - k) + qx * k;
+    qy = ((b - 0.5) * 1.9 + Math.cos(t * 0.22 + a * 6.3) * 0.14) * (1 - k) + qy * k;
+    qz = (c - 0.5) * 1.2 * (1 - k) + qz * k;
+  }
+  const y = Math.sin(t * 0.35) * 0.34;
+  const cy = Math.cos(y);
+  const sy = Math.sin(y);
+  const f = 3.4 / (3.4 + sy * qx - cy * qz);
+  const wave = x - fract(t * 0.16) * 5 + 2.5;
+  const fire = Math.abs(wave) < 0.5 ? Math.exp(-wave * wave * 26) * k * grow : 0;
+  const w = Math.min(0.4, fire * 0.22);
+  const a = 0.32 + 0.12 * k + fire * 0.16;
+  out[0] = (cy * qx + sy * qz) * f;
+  out[1] = (qy + Math.sin(t * 0.6 + x * 2) * 0.012) * f;
+  for (let n = 0; n < 3; n++) out[2 + n] = (d[i + 4 + n] * (1 - w) + w) * a;
+}
+
 /** The cover art, alive. `grow` runs 0 to 1: scattered dust, then the finished thing. */
 export default function Sculpture({ slug, grow, className = "" }: { slug: string; grow: number; className?: string }) {
   const el = useRef<HTMLCanvasElement>(null);
@@ -77,7 +109,7 @@ export default function Sculpture({ slug, grow, className = "" }: { slug: string
     const img = new Image();
     img.onload = () => {
       if (!gone && el.current)
-        stop = startCloud(el.current, { vert, frag, data: sample(img), attrs: [["p", 3], ["s", 1], ["k", 3]], zoom: (r) => Math.min(1.05, r * 0.66) }, goal);
+        stop = startCloud(el.current, { vert, frag, data: sample(img), attrs: [["p", 3], ["s", 1], ["k", 3]], zoom: (r) => Math.min(1.05, r * 0.66), place }, goal);
     };
     img.src = `/covers/${slug}.webp`;
     return () => {

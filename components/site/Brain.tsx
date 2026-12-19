@@ -80,13 +80,67 @@ export const frag = `
 precision mediump float; varying vec3 c; varying float a;
 void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(c*a*smoothstep(1.,.1,d),0.); }`;
 
+const step = (a: number, b: number, x: number) => {
+  const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return k * k * (3 - 2 * k);
+};
+const CP = Math.cos(0.16);
+const SP = Math.sin(0.16);
+const rings = new Float32Array(16);
+let ringsAt = -1;
+
+// The same math as the shader above, for computers without graphics acceleration.
+function place(d: Float32Array, i: number, t: number, grow: number, out: Float32Array) {
+  if (ringsAt !== t) {
+    ringsAt = t;
+    for (let k = 0; k < 4; k++) {
+      const turn = t * 0.22 + k * 0.25;
+      const id = Math.floor(turn) + k * 7;
+      const v = [Math.sin(id * 12.9), Math.cos(id * 7.3), Math.sin(id * 4.1)];
+      const l = Math.hypot(v[0], v[1], v[2]) / 0.85;
+      rings.set([v[0] / l, v[1] / l, v[2] / l, turn - Math.floor(turn)], k * 4);
+    }
+  }
+  const x = d[i];
+  const y = d[i + 1];
+  const z = d[i + 2];
+  const cy = Math.cos(1.15 + t * 0.16);
+  const sy = Math.sin(1.15 + t * 0.16);
+  const X = cy * x + sy * z;
+  const z1 = -sy * x + cy * z;
+  const Y = CP * y - SP * z1;
+  const Z = SP * y + CP * z1;
+  const f = 3.2 / (3.2 - Z);
+  const near = Math.min(1, Math.max(0, (Z + 1) / 2));
+  const awake = step(d[i + 4] - 0.06, d[i + 4] + 0.06, grow);
+  let fire = 0;
+  if (awake > 0)
+    for (let k = 0; k < 16; k += 4) {
+      const r = Math.sqrt((x - rings[k]) ** 2 + (y - rings[k + 1]) ** 2 + (z - rings[k + 2]) ** 2) - rings[k + 3] * 1.6;
+      if (r < 0.25 && r > -0.25) fire += Math.exp(-r * r * 90) * (1 - rings[k + 3]);
+    }
+  const h = Math.min(1, Math.max(0, X * 0.5 + Y * 0.35 + 0.5));
+  const m = h < 0.5 ? h * 2 : h * 2 - 1;
+  const w = Math.min(0.8, fire * 0.6 * awake);
+  const a = (0.1 + 0.95 * Math.pow(near, 1.6)) * (d[i + 3] * (0.1 + 0.95 * awake) + 0.05 * awake + fire * awake * grow * 0.9);
+  const mix = (p: number, q: number, s: number) => {
+    const c = h < 0.5 ? p + (q - p) * m : q + (s - q) * m;
+    return (c + (1 - c) * w) * a;
+  };
+  out[0] = X * f;
+  out[1] = (Y + 0.08) * f;
+  out[2] = mix(1, 0.4, 0.38);
+  out[3] = mix(0.36, 0.34, 0.85);
+  out[4] = mix(0.68, 1, 1);
+}
+
 /** A living brain. `grow` runs 0 to 1: how much of it has woken up. */
 export default function Brain({ grow, className = "" }: { grow: number; className?: string }) {
   const el = useRef<HTMLCanvasElement>(null);
   const goal = useRef(grow);
   goal.current = grow;
   useEffect(
-    () => startCloud(el.current!, { vert, frag, data: points(), attrs: [["p", 3], ["q", 2]], zoom: (r) => Math.min(1.05, r * 0.82) }, goal),
+    () => startCloud(el.current!, { vert, frag, data: points(), attrs: [["p", 3], ["q", 2]], zoom: (r) => Math.min(1.05, r * 0.82), place }, goal),
     []
   );
   return <canvas ref={el} aria-hidden="true" className={`bg-contain bg-center bg-no-repeat ${className}`} style={{ backgroundImage: "url(" + "/covers/the-making-of-a-mind.webp" + ")" }} />;

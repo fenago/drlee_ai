@@ -5,33 +5,105 @@ export interface Cloud {
   /** Attribute names and sizes, in the order they sit in each row of `data`. */
   attrs: [string, number][];
   zoom: (ratio: number) => number;
+  /** The same picture worked out without a graphics card: fills out[] with x, y, red, green, blue (0 to 1). */
+  place: (d: Float32Array, i: number, t: number, grow: number, out: Float32Array) => void;
 }
 
-/** Draws a cloud of points that keeps moving, only while it's on screen. Returns a cleanup function. */
-export function startCloud(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
-  let stop = draw(canvas, c, goal);
-  // The browser can take the graphics card back at any time. When it returns, start over.
-  const lost = (e: Event) => {
-    e.preventDefault();
-    stop?.();
+/** For computers with no graphics acceleration: the plain processor draws the same points. */
+function drawPlain(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
+  const x = canvas.getContext("2d", { alpha: false });
+  if (!x) return;
+  const stride = c.attrs.reduce((n, a) => n + a[1], 0);
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const out = new Float32Array(5);
+  let img: ImageData | undefined;
+  let ink = new Uint32Array(0);
+  let now = goal.current;
+  let time = 0;
+  let last = 0;
+  let frame = 0;
+  const tick = (ms: number) => {
+    frame = requestAnimationFrame(tick);
+    if (ms - last < 30) return; // about 30 frames a second is plenty here
+    const dt = Math.min(0.05, (ms - last) / 1000);
+    last = ms;
+    if (!still) time += dt;
+    now += (goal.current - now) * (still ? 1 : Math.min(1, dt * 2.5));
+    const k = Math.min(1, 720 / (canvas.clientWidth || 1));
+    const w = Math.round(canvas.clientWidth * k);
+    const h = Math.round(canvas.clientHeight * k);
+    if (!w || !h) return;
+    if (!img || canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      img = x.createImageData(w, h);
+      ink = new Uint32Array(img.data.buffer);
+    }
+    const px = img.data;
+    ink.fill(0xff170e0b); // #0B0E17
+    const zoom = c.zoom(w / h);
+    const half = h / 2;
+    for (let i = 0; i < c.data.length; i += stride) {
+      c.place(c.data, i, time, now, out);
+      const X = (w / 2 + out[0] * zoom * half) | 0;
+      const Y = (half - out[1] * zoom * half) | 0;
+      if (X < 1 || Y < 1 || X >= w - 1 || Y >= h - 1) continue;
+      const a = (Y * w + X) * 4;
+      for (let n = 0; n < 5; n++) {
+        const b = n === 0 ? a : n === 1 ? a - 4 : n === 2 ? a + 4 : n === 3 ? a - w * 4 : a + w * 4;
+        const v = n === 0 ? 200 : 60;
+        px[b] += out[2] * v;
+        px[b + 1] += out[3] * v;
+        px[b + 2] += out[4] * v;
+      }
+    }
+    x.putImageData(img, 0, 0);
   };
-  const back = () => {
-    stop = draw(canvas, c, goal);
-  };
-  canvas.addEventListener("webglcontextlost", lost);
-  canvas.addEventListener("webglcontextrestored", back);
+  const seen = new IntersectionObserver((all) => {
+    cancelAnimationFrame(frame);
+    if (all[all.length - 1].isIntersecting) frame = requestAnimationFrame(tick);
+  });
+  seen.observe(canvas);
   return () => {
-    canvas.removeEventListener("webglcontextlost", lost);
-    canvas.removeEventListener("webglcontextrestored", back);
-    stop?.();
+    seen.disconnect();
+    cancelAnimationFrame(frame);
   };
 }
 
-function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
+/**
+ * Draws a cloud of points that keeps moving, only while it's on screen. Returns a cleanup function.
+ * Tries the graphics card first. If that fails at any point, a second canvas takes over on the processor.
+ */
+export function startCloud(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
+  let twin: HTMLCanvasElement | undefined;
+  let stopPlain: (() => void) | undefined;
+  const plain = () => {
+    if (twin) return;
+    stop?.();
+    // A canvas that has tried the graphics card can't be drawn on any other way, so add a fresh one.
+    twin = canvas.cloneNode() as HTMLCanvasElement;
+    canvas.style.display = "none";
+    canvas.after(twin);
+    stopPlain = drawPlain(twin, c, goal);
+  };
+  let stop: (() => void) | undefined;
+  canvas.addEventListener("webglcontextlost", plain);
+  stop = draw(canvas, c, goal, plain);
+  if (!stop) plain();
+  return () => {
+    canvas.removeEventListener("webglcontextlost", plain);
+    stop?.();
+    stopPlain?.();
+    twin?.remove();
+    canvas.style.display = "";
+  };
+}
+
+function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }, fail: () => void) {
   // Opaque on purpose, painted the same color as the section behind it. Light added to a see-through
   // canvas has no alpha, and Macs hide it completely.
   const gl = canvas.getContext("webgl", { alpha: false, antialias: false });
-  if (!gl) return;
+  if (!gl || gl.isContextLost()) return;
   const prog = gl.createProgram()!;
   for (const [type, src] of [[gl.VERTEX_SHADER, c.vert], [gl.FRAGMENT_SHADER, c.frag]] as const) {
     const sh = gl.createShader(type)!;
@@ -64,6 +136,15 @@ function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
   let time = 0;
   let last = 0;
   let frame = 0;
+  let checked = false;
+  // Some computers say yes and then draw nothing. Look at the first frame to be sure.
+  const empty = (w: number, h: number) => {
+    const px = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let lit = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 90) lit++;
+    return lit < 50;
+  };
   const tick = (ms: number) => {
     const dt = Math.min(0.05, (ms - last) / 1000 || 0);
     last = ms;
@@ -85,6 +166,10 @@ function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
     gl.uniform1f(at.zoom, c.zoom(ratio));
     gl.uniform1f(at.px, Math.max(1, (Math.min(w, h) / 560) * 1.15));
     gl.drawArrays(gl.POINTS, 0, count);
+    if (!checked && w && h) {
+      checked = true;
+      if (empty(w, h)) return fail();
+    }
     frame = requestAnimationFrame(tick);
   };
   const seen = new IntersectionObserver((all) => {

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import Answer from "./Answer";
 import Brain from "./Brain";
+import { useAutoplay } from "./useAutoplay";
 
 const days = ["Day 1", "Day 30", "Day 365"];
 const awake = [0.07, 0.42, 1];
@@ -46,17 +47,18 @@ const apps: { name: string; q: string; a: [string, string, string] }[] = [
 
 /** Same app, same question, a year apart. The whole idea of The Making of a Mind in one picture. */
 export default function MindDemo() {
-  const [app, setApp] = useState(0);
-  const [day, setDay] = useState(2);
+  const { box, step, playing, toggle, pick } = useAutoplay<HTMLDivElement>(apps.length * 3);
+  const app = Math.floor(step / 3);
+  const day = step % 3;
   const x = apps[app];
   const pill = (on: boolean) => `min-h-[44px] rounded-xl px-4 py-2 text-[15px] font-semibold transition-colors ${on ? "bg-white text-[#0B0E17]" : "bg-white/10 text-white hover:bg-white/20"}`;
   return (
-    <div className="grid items-center gap-8 lg:grid-cols-[7fr_5fr]">
+    <div ref={box} className="grid items-center gap-8 lg:grid-cols-[7fr_5fr]">
       <Brain grow={awake[day]} className="-my-4 block h-[320px] w-full sm:h-[440px] lg:h-[600px]" />
       <div>
         <div role="group" aria-label="Pick an app" className="flex flex-wrap gap-2">
           {apps.map((a, i) => (
-            <button key={a.name} type="button" aria-pressed={i === app} onClick={() => setApp(i)} className={pill(i === app)}>
+            <button key={a.name} type="button" aria-pressed={i === app} onClick={() => pick(i * 3 + day)} className={pill(i === app)}>
               {a.name}
             </button>
           ))}
@@ -65,15 +67,12 @@ export default function MindDemo() {
         <p className="mt-1 text-xl font-semibold text-white">&ldquo;{x.q}&rdquo;</p>
         <div role="group" aria-label="How long people have used it" className="mt-7 grid grid-cols-3 gap-2">
           {days.map((d, i) => (
-            <button key={d} type="button" aria-pressed={i === day} onClick={() => setDay(i)} className={pill(i === day)}>
+            <button key={d} type="button" aria-pressed={i === day} onClick={() => pick(app * 3 + i)} className={pill(i === day)}>
               {d}
             </button>
           ))}
         </div>
-        <p key={`${app}-${day}`} aria-live="polite" className="scene-in mt-6 min-h-[170px] text-[26px] font-semibold leading-snug text-white md:text-[30px]">
-          {x.a[day]}
-        </p>
-        <p className="text-sm text-white/60">Example answers</p>
+        <Answer all={apps.flatMap((a) => a.a)} at={step} playing={playing} onToggle={toggle} />
       </div>
     </div>
   );
