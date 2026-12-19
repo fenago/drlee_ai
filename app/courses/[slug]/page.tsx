@@ -8,6 +8,7 @@ import ClassCard from "@/components/site/ClassCard";
 import Cover from "@/components/site/Cover";
 import Formats from "@/components/site/Formats";
 import SampleLab from "@/components/site/SampleLab";
+import Team from "@/components/site/Team";
 import Setup from "@/components/site/Setup";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
@@ -170,6 +171,7 @@ export default function ClassPage({ params }: Props) {
           </div>
         </div>
 
+        {c.team && <Team team={c.team} />}
         {c.slug === "the-making-of-a-mind" && (
           <section className="on-dark bg-[#0B0E17] py-20 text-white md:py-28">
             <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
