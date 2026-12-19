@@ -6,8 +6,17 @@ export interface Cloud {
   attrs: [string, number][];
   zoom: (ratio: number) => number;
   /** The same picture worked out without a graphics card: fills out[] with x, y, red, green, blue (0 to 1). */
-  place: (d: Float32Array, i: number, t: number, grow: number, out: Float32Array) => void;
+  place?: (d: Float32Array, i: number, t: number, grow: number, out: Float32Array) => void;
+  /** For pictures with a life of their own: redraws `data` every frame as rows of x, y, red, green, blue, size. */
+  frame?: (t: number, grow: number, data: Float32Array) => void;
 }
+
+export const liveVert = `
+attribute vec2 p; attribute vec3 k; attribute float s;
+uniform float t, grow, ratio, px, zoom, halo, fade;
+varying vec3 c; varying float a;
+void main(){ gl_Position=vec4(p.x*zoom/ratio,p.y*zoom,0.,1.); c=k; a=mix(1.,.04,halo)*fade; gl_PointSize=px*s*mix(1.,8.,halo); }`;
+export const liveAttrs: [string, number][] = [["p", 2], ["k", 3], ["s", 1]];
 
 /** For computers with no graphics acceleration: the plain processor draws the same points. */
 function drawPlain(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }) {
@@ -42,9 +51,11 @@ function drawPlain(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number 
     const px = img.data;
     ink.fill(0xff170e0b); // #0B0E17
     const zoom = c.zoom(w / h);
+    c.frame?.(time, now, c.data);
     const half = h / 2;
     for (let i = 0; i < c.data.length; i += stride) {
-      c.place(c.data, i, time, now, out);
+      if (c.place) c.place(c.data, i, time, now, out);
+      else for (let n = 0; n < 5; n++) out[n] = c.data[i + n];
       const X = (w / 2 + out[0] * zoom * half) | 0;
       const Y = (half - out[1] * zoom * half) | 0;
       if (X < 1 || Y < 1 || X >= w - 1 || Y >= h - 1) continue;
@@ -115,7 +126,7 @@ function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }, fa
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, c.data, gl.STATIC_DRAW);
+  gl.bufferData(gl.ARRAY_BUFFER, c.data, c.frame ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
   const stride = c.attrs.reduce((n, a) => n + a[1], 0);
   let offset = 0;
   for (const [name, size] of c.attrs) {
@@ -129,7 +140,7 @@ function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }, fa
   gl.blendFunc(gl.ONE, gl.ONE);
   gl.clearColor(11 / 255, 14 / 255, 23 / 255, 1); // #0B0E17
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  const at = { t: u("t"), grow: u("grow"), ratio: u("ratio"), px: u("px"), zoom: u("zoom") };
+  const at = { t: u("t"), grow: u("grow"), ratio: u("ratio"), px: u("px"), zoom: u("zoom"), halo: u("halo"), fade: u("fade") };
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let now = goal.current;
@@ -160,11 +171,22 @@ function draw(canvas: HTMLCanvasElement, c: Cloud, goal: { current: number }, fa
     }
     const ratio = w / h;
     gl.clear(gl.COLOR_BUFFER_BIT);
+    if (c.frame) {
+      c.frame(time, now, c.data);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, c.data);
+    }
     gl.uniform1f(at.t, time);
     gl.uniform1f(at.grow, now);
     gl.uniform1f(at.ratio, ratio);
     gl.uniform1f(at.zoom, c.zoom(ratio));
-    gl.uniform1f(at.px, Math.max(1, (Math.min(w, h) / 560) * 1.15));
+    const dot = (Math.min(w, h) / 560) * 1.15;
+    gl.uniform1f(at.px, Math.max(1, dot));
+    gl.uniform1f(at.fade, Math.min(1, dot ** 1.3)); // points can't shrink below a pixel, so on small pictures they dim instead
+    if (at.halo) {
+      gl.uniform1f(at.halo, 1); // a soft glow around everything, then the points themselves
+      gl.drawArrays(gl.POINTS, 0, count);
+      gl.uniform1f(at.halo, 0);
+    }
     gl.drawArrays(gl.POINTS, 0, count);
     if (!checked && w && h) {
       checked = true;
