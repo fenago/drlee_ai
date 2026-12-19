@@ -872,6 +872,117 @@
       }
     },
     {
+      "id": "music",
+      "slug": "build-your-own-music-ai",
+      "name": "Build Your Own Suno-Style Music AI",
+      "subtitle": "Build a small music model from scratch, then train a free, open full-song model on your own sound. Both are yours to keep, with no subscription and no fee per song",
+      "formerly": null,
+      "track": "models",
+      "status": "soon",
+      "level": "deep",
+      "leaveWith": "Your own music AI, trained on your sound, running in an app.",
+      "own": "music you made or have the rights to. No music yet? We make some together",
+      "need": "You can vibe code. You don't need to play an instrument. Build Your Own LLM first makes it easier.",
+      "runsOn": "Headphones, and music you own",
+      "hours": null,
+      "price": null,
+      "headline": null,
+      "chapters": [
+        {
+          "title": "How a machine learned to sing",
+          "theory": "A few years ago AI music sounded like a toy in a washing machine. Then a couple of ideas clicked together.",
+          "build": "Listen to three generations of AI music side by side and learn to hear what each one got wrong."
+        },
+        {
+          "title": "A song is a picture you can hear",
+          "theory": "Your favorite song is a list of numbers. So is the goosebump at the second chorus.",
+          "build": "Record your own voice, turn it into a picture, change the picture, and play it back."
+        },
+        {
+          "title": "The squeeze: shrink a song, keep the soul",
+          "theory": "No model can think about 44,000 numbers a second. It needs shorthand.",
+          "build": "Squeeze a song down to a sliver of its size, open it back up, and find the point where it stops being music."
+        },
+        {
+          "title": "The next note: a composer the size of a pea",
+          "theory": "ChatGPT guesses the next word. Guess the next note and you've got a melody.",
+          "build": "Train a tiny composer on tunes you pick and hear it write one nobody has ever heard."
+        },
+        {
+          "title": "Why songs come back around",
+          "theory": "A tune that never returns is just noise with manners. People wait for the chorus.",
+          "build": "Teach your composer to plan a verse and a chorus first, and then fill them in."
+        },
+        {
+          "title": "Out of the static: music from noise",
+          "theory": "The same trick that paints pictures can pull a drum loop out of pure hiss.",
+          "build": "Build a small model that starts from static and clears it away until there's a beat."
+        },
+        {
+          "title": "Say what you want: \"slow, smoky, two in the morning\"",
+          "theory": "People can't ask for a chord by name. They can tell you how it should feel.",
+          "build": "Connect words to sound, and steer your model with a sentence."
+        },
+        {
+          "title": "Make it sing: words that land on the beat",
+          "theory": "A great line sung in the wrong spot sounds like a hostage reading a note.",
+          "build": "Line lyrics up with a melody and hear every syllable fall where it should."
+        },
+        {
+          "title": "Stand on a giant: a full-song model that's free to keep",
+          "theory": "You don't have to raise a musician from birth. Some very good ones are free to take home, change and sell songs with.",
+          "build": "Have Claude rent the machine, load an open full-song model, and make your first real track with vocals. Then copy the model home. It's yours."
+        },
+        {
+          "title": "Your music, your rights",
+          "theory": "The fastest way to lose a music company is to train it on somebody else's songs.",
+          "build": "Build a clean library you can prove is yours, with a paper trail a lawyer would smile at."
+        },
+        {
+          "title": "The big run: teach it your sound",
+          "theory": "A sound is a fingerprint. A handful of songs is enough to start leaving yours.",
+          "build": "Train a thin layer on your own music, and hear the model start to sound like you."
+        },
+        {
+          "title": "The ear test: is it good, or are you just proud?",
+          "theory": "Everybody loves their own baby. Strangers will tell you the truth.",
+          "build": "Play yours against the original, blind, for ten people, and count the votes."
+        },
+        {
+          "title": "Fix one bar, keep the rest",
+          "theory": "Nobody throws out a whole song over one bad line.",
+          "build": "Redo a single line, stretch the ending, and swap the singer without touching the rest."
+        },
+        {
+          "title": "Put a play button on it",
+          "theory": "A model on your computer is a hobby. A play button somebody else can press is a product.",
+          "build": "Build the app around it: type an idea, wait a moment, hear a song. It runs on your model, so nobody sends you a bill every time somebody presses play."
+        },
+        {
+          "title": "Capstone: Release day",
+          "theory": "Anyone can type a prompt into somebody else's machine. You'll be playing songs from yours.",
+          "build": "Put out three songs from a music AI you trained, and play them for a room."
+        }
+      ],
+      "promise": "Everybody else types a prompt into somebody else's music machine. You'll build the machine, and teach it your sound.",
+      "wins": {
+        "own": "Two music AIs you own: a small one you built from nothing, and a full-song one trained on your sound, inside an app with a play button. No subscription, and no fee per song",
+        "able": "Take any kind of sound, whether that's music, voices or effects, and build an AI that understands it and makes more",
+        "use": "Your own songs, film and game scores, podcasts, church music, ads, a music startup, or a sound nobody else can copy"
+      },
+      "gpu": true,
+      "story": {
+        "title": "From a beep to a chorus",
+        "intro": "Music is how people say what they can't. And right now a handful of companies own the machines that make it. You'll learn how those machines work by building a small one yourself, and then you'll train a big one to sound like you.",
+        "q": "Write me a song about my grandmother's kitchen.",
+        "a": [
+          "Beep. Beep beep. Boop.",
+          "Here's a slow tune in three-four time. It has a chorus now, and it comes back twice.",
+          "\"Flour on the radio.\" Two verses, your piano, your kind of chorus, and it stops for a breath right before her name. Want the last line softer?"
+        ]
+      }
+    },
+    {
       "id": "papers",
       "slug": "the-papers-that-made-ai",
       "name": "The Papers That Made AI",
@@ -5477,6 +5588,10 @@
     [
       "image",
       "Build your own image generator"
+    ],
+    [
+      "music",
+      "Build your own AI songwriter"
     ],
     [
       "finetune",

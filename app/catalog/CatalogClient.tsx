@@ -69,7 +69,7 @@ export default function CatalogClient() {
           <h2 className="display text-3xl md:text-5xl">The flagships</h2>
           <p className="mt-4 max-w-[60ch] text-lg text-white/75">Where you build the AI itself. Taught like executive education at one of the best universities, with a lab attached.</p>
           <ol className="mt-8 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-            {flagships.map(({ c, line }) => (
+            {flagships.filter((f) => f.c.id !== "mind").map(({ c, line }) => (
               <li key={c.id}>
                 <Link href={`/courses/${c.slug}`} className="group block">
                   <Cover c={c} className="block aspect-[16/9] w-full rounded-2xl ring-1 ring-white/15" />

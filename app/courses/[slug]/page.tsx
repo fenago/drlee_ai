@@ -86,6 +86,7 @@ export default function ClassPage({ params }: Props) {
               <p className="mt-5 max-w-[60ch] text-lg text-mute">
                 {c.subtitle}.{c.formerly && ` Formerly ${c.formerly}.`}
               </p>
+              {c.id === "music" && <p className="mt-3 max-w-[60ch] text-mute">An independent masterclass. Not affiliated with or endorsed by Suno.</p>}
               {c.id === "deepseek" && (
                 <p className="mt-3 max-w-[60ch] text-mute">Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek.</p>
               )}
