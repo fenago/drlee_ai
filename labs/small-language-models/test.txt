@@ -1,0 +1,12 @@
+drain | the tub is clogged and slow
+drain | sink backs up when the washer runs
+drain | roots in the sewer line again
+vent | bathroom smells like gas when it is windy
+vent | is the roof pipe blocked
+vent | dry trap and a bad smell
+supply | faucet pressure is low
+supply | copper pipe burst in the wall
+supply | the shutoff valve will not close
+heater | the pilot went out and there is no hot water
+heater | rusty hot water from the tank
+heater | tank leaking in the garage

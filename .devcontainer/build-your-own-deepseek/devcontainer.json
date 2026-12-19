@@ -1,0 +1,15 @@
+{
+  "name": "Build Your Own DeepSeek",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "updateContentCommand": "pip install --user -q numpy",
+  "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash || echo 'Claude Code did not install. The lab still works without it.'",
+  "waitFor": "updateContentCommand",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "labs/build-your-own-deepseek/START_HERE.md",
+        "labs/build-your-own-deepseek/lab.py"
+      ]
+    }
+  }
+}

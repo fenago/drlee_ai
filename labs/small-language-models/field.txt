@@ -1,0 +1,20 @@
+drain | the sink is slow and gurgles when the washer empties
+drain | shower backs up and the water will not go down
+drain | clogged trap under the kitchen sink
+drain | toilet will not flush and the bowl fills up
+drain | sewer line has roots in it and backs up
+vent | i smell sewer gas in the bathroom
+vent | pipe through the roof is blocked by a bird nest
+vent | the trap keeps going dry and the room smells
+vent | can i tie this stack into the roof pipe
+vent | smell comes back when it is windy on the roof
+supply | low pressure at every faucet in the house
+supply | pipe froze and burst behind the wall
+supply | shutoff valve leaks when i turn it
+supply | banging pipes when the faucet closes
+supply | pinhole leak in the copper line
+heater | no hot water this morning and the pilot is out
+heater | tank is leaking from the bottom
+heater | water is rusty only when it is hot
+heater | the relief valve on the tank keeps dripping
+heater | hot water runs out after five minutes
