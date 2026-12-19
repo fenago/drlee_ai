@@ -12,7 +12,7 @@ export interface CatalogClass {
   /** Old name, shown so returning students and search engines can match it. */
   formerly: string | null;
   track: string;
-  /** "open" can be bought today. "soon" takes a spot on the list and shows no price. */
+  /** "open" can be bought today. "soon" takes a spot on the list. If it has a price, that shows too. */
   status: "open" | "soon";
   level: Level;
   leaveWith: string;
@@ -60,7 +60,7 @@ export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const leadPrice = (c: CatalogClass) => c.headline?.price ?? c.price?.selfPaced ?? null;
 
 export function priceRange(tier: "selfPaced" | "cohort" | "founder") {
-  const all = openClasses.map((c) => c.price?.[tier] ?? 0).filter(Boolean);
+  const all = classes.map((c) => c.price?.[tier] ?? 0).filter(Boolean);
   return `${money(Math.min(...all))} to ${money(Math.max(...all))}`;
 }
 

@@ -685,7 +685,11 @@
       "need": "You can vibe code. Build Your Own LLM first makes it easier.",
       "runsOn": "",
       "hours": null,
-      "price": null,
+      "price": {
+        "selfPaced": 3997,
+        "cohort": 9997,
+        "founder": 29997
+      },
       "headline": null,
       "chapters": [
         {

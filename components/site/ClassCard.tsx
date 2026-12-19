@@ -13,7 +13,8 @@ export default function ClassCard({ c }: { c: CatalogClass }) {
         </span>
         <span className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 pt-6 text-[15px] font-semibold">
           <span>{levelLabel[c.level]}</span>
-          {c.price ? <span>From {money(c.price.selfPaced)}</span> : <span className="rounded-md lit bg-lilac px-2">Coming soon</span>}
+          {c.price && <span>From {money(c.price.selfPaced)}</span>}
+          {c.status === "soon" && <span className="rounded-md lit bg-lilac px-2">Coming soon</span>}
         </span>
       </span>
     </Link>
