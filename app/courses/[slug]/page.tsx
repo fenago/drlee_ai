@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
+import JoinButton from "@/components/site/JoinButton";
 import SampleLab from "@/components/site/SampleLab";
 import Team from "@/components/site/Team";
 import Setup from "@/components/site/Setup";
@@ -203,9 +204,9 @@ export default function ClassPage({ params }: Props) {
                         <p className="mt-1 max-w-[48ch] text-mute">Two full days, or four half-days over two weeks. You build everything live and leave with it working.</p>
                       </div>
                       <p className="text-5xl font-extrabold tracking-tight text-ink">{money(c.headline.price)}</p>
-                      <a href={joinLink(c.name, c.headline.label)} className="rounded-xl bg-ink px-8 py-4 font-semibold text-paper">
+                      <JoinButton slug={c.slug} format="bootcamp" email={joinLink(c.name, c.headline.label)} className="rounded-xl bg-ink px-8 py-4 font-semibold text-paper">
                         Join the bootcamp
-                      </a>
+                      </JoinButton>
                     </div>
                   </div>
                 )}

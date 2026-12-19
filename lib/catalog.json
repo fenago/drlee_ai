@@ -885,7 +885,11 @@
       "need": "You can vibe code. You don't need to play an instrument. Build Your Own LLM first makes it easier.",
       "runsOn": "Headphones, and music you own",
       "hours": null,
-      "price": null,
+      "price": {
+        "selfPaced": 3997,
+        "cohort": 9997,
+        "founder": 29997
+      },
       "headline": null,
       "chapters": [
         {

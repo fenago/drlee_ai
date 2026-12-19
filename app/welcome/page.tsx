@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { Metadata } from "next";
+import HeaderNew from "@/components/landing/HeaderNew";
+import Footer from "@/components/Footer";
+import { ENROLL_EMAIL, formatNames, FormatId, getClass } from "@/lib/catalog";
+import { stripeFor } from "@/lib/pay";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Welcome | DrLee.ai", robots: { index: false, follow: false } };
+
+async function order(id?: string) {
+  if (!id || !/^cs_[A-Za-z0-9_]+$/.test(id)) return null;
+  const h = headers();
+  const stripe = stripeFor(h.get("x-forwarded-host") ?? h.get("host") ?? "");
+  try {
+    return (await stripe?.checkout.sessions.retrieve(id)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// Where Stripe sends people after they pay.
+export default async function Welcome({ searchParams }: { searchParams: { session_id?: string | string[] } }) {
+  const id = searchParams.session_id;
+  const s = await order(typeof id === "string" ? id : undefined);
+  const done = s?.status === "complete";
+  const paid = done && s.payment_status === "paid";
+  const c = done ? getClass(s.metadata?.masterclass ?? "") : undefined;
+
+  return (
+    <>
+      <HeaderNew />
+      <main className="bg-paper text-ink">
+        <section className="wrap min-h-[70vh] pb-24 pt-[150px]">
+          <h1 className="display max-w-[14ch] text-5xl md:text-7xl">{paid ? "You're in." : done ? "Your payment is on its way." : "Let's find your order."}</h1>
+          {c ? (
+            <p className="mt-7 max-w-[46ch] text-xl leading-relaxed text-mute md:text-2xl">
+              {c.name}, {formatNames[s.metadata.format as FormatId]}.{" "}
+              {paid
+                ? "We'll email you your next step."
+                : "Bank payments take a few days to clear. We'll email you your next step as soon as yours does."}
+            </p>
+          ) : (
+            <p className="mt-7 max-w-[46ch] text-xl leading-relaxed text-mute md:text-2xl">
+              We can&apos;t see an order on this page. If you just paid, you&apos;re fine: write to us and we&apos;ll sort it out.
+            </p>
+          )}
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <Link href={c ? `/courses/${c.slug}#chapters` : "/catalog"} className="btn-ink">
+              {c ? "See what's inside" : "Back to the catalog"}
+            </Link>
+            <a href={`mailto:${ENROLL_EMAIL}`} className="font-semibold text-accent underline underline-offset-4">
+              Questions? {ENROLL_EMAIL}
+            </a>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
