@@ -171,7 +171,7 @@ const image: Live = {
         paint(u, v, t);
         const s = (1 - k) * (0.1 + 0.75 * n), far = (1 - k) * (bits[q + 1] - 0.5) * 0.5, sx = (1 - k) * (bits[q + 2] - 0.5) * 0.06;
         const tint = (o: number) => s * (0.6 + 0.4 * Math.sin(n * 40 + o * 2.1));
-        cam.put(u * 1.16 + sx, v * 0.79 + sx, rgb[3] * g * 1.3 + far, rgb[0] * k + tint(0), rgb[1] * k + tint(1), rgb[2] * k + tint(2), mix(0.75, 0.92, k), 1.75);
+        cam.put(u * 1.16 + sx, v * 0.79 + sx, rgb[3] * g * 1.3 + far, rgb[0] * k + tint(0), rgb[1] * k + tint(1), rgb[2] * k + tint(2), mix(0.75, 1.15, k), mix(1.75, 2.35, k));
       }
       for (let i = 0; i < 4200; i++) { // the frame
         const q = W * H * 3 + i * 2, u = bits[q] * 2 - 1, side = i % 4, e = (bits[q + 1] - 0.5) * 0.05, x = side < 2 ? u * 1.25 : (side === 2 ? -1.25 : 1.25) + e, y = side < 2 ? (side === 0 ? -0.87 : 0.87) + e : u * 0.87;
