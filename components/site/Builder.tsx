@@ -20,7 +20,7 @@ export default function Builder() {
   const front = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 1023px)").matches) setPlaying(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
   }, []);
   useEffect(() => {
     if (!playing || hold || asked || idea) return;
@@ -35,7 +35,6 @@ export default function Builder() {
     requestAnimationFrame(() => front.current?.scrollIntoView({ block: "start" }));
   };
   const s = scenes[i];
-  const c = getClass(s.slug)!;
   const found = asked ? closest(asked) : null;
 
   return (
@@ -127,18 +126,31 @@ export default function Builder() {
           </div>
         ) : (
           <div className="relative overflow-hidden rounded-[32px] transition-colors duration-500" style={{ background: s.bg, color: s.dark ? "#fff" : "#0D1117" }}>
-            <div key={s.slug} className={`scene-in grid items-center gap-10 p-6 pb-24 md:p-12 md:pb-24 lg:min-h-[580px] lg:grid-cols-[5fr_6fr] ${s.dark ? "on-dark" : ""}`}>
-              <div>
-                <p className="font-semibold">You bring the idea</p>
-                <p className="display mt-3 text-[28px] !leading-[1.12] md:text-4xl">&ldquo;{s.ask}&rdquo;</p>
-                <p className="mt-8 font-semibold">You leave with it built</p>
-                <p className="mt-2 max-w-[44ch] text-lg">{c.leaveWith}</p>
-                <Link href={`/courses/${c.slug}`} className={`mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-[14px] px-6 py-3 font-semibold ${s.dark ? "bg-white text-ink" : "bg-ink text-white"}`}>
-                  {c.name} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
-                </Link>
-                {c.status === "soon" && <p className="mt-3 font-medium">Coming soon</p>}
-              </div>
-              <div className="flex justify-center lg:justify-end">{s.art}</div>
+            {/* All examples share one cell, so the box keeps its height when they change. */}
+            <div className="grid">
+              {scenes.map((x, n) => {
+                const k = getClass(x.slug)!;
+                const on = n === i;
+                return (
+                  <div
+                    key={x.slug}
+                    aria-hidden={!on}
+                    className={`grid content-start items-center gap-10 p-6 pb-24 [grid-area:1/1] md:p-12 md:pb-24 lg:min-h-[580px] lg:content-center lg:grid-cols-[5fr_6fr] ${on ? "scene-in" : "invisible"} ${x.dark ? "on-dark" : ""}`}
+                  >
+                    <div>
+                      <p className="font-semibold">You bring the idea</p>
+                      <p className="display mt-3 text-[28px] !leading-[1.12] md:text-4xl">&ldquo;{x.ask}&rdquo;</p>
+                      <p className="mt-8 font-semibold">You leave with it built</p>
+                      <p className="mt-2 max-w-[44ch] text-lg">{k.leaveWith}</p>
+                      <Link href={`/courses/${k.slug}`} className={`mt-6 inline-flex min-h-[52px] items-center gap-2 rounded-[14px] px-6 py-3 font-semibold ${x.dark ? "bg-white text-ink" : "bg-ink text-white"}`}>
+                        {k.name} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+                      </Link>
+                      {k.status === "soon" && <p className="mt-3 font-medium">Coming soon</p>}
+                    </div>
+                    <div className="flex justify-center lg:justify-end">{x.art}</div>
+                  </div>
+                );
+              })}
             </div>
             <div className="absolute bottom-5 left-6 right-6 flex items-center justify-between lg:justify-end lg:gap-4 md:left-12 md:right-12">
               <p className="text-sm font-medium">Example project</p>

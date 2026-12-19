@@ -5,7 +5,7 @@ export interface Chip {
 }
 
 /** Filter buttons. One scrolling row on phones. */
-export default function Chips({ items, active, onPick, label }: { items: Chip[]; active: string; onPick: (id: string) => void; label: string }) {
+export default function Chips({ items, active, onPick, label, tone = "white" }: { tone?: "white" | "paper"; items: Chip[]; active: string; onPick: (id: string) => void; label: string }) {
   return (
     <div role="group" aria-label={label} className="-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:px-0">
       {items.map((x) => (
@@ -14,7 +14,7 @@ export default function Chips({ items, active, onPick, label }: { items: Chip[];
           type="button"
           aria-pressed={x.id === active}
           onClick={() => onPick(x.id)}
-          className={`min-h-[44px] shrink-0 rounded-xl px-4 py-2 text-[15px] font-semibold transition-colors ${x.id === active ? "bg-ink text-white" : "bg-white text-ink hover:bg-lilac"}`}
+          className={`min-h-[44px] shrink-0 rounded-xl px-4 py-2 text-[15px] font-semibold transition-colors ${x.id === active ? "bg-ink text-white" : `${tone === "white" ? "bg-white" : "bg-paper"} text-ink hover:bg-lilac`}`}
         >
           {x.name} {x.count !== undefined && <span className="font-medium opacity-75">{x.count}</span>}
         </button>

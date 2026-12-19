@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Builder from "@/components/site/Builder";
 import Cover from "@/components/site/Cover";
 import FAQ from "@/components/site/FAQ";
+import HowItWorks from "@/components/site/HowItWorks";
 import MindWheel from "@/components/site/MindWheel";
 import { classes, getClass, levelLabel, money, priceRange, tracks } from "@/lib/catalog";
 
@@ -17,7 +18,6 @@ const dealt = (() => {
 })();
 const rows = [dealt.slice(0, 14), dealt.slice(14, 28)];
 const first = ["the-10x-developer", "private-ai-lab", "agentic-systems"].map((s) => getClass(s)!);
-const sample = getClass("graphrag")!;
 const ways: [string, string, "selfPaced" | "cohort" | "founder"][] = [
   ["On your own time", "Every chapter, all the code, yours for good.", "selfPaced"],
   ["With a live group", "Weekly sessions, office hours and feedback on what you're building.", "cohort"],
@@ -41,37 +41,7 @@ export default function Home() {
           <Builder />
         </section>
 
-        <section id="how" className="scroll-mt-[72px] bg-white py-20 md:py-28">
-          <div className="wrap">
-            <h2 className="display text-4xl md:text-6xl"><span className="inline-block">Learn a little.</span>{" "}<span className="inline-block">Build it.</span>{" "}<span className="inline-block">Make it yours.</span></h2>
-            <p className="mt-6 max-w-[56ch] text-lg text-mute md:text-xl">
-              That&apos;s every chapter. Here are the first four from{" "}
-              <Link href={`/courses/${sample.slug}`} className="font-semibold text-iris underline underline-offset-4">
-                {sample.name}
-              </Link>
-              .
-            </p>
-            <ol className="mt-12">
-              {sample.chapters.slice(0, 4).map((h, i) => (
-                <li key={h.title} className="grid gap-x-8 gap-y-2 border-t-2 border-ink py-6 md:grid-cols-[3rem_1.1fr_1fr_1fr]">
-                  <span className="display text-3xl text-iris">{i + 1}</span>
-                  <h3 className="text-xl font-bold">{h.title}</h3>
-                  <p className="text-mute">
-                    <b className="block text-ink">You learn</b>
-                    {h.theory}
-                  </p>
-                  <p className="text-mute">
-                    <b className="block text-ink">You build</b>
-                    {h.build}
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <p className="display rounded-[28px] bg-aqua p-7 text-2xl !leading-[1.2] md:p-10 md:text-4xl">
-              Then you do it again with your own thing. For this class, bring {sample.own}.
-            </p>
-          </div>
-        </section>
+        <HowItWorks />
 
         <section className="bg-ink py-20 text-white md:py-28">
           <div className="belts on-dark overflow-hidden">
