@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
+import bookList from "@/lib/books.json";
 import JoinButton from "@/components/site/JoinButton";
 import SampleLab from "@/components/site/SampleLab";
 import Team from "@/components/site/Team";
@@ -14,6 +15,9 @@ import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
 import { classes, classesIn, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+
+// Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
+const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
 type Props = { params: { slug: string } };
 
@@ -93,9 +97,13 @@ export default function ClassPage({ params }: Props) {
                   </a>
                 )}
               </div>
-              {c.id === "dl" && (
-                <p className="mt-6">
-                  <a href="/books/bring-it-to-life/chapter-1" className="font-semibold text-aqua underline underline-offset-4">Read chapter 1 of the book, free</a>
+              {books[c.slug] && (
+                <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                  {books[c.slug].chapters.map((x) => (
+                    <a key={x.n} href={`/books/${books[c.slug].book}/chapter-${x.n}`} className="font-semibold text-aqua underline underline-offset-4">
+                      Read chapter {x.n} of the book, free
+                    </a>
+                  ))}
                 </p>
               )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
