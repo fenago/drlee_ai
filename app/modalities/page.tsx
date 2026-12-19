@@ -49,7 +49,7 @@ const modalities = [
       "Those who want to revisit material repeatedly",
       "Budget-conscious learners",
     ],
-    priceRange: "$497 to $2,997 per class",
+    priceRange: "$497 to $2,997 per masterclass",
   },
   {
     id: "cohort",
@@ -92,7 +92,7 @@ const modalities = [
       "People who learn best through discussion",
       "Anyone who's struggled to complete self-paced courses",
     ],
-    priceRange: "$1,997 to $6,997 per class",
+    priceRange: "$1,997 to $6,997 per masterclass",
     popular: true,
   },
   {
@@ -133,7 +133,7 @@ const modalities = [
       "Technical leaders architecting AI systems",
       "Anyone who wants maximum support and accountability",
     ],
-    priceRange: "$6,997 to $19,997 per class",
+    priceRange: "$6,997 to $19,997 per masterclass",
   },
   {
     id: "bootcamp",

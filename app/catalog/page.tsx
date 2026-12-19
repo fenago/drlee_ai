@@ -6,7 +6,7 @@ import CatalogClient from "./CatalogClient";
 import { classes, openClasses } from "@/lib/catalog";
 
 const title = `All ${classes.length} AI Masterclasses | DrLee.ai`;
-const description = `${classes.length} hands-on AI masterclasses from Dr. Lee, ${openClasses.length} open now. Every chapter has a little theory and something to build, and you finish with a project of your own.`;
+const description = `${classes.length} AI masterclasses taught by Dr. Ernesto Lee, ${openClasses.length} open now. Executive education depth, bootcamp practice, and a finished project that's yours.`;
 
 export const metadata: Metadata = {
   title,

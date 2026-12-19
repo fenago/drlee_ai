@@ -1,6 +1,6 @@
 import data from "./catalog.json";
 
-// The one source of truth for every class on the site: the landing page, /catalog,
+// The one source of truth for every masterclass on the site: the landing page, /catalog,
 // /courses/[slug], bundles and prices all read from lib/catalog.json.
 export type Level = "start" | "vibe" | "deep";
 
@@ -16,6 +16,9 @@ export interface CatalogClass {
   status: "open" | "soon";
   level: Level;
   leaveWith: string;
+  /** The big reason to take it, in one breath. */
+  promise: string;
+  wins: { own: string; able: string; use: string };
   own: string | null;
   need: string;
   runsOn: string;

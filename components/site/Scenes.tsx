@@ -1,18 +1,9 @@
 import { ReactNode } from "react";
 import { Check } from "lucide-react";
-
-// Example projects, drawn as the finished thing. They show what a class builds; they aren't student work.
-export interface Scene {
-  chip: string;
-  ask: string;
-  slug: string;
-  bg: string;
-  dark: boolean;
-  art: ReactNode;
-}
+import { Idea, Peek } from "@/lib/ideas";
 
 const Window = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="w-full max-w-[560px] overflow-hidden rounded-2xl bg-white text-ink shadow-[0_24px_60px_-20px_rgba(13,17,23,.45)]">
+  <div className="w-full max-w-[560px] lit overflow-hidden rounded-2xl bg-card text-ink shadow-[0_24px_60px_-20px_rgba(13,17,23,.45)]">
     <p className="flex items-center gap-2 border-b border-line px-5 py-3 text-sm font-semibold">
       <span className="h-2.5 w-2.5 rounded-full bg-line" />
       <span className="h-2.5 w-2.5 rounded-full bg-line" />
@@ -23,7 +14,7 @@ const Window = ({ title, children }: { title: string; children: ReactNode }) => 
 );
 
 const Phone = ({ children }: { children: ReactNode }) => (
-  <div className="w-[270px] overflow-hidden rounded-[36px] border-[7px] border-ink bg-white text-ink shadow-[0_24px_60px_-20px_rgba(13,17,23,.5)]">{children}</div>
+  <div className="lit w-[270px] overflow-hidden rounded-[36px] border-[7px] border-ink bg-card text-ink shadow-[0_24px_60px_-20px_rgba(13,17,23,.5)]">{children}</div>
 );
 
 const dots: [number, number, string, number][] = [
@@ -35,14 +26,8 @@ const dots: [number, number, string, number][] = [
 
 const wave = [14, 26, 44, 30, 58, 72, 40, 64, 88, 52, 76, 94, 60, 82, 48, 70, 36, 54, 28, 18];
 
-export const scenes: Scene[] = [
-  {
-    chip: "My family's recipes",
-    ask: "I want to ask my grandmother's recipe cards a question and get her answer.",
-    slug: "graphrag",
-    bg: "#FF5CAD",
-    dark: false,
-    art: (
+const drawn: Record<string, ReactNode> = {
+  "graphrag": (
       <Window title="Nana's Kitchen">
         <div className="grid sm:grid-cols-[230px_1fr]">
           <svg viewBox="0 0 230 180" aria-hidden="true" className="hidden h-full w-full border-r border-line bg-paper sm:block">
@@ -60,21 +45,14 @@ export const scenes: Scene[] = [
             ))}
           </svg>
           <div className="p-5">
-            <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] text-white">How did she keep the cornbread from drying out?</p>
+            <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-[15px] text-paper">How did she keep the cornbread from drying out?</p>
             <p className="mt-3 max-w-[95%] rounded-2xl rounded-bl-md bg-paper px-4 py-2.5 text-[15px]">She laid a damp towel over the pan for ten minutes. Aunt Ruth does it too.</p>
             <p className="mt-3 w-fit rounded-lg bg-rosa/25 px-3 py-1.5 text-sm font-semibold">From card 14, 1978</p>
           </div>
         </div>
       </Window>
-    ),
-  },
-  {
-    chip: "Answer my shop's email",
-    ask: "I want a helper that answers my shop's email and only bugs me when it has to.",
-    slug: "agentic-systems",
-    bg: "#544AE9",
-    dark: true,
-    art: (
+  ),
+  "agentic-systems": (
       <Window title="Shop inbox, 8:02 AM">
         <ul className="divide-y divide-line">
           {[
@@ -83,7 +61,7 @@ export const scenes: Scene[] = [
             ["Can I book the room for 40 people?", "Needs you: it's over the limit you set", 0],
           ].map(([q, a, done]) => (
             <li key={q as string} className="flex items-start gap-4 px-5 py-4">
-              <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? "bg-aqua" : "bg-rosa"}`}>{done ? <Check className="h-4 w-4" aria-hidden /> : <b>!</b>}</span>
+              <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full ${done ? "lit bg-aqua" : "lit bg-rosa"}`}>{done ? <Check className="h-4 w-4" aria-hidden /> : <b>!</b>}</span>
               <span>
                 <b className="block">{q}</b>
                 <span className="text-[15px] text-mute">{a}</span>
@@ -93,38 +71,24 @@ export const scenes: Scene[] = [
         </ul>
         <p className="bg-paper px-5 py-3 text-sm font-semibold">2 handled. 1 waiting on you.</p>
       </Window>
-    ),
-  },
-  {
-    chip: "Know that bird song",
-    ask: "I want my phone to tell me which bird is singing, even deep in the woods.",
-    slug: "the-phone-that-sees-hears-and-remembers",
-    bg: "#61D8FE",
-    dark: false,
-    art: (
+  ),
+  "the-phone-that-sees-hears-and-remembers": (
       <Phone>
         <div className="px-5 pb-6 pt-7">
           <p className="text-sm font-semibold text-mute">Listening</p>
           <div className="mt-4 flex h-24 items-center gap-[5px]" aria-hidden="true">
             {wave.map((h, i) => (
-              <span key={i} className="w-full rounded-full bg-iris" style={{ height: `${h}%` }} />
+              <span key={i} className="w-full rounded-full lit bg-iris" style={{ height: `${h}%` }} />
             ))}
           </div>
           <p className="display mt-5 text-[26px]">Northern cardinal</p>
           <p className="mt-2 text-[15px] text-mute">You&apos;ve heard this one 6 times. The first was by the back fence in March.</p>
-          <p className="mt-5 rounded-xl bg-ink py-3 text-center text-sm font-semibold text-white">Add to my bird list</p>
+          <p className="mt-5 rounded-xl bg-ink py-3 text-center text-sm font-semibold text-paper">Add to my bird list</p>
           <p className="mt-3 text-center text-sm font-medium">Works with no signal</p>
         </div>
       </Phone>
-    ),
-  },
-  {
-    chip: "Who won't come back?",
-    ask: "I want to know which customers are about to leave while I can still do something.",
-    slug: "teach-it-by-example",
-    bg: "#C9C4FF",
-    dark: false,
-    art: (
+  ),
+  "teach-it-by-example": (
       <Window title="Regulars to call this week">
         <ul className="space-y-5 p-5">
           {[
@@ -137,22 +101,15 @@ export const scenes: Scene[] = [
                 {n} <span className="tabular-nums">{v}% likely to leave</span>
               </p>
               <p className="mt-2 h-3 overflow-hidden rounded-full bg-paper">
-                <span className={`block h-full rounded-full ${(v as number) > 50 ? "bg-rosa" : "bg-iris"}`} style={{ width: `${v}%` }} />
+                <span className={`block h-full rounded-full ${(v as number) > 50 ? "lit bg-rosa" : "lit bg-iris"}`} style={{ width: `${v}%` }} />
               </p>
               <p className="mt-1.5 text-[15px] text-mute">{w}</p>
             </li>
           ))}
         </ul>
       </Window>
-    ),
-  },
-  {
-    chip: "My own little GPT",
-    ask: "I want to build my own ChatGPT from nothing, so I finally get how it works.",
-    slug: "large-language-models",
-    bg: "#1A184C",
-    dark: true,
-    art: (
+  ),
+  "large-language-models": (
       <Window title="my-first-gpt">
         <div className="p-5">
           <svg viewBox="0 0 500 130" aria-hidden="true" className="w-full">
@@ -172,6 +129,56 @@ export const scenes: Scene[] = [
           </p>
         </div>
       </Window>
-    ),
-  },
-];
+  ),
+};
+
+function PeekView({ peek }: { peek: Peek }) {
+  if (peek.kind === "chat")
+    return (
+      <Window title={peek.title}>
+        <div className="p-5">
+          <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-paper">{peek.q}</p>
+          <p className="mt-3 w-fit max-w-[92%] rounded-2xl rounded-bl-md bg-paper px-4 py-2.5">{peek.a}</p>
+          <p className="mt-3 w-fit rounded-lg bg-rosa/25 px-3 py-1.5 text-sm font-semibold">{peek.tag}</p>
+        </div>
+      </Window>
+    );
+  if (peek.kind === "list")
+    return (
+      <Window title={peek.title}>
+        <ul className="divide-y divide-line">
+          {peek.rows.map(([h, d, ok]) => (
+            <li key={h} className="flex items-start gap-4 px-5 py-4">
+              <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full ${ok ? "lit bg-aqua" : "lit bg-rosa"}`}>{ok ? <Check className="h-4 w-4" aria-hidden /> : <b>!</b>}</span>
+              <span>
+                <b className="block">{h}</b>
+                <span className="text-[15px] text-mute">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="bg-paper px-5 py-3 text-sm font-semibold">{peek.foot}</p>
+      </Window>
+    );
+  return (
+    <Window title={peek.title}>
+      <ul className="space-y-5 p-5">
+        {peek.rows.map(([h, d, v], i) => (
+          <li key={h}>
+            <p className="flex flex-wrap justify-between gap-x-4 font-semibold">
+              {h} <span className="text-[15px] font-medium text-mute">{d}</span>
+            </p>
+            <p className="mt-2 h-3 overflow-hidden rounded-full bg-paper">
+              <span className={`block h-full rounded-full ${i ? "lit bg-iris" : "lit bg-rosa"}`} style={{ width: `${v}%` }} />
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="bg-paper px-5 py-3 text-sm font-semibold">{peek.foot}</p>
+    </Window>
+  );
+}
+
+export default function Scene({ idea }: { idea: Idea }) {
+  return <>{drawn[idea.slug] ?? (idea.peek && <PeekView peek={idea.peek} />)}</>;
+}

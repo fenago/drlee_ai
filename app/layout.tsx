@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { Playfair_Display } from "next/font/google";
 import localFont from "next/font/local";
+import { themeScript } from "@/lib/theme";
 import { Viewport } from "next";
 import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
@@ -37,6 +38,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 			className={`light ${mona.variable} ${playfair.variable} ${mona.className}`}
 			suppressHydrationWarning
 		>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
+			</head>
 			<body className="bg-paper text-ink">
 				<ThemeProvider>
 					{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}

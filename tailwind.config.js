@@ -9,10 +9,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: '#0D1117',
-        mute: '#545C69',
-        paper: '#F1F2F6',
-        line: '#D9DCE5',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        mute: 'rgb(var(--mute) / <alpha-value>)',
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        card: 'rgb(var(--card) / <alpha-value>)',
+        coal: 'rgb(var(--coal) / <alpha-value>)',
+        accent: 'rgb(var(--accent) / <alpha-value>)',
         iris: '#544AE9',
         plum: '#1A184C',
         aqua: '#61D8FE',

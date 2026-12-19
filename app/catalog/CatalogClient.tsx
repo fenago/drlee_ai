@@ -18,14 +18,14 @@ const kinds = [
 // The signature class gets the whole row.
 function Feature({ c }: { c: CatalogClass }) {
   return (
-    <div className="grid overflow-hidden rounded-[28px] bg-white md:grid-cols-2">
+    <div className="grid overflow-hidden rounded-[28px] bg-card md:grid-cols-2">
       <Cover c={c} className="block h-full min-h-[220px] w-full" />
       <div className="p-7 md:p-10">
         <h3 className="text-3xl font-bold">{c.name}</h3>
-        <p className="mt-3 text-lg text-mute">{c.leaveWith}</p>
+        <p className="mt-3 text-lg text-mute">{c.promise}</p>
         <p className="mt-4 font-semibold">Coming soon</p>
         <Link href={`/courses/${c.slug}`} className="btn-ink mt-6">
-          See all {c.chapters.length} chapters
+          See all {c.chapters.length} modules
         </Link>
       </div>
     </div>
@@ -46,21 +46,21 @@ export default function CatalogClient() {
     <section className="wrap pb-24 pt-[120px] md:pt-[136px]">
       <h1 className="display max-w-[14ch] text-[clamp(2.6rem,1.4rem+4.6vw,5.2rem)]">Find the thing you want to build</h1>
       <label className="relative mt-9 block max-w-[760px]">
-        <span className="sr-only">Search classes</span>
+        <span className="sr-only">Search masterclasses</span>
         <Search className="absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2" aria-hidden />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Try phone, marketing or recipes"
-          className="h-16 w-full rounded-2xl border-2 border-ink bg-white pl-14 pr-5 text-lg text-ink placeholder:text-mute"
+          className="h-16 w-full rounded-2xl border-2 border-ink bg-card pl-14 pr-5 text-lg text-ink placeholder:text-mute"
         />
       </label>
       <div className="mt-6">
-        <Chips items={kinds} active={kind} onPick={setKind} label="Filter classes" />
+        <Chips items={kinds} active={kind} onPick={setKind} label="Filter masterclasses" />
       </div>
       <p role="status" className="mt-5 text-mute">
-        {found.length} {found.length === 1 ? "class" : "classes"}
+        {found.length} {found.length === 1 ? "masterclass" : "masterclasses"}
       </p>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[210px_1fr]">
@@ -68,7 +68,7 @@ export default function CatalogClient() {
           <ul className="sticky top-28">
             {groups.map(({ t }) => (
               <li key={t.id}>
-                <a href={`#${t.id}`} className="block py-2 font-medium text-mute hover:text-iris">
+                <a href={`#${t.id}`} className="block py-2 font-medium text-mute hover:text-accent">
                   {t.name}
                 </a>
               </li>
@@ -102,7 +102,7 @@ export default function CatalogClient() {
                 }}
                 className="btn-ink"
               >
-                Show every class
+                Show every masterclass
               </button>
             </div>
           )}

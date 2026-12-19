@@ -4,11 +4,12 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import config from "@/config";
 
 const nav = [
-  { href: "/catalog", label: "All classes" },
-  { href: "/#how", label: "How it works" },
+  { href: "/catalog", label: "Masterclasses" },
+  { href: "/#why", label: "Why it's different" },
   { href: "/courses/the-making-of-a-mind", label: "The Making of a Mind" },
   { href: "/#prices", label: "Prices" },
 ];
@@ -19,20 +20,23 @@ export default function HeaderNew() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
       <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-6">
         <Link href="/" className="shrink-0">
-          <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={160} height={53} priority className="h-10 w-auto sm:h-12" />
+          <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={160} height={53} priority className="logo h-10 w-auto sm:h-12" />
         </Link>
         <ul className="hidden items-center gap-8 lg:flex">
           {nav.map((x) => (
             <li key={x.href}>
-              <Link href={x.href} className="font-medium text-ink hover:text-iris">
+              <Link href={x.href} className="font-medium text-ink hover:text-accent">
                 {x.label}
               </Link>
             </li>
           ))}
         </ul>
         <div className="flex items-center gap-2">
+          <div className="mr-2 hidden lg:block">
+            <ThemeToggle />
+          </div>
           <Link href="/#build" className="btn-ink !min-h-[44px] whitespace-nowrap !px-4 !py-2 text-[15px] sm:!px-5 sm:text-base">
-            Find your class
+            Find yours
           </Link>
           <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-xl lg:hidden">
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
@@ -48,6 +52,9 @@ export default function HeaderNew() {
               </Link>
             </li>
           ))}
+          <li className="mt-2 flex items-center justify-between border-t border-line pt-4 text-lg font-semibold text-ink">
+            Theme <ThemeToggle />
+          </li>
         </ul>
       )}
     </header>

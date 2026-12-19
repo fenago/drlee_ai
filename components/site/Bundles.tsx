@@ -9,7 +9,7 @@ const rows = [
 
 export default function Bundles() {
   return (
-    <section id="bundles" className="scroll-mt-[72px] bg-white py-20 md:py-28">
+    <section id="bundles" className="scroll-mt-[72px] bg-card py-20 md:py-28">
       <div className="wrap">
         <h2 className="display text-4xl md:text-6xl">Take a few and pay less</h2>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -17,7 +17,7 @@ export default function Bundles() {
             <div key={b.id} className="flex flex-col rounded-[28px] bg-paper p-7">
               <h3 className="text-2xl font-bold">{b.name}</h3>
               <p className="mt-1 text-lg text-mute">
-                {b.classes.length} classes. {b.tagline}.
+                {b.classes.length} masterclasses. {b.tagline}.
               </p>
               <dl className="mt-6">
                 {rows.map(([k, label]) => (

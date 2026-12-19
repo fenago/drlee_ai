@@ -3,7 +3,7 @@ import Link from "next/link";
 import config from "@/config";
 
 const groups: [string, [string, string][]][] = [
-  ["Classes", [["All classes", "/catalog"], ["The Making of a Mind", "/courses/the-making-of-a-mind"], ["AI in your pocket", "/catalog#pocket"], ["No coding needed", "/catalog#leaders"], ["Bundles", "/catalog#bundles"]]],
+  ["Masterclasses", [["All masterclasses", "/catalog"], ["The Making of a Mind", "/courses/the-making-of-a-mind"], ["AI in your pocket", "/catalog#pocket"], ["No coding needed", "/catalog#leaders"], ["Bundles", "/catalog#bundles"]]],
   ["Good to know", [["How it works", "/#how"], ["Prices", "/#prices"], ["Payment plans", "/financing"], ["Ways to learn", "/modalities"], ["About Dr. Lee", "/#about"]]],
   ["Help", [["Support", "/support"], ["Email us", `mailto:${config.resend.supportEmail}`], ["Get the app", "/app"], ["Delete account", "/delete-account"]]],
   ["Legal", [["Terms and refunds", "/tos"], ["Privacy", "/privacy-policy"]]],
@@ -11,11 +11,11 @@ const groups: [string, [string, string][]][] = [
 
 export default function Footer() {
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="on-dark bg-coal text-white">
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[4fr_8fr]">
         <div>
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={180} height={60} className="h-14 w-auto [filter:invert(1)_brightness(2)]" />
-          <p className="mt-5 max-w-[30ch] text-lg text-white/75">Bring an idea. Leave with it built.</p>
+          <p className="mt-5 max-w-[30ch] text-lg text-white/75">Everyone else uses AI. You&apos;ll build it.</p>
         </div>
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {groups.map(([t, links]) => (

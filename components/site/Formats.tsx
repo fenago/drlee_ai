@@ -8,19 +8,19 @@ const tiers: { id: Tier; name: string; who: string; gets: string[]; frame: strin
     id: "selfPaced",
     name: "Self-Paced",
     who: "Learn on your own schedule",
-    gets: ["Every chapter, theory and build", "All the code and files", "Lifetime access", "30-day money-back guarantee"],
+    gets: ["Every module, with everything you build", "All the code and files", "Lifetime access", "30-day money-back guarantee"],
     frame: "bg-line p-px",
     text: "text-ink",
-    btn: "border border-ink text-ink hover:border-iris",
+    btn: "border border-ink text-ink hover:border-accent",
   },
   {
     id: "cohort",
     name: "Live Cohort",
     who: "Build alongside other people",
     gets: ["Everything in self-paced", "Live sessions and weekly office hours", "Reviews of the thing you're building", "30-day money-back guarantee"],
-    frame: "bg-iris p-[2px]",
-    text: "text-iris",
-    btn: "bg-iris text-white",
+    frame: "lit bg-iris p-[2px]",
+    text: "text-accent",
+    btn: "lit bg-iris text-white",
   },
   {
     id: "founder",
@@ -29,7 +29,7 @@ const tiers: { id: Tier; name: string; who: string; gets: string[]; frame: strin
     gets: ["Everything in the live cohort", "Six private working sessions", "Reviews of your own project", "Help putting it to work"],
     frame: "bg-line p-px",
     text: "text-ink",
-    btn: "border border-ink text-ink hover:border-iris",
+    btn: "border border-ink text-ink hover:border-accent",
   },
 ];
 
@@ -39,7 +39,7 @@ export default function Formats({ course }: { course?: CatalogClass }) {
     <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
       {tiers.map((t) => (
         <div key={t.id} className={`rounded-3xl ${t.frame}`}>
-          <div className="flex h-full flex-col rounded-3xl bg-white p-8">
+          <div className="flex h-full flex-col rounded-3xl bg-card p-8">
             <h3 className="text-xl font-bold text-ink">{t.name}</h3>
             <p className="mt-1 text-mute">{t.who}</p>
             <p className={`mt-6 font-extrabold tracking-tight ${course ? "text-5xl" : "text-2xl"} ${t.text}`}>{course?.price ? money(course.price[t.id]) : priceRange(t.id)}</p>
@@ -47,7 +47,7 @@ export default function Formats({ course }: { course?: CatalogClass }) {
             <ul className="mb-8 mt-6 space-y-3">
               {t.gets.map((x) => (
                 <li key={x} className="flex gap-2.5 text-ink">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-iris" aria-hidden /> {x}
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden /> {x}
                 </li>
               ))}
             </ul>

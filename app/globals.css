@@ -281,19 +281,26 @@ section {
   border-radius: 2px;
 }
 
+/* One set of names, two sets of values. ".lit" is a colored or always-light surface: it keeps the light values in dark mode. */
+:root, .lit { --ink: 13 17 23; --mute: 84 92 105; --paper: 241 242 246; --line: 217 220 229; --card: 255 255 255; --coal: 13 17 23; --accent: 84 74 233; }
+.dark { --ink: 230 237 243; --mute: 168 177 189; --paper: 13 17 23; --line: 48 56 69; --card: 25 31 41; --coal: 25 31 41; --accent: 169 162 255; color-scheme: dark; }
+/* Zero weight on purpose, so any text color class still wins. */
+:where(.lit) { color: rgb(var(--ink)); }
+.dark .logo { filter: invert(1) brightness(2); }
+
 /* Display type: Mona Sans, set wide */
 .display { font-stretch: 118%; font-weight: 720; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
 .wrap { width: min(1240px, 100%); margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
 .btn-ink, .btn-line, .btn-iris { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 8px; border-radius: 14px; padding: 12px 24px; font-weight: 620; text-align: center; transition: background-color .2s, color .2s; }
-.btn-ink { background: #0D1117; color: #fff; }
-.btn-ink:hover { background: #544AE9; }
+.btn-ink { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+.btn-ink:hover { background: #544AE9; color: #fff; }
 .btn-iris { background: #544AE9; color: #fff; }
-.btn-iris:hover { background: #0D1117; }
-.btn-line { box-shadow: inset 0 0 0 1.5px #0D1117; color: #0D1117; }
-.btn-line:hover { background: #0D1117; color: #fff; }
+.btn-iris:hover { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+.btn-line { box-shadow: inset 0 0 0 1.5px rgb(var(--ink)); color: rgb(var(--ink)); }
+.btn-line:hover { background: rgb(var(--ink)); color: rgb(var(--paper)); }
 
 /* Two slow rows of class covers */
-.belt { animation: belt 120s linear infinite; }
+.belt { animation: belt 240s linear infinite; }
 .belt-back { animation-direction: reverse; }
 .belts:hover .belt, .belts:focus-within .belt { animation-play-state: paused; }
 @keyframes belt { to { transform: translateX(-50%); } }
@@ -301,7 +308,7 @@ section {
 @keyframes scene { from { opacity: 0; transform: translateY(14px); } }
 
 main { overflow-x: clip; }
-a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid #544AE9; outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 3px; }
 .on-dark a:focus-visible, .on-dark button:focus-visible { outline-color: #61D8FE; }
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto !important; }
