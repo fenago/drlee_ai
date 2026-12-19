@@ -12,10 +12,10 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
     <div>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">What&apos;s Inside</h2>
-          <p className="mt-2 text-slate-600 dark:text-white/65">{chapters.length} chapters. A little theory, then you build.</p>
+          <h2 className="display text-3xl md:text-4xl">What&apos;s inside</h2>
+          <p className="mt-2 text-mute">{chapters.length} chapters. You learn a little, then you build.</p>
         </div>
-        <button type="button" onClick={() => setOpen(all ? [] : chapters.map((_, i) => i))} className="min-h-[44px] font-medium text-blue-600 hover:underline dark:text-blue-400">
+        <button type="button" onClick={() => setOpen(all ? [] : chapters.map((_, i) => i))} className="min-h-[44px] font-medium text-iris hover:underline">
           {all ? "Close all" : "Open all"}
         </button>
       </div>
@@ -23,7 +23,7 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
         {chapters.map((h, i) => {
           const on = open.includes(i);
           return (
-            <li key={h.title} className={`rounded-2xl border bg-white transition-colors dark:bg-slate-800/50 ${on ? "border-blue-500/50" : "border-slate-200 hover:border-blue-500/40 dark:border-white/10"}`}>
+            <li key={h.title} className={`rounded-2xl border bg-white transition-colors ${on ? "border-iris" : "border-line hover:border-iris"}`}>
               <h3>
                 <button
                   type="button"
@@ -32,24 +32,24 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
                   onClick={() => setOpen(on ? open.filter((x) => x !== i) : [...open, i])}
                   className="flex min-h-[64px] w-full items-center gap-4 px-5 py-4 text-left md:px-6"
                 >
-                  <span className="w-7 shrink-0 text-lg font-bold tabular-nums text-blue-600 dark:text-blue-400">{i + 1}</span>
-                  <span className="flex-1 text-lg font-semibold text-slate-900 dark:text-white">{h.title}</span>
-                  <ChevronDown className={`h-5 w-5 shrink-0 text-slate-500 transition-transform dark:text-white/55 ${on ? "rotate-180" : ""}`} aria-hidden />
+                  <span className="w-7 shrink-0 text-lg font-bold tabular-nums text-iris">{i + 1}</span>
+                  <span className="flex-1 text-lg font-semibold text-ink">{h.title}</span>
+                  <ChevronDown className={`h-5 w-5 shrink-0 text-mute transition-transform ${on ? "rotate-180" : ""}`} aria-hidden />
                 </button>
               </h3>
               <div id={`ch-${i}`} hidden={!on} className="px-5 pb-5 md:px-6 md:pb-6">
                 <div className="grid gap-3 md:ml-11 md:grid-cols-2">
-                  <div className="rounded-xl bg-blue-500/10 p-4">
-                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300">
-                      <BookOpen className="h-4 w-4" aria-hidden /> Theory
+                  <div className="rounded-xl bg-lilac/50 p-4">
+                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-iris">
+                      <BookOpen className="h-4 w-4" aria-hidden /> You learn
                     </p>
-                    <p className="text-slate-700 dark:text-white/80">{h.theory}</p>
+                    <p className="text-ink">{h.theory}</p>
                   </div>
-                  <div className="rounded-xl bg-emerald-500/10 p-4">
-                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-emerald-800 dark:text-emerald-400">
-                      <Hammer className="h-4 w-4" aria-hidden /> Build
+                  <div className="rounded-xl bg-aqua/35 p-4">
+                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
+                      <Hammer className="h-4 w-4" aria-hidden /> You build
                     </p>
-                    <p className="text-slate-700 dark:text-white/80">{h.build}</p>
+                    <p className="text-ink">{h.build}</p>
                   </div>
                 </div>
               </div>

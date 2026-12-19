@@ -542,7 +542,7 @@ export default function ModalitiesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/#assessment"
+                href="/#build"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-slate-900 font-semibold text-lg hover:scale-105 transition-transform"
               >
                 Take the Assessment
@@ -556,7 +556,7 @@ export default function ModalitiesPage() {
                 </svg>
               </Link>
               <Link
-                href="/#catalog"
+                href="/catalog"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/30 text-white font-semibold text-lg hover:bg-white/10 transition-colors"
               >
                 Browse Courses

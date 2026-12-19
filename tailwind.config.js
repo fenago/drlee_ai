@@ -9,6 +9,15 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        ink: '#0D1117',
+        mute: '#545C69',
+        paper: '#F1F2F6',
+        line: '#D9DCE5',
+        iris: '#544AE9',
+        plum: '#1A184C',
+        aqua: '#61D8FE',
+        rosa: '#FF5CAD',
+        lilac: '#C9C4FF',
         'brand-slate': '#0f172a',
         'brand-blue-deep': '#1e3a8a',
         'brand-blue': '#3b82f6',

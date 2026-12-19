@@ -3,7 +3,12 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     // An old copy of the LLM class page. The real one lives under /courses.
-    return [{ source: "/large-language-models2", destination: "/courses/large-language-models", permanent: true }];
+    return [
+      { source: "/large-language-models2", destination: "/courses/large-language-models", permanent: true },
+      // One audience, one front page. Temporary until the new site is final.
+      { source: "/founders", destination: "/", permanent: false },
+      { source: "/career-advancers", destination: "/", permanent: false },
+    ];
   },
   images: {
     domains: [

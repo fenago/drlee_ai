@@ -493,7 +493,7 @@ function StackCTA() {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              href="/#pricing"
+              href="/#prices"
               className="inline-flex items-center gap-2 bg-background border border-border px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent transition-all"
             >
               <Sparkles className="w-5 h-5" />

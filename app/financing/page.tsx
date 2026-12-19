@@ -553,7 +553,7 @@ export default function FinancingPage() {
               Choose the path that's right for you and start your AI journey today.
             </p>
             <Link
-              href="/#catalog"
+              href="/catalog"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-slate-900 font-semibold text-lg hover:scale-105 transition-transform"
             >
               Explore Courses

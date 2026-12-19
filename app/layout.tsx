@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import { Viewport } from "next";
 import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
@@ -7,7 +8,14 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import config from "@/config";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Mona Sans, variable weight and width (SIL Open Font License, see public/fonts)
+const mona = localFont({
+	src: "../public/fonts/mona-sans.woff2",
+	weight: "200 900",
+	declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+	variable: "--font-mona",
+	display: "swap",
+});
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
 
 export const viewport: Viewport = {
@@ -25,11 +33,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
-			data-theme={config.colors.theme}
-			className={`${inter.variable} ${playfair.variable} ${inter.className}`}
+			data-theme="light"
+			className={`light ${mona.variable} ${playfair.variable} ${mona.className}`}
 			suppressHydrationWarning
 		>
-			<body className="bg-white dark:bg-slate-950 text-slate-900 dark:text-white transition-colors">
+			<body className="bg-paper text-ink">
 				<ThemeProvider>
 					{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}
 					<ClientLayout>{children}</ClientLayout>
