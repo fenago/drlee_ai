@@ -8,11 +8,11 @@ import logo from "@/app/icon.png";
 import config from "@/config";
 
 const navItems = [
-  { href: "/#solution", label: "Methodology" },
-  { href: "/#catalog", label: "Catalog" },
+  { href: "/#about", label: "Methodology" },
+  { href: "/catalog", label: "Catalog" },
   { href: "/#roi", label: "Why Learn" },
   { href: "/#testimonials", label: "Stories" },
-  { href: "/#pricing", label: "Pricing" },
+  { href: "/#prices", label: "Pricing" },
 ];
 
 const Header = () => {
@@ -111,7 +111,7 @@ const Header = () => {
             {/* CTA Button */}
             <div className="hidden lg:flex items-center gap-3">
               <Link
-                href="/#catalog"
+                href="/catalog"
                 className="group relative px-6 py-2.5 rounded-full overflow-hidden transition-all duration-500 hover:-translate-y-0.5"
               >
                 {/* Animated gradient border */}
@@ -209,7 +209,7 @@ const Header = () => {
             {/* Mobile CTA */}
             <div className="pt-4 mt-4 border-t border-white/10">
               <Link
-                href="/#catalog"
+                href="/catalog"
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 w-full px-6 py-4 rounded-xl bg-gradient-to-r from-brand-blue to-brand-green text-white font-semibold transition-all duration-300 hover:shadow-lg hover:shadow-brand-blue/30"
               >

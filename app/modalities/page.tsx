@@ -49,7 +49,7 @@ const modalities = [
       "Those who want to revisit material repeatedly",
       "Budget-conscious learners",
     ],
-    priceRange: "$397 - $997 per course",
+    priceRange: "$497 to $2,997 per masterclass",
   },
   {
     id: "cohort",
@@ -92,7 +92,7 @@ const modalities = [
       "People who learn best through discussion",
       "Anyone who's struggled to complete self-paced courses",
     ],
-    priceRange: "$1,297 - $2,997 per course",
+    priceRange: "$1,997 to $6,997 per masterclass",
     popular: true,
   },
   {
@@ -133,7 +133,7 @@ const modalities = [
       "Technical leaders architecting AI systems",
       "Anyone who wants maximum support and accountability",
     ],
-    priceRange: "$3,497 - $7,997 per course",
+    priceRange: "$6,997 to $19,997 per masterclass",
   },
   {
     id: "bootcamp",
@@ -542,7 +542,7 @@ export default function ModalitiesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/#assessment"
+                href="/#build"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white text-slate-900 font-semibold text-lg hover:scale-105 transition-transform"
               >
                 Take the Assessment
@@ -556,7 +556,7 @@ export default function ModalitiesPage() {
                 </svg>
               </Link>
               <Link
-                href="/#catalog"
+                href="/catalog"
                 className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/30 text-white font-semibold text-lg hover:bg-white/10 transition-colors"
               >
                 Browse Courses

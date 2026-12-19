@@ -1,27 +1,27 @@
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import Bundles from "@/components/site/Bundles";
 import CatalogClient from "./CatalogClient";
+import { classes, openClasses } from "@/lib/catalog";
+
+const title = `All ${classes.length} AI Masterclasses | DrLee.ai`;
+const description = `${classes.length} AI masterclasses taught by Dr. Ernesto Lee, ${openClasses.length} open now. Executive education depth, bootcamp practice, and a finished project that's yours.`;
 
 export const metadata: Metadata = {
-  title: "All 32 AI Masterclasses | DrLee.ai Catalog",
-  description:
-    "Browse all 32 DrLee.ai masterclasses. Every masterclass starts with an AI assessment that maps your knowledge gaps, adapts to close them, and ends with a custom deliverable you build and own.",
+  title,
+  description,
   alternates: { canonical: "/catalog" },
-  openGraph: {
-    title: "All 32 AI Masterclasses | DrLee.ai Catalog",
-    description:
-      "AI-personalized masterclasses: assessed to your gaps, adapted to you, and finished with a custom deliverable you own.",
-    url: "/catalog",
-  },
+  openGraph: { title, description, url: "/catalog" },
 };
 
 export default function CatalogPage() {
   return (
     <>
       <HeaderNew />
-      <main className="pt-20">
+      <main className="bg-paper text-ink">
         <CatalogClient />
+        <Bundles />
       </main>
       <Footer />
     </>

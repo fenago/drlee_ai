@@ -11,7 +11,10 @@ cp env.sample .env.local   # fill in the values
 npm run dev
 ```
 
-Built with Next.js, Tailwind and React. Course catalog data lives in `lib/courses.ts`.
+Built with Next.js, Tailwind and React. Every class, price and chapter lives in `lib/catalog.json` (types and helpers in `lib/catalog.ts`).
+Change it there and the landing page, catalog, class pages and bundles all follow.
+
+Stripe isn't connected yet: `config.ts` has placeholder price IDs, so enroll buttons open an email to support@drlee.ai.
 
 ## Legal pages
 

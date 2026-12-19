@@ -145,7 +145,7 @@ function StackMatrix() {
       courses: [
         {
           number: 1,
-          title: "Build Your Own LLM",
+          title: "Build Your Own LLM from an Empty File",
           from: "API Consumer",
           to: "Model Builder",
           description: "From Tokenization to Training: Own the Technology Behind ChatGPT",
@@ -157,7 +157,7 @@ function StackMatrix() {
         },
         {
           number: 2,
-          title: "Build Your Own Reasoning Model",
+          title: "Teach a Model to Think First",
           from: "Static Models",
           to: "Intelligent Systems",
           description: "Train AI That Thinks Before It Answers—No API Required",
@@ -169,7 +169,7 @@ function StackMatrix() {
         },
         {
           number: 3,
-          title: "Build Frontier AI Systems",
+          title: "Frontier AI, Built Small",
           from: "Basic Models",
           to: "Frontier-Class Systems",
           description: "Replicate ChatGPT's Architecture—Own the Innovation Stack",
@@ -190,7 +190,7 @@ function StackMatrix() {
       courses: [
         {
           number: 4,
-          title: "Build Domain-Specific LLMs",
+          title: "The Small Model That Knows Your Field",
           from: "Generic Models",
           to: "Specialized Experts",
           description: "Train Specialized Models You Own and Control—No API Costs",
@@ -202,7 +202,7 @@ function StackMatrix() {
         },
         {
           number: 5,
-          title: "Build Your Own GraphRAG System",
+          title: "Ask the Graph",
           from: "Limited Context",
           to: "Unlimited Knowledge",
           description: "Knowledge Graphs That Outperform Vector Search—Build, Don't Rent",
@@ -214,7 +214,7 @@ function StackMatrix() {
         },
         {
           number: 6,
-          title: "Build Your Own Image Generator",
+          title: "Build the Machine That Paints",
           from: "Text-Only",
           to: "Multi-Modal AI",
           description: "Train Vision Models from Scratch—Stop Renting, Start Owning",
@@ -235,7 +235,7 @@ function StackMatrix() {
       courses: [
         {
           number: 7,
-          title: "Build Autonomous AI Agents",
+          title: "Build an Agent You'd Trust with the Keys",
           from: "Static Models",
           to: "Autonomous Agents",
           description: "Code Agents That Execute Tasks—Not Just Chat",
@@ -247,7 +247,7 @@ function StackMatrix() {
         },
         {
           number: 8,
-          title: "Build Multi-Agent AI Teams",
+          title: "When One Agent Isn't Enough",
           from: "Single Agent",
           to: "Coordinated Teams",
           description: "Train Agent Swarms That Collaborate and Execute at Scale",
@@ -259,7 +259,7 @@ function StackMatrix() {
         },
         {
           number: 9,
-          title: "Production AI",
+          title: "Build Your Own AI Platform",
           from: "Prototype",
           to: "Production-Grade",
           description: "Ship Models That Last—Build Your Own MLOps Platform",
@@ -493,7 +493,7 @@ function StackCTA() {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
-              href="/pricing"
+              href="/#prices"
               className="inline-flex items-center gap-2 bg-background border border-border px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent transition-all"
             >
               <Sparkles className="w-5 h-5" />
