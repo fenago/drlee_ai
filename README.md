@@ -9,6 +9,7 @@ Pick one. It opens a ready-to-go computer in your browser, with Python and Claud
 - [Teach a Model to Think First](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Freasoning-models%2Fdevcontainer.json)
 - [Frontier AI, Built Small](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Ffrontier-model-architecture%2Fdevcontainer.json)
 - [Build the Machine That Paints](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Fdiffusion-models%2Fdevcontainer.json)
+- [Build Your Own Suno-Style Music AI](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Fbuild-your-own-music-ai%2Fdevcontainer.json)
 - [One GPU, One Weekend, One Expert Model](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Fthe-art-of-adaptation%2Fdevcontainer.json)
 - [Make the Model Yours](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Fmake-the-model-yours%2Fdevcontainer.json)
 - [The Small Model That Knows Your Field](https://codespaces.new/fenago/drlee_ai/tree/sample-labs?devcontainer_path=.devcontainer%2Fsmall-language-models%2Fdevcontainer.json)
