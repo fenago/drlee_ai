@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 10 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See Build the Machine That Paints](https://deploy-preview-1--drlee-ai.netlify.app/courses/diffusion-models)**
+**[See Build the Machine That Paints](https://drlee.ai/courses/diffusion-models)**

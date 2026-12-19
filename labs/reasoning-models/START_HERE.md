@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 10 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See Teach a Model to Think First](https://deploy-preview-1--drlee-ai.netlify.app/courses/reasoning-models)**
+**[See Teach a Model to Think First](https://drlee.ai/courses/reasoning-models)**

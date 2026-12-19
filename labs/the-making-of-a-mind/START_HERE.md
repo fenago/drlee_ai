@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 20 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[Save a spot in The Making of a Mind](https://deploy-preview-1--drlee-ai.netlify.app/courses/the-making-of-a-mind)**
+**[Save a spot in The Making of a Mind](https://drlee.ai/courses/the-making-of-a-mind)**

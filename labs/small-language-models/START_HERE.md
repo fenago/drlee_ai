@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 11 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See The Small Model That Knows Your Field](https://deploy-preview-1--drlee-ai.netlify.app/courses/small-language-models)**
+**[See The Small Model That Knows Your Field](https://drlee.ai/courses/small-language-models)**

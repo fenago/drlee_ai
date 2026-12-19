@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 10 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See Make the Model Yours](https://deploy-preview-1--drlee-ai.netlify.app/courses/make-the-model-yours)**
+**[See Make the Model Yours](https://drlee.ai/courses/make-the-model-yours)**

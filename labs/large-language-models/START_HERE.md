@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 10 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See Build Your Own LLM from an Empty File](https://deploy-preview-1--drlee-ai.netlify.app/courses/large-language-models)**
+**[See Build Your Own LLM from an Empty File](https://drlee.ai/courses/large-language-models)**

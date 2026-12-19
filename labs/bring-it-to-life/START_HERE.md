@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 15 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[Save a spot in Bring It to Life](https://deploy-preview-1--drlee-ai.netlify.app/courses/bring-it-to-life)**
+**[Save a spot in Bring It to Life](https://drlee.ai/courses/bring-it-to-life)**

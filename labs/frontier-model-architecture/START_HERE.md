@@ -35,4 +35,4 @@ Go to [github.com/codespaces](https://github.com/codespaces), click the three do
 
 That was one idea from one module. The full masterclass has 11 of them, with a bigger lab for each one on CourseLabs.io, and you finish with something of your own.
 
-**[See Frontier AI, Built Small](https://deploy-preview-1--drlee-ai.netlify.app/courses/frontier-model-architecture)**
+**[See Frontier AI, Built Small](https://drlee.ai/courses/frontier-model-architecture)**
