@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import { CatalogClass, Level, classes, levelLabel, openClasses, tracks } from "@/lib/catalog";
+import { CatalogClass, Level, classes, flagships, isFlagship, levelLabel, openClasses, tracks } from "@/lib/catalog";
 import { matches } from "@/lib/search";
 import Chips from "@/components/site/Chips";
 import Cover from "@/components/site/Cover";
@@ -11,6 +11,7 @@ import ClassCard from "@/components/site/ClassCard";
 
 const kinds = [
   { id: "all", name: "Everything", count: classes.length },
+  { id: "flagship", name: "Flagships", count: flagships.length },
   { id: "open", name: "Open now", count: openClasses.length },
   ...(["start", "vibe", "deep"] as Level[]).map((l) => ({ id: l as string, name: levelLabel[l], count: classes.filter((c) => c.level === l).length })),
 ];
@@ -37,7 +38,7 @@ export default function CatalogClient() {
   const [kind, setKind] = useState("all");
   const q = query.trim();
   const found = useMemo(
-    () => classes.filter((c) => (kind === "all" || (kind === "open" ? c.status === "open" : c.level === kind)) && matches(c, q)),
+    () => classes.filter((c) => (kind === "all" || (kind === "flagship" ? isFlagship(c) : kind === "open" ? c.status === "open" : c.level === kind)) && matches(c, q)),
     [q, kind]
   );
   const groups = tracks.map((t) => ({ t, list: found.filter((c) => c.track === t.id) })).filter((g) => g.list.length);
@@ -63,7 +64,25 @@ export default function CatalogClient() {
         {found.length} {found.length === 1 ? "masterclass" : "masterclasses"}
       </p>
 
-      <div className="mt-8 grid gap-12 lg:grid-cols-[210px_1fr]">
+      {kind === "all" && !q && (
+        <div className="on-dark mt-10 rounded-[28px] bg-coal p-6 text-white md:p-10">
+          <h2 className="display text-3xl md:text-5xl">The flagships</h2>
+          <p className="mt-4 max-w-[60ch] text-lg text-white/75">Where you build the AI itself. Taught like executive education at one of the best universities, with a lab attached.</p>
+          <ol className="mt-8 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+            {flagships.map(({ c, line }) => (
+              <li key={c.id}>
+                <Link href={`/courses/${c.slug}`} className="group block">
+                  <Cover c={c} className="block aspect-[16/9] w-full rounded-2xl ring-1 ring-white/15" />
+                  <span className="mt-3 block text-lg font-bold leading-snug group-hover:text-aqua">{c.name}</span>
+                  <span className="mt-1 block text-white/70">{line}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <div className="mt-14 grid gap-12 lg:grid-cols-[210px_1fr]">
         <nav aria-label="Topics" className="hidden lg:block">
           <ul className="sticky top-28">
             {groups.map(({ t }) => (

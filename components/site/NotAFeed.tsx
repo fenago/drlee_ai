@@ -34,7 +34,7 @@ export default function NotAFeed() {
         </div>
         <div className="mt-14 grid gap-8 md:mt-20 md:grid-cols-3 md:gap-10">
           {[
-            ["The depth of executive education", "Hard questions and the reasons behind everything, taught at the level leaders pay for."],
+            ["The depth of executive education", "The kind of room you'd find at one of the best universities: hard questions, real answers, and the reasons behind all of it."],
             ["The sweat of a bootcamp", "Hands on the keyboard from the first module. You build every time we meet."],
             ["The part that's on you", "This takes commitment. You have to show up, engage and build. That's why it works."],
           ].map(([h, d]) => (

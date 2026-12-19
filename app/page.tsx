@@ -4,10 +4,12 @@ import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import Builder from "@/components/site/Builder";
 import Cover from "@/components/site/Cover";
+import Flagships from "@/components/site/Flagships";
 import FAQ from "@/components/site/FAQ";
 import HowItWorks from "@/components/site/HowItWorks";
 import MindDemo from "@/components/site/MindDemo";
 import NotAFeed from "@/components/site/NotAFeed";
+import Setup from "@/components/site/Setup";
 import { classes, getClass, levelLabel, money, priceRange, tracks } from "@/lib/catalog";
 
 // Deal one class from each track at a time, so neighbors never share a color.
@@ -38,7 +40,7 @@ export default function Home() {
             You&apos;ll build it.
           </h1>
           <p className="mx-auto mb-10 mt-6 max-w-[60ch] text-center text-lg [text-wrap:balance] text-mute md:text-xl">
-            Masterclasses with Dr. Ernesto Lee, a pioneer in the field. Bring an idea, do the work, and leave with it built.
+            Masterclasses with Dr. Ernesto Lee, a pioneer in the field. Think executive education at a top university, where you leave with the thing you built.
           </p>
           <Builder />
         </section>
@@ -64,10 +66,14 @@ export default function Home() {
           </div>
         </section>
 
+        <Flagships />
+
+        <Setup home />
+
         <section className="py-20 md:py-28">
           <div className="wrap">
-            <h2 className="display max-w-[18ch] text-4xl md:text-6xl">Three places to start</h2>
-            <p className="mt-5 text-lg text-mute md:text-xl">All open now. Pick the one that sounds like you.</p>
+            <h2 className="display max-w-[18ch] text-4xl md:text-6xl">New to all this? Start here.</h2>
+            <p className="mt-5 text-lg text-mute md:text-xl">All open now, and none of them asks you to train a model.</p>
             <ul className="mt-12 grid gap-6 lg:grid-cols-3">
               {first.map((c) => (
                 <li key={c.slug}>

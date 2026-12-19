@@ -9,6 +9,7 @@ import config from "@/config";
 
 const nav = [
   { href: "/catalog", label: "Masterclasses" },
+  { href: "/#flagships", label: "Flagships" },
   { href: "/#why", label: "Why it's different" },
   { href: "/courses/the-making-of-a-mind", label: "The Making of a Mind" },
   { href: "/#prices", label: "Prices" },

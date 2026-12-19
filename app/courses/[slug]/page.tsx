@@ -7,8 +7,10 @@ import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Cover from "@/components/site/Cover";
 import Formats from "@/components/site/Formats";
+import Setup from "@/components/site/Setup";
+import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
-import { classes, classesIn, getClass, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+import { classes, classesIn, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 
 type Props = { params: { slug: string } };
 
@@ -38,7 +40,10 @@ export default function ClassPage({ params }: Props) {
     ["Modules", String(c.chapters.length)],
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
-    ["Where it runs", c.runsOn],
+    ["Hands-on labs", "CourseLabs.io, in your browser"],
+    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
+    ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
+    ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
   ];
 
   const prices: [string, number, string][] = c.price
@@ -50,7 +55,7 @@ export default function ClassPage({ params }: Props) {
     : [];
   const steps: [string, string, string, string][] = [
     ["1", "Understand it", "The idea underneath, explained so it sticks, with the reasons most people never hear.", "text-accent"],
-    ["2", "Build it", "Hands on the keyboard. We build it together, break it, and figure out why.", "text-accent"],
+    ["2", "Build it", "Hands on the keyboard, in your own lab on CourseLabs.io, with an AI beside you. We build it, break it, and figure out why.", "text-accent"],
     ["3", "Make it yours", c.own ? `You do it again on your own project. Bring ${c.own}.` : "You do it again on your own project, and that's the one you keep.", "text-accent"],
   ];
 
@@ -71,12 +76,16 @@ export default function ClassPage({ params }: Props) {
               <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
                 <span className={`rounded-full px-3 py-1 ${open ? "lit bg-aqua text-ink" : "lit bg-lilac text-ink"}`}>{open ? "Open now" : "Coming soon"}</span>
                 <span className="rounded-full bg-card px-3 py-1 text-ink">{levelLabel[c.level]}</span>
+                {isFlagship(c) && <span className="rounded-full bg-ink px-3 py-1 text-paper">Flagship</span>}
               </div>
               <h1 className="display text-[clamp(2.5rem,1.6rem+3.4vw,4.4rem)]">{c.name}</h1>
               <p className="mt-6 max-w-[34ch] text-2xl font-semibold leading-snug md:text-[32px]">{c.promise}</p>
               <p className="mt-5 max-w-[60ch] text-lg text-mute">
                 {c.subtitle}.{c.formerly && ` Formerly ${c.formerly}.`}
               </p>
+              {c.id === "deepseek" && (
+                <p className="mt-3 max-w-[60ch] text-mute">Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek.</p>
+              )}
             </div>
           </div>
         </section>
@@ -165,6 +174,16 @@ export default function ClassPage({ params }: Props) {
             </div>
           </section>
         )}
+        {c.story && (
+          <section className="on-dark bg-[#0B0E17] py-20 text-white md:py-28">
+            <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
+              <h2 className="display max-w-[18ch] text-4xl md:text-6xl">{c.story.title}</h2>
+              <p className="mb-8 mt-6 max-w-[58ch] text-lg leading-relaxed text-white/80 md:text-xl">{c.story.intro}</p>
+              <StoryDemo slug={c.slug} story={c.story} />
+            </div>
+          </section>
+        )}
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
@@ -198,7 +217,7 @@ export default function ClassPage({ params }: Props) {
               <div>
                 <h2 className="display text-4xl md:text-6xl">Be first in</h2>
                 <p className="mb-8 mt-5 max-w-[56ch] text-lg text-mute">
-                  The outline is done and the class is being built. Save a spot, tell us what you want to make, and we&apos;ll write to you when it
+                  The outline is done and the masterclass is being built. Save a spot, tell us what you want to make, and we&apos;ll write to you when it
                   opens.
                 </p>
                 <a href={listLink(c.name)} className="btn-ink">

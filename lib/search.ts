@@ -13,6 +13,7 @@ const alias: Record<string, string> = {
   lab: "local private chatgpt computer files secret secure",
   ml: "machine learning beginner grokking predict prediction customers churn price house",
   dl: "deep learning neural network grokking recognize handwriting",
+  deepseek: "deep seek deepseek v3 v4 mixture of experts moe sparse attention open model",
   llm: "chatgpt gpt own model journals diary",
   cc101: "beginner intro vibe coding web page website first tool calculator",
   vibe: "app website site web tool tracker tracks track planner booking game dashboard saas startup product church club",

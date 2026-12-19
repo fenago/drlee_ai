@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { startCloud } from "./cloud";
 
 const COUNT = 46000;
 
@@ -75,7 +76,7 @@ void main(){
   a=(.10+.95*pow(d,1.6))*(q.x*mix(.10,1.05,awake)+.05*awake+fire*awake*grow*.9);
   gl_PointSize=px*(1.2+1.5*d+fire*awake*1.6);
 }`;
-const frag = `
+export const frag = `
 precision mediump float; varying vec3 c; varying float a;
 void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(c*a*smoothstep(1.,.1,d),0.); }`;
 
@@ -84,74 +85,9 @@ export default function Brain({ grow, className = "" }: { grow: number; classNam
   const el = useRef<HTMLCanvasElement>(null);
   const goal = useRef(grow);
   goal.current = grow;
-
-  useEffect(() => {
-    const canvas = el.current!;
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
-    if (!gl) return;
-    const prog = gl.createProgram()!;
-    for (const [type, src] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]] as const) {
-      const sh = gl.createShader(type)!;
-      gl.shaderSource(sh, src);
-      gl.compileShader(sh);
-      gl.attachShader(prog, sh);
-    }
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, points(), gl.STATIC_DRAW);
-    const p = gl.getAttribLocation(prog, "p");
-    const q = gl.getAttribLocation(prog, "q");
-    gl.enableVertexAttribArray(p);
-    gl.vertexAttribPointer(p, 3, gl.FLOAT, false, 20, 0);
-    gl.enableVertexAttribArray(q);
-    gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 20, 12);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.clearColor(0, 0, 0, 0);
-    const u = (n: string) => gl.getUniformLocation(prog, n);
-    const at = { t: u("t"), grow: u("grow"), ratio: u("ratio"), px: u("px"), zoom: u("zoom") };
-
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let now = goal.current;
-    let time = 0;
-    let last = 0;
-    let frame = 0;
-    const draw = (ms: number) => {
-      const dt = Math.min(0.05, (ms - last) / 1000 || 0);
-      last = ms;
-      if (!still) time += dt;
-      now += (goal.current - now) * (still ? 1 : Math.min(1, dt * 2.5));
-      const scale = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.round(canvas.clientWidth * scale);
-      const h = Math.round(canvas.clientHeight * scale);
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-        gl.viewport(0, 0, w, h);
-      }
-      const ratio = w / h;
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform1f(at.t, time);
-      gl.uniform1f(at.grow, now);
-      gl.uniform1f(at.ratio, ratio);
-      gl.uniform1f(at.zoom, Math.min(1.05, ratio * 0.82));
-      gl.uniform1f(at.px, Math.max(1, (Math.min(w, h) / 560) * 1.15));
-      gl.drawArrays(gl.POINTS, 0, COUNT);
-      frame = requestAnimationFrame(draw);
-    };
-    // Only runs while you can see it.
-    const seen = new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(frame);
-      if (e.isIntersecting) frame = requestAnimationFrame(draw);
-    });
-    seen.observe(canvas);
-    return () => {
-      seen.disconnect();
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
+  useEffect(
+    () => startCloud(el.current!, { vert, frag, data: points(), attrs: [["p", 3], ["q", 2]], zoom: (r) => Math.min(1.05, r * 0.82) }, goal),
+    []
+  );
   return <canvas ref={el} aria-hidden="true" className={className} />;
 }

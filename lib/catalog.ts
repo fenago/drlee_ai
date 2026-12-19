@@ -21,7 +21,12 @@ export interface CatalogClass {
   wins: { own: string; able: string; use: string };
   own: string | null;
   need: string;
+  /** Anything special this one needs, beyond the usual setup. Often empty. */
   runsOn: string;
+  /** True when the big training runs happen on a rented GPU. */
+  gpu: boolean;
+  /** One question asked at three points in the masterclass. The Making of a Mind has its own demo instead. */
+  story: { title: string; intro: string; q: string; a: string[] } | null;
   hours: number | null;
   price: { selfPaced: number; cohort: number; founder: number } | null;
   /** A format that leads the page instead of self-paced, like a bootcamp. */
@@ -37,6 +42,9 @@ export interface Track {
 
 export const tracks = data.tracks as Track[];
 export const classes = data.classes as CatalogClass[];
+/** The ones Dr. Lee wants out front, in the order to take them. */
+export const flagships = (data.flagships as string[][]).map(([id, line]) => ({ line, c: classes.find((c) => c.id === id)! }));
+export const isFlagship = (c: CatalogClass) => flagships.some((f) => f.c.id === c.id);
 export const openClasses = classes.filter((c) => c.status === "open");
 export const soonClasses = classes.filter((c) => c.status === "soon");
 
