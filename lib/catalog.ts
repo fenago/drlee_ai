@@ -66,8 +66,12 @@ export function priceRange(tier: "selfPaced" | "cohort" | "founder") {
   return `${money(Math.min(...all))} to ${money(Math.max(...all))}`;
 }
 
-// Stripe isn't connected yet (config.ts still has placeholder price IDs), so every
-// enroll button opens an email that reaches a person.
+/** The ways to take a class, as they read at checkout. */
+export const formatNames = { selfPaced: "Self-Paced", cohort: "Live Cohort", founder: "Founder's Edition", bootcamp: "Bootcamp" };
+export type FormatId = keyof typeof formatNames;
+
+// Open classes check out through Stripe (components/site/JoinButton.tsx). Everything else,
+// and any checkout that can't open, is an email that reaches a person.
 export const ENROLL_EMAIL = "support@drlee.ai";
 export function enrollLink(subject: string, body: string) {
   return `mailto:${ENROLL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

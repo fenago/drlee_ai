@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import JoinButton from "./JoinButton";
 import { CatalogClass, joinLink, money, priceRange } from "@/lib/catalog";
 
 type Tier = "selfPaced" | "cohort" | "founder";
@@ -51,9 +52,15 @@ export default function Formats({ course }: { course?: CatalogClass }) {
                 </li>
               ))}
             </ul>
-            <a href={course ? joinLink(course.name, t.name) : "/catalog"} className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
-              {course ? `Join ${t.name}` : "Pick a Masterclass"}
-            </a>
+            {course ? (
+              <JoinButton slug={course.slug} format={t.id} email={joinLink(course.name, t.name)} className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
+                Join {t.name}
+              </JoinButton>
+            ) : (
+              <a href="/catalog" className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
+                Pick a Masterclass
+              </a>
+            )}
           </div>
         </div>
       ))}
