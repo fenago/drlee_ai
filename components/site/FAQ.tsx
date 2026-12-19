@@ -4,6 +4,7 @@ const questions: [string, string][] = [
   ["Do I need to know how to code?", "For most of them, no. Every masterclass is AI-assisted: you direct Claude Code, and you learn to understand and check what it makes. Every page says what you need."],
   ["Do I have to use Claude?", "No. It's what we teach with, so it's the easiest way to follow along. If you're happier with another AI, the ideas carry right over."],
   ["Where do the hands-on labs happen?", "On CourseLabs.io, in your browser. Your workspace is ready when you open it, so there's nothing to install."],
+  ["Can I try one first?", "Yes. Every flagship has a free sample lab on its page. It opens a ready-to-go computer in your browser through GitHub Codespaces and takes about ten minutes. All you need is a free GitHub account."],
   ["What if I don't have an idea yet?", "We'll build one together in every module. By the middle, you'll likely have your own."],
   ["Do I need an expensive computer?", "No. The labs run in your browser, and the big training runs happen on a GPU you rent by the hour. For a home base, Dr. Lee recommends a Mac mini or something like it, so Claude can keep working while you're away."],
   ["Who pays for the GPU?", "You open your own account with a cloud company like Runpod, Thunder Compute or Lambda, and you pay them for the hours you use. We teach you to set a limit and shut it off before anything else."],

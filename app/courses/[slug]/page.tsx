@@ -7,9 +7,11 @@ import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Cover from "@/components/site/Cover";
 import Formats from "@/components/site/Formats";
+import SampleLab from "@/components/site/SampleLab";
 import Setup from "@/components/site/Setup";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
+import { sampleLab } from "@/lib/samples";
 import { classes, classesIn, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 
 type Props = { params: { slug: string } };
@@ -116,6 +118,11 @@ export default function ClassPage({ params }: Props) {
                 >
                   {open ? "Join this masterclass" : "Save me a spot"}
                 </a>
+                {sampleLab(c.slug) && (
+                  <a href="#sample" className="mt-3 block rounded-xl border border-ink py-3.5 text-center font-semibold text-ink hover:border-accent hover:text-accent">
+                    Try a lab for free
+                  </a>
+                )}
                 {!open && <p className="mt-3 text-center text-sm text-mute">It&apos;s free to be on the list.</p>}
                 <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
                   {facts.map(([k, v]) => (
@@ -183,6 +190,7 @@ export default function ClassPage({ params }: Props) {
             </div>
           </section>
         )}
+        <SampleLab slug={c.slug} />
         <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
