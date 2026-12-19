@@ -4880,17 +4880,17 @@
     {
       "id": "market",
       "slug": "vibe-marketing",
-      "name": "Marketing That Runs While You Sleep",
-      "subtitle": "Build a system that plans, writes, posts and follows up, in a voice that still sounds like you",
-      "formerly": "Vibe Marketing",
+      "name": "Vibe Marketing: Build Your Own AI Marketing Team",
+      "subtitle": "Hire a team of expert AI agents that research, write, post, measure and fix, all to bring more people to your site and your socials",
+      "formerly": null,
       "track": "leaders",
       "status": "open",
       "level": "start",
-      "leaveWith": "A running marketing system: content, email and follow-up.",
-      "own": "your own business, cause or side project",
-      "need": "Nothing. Come as you are.",
-      "runsOn": "",
-      "hours": 35,
+      "leaveWith": "A working team of marketing agents with one goal: traffic.",
+      "own": "the website or social account you want more people to see",
+      "need": "A website or a social account you want to grow. No coding.",
+      "runsOn": "Accounts for the tools you want to connect. We use GoHighLevel for contacts, and you can swap in your own",
+      "hours": 60,
       "price": {
         "selfPaced": 2997,
         "cohort": 6997,
@@ -4909,6 +4909,46 @@
           "build": "Feed it ten things you wrote and read back something your mother would swear was you."
         },
         {
+          "title": "Your first hire: a marketing director",
+          "theory": "A team with nobody in charge is a group chat.",
+          "build": "Build the agent that runs the others: it knows the goal is traffic, hands out the work, and reports to you."
+        },
+        {
+          "title": "The research agent: know before you post",
+          "theory": "The best marketers aren't more creative than you. They did their homework.",
+          "build": "Send an agent out to learn what your customers ask, what your competitors post, and what's catching on this week."
+        },
+        {
+          "title": "The UTM agent: know which link did it",
+          "theory": "If every link looks the same, you'll never know which post brought the people.",
+          "build": "Build the agent that tags every link the same way, catches the messy ones, and tells you what each post really brought in."
+        },
+        {
+          "title": "The GA4 agent: where did everybody come from?",
+          "theory": "Google Analytics has your answer. It's just forty clicks deep.",
+          "build": "Build the agent that digs it out and tells you every morning in three plain sentences."
+        },
+        {
+          "title": "The PostHog agent: where did they give up?",
+          "theory": "Getting people to your site is half the job. The other half is why they left.",
+          "build": "Build the agent that follows the trail from first visit to last click and points at the step where people quit."
+        },
+        {
+          "title": "The Lighthouse agent: is your site slowing you down?",
+          "theory": "You can pay for a visitor and lose them before the page even loads.",
+          "build": "Build the agent that checks your site like Google does, then hands you the three fixes that matter most."
+        },
+        {
+          "title": "The Sentry agent: hear it break before they do",
+          "theory": "Somebody's clicking your button right now and nothing's happening. They won't write to tell you.",
+          "build": "Build the agent that watches for errors, works out which ones cost you visitors, and writes up the fix."
+        },
+        {
+          "title": "Get found: the search team",
+          "theory": "People ask Google, and now they ask AI. You want to be the answer in both places.",
+          "build": "Build the agents that find the questions you can win, improve the pages that are close, and check whether AI mentions you."
+        },
+        {
           "title": "One idea, ten pieces of content",
           "theory": "You don't need more ideas. You need to stop wasting the ones you have.",
           "build": "Take one good thought and get ten posts out of it, without repeating yourself."
@@ -4917,6 +4957,16 @@
           "title": "Post without babysitting",
           "theory": "Showing up every day burns people out. It doesn't have to be you showing up.",
           "build": "Load a week in one sitting, close the laptop, and watch it go out."
+        },
+        {
+          "title": "The tawk.to agent: what are people asking?",
+          "theory": "Your live chat is the most honest research you'll ever get, and it's scrolling away.",
+          "build": "Build the agent that reads every chat, drafts good answers, and turns the questions you hear most into your next posts."
+        },
+        {
+          "title": "The GoHighLevel agent: never lose a lead",
+          "theory": "Most sales aren't lost. They're forgotten.",
+          "build": "Build the agent that keeps your contacts, pipeline and calendar moving. We use GoHighLevel, and you can swap in whatever you already have."
         },
         {
           "title": "Make it personal, with permission",
@@ -4929,9 +4979,19 @@
           "build": "Build the follow-up that's so friendly people thank you for it."
         },
         {
+          "title": "The ads team: spend a little, learn a lot",
+          "theory": "An ad is a question you pay to ask. Most people never read the answer.",
+          "build": "Build the agents that write the test, watch the spend, and tell you when to stop."
+        },
+        {
           "title": "See what worked",
           "theory": "Likes don't pay rent.",
           "build": "Find the one number that does, and watch it instead."
+        },
+        {
+          "title": "The morning meeting",
+          "theory": "The magic isn't one smart agent. It's what happens when the one who sees the traffic talks to the one who writes the posts.",
+          "build": "Put the whole team in one room, let them compare notes and disagree, and get one page with today's three best moves."
         },
         {
           "title": "Keep a human on the send button",
@@ -4940,27 +5000,197 @@
         },
         {
           "title": "Capstone: One month, planned and loaded",
-          "theory": "Picture a whole month where marketing just happens.",
-          "build": "Load it, press go, and take the weekend."
+          "theory": "Picture a whole month where marketing just happens, and you can see where every visitor came from.",
+          "build": "Give your team one goal, load the month, press go, and take the weekend."
         }
       ],
-      "promise": "Show up like a brand with a whole department, while you're busy doing the work.",
+      "promise": "Build a whole marketing team of AI experts whose only job is to bring people to your site and your socials. You're the boss.",
       "wins": {
-        "own": "A month of marketing planned, written in your voice, loaded and ready to go",
-        "able": "Run content, email and follow-up as one system, with you on the send button",
-        "use": "Small businesses, creators, churches, causes, agencies"
+        "own": "A team of marketing agents in your voice, connected to your real numbers, with a month of work loaded and ready to go",
+        "able": "Hire a new expert any time you need one: give it a job, a tool and a limit, and put it to work with the rest of the team",
+        "use": "Your own business, your clients, a cause, a church, a book, a channel, or an agency you run with a very small staff"
       },
       "gpu": false,
       "story": {
-        "title": "A whole department in your voice",
-        "intro": "You're good at the work, and nobody knows, because the work takes all day. You'll build the system that tells them, in your voice, every week. Build it once and it'll carry anything you ever want to launch.",
-        "q": "What are we posting this week?",
+        "title": "From one tired person to a full team",
+        "intro": "Big brands have somebody for every job: one watches the numbers, one writes, one fixes the site, one answers the chat. You've got you. So you'll build the rest of the team, expert by expert, and point all of them at one goal: getting more people to show up.",
+        "q": "How do we get more people to the site this week?",
         "a": [
-          "\"Excited to announce!!!\"",
-          "Here's one about the sourdough. Sounds a little like you.",
-          "Five posts, one email, all from the story you told me about the burnt batch. Regulars get theirs first. OK to send?"
+          "Post more! Use hashtags!",
+          "Tuesday's sourdough video brought most of last week's visitors. Let's make two more like it.",
+          "Three moves. The sourdough video gets a sequel, and the script's ready. The order page is slow on phones, so here's the fix. And eleven people asked the chat about gluten free, so that's Thursday's post. OK to go?"
         ]
-      }
+      },
+      "team": [
+        {
+          "group": "They find out what people want",
+          "who": [
+            [
+              "Research agent",
+              "Learns your customers, your market and what they ask"
+            ],
+            [
+              "Competitor watcher",
+              "Sees what the others post, sell and change"
+            ],
+            [
+              "Trend scout",
+              "Catches what is taking off while it is still early"
+            ],
+            [
+              "Review reader",
+              "Finds the words real customers use"
+            ]
+          ]
+        },
+        {
+          "group": "They know what is working",
+          "who": [
+            [
+              "UTM agent",
+              "Tags every link and proves which one did it"
+            ],
+            [
+              "GA4 agent",
+              "Tells you where your visitors came from"
+            ],
+            [
+              "PostHog agent",
+              "Shows where people get stuck and leave"
+            ],
+            [
+              "Reporting agent",
+              "Puts it all on one page, in plain words"
+            ]
+          ]
+        },
+        {
+          "group": "They keep your site ready",
+          "who": [
+            [
+              "Lighthouse agent",
+              "Checks speed, search and ease of use"
+            ],
+            [
+              "Sentry agent",
+              "Hears the site break before customers do"
+            ],
+            [
+              "Landing page agent",
+              "Tests which page gets more people to say yes"
+            ]
+          ]
+        },
+        {
+          "group": "They get you found",
+          "who": [
+            [
+              "Search Console agent",
+              "Finds the searches you are close to winning"
+            ],
+            [
+              "Keyword agent",
+              "Picks the questions worth answering"
+            ],
+            [
+              "AI answers agent",
+              "Checks whether AI recommends you"
+            ],
+            [
+              "Local agent",
+              "Keeps your map listing fresh"
+            ],
+            [
+              "PR and links agent",
+              "Finds people who would gladly mention you"
+            ]
+          ]
+        },
+        {
+          "group": "They make things worth sharing",
+          "who": [
+            [
+              "Writer",
+              "Sounds like you on your best day"
+            ],
+            [
+              "Editor",
+              "Cuts everything that does not"
+            ],
+            [
+              "Designer",
+              "Makes the pictures match your look"
+            ],
+            [
+              "Short video agent",
+              "Turns one idea into scripts, hooks and captions"
+            ],
+            [
+              "Repurposer",
+              "Gets ten pieces out of one"
+            ]
+          ]
+        },
+        {
+          "group": "They show up everywhere",
+          "who": [
+            [
+              "Social agents",
+              "One each for the places your people are"
+            ],
+            [
+              "Community agent",
+              "Drafts replies while the post is still hot"
+            ],
+            [
+              "Newsletter agent",
+              "Writes the email people open"
+            ],
+            [
+              "Ads agent",
+              "Tests small and stops what is not working"
+            ],
+            [
+              "Partnership agent",
+              "Finds people to team up with"
+            ]
+          ]
+        },
+        {
+          "group": "They take care of people",
+          "who": [
+            [
+              "tawk.to agent",
+              "Reads every chat and drafts the answer"
+            ],
+            [
+              "GoHighLevel agent",
+              "Keeps contacts, pipeline and calendar moving"
+            ],
+            [
+              "Follow-up agent",
+              "Makes sure nobody is forgotten"
+            ]
+          ]
+        },
+        {
+          "group": "They run the team",
+          "who": [
+            [
+              "Marketing director",
+              "Hands out the work and reports to you"
+            ],
+            [
+              "Budget guard",
+              "Watches what the team spends"
+            ],
+            [
+              "Brand guard",
+              "Stops anything that does not sound like you"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "studio",

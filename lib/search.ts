@@ -23,7 +23,7 @@ const alias: Record<string, string> = {
   leaders: "team company plan strategy manager boss",
   image: "diffusion midjourney pictures art paint",
   studio: "logo images photos brand pictures design art poster",
-  market: "marketing social posts newsletter content ads leads sales campaign instagram tiktok",
+  market: "vibe marketing seo traffic utm ga4 google analytics posthog lighthouse sentry tawk tawk.to gohighlevel ghl crm research agents team employees marketing social posts newsletter content ads leads sales campaign instagram tiktok",
   voice: "phone call calls receptionist answer voice",
   custom: "fine-tune fine tuning lora",
   finetune: "fine-tune fine tuning lora",

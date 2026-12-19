@@ -27,6 +27,8 @@ export interface CatalogClass {
   gpu: boolean;
   /** One question asked at three points in the masterclass. The Making of a Mind has its own demo instead. */
   story: { title: string; intro: string; q: string; a: string[] } | null;
+  /** Shown as a "meet your team" section when the masterclass builds a whole team of agents. */
+  team?: { group: string; who: string[][] }[];
   hours: number | null;
   price: { selfPaced: number; cohort: number; founder: number } | null;
   /** A format that leads the page instead of self-paced, like a bootcamp. */
