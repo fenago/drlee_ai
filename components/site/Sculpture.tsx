@@ -85,5 +85,5 @@ export default function Sculpture({ slug, grow, className = "" }: { slug: string
       stop?.();
     };
   }, [slug]);
-  return <canvas ref={el} aria-hidden="true" className={className} />;
+  return <canvas ref={el} aria-hidden="true" className={`bg-contain bg-center bg-no-repeat ${className}`} style={{ backgroundImage: "url(" + `/covers/${slug}.webp` + ")" }} />;
 }

@@ -89,5 +89,5 @@ export default function Brain({ grow, className = "" }: { grow: number; classNam
     () => startCloud(el.current!, { vert, frag, data: points(), attrs: [["p", 3], ["q", 2]], zoom: (r) => Math.min(1.05, r * 0.82) }, goal),
     []
   );
-  return <canvas ref={el} aria-hidden="true" className={className} />;
+  return <canvas ref={el} aria-hidden="true" className={`bg-contain bg-center bg-no-repeat ${className}`} style={{ backgroundImage: "url(" + "/covers/the-making-of-a-mind.webp" + ")" }} />;
 }
