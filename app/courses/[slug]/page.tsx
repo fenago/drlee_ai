@@ -5,7 +5,6 @@ import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
-import Cover from "@/components/site/Cover";
 import Formats from "@/components/site/Formats";
 import SampleLab from "@/components/site/SampleLab";
 import Team from "@/components/site/Team";
@@ -66,38 +65,42 @@ export default function ClassPage({ params }: Props) {
     <>
       <HeaderNew />
       <main className="bg-paper text-ink">
-        <section className="relative bg-paper pb-14 pt-28 md:pt-36 lg:pb-20">
-          <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
-            <div className="max-w-3xl lg:max-w-none lg:pr-[440px]">
-              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-mute">
-                <Link href="/" className="hover:text-accent">Home</Link>
+        <section className="on-dark bg-[#0B0E17] pb-16 pt-[104px] text-white lg:pb-20 lg:pt-[112px]">
+          <div className="mx-auto grid max-w-[1320px] items-center gap-x-14 gap-y-10 px-5 lg:grid-cols-2 lg:px-10">
+            <div className="min-w-0">
+              <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/65">
+                <Link href="/" className="hover:text-aqua">Home</Link>
                 <span className="mx-2">/</span>
-                <Link href="/catalog" className="hover:text-accent">Catalog</Link>
+                <Link href="/catalog" className="hover:text-aqua">Catalog</Link>
                 <span className="mx-2">/</span>
-                <Link href={`/catalog#${track.id}`} className="hover:text-accent">{track.name}</Link>
+                <Link href={`/catalog#${track.id}`} className="hover:text-aqua">{track.name}</Link>
               </nav>
               <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
-                <span className={`rounded-full px-3 py-1 ${open ? "lit bg-aqua text-ink" : "lit bg-lilac text-ink"}`}>{open ? "Open now" : "Coming soon"}</span>
-                <span className="rounded-full bg-card px-3 py-1 text-ink">{levelLabel[c.level]}</span>
-                {isFlagship(c) && <span className="rounded-full bg-ink px-3 py-1 text-paper">Flagship</span>}
+                <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? "Open now" : "Coming soon"}</span>
+                <span className="rounded-full bg-white/10 px-3 py-1">{levelLabel[c.level]}</span>
+                {isFlagship(c) && <span className="rounded-full bg-white px-3 py-1 text-[#0B0E17]">Flagship</span>}
               </div>
-              <h1 className="display text-[clamp(2.5rem,1.6rem+3.4vw,4.4rem)]">{c.name}</h1>
-              <p className="mt-6 max-w-[34ch] text-2xl font-semibold leading-snug md:text-[32px]">{c.promise}</p>
-              <p className="mt-5 max-w-[60ch] text-lg text-mute">
-                {c.subtitle}.{c.formerly && ` Formerly ${c.formerly}.`}
-              </p>
-              {c.id === "music" && <p className="mt-3 max-w-[60ch] text-mute">An independent masterclass. Not affiliated with or endorsed by Suno.</p>}
-              {c.id === "deepseek" && (
-                <p className="mt-3 max-w-[60ch] text-mute">Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek.</p>
-              )}
+              <h1 className="display text-[clamp(2.4rem,1.5rem+2.9vw,4rem)]">{c.name.replace(/(\w)-(\w)/g, "$1\u2011$2")}</h1>
+              <p className="mt-6 max-w-[36ch] text-xl font-semibold leading-snug md:text-[27px]">{c.promise}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a href={open ? "#join" : listLink(c.name)} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
+                  {open ? "Join this masterclass" : "Save me a spot"}
+                </a>
+                {sampleLab(c.slug) && (
+                  <a href="#sample" className="inline-flex min-h-[54px] items-center rounded-[14px] px-6 font-semibold ring-1 ring-inset ring-white/40 hover:text-aqua hover:ring-aqua">
+                    Try a lab for free
+                  </a>
+                )}
+              </div>
+              {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
             </div>
+            {c.story ? <StoryDemo c={{ id: c.id, track: c.track, slug: c.slug, story: c.story }} /> : <MindDemo top />}
           </div>
         </section>
 
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 lg:grid-cols-[1fr_380px] lg:px-10">
-          <aside className="relative z-10 pt-10 lg:order-2 lg:pt-0">
-            <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_24px_60px_-24px_rgba(13,17,23,.35)] lg:sticky lg:top-24 lg:-mt-[420px] lg:mb-16">
-              <Cover c={c} className="block aspect-[16/9] w-full" />
+          <aside className="relative z-10 pt-10 lg:order-2 lg:pb-16 lg:pt-16">
+            <div className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_24px_60px_-24px_rgba(13,17,23,.35)] lg:sticky lg:top-24">
               <div className="p-6">
                 {open && c.headline && (
                   <p className="mb-4 flex items-baseline justify-between gap-3 rounded-xl border border-transparent bg-lilac/50 dark:bg-lilac/15 p-3 text-accent">
@@ -139,6 +142,17 @@ export default function ClassPage({ params }: Props) {
           </aside>
 
           <div className="min-w-0 pb-20 lg:order-1 lg:pt-16">
+            <h2 className="display max-w-[18ch] text-3xl md:text-[44px]">{c.story ? c.story.title : "Same app. Same question. A year apart."}</h2>
+            <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-mute md:text-xl">
+              {c.story
+                ? c.story.intro
+                : "That's what you're learning to build, and it works for anything that should know people better over time: a coach, a tutor, a sales tool, a restaurant, or whatever you've got in mind."}
+            </p>
+            <p className="mb-12 mt-5 max-w-[62ch] text-mute">
+              {c.subtitle}.{c.formerly && ` Formerly ${c.formerly}.`}
+              {c.id === "music" && " An independent masterclass, not affiliated with or endorsed by Suno."}
+              {c.id === "deepseek" && " Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek."}
+            </p>
             <section aria-labelledby="value" className="on-dark mb-16 rounded-[28px] lit bg-iris p-7 text-white md:p-10">
               <h2 id="value" className="display text-3xl md:text-[44px]">What you walk out with</h2>
               <dl className="mt-8 space-y-7">
@@ -173,26 +187,6 @@ export default function ClassPage({ params }: Props) {
         </div>
 
         {c.team && <Team team={c.team} />}
-        {c.slug === "the-making-of-a-mind" && (
-          <section className="on-dark bg-[#0B0E17] py-20 text-white md:py-28">
-            <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
-              <h2 className="display max-w-[18ch] text-4xl md:text-6xl">Same app. Same question. A year apart.</h2>
-              <p className="mb-8 mt-6 max-w-[58ch] text-lg leading-relaxed text-white/80 md:text-xl">
-                This is what you&apos;re learning to build, and it works for anything that should know people better over time. Pick an app, then move through the year.
-              </p>
-              <MindDemo />
-            </div>
-          </section>
-        )}
-        {c.story && (
-          <section className="on-dark bg-[#0B0E17] py-20 text-white md:py-28">
-            <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
-              <h2 className="display max-w-[18ch] text-4xl md:text-6xl">{c.story.title}</h2>
-              <p className="mb-8 mt-6 max-w-[58ch] text-lg leading-relaxed text-white/80 md:text-xl">{c.story.intro}</p>
-              <StoryDemo slug={c.slug} story={c.story} />
-            </div>
-          </section>
-        )}
         <SampleLab slug={c.slug} />
         <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
 
