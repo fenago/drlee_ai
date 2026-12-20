@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { api } from "./shared";
 
-// Reads Google Analytics and runs Lighthouse as the staff member, with their own Google account.
-// Google hands the browser a pass that lasts an hour. It's kept only in memory and never sent to our server.
+// Reads Google Analytics and runs Lighthouse. Once the site has its own Google key (GOOGLE_SERVICE_ACCOUNT),
+// our server hands staff a read-only pass that lasts an hour, and gets a new one when it runs out.
+// Without that key, each person connects with their own Google account. Passes are kept only in memory.
 const CLIENT_ID = "545063873266-at5ejo4feqtq0bn6hijs0mennt3qbg7t.apps.googleusercontent.com"; // public by design
 const SCOPE = "openid https://www.googleapis.com/auth/analytics.readonly";
 
@@ -12,6 +14,19 @@ type Gsi = { accounts: { oauth2: { initTokenClient: (o: object) => { requestAcce
 
 let pass: { value: string; until: number } | null = null;
 const live = () => (pass && pass.until > Date.now() ? pass.value : null);
+
+let asking: Promise<boolean> | null = null;
+/** Asks our server for a pass. False means the site has no key of its own yet. */
+const fromSite = () =>
+  (asking ??= api<{ ready: boolean; pass?: string; seconds?: number }>("google")
+    .then((r) => {
+      if (!r.ready || !r.pass) return false;
+      pass = { value: r.pass, until: Date.now() + ((r.seconds ?? 3600) - 120) * 1000 };
+      kept = true;
+      return true;
+    })
+    .finally(() => void (asking = null)));
+let kept = false;
 
 let script: Promise<void> | null = null;
 const load = () =>
@@ -50,7 +65,24 @@ export function useGoogle() {
   const [connected, setConnected] = useState(!!live());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => void load().catch((): void => undefined), []); // ready before the click, so the pop-up isn't blocked
+  const [checking, setChecking] = useState(!live());
+  useEffect(() => {
+    if (live()) return;
+    let here = true;
+    fromSite()
+      .then((ok) => {
+        if (!ok) void load().catch((): void => undefined); // ready before the click, so the pop-up isn't blocked
+        else if (here) setConnected(true);
+      })
+      .catch((e) => {
+        void load().catch((): void => undefined);
+        if (here) setError(e instanceof Error ? e.message : String(e));
+      })
+      .finally(() => here && setChecking(false));
+    return () => {
+      here = false;
+    };
+  }, []);
   const connect = async () => {
     setBusy(true);
     setError("");
@@ -62,11 +94,12 @@ export function useGoogle() {
     }
     setBusy(false);
   };
-  return { connected, connect, busy, error };
+  return { connected, connect, busy, error, checking, kept };
 }
 
 /** Calls a Google API. Throws a plain-English message if Google says no. */
 export async function google<T>(url: string, body?: object): Promise<T> {
+  if (!live() && kept) await fromSite();
   const token = live();
   const r = await fetch(url, {
     method: body ? "POST" : "GET",
@@ -79,9 +112,10 @@ export async function google<T>(url: string, body?: object): Promise<T> {
   const m = String(out?.error?.message ?? "");
   if (r.status === 401) {
     pass = null;
-    throw new Error("Your Google connection ran out. Refresh this page and connect again.");
+    throw new Error(kept ? "Google turned down the site's pass. Refresh this page to get a new one." : "Your Google connection ran out. Refresh this page and connect again.");
   }
   if (/has not been used|is disabled/i.test(m)) throw new Error("This Google service isn't switched on yet for the DrLee-ai website project in Google Cloud.");
+  if (r.status === 403 && kept) throw new Error("The site's Google identity can't see that Analytics property. In Google Analytics, add its email as a Viewer.");
   if (r.status === 403) throw new Error("This Google account can't see that Analytics property. Connect with the account that owns it.");
   if (r.status === 429) throw new Error("That's the most checks Google allows for now. Please try again later.");
   throw new Error(m || "Google didn't answer. Please try again.");

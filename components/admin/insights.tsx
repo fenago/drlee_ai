@@ -36,7 +36,7 @@ const SampleNote = () => (
   </p>
 );
 
-const NeedsGoogle = ({ g, why }: { g: ReturnType<typeof useGoogle>; why: string }) => (
+const NeedsGoogle = ({ g, why }: { g: ReturnType<typeof useGoogle>; why: string }) => g.checking ? <Wait /> : (
   <div className="max-w-[640px] rounded-2xl border border-line p-6">
     <p className="text-lg">{why}</p>
     {g.error && (
@@ -47,6 +47,13 @@ const NeedsGoogle = ({ g, why }: { g: ReturnType<typeof useGoogle>; why: string 
     <button type="button" onClick={() => void g.connect()} disabled={g.busy} className="btn-iris mt-5">
       {g.busy ? "Waiting for Google..." : "Connect Google"}
     </button>
+    <p className="mt-4 text-mute">
+      Tired of this?{" "}
+      <Link href="/admin/connections#google" className={link}>
+        Connect it once and it stays connected
+      </Link>
+      .
+    </p>
   </div>
 );
 
@@ -933,6 +940,7 @@ function GoogleCard({ s, save }: CardProps) {
             See your traffic
           </Link>
           <span className="text-mute">Sending to {s.ga_id}</span>
+          {!g.checking && <Tag on={g.kept}>{g.kept ? "Stays connected" : "Asks every hour"}</Tag>}
           <button type="button" onClick={() => window.confirm("Stop sending visits to Google Analytics?") && void save({ ga_id: "", ga_property: "" }).catch((e) => setWrong(e.message))} className="min-h-[44px] font-semibold underline underline-offset-4">
             Turn off
           </button>
@@ -995,6 +1003,29 @@ function GoogleCard({ s, save }: CardProps) {
             )}
           </Step>
         </ol>
+      )}
+      {on && !g.checking && !g.kept && (
+        <div className="mt-6">
+          {g.error && (
+            <p role="alert" className="mb-4 font-semibold">
+              {g.error}
+            </p>
+          )}
+          <p className="font-semibold">To connect once and be done:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-mute">
+            <li>
+              In{" "}
+              <a href="https://console.cloud.google.com/iam-admin/serviceaccounts?project=drlee-ai-website" {...out} className={link}>
+                Google Cloud
+              </a>
+              , make a service account for the site, then add its email as a <strong className="text-ink">Viewer</strong> in Google Analytics.
+            </li>
+            <li>
+              Make a JSON key for it. Paste everything in that file into Netlify as <strong className="text-ink">GOOGLE_SERVICE_ACCOUNT</strong>. It&apos;s secret, so paste it only there, then delete the file.
+            </li>
+            <li>In Netlify, open Deploys and choose Trigger deploy.</li>
+          </ul>
+        </div>
       )}
       {wrong && (
         <p role="alert" className="mt-5 font-semibold">
