@@ -9,6 +9,7 @@ import Cover from "./Cover";
 import { ideas } from "@/lib/ideas";
 import Scene from "./Scenes";
 import Tech from "./Tech";
+import { track } from "@/lib/track";
 
 // Five flat backdrops, in turn, so two in a row never match.
 const backs: [string, boolean][] = [["#FF5CAD", false], ["#544AE9", true], ["#61D8FE", false], ["#C9C4FF", false], ["#1A184C", true]];
@@ -44,6 +45,7 @@ export default function Builder() {
     const words = idea.trim();
     if (!words) return;
     setAsked(words);
+    track("idea_asked", { what: closest(words).list[0]?.slug }); // which class it led to, never their words
     requestAnimationFrame(() => front.current?.scrollIntoView({ block: "start" }));
   };
   const s = ideas[i];
@@ -99,6 +101,8 @@ export default function Builder() {
               key={x.slug}
               type="button"
               aria-pressed={on}
+              data-track="idea_example"
+              data-what={x.slug}
               onClick={() => show(n)}
               className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-[15px] font-semibold transition-colors ${on ? "bg-ink text-paper" : "bg-card text-ink hover:bg-line"}`}
             >

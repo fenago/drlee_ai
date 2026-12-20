@@ -71,7 +71,7 @@ export default async function ClassPage({ params }: Props) {
   return (
     <>
       <HeaderNew />
-      <main className="bg-paper text-ink">
+      <main data-item={c.slug} data-name={c.name} data-price={c.headline?.price ?? c.price?.selfPaced} className="bg-paper text-ink">
         <section className="on-dark bg-[#0B0E17] pb-16 pt-[104px] text-white lg:pb-20 lg:pt-[112px]">
           <div className="mx-auto grid max-w-[1320px] items-center gap-x-14 gap-y-10 px-5 lg:grid-cols-2 lg:px-10">
             <div className="min-w-0">

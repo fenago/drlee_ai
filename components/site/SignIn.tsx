@@ -10,6 +10,26 @@ import { rememberStaff } from "./StaffLink";
 // Each button shows up by itself once that provider is switched on in Supabase.
 const names: [Provider, string][] = [["google", "Google"], ["apple", "Apple"], ["azure", "Microsoft"], ["linkedin_oidc", "LinkedIn"], ["github", "GitHub"]];
 
+// Signing in isn't measured on this page. The next page counts it, without saying who it was. See public/track.js.
+const TRYING = "drlee-signing";
+const trying = () => {
+  try {
+    sessionStorage.setItem(TRYING, "1");
+  } catch {
+    // storage is blocked, so it just isn't counted
+  }
+};
+function countSignIn(u: User) {
+  try {
+    if (!sessionStorage.getItem(TRYING)) return; // already signed in from before
+    sessionStorage.removeItem(TRYING);
+    const isNew = Date.now() - Date.parse(u.created_at) < 10 * 60 * 1000;
+    localStorage.setItem("drlee-signed", JSON.stringify({ name: isNew ? "sign_up" : "login", method: u.app_metadata?.provider ?? "email" }));
+  } catch {
+    // same as above
+  }
+}
+
 const field = "mt-2 min-h-[54px] w-full rounded-xl border border-line bg-paper px-4 text-lg text-ink placeholder:text-mute";
 
 /** One page for both signing in and signing up. A new email simply becomes a new account. */
@@ -34,6 +54,7 @@ export default function SignIn() {
     }
     const { data } = supabase().auth.onAuthStateChange((_, session): void => {
       setUser(session?.user ?? null);
+      if (session?.user) countSignIn(session.user);
       // The library saves the session just after this runs, so tell the header a moment later.
       setTimeout(() => window.dispatchEvent(new Event("sessionchange")), 50);
     });
@@ -70,6 +91,7 @@ export default function SignIn() {
   const run = async (job: () => Promise<{ error: { status?: number; message: string } | null }>, failed: string) => {
     setBusy(true);
     setError("");
+    if (!user) trying();
     const { error: e } = await job().catch((x) => ({ error: { status: undefined, message: String(x) } }));
     if (e) setError(e.status === 429 ? "Too many tries. Give it a minute, then try again." : failed);
     setBusy(false);

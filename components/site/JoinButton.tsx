@@ -33,6 +33,7 @@ export default function JoinButton({ slug, format, email, className, children }:
     } catch {
       // fall through to the email
     }
+    track("checkout_failed", { what: `${slug}_${format}` });
     setBusy(false);
     window.location.href = email;
   };

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { Behavior as BehaviorData } from "@/lib/admin";
+import { eventGroups, keyEvents } from "@/lib/events";
 import { google, useGoogle } from "./google";
 import { api, Empty, field, Problem, rpc, small, Table, Tag, useLoad, useMe, Wait, when } from "./shared";
 
@@ -238,6 +239,73 @@ export function Traffic() {
           </div>
         </>
       )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- Events (Google Analytics)
+
+async function getEvents(property: string, days: number) {
+  const r = await google<Report>(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
+    dateRanges: [{ startDate: `${days - 1}daysAgo`, endDate: "today" }],
+    dimensions: [{ name: "eventName" }],
+    metrics: [{ name: "eventCount" }, { name: "totalUsers" }],
+    limit: 250,
+  });
+  return new Map((r.rows ?? []).map((x) => [x.dimensionValues![0].value, { times: Number(x.metricValues[0].value), people: Number(x.metricValues[1].value) }]));
+}
+
+export function Events() {
+  const g = useGoogle();
+  const { data: s, error, load } = useLoad(getSettings);
+  const [days, setDays] = useState(28);
+  const [seen, setSeen] = useState<Awaited<ReturnType<typeof getEvents>> | null>(null);
+  const [wrong, setWrong] = useState("");
+  const property = s?.ga_property;
+  const get = useCallback(() => {
+    if (!property || !g.connected) return;
+    let here = true;
+    setWrong("");
+    setSeen(null);
+    getEvents(property, days)
+      .then((x) => here && setSeen(x))
+      .catch((e) => here && setWrong(e.message));
+    return () => {
+      here = false;
+    };
+  }, [property, days, g.connected]);
+  useEffect(() => get(), [get]);
+
+  if (error) return <Problem text={error} retry={() => void load()} />;
+  if (!s) return <Wait />;
+  const known = new Set(eventGroups.flatMap((x) => x.events.map((e) => e[0])));
+  const extra = Array.from(seen?.keys() ?? []).filter((n) => !known.has(n));
+  const count = (name: string, k: "times" | "people") => (seen ? (seen.get(name)?.[k] ?? 0).toLocaleString("en-US") : "");
+  const all = extra.length ? [...eventGroups, { name: "Others Google counts by itself", events: extra.map((n) => [n, n.replace(/_/g, " "), ""] as [string, string, string]) }] : eventGroups;
+  return (
+    <div className="space-y-10">
+      {!property ? <NotSetUp what="Google Analytics" /> : !g.connected ? <NeedsGoogle g={g} why="Connect your Google account to see the counts. The list below is everything being recorded." /> : <Days days={days} set={setDays} />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
+      {all.map((x) => (
+        <section key={x.name}>
+          <h2 className="mb-3 text-xl font-bold">{x.name}</h2>
+          <Table
+            head={seen ? ["What happened", "Times", "People", "What it tells you"] : ["What happened", "What it tells you"]}
+            rows={x.events.map(([id, name, about]) => ({
+              key: id,
+              cells: [
+                <div key="n">
+                  <strong>{name}</strong> {keyEvents.includes(id) && <Tag>Key</Tag>}
+                  <p className="text-sm text-mute">{id}</p>
+                </div>,
+                ...(seen ? [count(id, "times"), count(id, "people")] : []),
+                about,
+              ],
+            }))}
+          />
+        </section>
+      ))}
+      <p className="text-mute">Google can take a day to finish counting. For one visitor&apos;s steps in order, open Behavior and go to PostHog.</p>
     </div>
   );
 }

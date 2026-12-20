@@ -21,6 +21,8 @@ export default function StoryDemo({ c }: { c: Pick<CatalogClass, "id" | "track" 
             key={d}
             type="button"
             aria-pressed={i === at}
+            data-track="demo_step"
+            data-what={`${c.slug}: ${d}`}
             onClick={() => pick(i)}
             className={`min-h-[44px] rounded-xl px-3 py-2 text-[15px] font-semibold transition-colors ${i === at ? "bg-white text-[#0B0E17]" : "bg-white/10 text-white hover:bg-white/20"}`}
           >

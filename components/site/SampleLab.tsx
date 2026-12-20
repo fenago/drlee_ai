@@ -14,7 +14,7 @@ export default function SampleLab({ slug }: { slug: string }) {
             <p className="mt-5 max-w-[44ch] text-xl font-medium md:text-2xl">{what}</p>
           </div>
           <div>
-            <a href={sampleUrl(slug)} target="_blank" rel="noreferrer" className="btn-ink gap-2">
+            <a href={sampleUrl(slug)} target="_blank" rel="noreferrer" data-track="open_sample_lab" data-what={slug} className="btn-ink gap-2">
               Open the sample lab <ArrowUpRight className="h-5 w-5" aria-hidden />
             </a>
             <p className="mt-5 max-w-[46ch]">

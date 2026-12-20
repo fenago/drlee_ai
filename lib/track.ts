@@ -4,5 +4,5 @@ type W = Window & { track?: (name: string, props?: object) => void; trackQ?: [st
 export function track(name: string, props?: object) {
   const w = window as W;
   if (w.track) w.track(name, props);
-  else (w.trackQ ??= []).push([name, props]);
+  else if ((w.trackQ ??= []).length < 40) w.trackQ.push([name, props]);
 }

@@ -73,6 +73,7 @@ export const groups: { name: string; sections: Section[] }[] = [
     sections: [
       { id: "traffic", name: "Traffic", about: "How many people visit and where they come from. From Google Analytics." },
       { id: "behavior", name: "Behavior", about: "What people do once they're here, and where they stop. From PostHog." },
+      { id: "events", name: "Events", about: "Every kind of thing people do on the site, and how often." },
       { id: "health", name: "Site health", about: "Speed and quality scores from Google Lighthouse." },
     ],
   },

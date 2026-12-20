@@ -3,7 +3,7 @@
 // Never runs for staff, in the admin, on the sign-in page, for anyone who said no,
 // or for browsers that send a "don't sell or share my data" signal.
 (function () {
-  var w = window, d = document, cfg = null, on = false, paused = false;
+  var w = window, d = document, cfg = null, on = false, paused = false, at = "";
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var set = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
   var CHOICE = "drlee-measuring";
@@ -66,6 +66,7 @@
   // Moving between pages doesn't reload them, so pause when someone reaches a page we don't measure.
   function moved() {
     var stop = hidden() || blocked() || get(CHOICE) === "no";
+    arrived();
     if (!on) { if (!stop) decide(); return; }
     if (w.gtag) w.gtag("set", { page_location: clean(location.href) });
     if (stop === paused) return;
@@ -110,12 +111,97 @@
   w.privacyChoices = banner;
 
   function decide() {
+    // Nobody will be measured here, so drop what was waiting.
+    if (cfg && ((!cfg.ga && !cfg.posthog) || blocked() || get(CHOICE) === "no")) w.trackQ = [];
     if (!cfg || (!cfg.ga && !cfg.posthog) || blocked() || hidden()) return;
     var c = get(CHOICE);
     if (c === "no") return;
     if (c === "yes" || !cfg.ask) return start();
     banner();
   }
+
+  // ---- What people do. lib/events.ts says what each name means.
+  function send(name, props) { if (w.track) w.track(name, props); else if ((w.trackQ = w.trackQ || []).length < 40) w.trackQ.push([name, props]); }
+  // People sometimes type an email or a phone number where it doesn't belong. Those never get sent.
+  function tidy(t) { return String(t || "").replace(/\S+@\S+/g, "[email]").replace(/\d[\d\s().-]{6,}/g, "[number]").trim().slice(0, 80); }
+
+  d.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-track],a[href],button.copy,button.zoom");
+    if (!t) return;
+    var name = t.getAttribute("data-track");
+    if (name) return send(name, t.getAttribute("data-what") ? { what: t.getAttribute("data-what") } : {});
+    if (t.matches("button.copy")) return send("copy_code", {});
+    if (t.matches("button.zoom")) return send("zoom_picture", {});
+    var h = t.getAttribute("href") || "", m;
+    if (/^mailto:/i.test(h)) {
+      var s = "";
+      try { s = decodeURIComponent((h.match(/[?&]subject=([^&]*)/) || [])[1] || ""); } catch (x) {}
+      if (/^Save me a spot/i.test(s)) return send("join_waitlist", { what: s.replace(/^Save me a spot:\s*/i, "").slice(0, 80) });
+      if (/bundle|team or bootcamp/i.test(s)) return send("ask_bundle", { what: s.replace(/^I want in:\s*/i, "").slice(0, 80) });
+      if (/^I want in/i.test(s)) return; // the Join buttons count themselves
+      return send("email_click", {});
+    }
+    if (/colab\.research\.google\.com/.test(h)) return send("open_colab", {});
+    if ((m = h.match(/^\/courses\/([\w-]+)/)) && location.pathname !== "/courses/" + m[1]) send("select_item", { items: [{ item_id: m[1] }], what: m[1] });
+  }, true);
+
+  // Search boxes: wait until they stop typing.
+  var typing;
+  d.addEventListener("input", function (e) {
+    if (!e.target.matches || !e.target.matches("input[type=search]") || hidden()) return;
+    clearTimeout(typing);
+    var v = e.target;
+    typing = setTimeout(function () { var q = tidy(v.value); if (q.length > 2) send("search", { search_term: q }); }, 1500);
+  }, true);
+
+  d.addEventListener("play", function (e) { if (e.target.tagName === "VIDEO" && e.target.controls && !e.target._said) { e.target._said = 1; send("video_start", { video_title: e.target.getAttribute("aria-label") || "film" }); } }, true);
+  d.addEventListener("ended", function (e) { if (e.target.tagName === "VIDEO" && e.target.controls) send("video_complete", { video_title: e.target.getAttribute("aria-label") || "film" }); }, true);
+
+  var errors = 0;
+  w.addEventListener("error", function (e) {
+    // Only our own code, and only a few, so one bad visit can't flood the numbers.
+    if (errors++ < 3 && e.filename && e.filename.indexOf(location.origin) === 0) send("site_error", { what: tidy(e.message) });
+  });
+
+  // Runs on every page, including when people move around without a reload.
+  function arrived() {
+    if (location.pathname === at) return;
+    at = location.pathname;
+    if (hidden()) return;
+    setTimeout(function () {
+      if (location.pathname !== at) return;
+      var item = d.querySelector("[data-item]"), q = new URLSearchParams(location.search);
+      if (item) {
+        var p = Number(item.getAttribute("data-price")) || undefined;
+        send("view_item", { currency: "USD", value: p, what: item.getAttribute("data-item"), items: [{ item_id: item.getAttribute("data-item"), item_name: item.getAttribute("data-name"), price: p }] });
+        if (q.get("code")) send("coupon_link", { what: item.getAttribute("data-item") });
+        if (q.get("left") === "checkout") {
+          send("checkout_left", { what: item.getAttribute("data-item") });
+          history.replaceState(history.state, "", location.pathname + location.hash); // so a refresh doesn't count again
+        }
+      }
+      if (d.querySelector("[data-missing]")) send("page_not_found", { what: at.slice(0, 80) });
+      // Signing in happens on a page we don't measure, so it's counted on the next one.
+      try { var n = localStorage.getItem("drlee-signed"); if (n) { localStorage.removeItem("drlee-signed"); n = JSON.parse(n); send(n.name, { method: n.method }); } } catch (x) {}
+    }, 600);
+  }
+
+  // How far readers get in a chapter.
+  if (/^\/books\//.test(location.pathname)) {
+    var marks = [25, 50, 75, 100];
+    w.addEventListener("scroll", function () {
+      var main = d.querySelector("main");
+      if (!main || !marks.length) return;
+      var r = main.getBoundingClientRect(), pct = ((w.innerHeight - r.top) / r.height) * 100;
+      while (marks.length && pct >= marks[0]) send("chapter_progress", { percent: marks.shift(), what: location.pathname });
+    }, { passive: true });
+  }
+
+  // Live chat tells us when it opens and when someone writes.
+  var T = (w.Tawk_API = w.Tawk_API || {});
+  T.onChatMaximized = function () { send("chat_open", {}); };
+  T.onChatStarted = function () { send("chat_start", {}); };
+  arrived();
 
   fetch("/api/site").then(function (r) { return r.json(); }).then(function (c) { cfg = c; decide(); }).catch(function () {});
 })();
