@@ -7,6 +7,7 @@ import Script from "next/script";
 import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import LeavingNote from "@/components/site/LeavingNote";
 import config from "@/config";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				<ThemeProvider>
 					{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}
 					<ClientLayout>{children}</ClientLayout>
+					<LeavingNote />
 				</ThemeProvider>
 				{/* tawk.to live chat. Loads last, so it never slows the page down. */}
 				<Script id="tawk" src="https://embed.tawk.to/6b2727a9cf213843c42fc95e/1ka8f5rpm" strategy="lazyOnload" crossOrigin="anonymous" />

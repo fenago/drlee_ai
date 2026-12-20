@@ -2,8 +2,17 @@
 
 import { useState } from "react";
 
-/** The email list form in the footer. */
-export default function EmailSignup() {
+export const ON_LIST = "drlee-on-list";
+
+type Props = {
+  /** Where on the page this form sits. It's saved with the email, so we learn which spot works. */
+  spot: "band" | "leaving";
+  className?: string;
+  onDone?: () => void;
+};
+
+/** The newsletter form. Always sits on a dark background. */
+export default function EmailSignup({ spot, className = "", onDone }: Props) {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
 
@@ -16,9 +25,17 @@ export default function EmailSignup() {
       const r = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: data.get("email"), website: data.get("website"), source: window.location.pathname }),
+        body: JSON.stringify({ email: data.get("email"), website: data.get("website"), source: `${window.location.pathname} (${spot})` }),
       });
-      if (r.ok) return setState("done");
+      if (r.ok) {
+        try {
+          localStorage.setItem(ON_LIST, "1"); // so the leaving note never shows again
+        } catch {
+          // storage is blocked, which is fine
+        }
+        setState("done");
+        return onDone?.();
+      }
       setError((await r.json()).error);
     } catch {
       setError("That didn't save. Please try again.");
@@ -26,20 +43,29 @@ export default function EmailSignup() {
     setState("idle");
   };
 
-  if (state === "done") return <p role="status" className="mt-8 max-w-[34ch] text-lg font-semibold text-aqua">You&apos;re on the list. We&apos;ll write when there&apos;s something good.</p>;
+  if (state === "done")
+    return (
+      <p role="status" className={`text-lg font-semibold text-aqua ${className}`}>
+        You&apos;re in. I&apos;ll write when there&apos;s something good.
+      </p>
+    );
   return (
-    <form onSubmit={submit} className="mt-8 max-w-[380px]">
-      <label htmlFor="list-email" className="font-bold">
-        Get new masterclasses and free chapters by email
+    <form onSubmit={submit} className={className}>
+      <label htmlFor={`list-${spot}`} className="font-semibold">
+        Your email
       </label>
-      <div className="mt-3 flex gap-2">
-        <input id="list-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" className="min-h-[48px] w-full min-w-0 rounded-xl border border-white/25 bg-white/10 px-4 text-white placeholder:text-white/60" />
-        <button type="submit" disabled={state === "busy"} className="min-h-[48px] shrink-0 rounded-xl bg-aqua px-5 font-semibold text-[#04121B] hover:bg-white">
-          {state === "busy" ? "Saving..." : "Join"}
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input id={`list-${spot}`} name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" className="min-h-[52px] min-w-[180px] flex-1 rounded-xl border border-white/30 bg-white/10 px-4 text-white placeholder:text-white/65" />
+        <button type="submit" disabled={state === "busy"} className="min-h-[52px] shrink-0 rounded-xl bg-aqua px-6 font-semibold text-[#04121B] hover:bg-white">
+          {state === "busy" ? "Saving..." : "Sign me up"}
         </button>
       </div>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      {error && <p role="alert" className="mt-2 text-sm font-semibold text-[#FF9CCB]">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-2 font-semibold text-[#FF9CCB]">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

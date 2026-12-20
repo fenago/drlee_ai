@@ -54,7 +54,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - Onboarding answers: in the App, your role (for example, business leader or technical builder), experience level and the topics you are interested in.
 - Content you create: lesson comments, notes, study notebooks, documents and files you upload for study, bookmarks, and questions you ask the AI assistant. Instructors who use the App's Studio may also upload or record lesson videos, audio and images.
 - Reports and blocks: if you report content or block another user, we keep a record of the report or block.
-- Email list: if you join our email list on the Website, we keep your email address and the page you signed up on, so we can send you news about our masterclasses. You can ask to be taken off at any time.
+- Newsletter: if you sign up for our newsletter on the Website, we keep your email address and the page you signed up on, so we can send you news about our masterclasses. You can ask to be taken off at any time.
 - Support messages: anything you send us by email or in the chat window on the Website.
 - Purchases: when you buy a program on the Website, our payment processor Stripe collects your payment details. We receive your name, email address, what you bought and the status of the payment. We do not receive or store your full card number.
 
