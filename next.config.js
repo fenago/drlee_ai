@@ -7,6 +7,8 @@ const nextConfig = {
       { source: "/large-language-models2", destination: "/courses/large-language-models", permanent: true },
       // One audience, one front page. Temporary until the new site is final.
       { source: "/founders", destination: "/", permanent: false },
+      // Only chapter 1 of each book is free.
+      { source: "/books/bring-it-to-life/chapter-2", destination: "/courses/bring-it-to-life", permanent: false },
       { source: "/career-advancers", destination: "/", permanent: false },
     ];
   },
