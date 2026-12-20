@@ -107,6 +107,7 @@ export default async function ClassPage({ params }: Props) {
                       Read chapter {x.n} of the book, free
                     </a>
                   ))}
+                  <span className="w-full text-white/75">The first three chapters are free. The rest come with the masterclass.</span>
                 </p>
               )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
