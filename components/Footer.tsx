@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import EmailSignup from "@/components/site/EmailSignup";
 import config from "@/config";
 
 const groups: [string, [string, string][]][] = [
@@ -16,6 +17,7 @@ export default function Footer() {
         <div>
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={180} height={60} className="h-14 w-auto [filter:invert(1)_brightness(2)]" />
           <p className="mt-5 max-w-[30ch] text-lg text-white/75">Everyone else uses AI. You&apos;ll build it.</p>
+          <EmailSignup />
         </div>
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {groups.map(([t, links]) => (

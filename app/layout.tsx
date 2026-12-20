@@ -34,8 +34,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
-			data-theme="light"
-			className={`light ${mona.variable} ${playfair.variable} ${mona.className}`}
+			data-theme="dark"
+			className={`dark ${mona.variable} ${playfair.variable} ${mona.className}`}
 			suppressHydrationWarning
 		>
 			<head>

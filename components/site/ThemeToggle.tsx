@@ -16,7 +16,7 @@ const apply = (m: Mode) => (window as unknown as { setMode: (m: Mode) => void })
 export default function ThemeToggle() {
   const [mode, setMode] = useState<Mode | null>(null);
   useEffect(() => {
-    const read = () => setMode((document.documentElement.dataset.mode as Mode) ?? "system");
+    const read = () => setMode((document.documentElement.dataset.mode as Mode) ?? "dark");
     read();
     window.addEventListener("modechange", read);
     return () => window.removeEventListener("modechange", read);
