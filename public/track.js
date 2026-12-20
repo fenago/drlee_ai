@@ -1,6 +1,7 @@
 // Visitor measuring for drlee.ai: Google Analytics and PostHog, each only if it's set up in the admin.
 // Used by the Next.js pages and by the book chapters.
-// Never runs for staff, in the admin, on the sign-in page, for anyone who said no,
+// Sentry hears about errors only, and only when one happens.
+// Measuring never runs for staff, in the admin, on the sign-in page, for anyone who said no,
 // or for browsers that send a "don't sell or share my data" signal.
 (function () {
   var w = window, d = document, cfg = null, on = false, paused = false, at = "";
@@ -85,7 +86,7 @@
     set(CHOICE, yes ? "yes" : "no");
     var b = d.getElementById("measuring");
     if (b) b.remove();
-    if (yes) { paused = false; if (cfg && cfg.ga) w["ga-disable-" + cfg.ga] = false; blocked() || hidden() || start(); return; }
+    if (yes) { paused = false; watch(); if (cfg && cfg.ga) w["ga-disable-" + cfg.ga] = false; blocked() || hidden() || start(); return; }
     w.trackQ = [];
     moved();
     d.cookie.split(";").forEach(function (c) {
@@ -94,13 +95,50 @@
     });
   }
 
+  // Sentry's small loader. The full tool downloads only if something actually breaks.
+  var watching = false;
+  function watch() {
+    if (watching || !cfg || !cfg.sentry || /^\/login(\/|$)/.test(location.pathname) || get(CHOICE) === "no" || (cfg.ask && get(CHOICE) !== "yes")) return;
+    var key = (cfg.sentry.match(/^https:\/\/([a-f0-9]{32})@/) || [])[1];
+    if (!key) return;
+    watching = true;
+    var words = function (t) { return typeof t === "string" ? tidy(t.replace(/https?:\/\/\S+/g, clean)).slice(0, 80) : t; };
+    w.sentryOnLoad = function () {
+      w.Sentry.init({
+        environment: /(^|\.)drlee\.ai$/.test(location.hostname) ? "production" : "preview",
+        maxBreadcrumbs: 20,
+        allowUrls: [location.origin], // other people's scripts and browser add-ons aren't ours to fix
+        ignoreErrors: [/ResizeObserver loop/, /^Script error/, /Load failed|Failed to fetch|NetworkError/],
+        beforeBreadcrumb: function (b) {
+          if (b.category === "console" || b.category === "ui.input") return null;
+          if (b.data) ["url", "from", "to"].forEach(function (k) { if (b.data[k]) b.data[k] = clean(b.data[k]); });
+          return b;
+        },
+        beforeSend: function (e) {
+          if (get(CHOICE) === "no") return null;
+          delete e.user;
+          if (e.request) e.request = { url: clean(e.request.url || location.href) };
+          ((e.exception || {}).values || []).forEach(function (x) { x.value = words(x.value); });
+          if (e.message) e.message = words(e.message);
+          e.tags = Object.assign(e.tags || {}, { side: "browser" });
+          return e;
+        },
+      });
+    };
+    var s = d.createElement("script");
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    s.src = "https://js.sentry-cdn.com/" + key + ".min.js";
+    d.head.appendChild(s);
+  }
+
   function banner() {
     if (d.getElementById("measuring")) return;
     var b = d.createElement("section");
     b.id = "measuring";
     b.setAttribute("aria-label", "Privacy choices");
     b.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;z-index:70;background:#161B22;color:#fff;border:1px solid #ffffff40;border-radius:16px;padding:20px;font:16px/1.5 inherit;box-shadow:0 20px 50px #0008";
-    b.innerHTML = '<p style="margin:0">Can we measure how you use this site? It helps us make it better. We use Google Analytics and PostHog, and never for ads. <a href="/privacy-policy" style="color:#61D8FE;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;margin-top:14px"><button type="button">Yes, that\'s fine</button><button type="button">No thanks</button></div>';
+    b.innerHTML = '<p style="margin:0">Can we measure how you use this site? It helps us make it better. We use Google Analytics, PostHog and Sentry, and never for ads. <a href="/privacy-policy" style="color:#61D8FE;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;margin-top:14px"><button type="button">Yes, that\'s fine</button><button type="button">No thanks</button></div>';
     var bs = b.querySelectorAll("button");
     [0, 1].forEach(function (i) {
       bs[i].style.cssText = "flex:1;min-height:46px;border-radius:12px;border:1px solid #fff;background:#fff;color:#0D1117;font:inherit;font-weight:600;cursor:pointer";
@@ -111,6 +149,7 @@
   w.privacyChoices = banner;
 
   function decide() {
+    watch();
     // Nobody will be measured here, so drop what was waiting.
     if (cfg && ((!cfg.ga && !cfg.posthog) || blocked() || get(CHOICE) === "no")) w.trackQ = [];
     if (!cfg || (!cfg.ga && !cfg.posthog) || blocked() || hidden()) return;

@@ -1,3 +1,4 @@
+import { report } from "@/lib/report";
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
 import nodemailer from "nodemailer";
@@ -81,7 +82,7 @@ export async function POST(req: NextRequest) {
         ].join("\n")
       );
   } catch (e) {
-    console.error("stripe webhook:", e instanceof Error ? e.message : e);
+    await report("stripe webhook", e);
     return NextResponse.json({ error: "Couldn't send the email." }, { status: 500 });
   }
   return NextResponse.json({ ok: true });

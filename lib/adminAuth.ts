@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 import type { StaffRole } from "@/lib/admin";
 import { stripeFor } from "@/lib/pay";
+import { report } from "@/lib/report";
 
 /** Calls a database function as the person who sent this request, so the database decides what they may do. */
 export const asCaller = (req: NextRequest, fn: string, args: object = {}) =>
@@ -41,10 +42,10 @@ export async function withStripe(req: NextRequest, run: (stripe: Stripe, me: { r
   try {
     return await run(stripe, me);
   } catch (e) {
-    console.error("admin stripe:", e instanceof Error ? e.message : e);
     if (e instanceof Stripe.errors.StripePermissionError)
       return fail(503, "The site's Stripe key isn't allowed to do this yet. In Stripe, edit the key named DrLee.ai website and set Coupons and Promotion Codes to Write.");
     if (e instanceof Stripe.errors.StripeInvalidRequestError) return fail(400, /already exists/i.test(e.message) ? "That code is already taken. Pick another one." : e.message);
+    await report("admin stripe", e);
     return fail(502, "Stripe didn't answer. Please try again.");
   }
 }

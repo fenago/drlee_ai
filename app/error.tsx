@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import ButtonSupport from "@/components/ButtonSupport";
 
@@ -12,6 +13,9 @@ export default function Error({
   error: Error;
   reset: () => void;
 }) {
+  useEffect(() => {
+    (window as unknown as { Sentry?: { captureException: (e: Error) => void } }).Sentry?.captureException(error);
+  }, [error]);
   return (
     <>
       <div className="h-screen w-full flex flex-col justify-center items-center text-center gap-6 p-6">

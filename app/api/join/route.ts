@@ -1,3 +1,4 @@
+import { report } from "@/lib/report";
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
 import { getClass } from "@/lib/catalog";
@@ -13,7 +14,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch((): null => null);
   const c = typeof body?.slug === "string" ? getClass(body.slug) : undefined;
   if (!c || typeof body?.format !== "string") return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
-  const list = await priced(true).catch((e): null => (console.error("checkout:", e instanceof Error ? e.message : e), null));
+  const list = await priced(true).catch(async (e): Promise<null> => (await report("checkout prices", e), null));
   if (!list) return NextResponse.json({ error: "Checkout didn't open." }, { status: 502 }); // better to stop than to charge an old price
   const offer = offers(c.slug, undefined, list.classes).find((o) => o.format === body.format);
   if (!offer) return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
@@ -67,6 +68,6 @@ export async function POST(req: NextRequest) {
       if (!(e instanceof Stripe.errors.StripeInvalidRequestError)) break;
     }
   }
-  console.error("checkout:", why instanceof Error ? why.message : why);
+  await report("checkout", why);
   return NextResponse.json({ error: "Checkout didn't open." }, { status: 502 });
 }

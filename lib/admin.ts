@@ -74,6 +74,7 @@ export const groups: { name: string; sections: Section[] }[] = [
       { id: "traffic", name: "Traffic", about: "How many people visit and where they come from. From Google Analytics." },
       { id: "behavior", name: "Behavior", about: "What people do once they're here, and where they stop. From PostHog." },
       { id: "events", name: "Events", about: "Every kind of thing people do on the site, and how often." },
+      { id: "errors", name: "Errors", about: "What broke for visitors, and how many people it hit. From Sentry." },
       { id: "health", name: "Site health", about: "Speed and quality scores from Google Lighthouse." },
     ],
   },
@@ -154,7 +155,7 @@ export const groups: { name: string; sections: Section[] }[] = [
     name: "System",
     sections: [
       { id: "activity", name: "Activity", about: "Who on your team did what, and when." },
-      { id: "connections", name: "Connections", about: "Set up Google Analytics, PostHog and Lighthouse, one step at a time." },
+      { id: "connections", name: "Connections", about: "Set up Google Analytics, PostHog, Sentry and Lighthouse, one step at a time." },
       { id: "settings", name: "Settings", about: "What's connected, and quick links to everything behind the site." },
     ],
   },
@@ -195,6 +196,20 @@ export interface PriceRow {
   prices: Partial<Record<"selfPaced" | "cohort" | "founder" | "bootcamp", number>>;
   formats: ("selfPaced" | "cohort" | "founder" | "bootcamp")[];
 }
+export type Errors =
+  | { ready: false }
+  | {
+      ready: true;
+      daily: [string, number][];
+      more: boolean;
+      issues: { id: string; title: string; where: string; times: number; people: number; last: string; fresh: boolean; url: string }[];
+      browsers: [string, number][];
+    };
 export type Behavior =
   | { ready: false }
-  | { ready: true; visitors: number; looked: number; checkout: number; bought: number; signedUp: number; rage: number; clicks: [string, number][]; ragePages: [string, number][] };
+  | { ready: true; visitors: number; looked: number; checkout: number; bought: number; signedUp: number; rage: number; clicks: [string, number][]; ragePages: [string, number][];
+      /** Day, visitors, newsletter sign-ups. */
+      daily: [string, number, number][];
+      /** People by the week they first came, and how many were back each week after. */
+      weeks: { name: string; kept: number[] }[];
+      chapter: [string, number][] };

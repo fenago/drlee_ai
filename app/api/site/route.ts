@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   }
   const where = country(req);
   return NextResponse.json(
-    { ga: s.ga_id ?? null, posthog: s.posthog_token ?? null, host: s.posthog_host === "eu" ? "eu" : "us", replay: s.posthog_replay === "on", ask: !where || ASK.has(where) },
+    { ga: s.ga_id ?? null, posthog: s.posthog_token ?? null, host: s.posthog_host === "eu" ? "eu" : "us", replay: s.posthog_replay === "on", sentry: s.sentry_dsn ?? null, ask: !where || ASK.has(where) },
     { headers: { "Cache-Control": "private, max-age=30" } }
   );
 }
