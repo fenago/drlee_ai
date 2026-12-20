@@ -83,6 +83,6 @@ export async function google<T>(url: string, body?: object): Promise<T> {
   }
   if (/has not been used|is disabled/i.test(m)) throw new Error("This Google service isn't switched on yet for the DrLee-ai website project in Google Cloud.");
   if (r.status === 403) throw new Error("This Google account can't see that Analytics property. Connect with the account that owns it.");
-  if (r.status === 429) throw new Error("Google's free checks are used up for the moment. Connect Google to use your own allowance, or try again later.");
+  if (r.status === 429) throw new Error("That's the most checks Google allows for now. Please try again later.");
   throw new Error(m || "Google didn't answer. Please try again.");
 }
