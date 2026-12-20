@@ -322,14 +322,14 @@
       "headline": null,
       "chapters": [
         {
-          "title": "One dial: the smallest thing that can learn",
-          "theory": "Every AI you've ever used is made of one tiny part: a guess with a dial on it.",
-          "build": "Build that part in three lines and turn the dial with your own hand until it gets the answer right."
+          "title": "You know more than you can say: what a neuron is, and how it learns",
+          "theory": "You can read anyone's handwriting, and you can't explain how. That used to be a wall for computers. It isn't anymore.",
+          "build": "Watch a network learn to read, teach the page something in your room, and write a program that reads digits."
         },
         {
-          "title": "Guess, check, nudge: the whole secret in three steps",
+          "title": "One dial that turns itself: guess, check, nudge",
           "theory": "You already know how machines learn. You do it every morning with the shower handle.",
-          "build": "Let go of the dial and watch it turn itself to the right answer."
+          "build": "Build the smallest network there is in three lines, then let go of the dial and watch it turn itself to the right answer."
         },
         {
           "title": "Many dials at once",
@@ -394,7 +394,7 @@
         {
           "title": "Capstone: Something that learned from you",
           "theory": "The proof isn't the score. It's the look on somebody's face.",
-          "build": "Teach a network something only you care about, put it online, and dare a friend to fool it."
+          "build": "Teach a network something only you care about, put it online, and dare a friend to fool it. Then choose where you go next."
         }
       ],
       "promise": "Understand what's really happening inside every AI you use, because you built one from nothing.",

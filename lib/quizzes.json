@@ -1,0 +1,29 @@
+{
+  "bring-it-to-life-1": {
+    "title": "Bring It to Life, Chapter 1",
+    "key": [
+      1,
+      2,
+      3,
+      0,
+      2,
+      1,
+      2,
+      0,
+      2,
+      1
+    ],
+    "why": [
+      "We know more than we can tell. Each rule we could put into words fixed some mistakes and made new ones.",
+      "It gets an 8 by 8 grid of ink amounts from 0 to 16, and nothing else.",
+      "That's the learn step of predict, compare, learn. Nothing is stored and nobody writes a rule.",
+      "Doing well on things it has already seen proves very little. New examples show whether it found the pattern.",
+      "It only knows the kinds of examples it was shown. Whatever they left out, it leaves out too.",
+      "Nobody told it which customer belongs where. It finds groups, and people decide what the groups mean.",
+      "A fixed set of numbers is parametric. If what it keeps grows with the examples, it's nonparametric.",
+      "10 times 2 is 20, and 5 times 3 is 15. Together they make 35, which is over 30.",
+      "AI holds machine learning, which holds deep learning, which holds large language models. GPTs are one family of those.",
+      "Predict, compare, learn stays the same. The numbers going in are sound, and the answers are words."
+    ]
+  }
+}
