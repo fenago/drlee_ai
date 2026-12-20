@@ -116,7 +116,9 @@ We share personal information only with service providers that help us run the S
 - Stripe: payment processing on the Website.
 - Resend: sending sign-in and service emails from the Website.
 - MongoDB: Website account and purchase records.
-- Google: optional "Sign in with Google" on the Website.
+- Google: optional "Sign in with Google" on the Website, and Google Analytics, which measures how the Website is used.
+- PostHog: measuring how the Website is used, including recordings of visits with form entries hidden.
+- GitHub: optional "Sign in with GitHub" on the Website.
 - Our website hosting provider.
 
 We may also disclose information:
@@ -131,7 +133,9 @@ Other users can see your name, profile photo and comments when you post in a les
 
 5. Cookies and local storage
 
-The Website uses cookies that are needed to keep you signed in and to complete checkout. The Website and App also store settings (such as your theme preference) on your device. We do not use advertising cookies. We do not currently use third-party analytics on the Website; if we add them, we will update this policy.
+The Website uses cookies that are needed to keep you signed in and to complete checkout. The Website and App also store settings (such as your theme preference) on your device. We do not use advertising cookies.
+
+Measuring: we use Google Analytics and PostHog to learn how people use the Website, such as which pages they visit, what they click, what kind of device they have, their approximate location and how they found us. These services set cookies or similar storage to do this. PostHog may also record how a visit looked on screen, such as scrolling and clicks. What you type into forms is hidden in those recordings. We do not measure the sign-in page, and we do not use this information for ads. If you are in the European Economic Area, the United Kingdom or Switzerland, we ask first and measure nothing unless you agree. Everywhere else you can turn measuring off at any time with "Privacy choices" at the bottom of every page. If your browser sends a Global Privacy Control signal, measuring stays off.
 
 
 6. How long we keep information

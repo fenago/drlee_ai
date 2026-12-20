@@ -49,6 +49,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					<ClientLayout>{children}</ClientLayout>
 					<LeavingNote />
 				</ThemeProvider>
+				{/* Visitor measuring. Off until it's connected in the admin. */}
+				<Script src="/track.js" strategy="afterInteractive" />
 				{/* tawk.to live chat. Loads last, so it never slows the page down. */}
 				<Script id="tawk" src="https://embed.tawk.to/6b2727a9cf213843c42fc95e/1ka8f5rpm" strategy="lazyOnload" crossOrigin="anonymous" />
 			</body>

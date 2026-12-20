@@ -16,14 +16,13 @@ import Setup from "@/components/site/Setup";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
-import { classes, classesIn, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+import { classes, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+import { priced } from "@/lib/prices";
 
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
 type Props = { params: { slug: string } };
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return classes.map((c) => ({ slug: c.slug }));
@@ -38,12 +37,13 @@ export function generateMetadata({ params }: Props): Metadata {
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
 
-export default function ClassPage({ params }: Props) {
-  const c = getClass(params.slug);
+export default async function ClassPage({ params }: Props) {
+  const now = (await priced()).classes;
+  const c = now.find((x) => x.slug === params.slug);
   if (!c) notFound();
 
   const track = tracks.find((t) => t.id === c.track)!;
-  const more = classesIn(c.track).filter((x) => x.slug !== c.slug).slice(0, 3);
+  const more = now.filter((x) => x.track === c.track && x.slug !== c.slug).slice(0, 3);
   const open = c.status === "open";
   const facts: [string, string][] = [
     ["Modules", String(c.chapters.length)],

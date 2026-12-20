@@ -35,7 +35,8 @@ function Feature({ c }: { c: CatalogClass }) {
   );
 }
 
-export default function CatalogClient() {
+/** prices: today's price for each masterclass, by slug. */
+export default function CatalogClient({ prices }: { prices: Record<string, CatalogClass["price"]> }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
   const q = query.trim();
@@ -106,7 +107,7 @@ export default function CatalogClient() {
               ) : (
                 <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
                   {list.map((c) => (
-                    <ClassCard key={c.id} c={c} />
+                    <ClassCard key={c.id} c={{ ...c, price: prices[c.slug] }} />
                   ))}
                 </div>
               )}

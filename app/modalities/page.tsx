@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import { priceRange } from "@/lib/catalog";
+import { priced } from "@/lib/prices";
 
 export const metadata: Metadata = {
   title: "Learning Modalities | DrLee.ai",
@@ -49,7 +51,7 @@ const modalities = [
       "Those who want to revisit material repeatedly",
       "Budget-conscious learners",
     ],
-    priceRange: "$497 to $2,997 per masterclass",
+    tier: "selfPaced" as const,
   },
   {
     id: "cohort",
@@ -92,7 +94,7 @@ const modalities = [
       "People who learn best through discussion",
       "Anyone who's struggled to complete self-paced courses",
     ],
-    priceRange: "$1,997 to $6,997 per masterclass",
+    tier: "cohort" as const,
     popular: true,
   },
   {
@@ -126,14 +128,14 @@ const modalities = [
       "Lifetime alumni network access",
       "VIP invites to exclusive events",
     ],
-    notIncluded: [],
+    notIncluded: [] as string[],
     bestFor: [
       "Funded founders building AI-first companies",
       "Executives leading AI transformation",
       "Technical leaders architecting AI systems",
       "Anyone who wants maximum support and accountability",
     ],
-    priceRange: "$6,997 to $19,997 per masterclass",
+    tier: "founder" as const,
   },
   {
     id: "bootcamp",
@@ -181,7 +183,8 @@ const modalities = [
   },
 ];
 
-export default function ModalitiesPage() {
+export default async function ModalitiesPage() {
+  const now = (await priced()).classes;
   return (
     <>
       <HeaderNew />
@@ -333,7 +336,7 @@ export default function ModalitiesPage() {
                           : "text-purple-600 dark:text-purple-400"
                       }`}
                     >
-                      {mod.priceRange}
+                      {mod.tier ? `${priceRange(mod.tier, now)} per masterclass` : mod.priceRange}
                     </p>
                   </div>
                 </div>

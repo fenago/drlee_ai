@@ -1,5 +1,6 @@
 import { joinLink, money } from "@/lib/catalog";
-import { apart, bundles } from "@/lib/bundles";
+import { apart } from "@/lib/bundles";
+import { priced } from "@/lib/prices";
 
 const rows = [
   ["selfPaced", "On your own time"],
@@ -7,7 +8,8 @@ const rows = [
   ["founder", "One-on-one"],
 ] as const;
 
-export default function Bundles() {
+export default async function Bundles() {
+  const { bundles } = await priced();
   return (
     <section id="bundles" className="scroll-mt-[72px] bg-card py-20 md:py-28">
       <div className="wrap">
