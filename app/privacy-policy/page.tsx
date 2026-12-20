@@ -142,7 +142,7 @@ Video files you download for offline viewing in the App are stored only on your 
 7. Deleting your account and data
 
 - In the App: go to Settings, then Delete Account. This permanently deletes your account and the data linked to it, including your profile, progress, notes, notebooks, uploaded files and comments.
-- By email: write to support@drlee.ai from the email address on your account and ask us to delete your account. We may ask you to confirm your identity.
+- By email: write to socrates73@gmail.com from the email address on your account and ask us to delete your account. We may ask you to confirm your identity.
 
 Deleting your App account does not cancel or refund a purchase. Purchase records held by Stripe or CourseLabs.io are governed by their own retention rules.
 
@@ -154,7 +154,7 @@ We use reasonable technical and organizational measures to protect personal info
 
 9. Children
 
-The Service is intended for adults and is not directed to children. We do not knowingly collect personal information from children under 13 (or under 16 where local law sets a higher age). If you believe a child has given us personal information, contact us at support@drlee.ai and we will delete it.
+The Service is intended for adults and is not directed to children. We do not knowingly collect personal information from children under 13 (or under 16 where local law sets a higher age). If you believe a child has given us personal information, contact us at socrates73@gmail.com and we will delete it.
 
 
 10. International transfers
@@ -173,7 +173,7 @@ Depending on where you live, you may have the right to:
 - withdraw consent at any time, where we rely on consent (for example, for AI features or push notifications); and
 - lodge a complaint with your local data protection authority.
 
-You can update your profile in the App, turn off push notifications in your device settings, and delete your account as described in section 7. For any other request, email support@drlee.ai. We will respond within the time required by law and will not discriminate against you for exercising your rights.
+You can update your profile in the App, turn off push notifications in your device settings, and delete your account as described in section 7. For any other request, email socrates73@gmail.com. We will respond within the time required by law and will not discriminate against you for exercising your rights.
 
 People in the EEA and UK: we process personal information to perform our contract with you (providing the Service), based on our legitimate interests (keeping the Service secure, improving it and preventing abuse), with your consent (AI features and push notifications), and to comply with legal obligations.
 
@@ -191,7 +191,7 @@ If you have questions about this policy or your information, contact us at:
 
 Learning Science Inc.
 7027 Broward Blvd #744, Plantation, FL 33317, United States
-Email: support@drlee.ai`}
+Email: socrates73@gmail.com`}
         </pre>
       </div>
     </main>

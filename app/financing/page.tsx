@@ -492,7 +492,7 @@ export default function FinancingPage() {
                 </li>
               </ul>
               <Link
-                href="mailto:enterprise@drlee.ai"
+                href="mailto:socrates73@gmail.com"
                 className="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold hover:scale-105 transition-transform"
               >
                 Contact for Enterprise Pricing

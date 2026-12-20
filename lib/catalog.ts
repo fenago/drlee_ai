@@ -72,7 +72,7 @@ export type FormatId = keyof typeof formatNames;
 
 // Open classes check out through Stripe (components/site/JoinButton.tsx). Everything else,
 // and any checkout that can't open, is an email that reaches a person.
-export const ENROLL_EMAIL = "support@drlee.ai";
+export const ENROLL_EMAIL = "socrates73@gmail.com";
 export function enrollLink(subject: string, body: string) {
   return `mailto:${ENROLL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
