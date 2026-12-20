@@ -21,7 +21,9 @@ export default function JoinButton({ slug, format, email, className, children }:
     if (busy) return;
     setBusy(true);
     try {
-      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format }) });
+      // A coupon link looks like /courses/some-class?code=FRIEND50, and the code goes along to checkout.
+      const code = new URLSearchParams(window.location.search).get("code") ?? undefined;
+      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code }) });
       const { url }: { url?: string } = await r.json();
       if (r.ok && url) return void window.location.assign(url);
     } catch {
