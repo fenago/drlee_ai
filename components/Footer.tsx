@@ -34,7 +34,7 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <p className="wrap border-t border-white/15 py-6 text-sm text-white/65">© {new Date().getFullYear()} DrLee.ai</p>
+      <p className="wrap border-t border-white/15 py-6 text-sm text-white/65">© {new Date().getFullYear()} Learning Science Inc. DrLee.ai is operated by Learning Science Inc.</p>
     </footer>
   );
 }
