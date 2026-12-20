@@ -1,33 +1,26 @@
 import { NextResponse, NextRequest } from "next/server";
-import connectMongo from "@/libs/mongoose";
-import Lead from "@/models/Lead";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 
-// This route is used to store the leads that are generated from the landing page.
-// The API call is initiated by <ButtonLead /> component
-// Duplicate emails just return 200 OK
+export const dynamic = "force-dynamic";
+
+// Adds an email to the email_signups table in Supabase. Signing up twice is fine and looks the same as once.
 export async function POST(req: NextRequest) {
-  await connectMongo();
-
-  const body = await req.json();
-
-  if (!body.email) {
-    return NextResponse.json({ error: "Email is required" }, { status: 400 });
-  }
-
+  const body = await req.json().catch((): null => null);
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (email.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return NextResponse.json({ error: "That email doesn't look right." }, { status: 400 });
+  if (body.website) return NextResponse.json({ ok: true }); // hidden box only bots fill in
+  const source = typeof body.source === "string" ? body.source.slice(0, 120) : "website";
   try {
-    // Here you can add your own logic
-    // For instance, sending a welcome email (use the the sendEmail helper function from /libs/resend)
-    // For instance, saving the lead in the database (uncomment the code below)
-
-    // const lead = await Lead.findOne({ email: body.email });
-
-    // if (!lead) {
-    // 	await Lead.create({ email: body.email });
-    // }
-
-    return NextResponse.json({});
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/email_signups`, {
+      method: "POST",
+      cache: "no-store",
+      headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ email, source }),
+    });
+    if (r.ok || r.status === 409) return NextResponse.json({ ok: true }); // 409: already on the list
+    console.error("email signup:", r.status, (await r.text()).slice(0, 200));
   } catch (e) {
-    console.error(e);
-    return NextResponse.json({ error: e.message }, { status: 500 });
+    console.error("email signup:", e instanceof Error ? e.message : e);
   }
+  return NextResponse.json({ error: "That didn't save. Please try again." }, { status: 502 });
 }

@@ -1,0 +1,148 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { createClient, SupabaseClient, User } from "@supabase/supabase-js";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
+
+let client: SupabaseClient;
+const supabase = (): SupabaseClient => (client ??= createClient(SUPABASE_URL, SUPABASE_KEY));
+
+const field = "mt-2 min-h-[54px] w-full rounded-xl border border-line bg-paper px-4 text-lg text-ink placeholder:text-mute";
+
+/** One page for both signing in and signing up. A new email simply becomes a new account. */
+export default function SignIn() {
+  const [user, setUser] = useState<User | null | undefined>(undefined); // undefined: still checking
+  const [google, setGoogle] = useState(false);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    // A link that expired or a canceled Google sign-in comes back with the reason in the address.
+    const back = new URLSearchParams(window.location.hash.slice(1) || window.location.search);
+    if (back.get("error")) {
+      setError(back.get("error_code") === "otp_expired" ? "That link has expired. Enter your email and we'll send a new one." : "That sign-in didn't finish. Please try again.");
+      window.history.replaceState(null, "", "/login");
+    }
+    const { data } = supabase().auth.onAuthStateChange((_, session): void => {
+      setUser(session?.user ?? null);
+      // The library saves the session just after this runs, so tell the header a moment later.
+      setTimeout(() => window.dispatchEvent(new Event("sessionchange")), 50);
+    });
+    // The Google button shows up by itself once Google is switched on in Supabase.
+    fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
+      .then((r) => r.json())
+      .then((s) => setGoogle(s?.external?.google === true))
+      .catch((): void => undefined);
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const run = async (job: () => Promise<{ error: { status?: number; message: string } | null }>, failed: string) => {
+    setBusy(true);
+    setError("");
+    const { error: e } = await job();
+    if (e) setError(e.status === 429 ? "Too many tries. Give it a minute, then try again." : failed);
+    setBusy(false);
+    return !e;
+  };
+  const back = () => `${window.location.origin}/login`;
+  const sendCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (await run(() => supabase().auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: back() } }), "We couldn't send that email. Check the address and try again.")) setSent(true);
+  };
+  const checkCode = (e: React.FormEvent) => {
+    e.preventDefault();
+    void run(() => supabase().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" }), "That code didn't work. Check it, or send a new one.");
+  };
+  const withGoogle = (): void => void run(() => supabase().auth.signInWithOAuth({ provider: "google", options: { redirectTo: back() } }), "Google sign-in didn't open. Please try again.");
+
+  if (user === undefined) return <p className="text-lg text-mute">One second...</p>;
+
+  if (user) {
+    const name = (user.user_metadata?.full_name ?? user.user_metadata?.name ?? "").split(" ")[0];
+    return (
+      <div className="max-w-[640px]">
+        <h1 className="display text-5xl md:text-7xl">{name ? `Hi, ${name}.` : "You're signed in."}</h1>
+        <p className="mt-6 text-xl text-mute">
+          Your account is <strong className="break-all text-ink">{user.email}</strong>. It also works in the DrLee.ai app.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/catalog" className="btn-ink">
+            See the masterclasses
+          </Link>
+          <button type="button" onClick={() => void supabase().auth.signOut({ scope: "local" }).then(() => setSent(false))} className="btn-line">
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-[460px]">
+      <h1 className="display text-4xl md:text-5xl">{sent ? "Check your email." : "Sign in or sign up."}</h1>
+      <p className="mt-4 text-lg text-mute">
+        {sent ? (
+          <>
+            We sent a message to <strong className="break-all text-ink">{email.trim()}</strong>. Click the link in it, or type the code here if it has one.
+          </>
+        ) : (
+          "No password to remember. New here? This makes your account."
+        )}
+      </p>
+      {error && (
+        <p role="alert" className="mt-5 rounded-xl border border-line p-4 font-semibold text-ink">
+          {error}
+        </p>
+      )}
+      {sent ? (
+        <form onSubmit={checkCode} className="mt-8">
+          <label htmlFor="code" className="font-semibold">
+            Code
+          </label>
+          <input id="code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} inputMode="numeric" autoComplete="one-time-code" minLength={6} maxLength={10} required className={`${field} tracking-[.3em]`} />
+          <button type="submit" disabled={busy} className="btn-ink mt-4 w-full">
+            {busy ? "One second..." : "Sign in"}
+          </button>
+          <button type="button" onClick={() => (setSent(false), setCode(""), setError(""))} className="mt-5 font-semibold text-accent underline underline-offset-4">
+            Use a different email or send it again
+          </button>
+        </form>
+      ) : (
+        <>
+          {google && (
+            <>
+              <button type="button" onClick={withGoogle} disabled={busy} className="btn-line mt-8 w-full">
+                Continue with Google
+              </button>
+              <p className="mt-6 text-center text-mute">or use your email</p>
+            </>
+          )}
+          <form onSubmit={sendCode} className={google ? "mt-4" : "mt-8"}>
+            <label htmlFor="email" className="font-semibold">
+              Email
+            </label>
+            <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required maxLength={254} placeholder="you@example.com" className={field} />
+            <button type="submit" disabled={busy} className="btn-ink mt-4 w-full">
+              {busy ? "Sending..." : "Email me a sign-in link"}
+            </button>
+          </form>
+          <p className="mt-6 text-sm text-mute">
+            By continuing you agree to our{" "}
+            <Link href="/tos" className="underline underline-offset-4">
+              terms
+            </Link>{" "}
+            and{" "}
+            <Link href="/privacy-policy" className="underline underline-offset-4">
+              privacy policy
+            </Link>
+            .
+          </p>
+        </>
+      )}
+    </div>
+  );
+}

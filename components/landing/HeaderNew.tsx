@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/site/ThemeToggle";
+import SignInLink from "@/components/site/SignInLink";
 import config from "@/config";
 
 const nav = [
@@ -23,7 +24,7 @@ export default function HeaderNew() {
         <Link href="/" className="shrink-0">
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={160} height={53} priority className="logo h-10 w-auto sm:h-12" />
         </Link>
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-6 whitespace-nowrap xl:flex">
           {nav.map((x) => (
             <li key={x.href}>
               <Link href={x.href} className="font-medium text-ink hover:text-accent">
@@ -33,19 +34,20 @@ export default function HeaderNew() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <div className="mr-2 hidden lg:block">
+          <div className="mr-2 hidden xl:block">
             <ThemeToggle />
           </div>
+          <SignInLink className="mr-2 hidden whitespace-nowrap font-medium text-ink hover:text-accent sm:block" />
           <Link href="/#build" className="btn-ink !min-h-[44px] whitespace-nowrap !px-4 !py-2 text-[15px] sm:!px-5 sm:text-base">
             Find yours
           </Link>
-          <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-xl lg:hidden">
+          <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-xl xl:hidden">
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
           </button>
         </div>
       </nav>
       {open && (
-        <ul className="wrap border-t border-line bg-paper py-3 lg:hidden">
+        <ul className="wrap border-t border-line bg-paper py-3 xl:hidden">
           {nav.map((x) => (
             <li key={x.href}>
               <Link href={x.href} onClick={() => setOpen(false)} className="block py-3 text-xl font-semibold text-ink">
@@ -53,6 +55,9 @@ export default function HeaderNew() {
               </Link>
             </li>
           ))}
+          <li>
+            <SignInLink onClick={() => setOpen(false)} className="block py-3 text-xl font-semibold text-ink" />
+          </li>
           <li className="mt-2 flex items-center justify-between border-t border-line pt-4 text-lg font-semibold text-ink">
             Theme <ThemeToggle />
           </li>

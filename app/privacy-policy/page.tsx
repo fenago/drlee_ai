@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
           className="leading-relaxed whitespace-pre-wrap"
           style={{ fontFamily: "sans-serif" }}
         >
-          {`Last updated: October 9, 2026
+          {`Last updated: December 19, 2026
 
 This Privacy Policy explains how Learning Science Inc. ("DrLee.ai", "we", "us" or "our") collects, uses, shares and protects personal information when you use:
 
@@ -54,6 +54,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - Onboarding answers: in the App, your role (for example, business leader or technical builder), experience level and the topics you are interested in.
 - Content you create: lesson comments, notes, study notebooks, documents and files you upload for study, bookmarks, and questions you ask the AI assistant. Instructors who use the App's Studio may also upload or record lesson videos, audio and images.
 - Reports and blocks: if you report content or block another user, we keep a record of the report or block.
+- Email list: if you join our email list on the Website, we keep your email address and the page you signed up on, so we can send you news about our masterclasses. You can ask to be taken off at any time.
 - Support messages: anything you send us by email.
 - Purchases: when you buy a program on the Website, our payment processor Stripe collects your payment details. We receive your name, email address, what you bought and the status of the payment. We do not receive or store your full card number.
 
@@ -106,7 +107,7 @@ AI responses are generated automatically and can be inaccurate. Please do not in
 
 We share personal information only with service providers that help us run the Service, and only as needed for the purposes in this policy:
 
-- Supabase: App account, sign-in, database and file storage (hosted in the United States).
+- Supabase: Website and App accounts, our email list, sign-in, database and file storage (hosted in the United States).
 - Mux: video hosting, streaming and playback analytics.
 - Anthropic: processing AI assistant and study tool requests.
 - Expo (and Apple Push Notification service or Google Firebase Cloud Messaging): delivering push notifications.

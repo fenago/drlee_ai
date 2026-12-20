@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
+import nodemailer from "nodemailer";
 import { ENROLL_EMAIL, formatNames, FormatId } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
@@ -7,19 +8,13 @@ export const dynamic = "force-dynamic";
 // The email buyers get stays off until Dr. Lee approves its wording.
 const WELCOME_EMAIL_ON = false;
 
-// Resend's shared sender. It can only write to the address that owns the Resend account, which is enough for sale
-// alerts. Writing to buyers needs drlee.ai verified in Resend first, then change this to a drlee.ai address.
-const FROM = "DrLee.ai <onboarding@resend.dev>";
+// Mail goes out through Dr. Lee's Gmail, using a Google app password (not his real password).
+const MAIL_FROM = "socrates73@gmail.com";
 
-// One plain-text email through Resend. The key makes sure a retry never sends the same email twice.
-async function send(key: string, to: string, replyTo: string, subject: string, text: string) {
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    cache: "no-store",
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": key },
-    body: JSON.stringify({ from: FROM, to, reply_to: replyTo, subject, text }),
-  });
-  if (!r.ok) throw new Error(`email ${r.status}: ${(await r.text()).slice(0, 200)}`);
+// One plain-text email. The fixed id lets mail apps spot a repeat if Stripe has to try again.
+async function send(id: string, to: string, replyTo: string, subject: string, text: string) {
+  const mail = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, connectionTimeout: 8000, auth: { user: MAIL_FROM, pass: process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "") } });
+  await mail.sendMail({ from: { name: "DrLee.ai", address: MAIL_FROM }, to, replyTo, subject, text, messageId: `<${id}@drlee.ai>` });
 }
 
 // Only checks signatures, which needs no key.
@@ -31,7 +26,7 @@ const dollars = (cents: number | null) => `$${((cents ?? 0) / 100).toLocaleStrin
 export async function POST(req: NextRequest) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
   if (!secret) return NextResponse.json({ error: "Webhook secret isn't set." }, { status: 503 });
-  if (!process.env.RESEND_API_KEY) return NextResponse.json({ error: "Email isn't set up." }, { status: 503 });
+  if (!process.env.GMAIL_APP_PASSWORD) return NextResponse.json({ error: "Email isn't set up." }, { status: 503 });
 
   let event: Stripe.Event;
   try {
