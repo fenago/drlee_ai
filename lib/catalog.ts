@@ -9,6 +9,10 @@ export interface CatalogClass {
   slug: string;
   name: string;
   subtitle: string;
+  /** What it teaches in plain technical words, like "Graph neural networks (GNNs)". */
+  topic: string;
+  /** The technologies and methods covered, as buyers search for them. */
+  tech: string[];
   /** Old name, shown so returning students and search engines can match it. */
   formerly: string | null;
   track: string;

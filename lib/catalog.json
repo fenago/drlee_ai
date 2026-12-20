@@ -177,7 +177,16 @@
         "use": "A coach, a tutor, a sales tool, a care app, a game, a company brain. Anything that should know more on day 100 than it did on day 1"
       },
       "gpu": true,
-      "story": null
+      "story": null,
+      "topic": "AI memory and knowledge graphs for apps that learn",
+      "tech": [
+        "Knowledge graphs",
+        "Graph neural networks (GNNs)",
+        "Embeddings",
+        "Feedback loops",
+        "Model distillation",
+        "Long-term AI memory"
+      ]
     },
     {
       "id": "ml",
@@ -283,7 +292,17 @@
           "These forty are more likely to leave than the rest. I'm right about seven times out of ten.",
           "These nine, this week. Here's why for each one, and here's how often I've been wrong."
         ]
-      }
+      },
+      "topic": "Machine learning fundamentals",
+      "tech": [
+        "Linear & logistic regression",
+        "Decision trees",
+        "Random forests & boosting",
+        "Naive Bayes",
+        "Support vector machines",
+        "Clustering",
+        "Neural networks"
+      ]
     },
     {
       "id": "dl",
@@ -394,7 +413,18 @@
           "Looks like a 7. Could be a 1. I'm 71% sure.",
           "\"7 eggs, 2 lemons.\" That's your handwriting, and I learned it from you."
         ]
-      }
+      },
+      "topic": "Neural networks and deep learning from scratch",
+      "tech": [
+        "Neural networks",
+        "Backpropagation",
+        "Gradient descent",
+        "CNNs",
+        "Word embeddings",
+        "RNNs & LSTMs",
+        "Attention",
+        "PyTorch"
+      ]
     },
     {
       "id": "llm",
@@ -484,7 +514,18 @@
           "The summer we moved the house was the house and the dog.",
           "The summer we moved, my brother learned to whistle and never once stopped to breathe."
         ]
-      }
+      },
+      "topic": "Build a large language model (LLM) from scratch",
+      "tech": [
+        "GPT architecture",
+        "Transformers",
+        "Tokenizers & embeddings",
+        "Self-attention",
+        "Pretraining",
+        "Instruction tuning",
+        "LoRA",
+        "PyTorch"
+      ]
     },
     {
       "id": "reason",
@@ -574,7 +615,16 @@
           "10 shirts... 2 free... so I pay for 8. $96.",
           "Every 4 shirts cost $36. Two sets of 4 is $72, plus 2 more at $12. That's $96, and I checked it a second way."
         ]
-      }
+      },
+      "topic": "Reasoning models and reinforcement learning",
+      "tech": [
+        "Chain of thought",
+        "Reinforcement learning (GRPO)",
+        "Self-consistency",
+        "Reward functions",
+        "Model distillation",
+        "Inference-time scaling"
+      ]
     },
     {
       "id": "frontier",
@@ -669,7 +719,18 @@
           "Less. I keep notes now, and five of us share them.",
           "A fraction of what I started with, and here's the chart that shows which trick did it."
         ]
-      }
+      },
+      "topic": "Modern LLM architecture and training",
+      "tech": [
+        "Mixture of experts (MoE)",
+        "KV cache",
+        "Grouped-query attention",
+        "Latent attention (MLA)",
+        "Rotary embeddings (RoPE)",
+        "Checkpointing",
+        "DPO",
+        "Distillation"
+      ]
     },
     {
       "id": "deepseek",
@@ -779,7 +840,17 @@
           "I summarize as I go now, and only look back where it matters.",
           "Done. I kept a tiny summary, woke up only the experts I needed, and looked the facts up."
         ]
-      }
+      },
+      "topic": "Build a DeepSeek-style LLM from scratch",
+      "tech": [
+        "Mixture of experts (MoE)",
+        "Latent attention (MLA)",
+        "Sparse attention",
+        "KV cache compression",
+        "Speculative decoding",
+        "Reinforcement learning",
+        "Distillation"
+      ]
     },
     {
       "id": "image",
@@ -869,7 +940,18 @@
           "There's water. There's a shape that could be a pier.",
           "Low tide, the crooked pier, the light you remember. Want it warmer?"
         ]
-      }
+      },
+      "topic": "Diffusion models and text-to-image AI",
+      "tech": [
+        "Diffusion models",
+        "Latent diffusion",
+        "Vision transformers (ViT)",
+        "CLIP",
+        "GANs",
+        "Image captioning",
+        "Guidance",
+        "PyTorch"
+      ]
     },
     {
       "id": "music",
@@ -984,7 +1066,17 @@
           "Here's a slow tune in three-four time. It has a chorus now, and it comes back twice.",
           "\"Flour on the radio.\" Two verses, your piano, your kind of chorus, and it stops for a breath right before her name. Want the last line softer?"
         ]
-      }
+      },
+      "topic": "Generative audio and text-to-music AI",
+      "tech": [
+        "Audio diffusion",
+        "Music transformers",
+        "Spectrograms",
+        "Neural audio codecs",
+        "Text conditioning",
+        "LoRA fine-tuning",
+        "Open full-song models"
+      ]
     },
     {
       "id": "papers",
@@ -1075,7 +1167,18 @@
           "Each word asks the others, \"who here matters to me?\" I built a little one.",
           "I rebuilt it on one page. And here's the paper from this month that wants to replace it."
         ]
-      }
+      },
+      "topic": "AI research papers, rebuilt in code",
+      "tech": [
+        "CNNs",
+        "LSTMs",
+        "Transformers",
+        "Scaling laws",
+        "Diffusion models",
+        "RLHF",
+        "Distillation",
+        "Recursive models"
+      ]
     },
     {
       "id": "gpu",
@@ -1160,7 +1263,18 @@
           "31. I stopped walking to the pantry three times.",
           "19, start to finish, same answer, and the chart holds up to anyone who checks."
         ]
-      }
+      },
+      "topic": "GPU programming and kernel optimization",
+      "tech": [
+        "GPU kernels",
+        "Triton",
+        "CUDA",
+        "Fast attention",
+        "Memory tiling",
+        "Kernel fusion",
+        "Sparsity",
+        "Profiling"
+      ]
     },
     {
       "id": "custom",
@@ -1250,7 +1364,17 @@
           "Three bedrooms, a block from the water. The kitchen's original.",
           "You can hear the halyards from the porch. Three bedrooms, one block from the harbor, and a kitchen somebody's grandmother loved."
         ]
-      }
+      },
+      "topic": "LLM fine-tuning and deployment",
+      "tech": [
+        "Fine-tuning",
+        "LoRA vs. full fine-tuning",
+        "Dataset building",
+        "Distillation",
+        "Preference tuning",
+        "Evaluation",
+        "Model export & serving"
+      ]
     },
     {
       "id": "finetune",
@@ -1325,7 +1449,17 @@
           "Billing.",
           "Billing first, because it's a double charge. I've flagged the login for Dana's team, with both screenshots."
         ]
-      }
+      },
+      "topic": "LLM fine-tuning with LoRA",
+      "tech": [
+        "Fine-tuning",
+        "LoRA",
+        "Training data",
+        "Open-weight models",
+        "GPU training",
+        "Blind evaluation",
+        "Running models locally"
+      ]
     },
     {
       "id": "surgery",
@@ -1420,7 +1554,17 @@
           "24. I didn't need those eight, and here's the test that says so.",
           "16, with most of my skill, checked for who it's fair to, and a chart of everything I gave up."
         ]
-      }
+      },
+      "topic": "LLM compression and model editing",
+      "tech": [
+        "Pruning",
+        "Layer removal",
+        "Distillation",
+        "Abliteration",
+        "Bias testing",
+        "Guardrails",
+        "Self-hosted models"
+      ]
     },
     {
       "id": "align",
@@ -1510,7 +1654,17 @@
           "I'm sorry. Here are four options, with rules for each airline.",
           "That's rough. There's a seat at 6:40 tonight. Want it? If not, I'll find you a room near the gate."
         ]
-      }
+      },
+      "topic": "RLHF and preference tuning",
+      "tech": [
+        "RLHF",
+        "Reward models",
+        "PPO",
+        "DPO",
+        "AI feedback (RLAIF)",
+        "Reward hacking",
+        "Human evaluation"
+      ]
     },
     {
       "id": "rlhf",
@@ -1585,7 +1739,17 @@
           "I can't write it for you, sorry.",
           "Let's get you unstuck instead. What's the one thing the question's really asking?"
         ]
-      }
+      },
+      "topic": "AI alignment and safety",
+      "tech": [
+        "AI alignment",
+        "RLHF",
+        "Constitutional AI",
+        "Preference data",
+        "Self-critique",
+        "Guardrails",
+        "Behavior monitoring"
+      ]
     },
     {
       "id": "rl",
@@ -1666,7 +1830,17 @@
           "Highway first. It's usually faster before seven.",
           "Take Oak. It's trash day, so Main backs up by 7:20. I learned that the hard way, about four hundred times."
         ]
-      }
+      },
+      "topic": "Reinforcement learning for business decisions",
+      "tech": [
+        "Reinforcement learning",
+        "Multi-armed bandits",
+        "Simulation",
+        "Reward design",
+        "Policy training",
+        "Dynamic pricing & routing",
+        "RL for LLMs"
+      ]
     },
     {
       "id": "app",
@@ -1772,7 +1946,17 @@
           "On my phone. Two screens work and one's ugly.",
           "On twelve phones, and somebody I've never met just left me feedback."
         ]
-      }
+      },
+      "topic": "iPhone and Android app development with AI",
+      "tech": [
+        "Expo",
+        "React Native",
+        "Claude Code",
+        "Mobbin",
+        "On-device AI (Gemma)",
+        "TestFlight",
+        "App Store & Google Play"
+      ]
     },
     {
       "id": "gemma",
@@ -1863,7 +2047,17 @@
           "Rest it, wrap it, keep it up.",
           "Rest it, wrap it and keep it up. You told me you're allergic to ibuprofen, so skip that one. The trailhead's a mile back."
         ]
-      }
+      },
+      "topic": "On-device AI for mobile apps with Gemma",
+      "tech": [
+        "On-device LLMs",
+        "Gemma",
+        "iPhone & Android",
+        "Offline inference",
+        "Tool calling with phone sensors",
+        "Knowledge graph memory",
+        "Fine-tuning"
+      ]
     },
     {
       "id": "senses",
@@ -1949,7 +2143,17 @@
           "That's a squeal. It's coming from the front.",
           "That's the same squeal from March, and it's louder. Last time it was the belt. Here's the recording from then."
         ]
-      }
+      },
+      "topic": "Multimodal AI on a phone",
+      "tech": [
+        "Multimodal AI",
+        "Computer vision",
+        "Speech & audio",
+        "Document OCR",
+        "On-device embeddings",
+        "Knowledge graphs",
+        "3D graph views"
+      ]
     },
     {
       "id": "small",
@@ -2030,7 +2234,16 @@
           "Yes, but I forgot a few things on the way down.",
           "Yes. Same answers on 95 of your 100 test questions, and here are the five I miss."
         ]
-      }
+      },
+      "topic": "Model quantization and compression",
+      "tech": [
+        "Quantization (8-bit & 4-bit)",
+        "Quantization-aware training",
+        "Speculative decoding",
+        "Benchmarking",
+        "Edge AI",
+        "In-browser AI"
+      ]
     },
     {
       "id": "slm",
@@ -2125,7 +2338,17 @@
           "Probably. Many places allow it above the flood rim.",
           "Yes, if it rises six inches above the flood rim first. Your county wants an inspection, and here's the section to cite."
         ]
-      }
+      },
+      "topic": "Small language models (SLMs) for one domain",
+      "tech": [
+        "Small language models",
+        "Fine-tuning",
+        "Domain datasets",
+        "Quantization",
+        "RAG",
+        "Reasoning",
+        "On-device deployment"
+      ]
     },
     {
       "id": "lab",
@@ -2215,7 +2438,17 @@
           "There are 212 pages here. I can read them, and they stay on this computer.",
           "Two of her prescriptions were written by doctors who didn't know about each other. Here are the pages to show them."
         ]
-      }
+      },
+      "topic": "Run LLMs privately on your own hardware",
+      "tech": [
+        "Local LLMs",
+        "Open-weight models",
+        "Private chat",
+        "Document search (RAG)",
+        "System prompts",
+        "OpenNebula",
+        "Private cloud"
+      ]
     },
     {
       "id": "harness",
@@ -2311,7 +2544,17 @@
           "The form works. The calendar test is failing, so I'm still on it.",
           "It's finished. Six of six tests pass, here's what I changed last night, and there's one decision waiting for you."
         ]
-      }
+      },
+      "topic": "Harness engineering for AI coding agents",
+      "tech": [
+        "Agent harnesses",
+        "Claude Code",
+        "Persistent project memory",
+        "Rules files",
+        "Automated verification",
+        "Agent loops",
+        "Observability"
+      ]
     },
     {
       "id": "agent",
@@ -2401,7 +2644,19 @@
           "I found three places with openings at 7.",
           "Booked. Friday at 7, the corner table, under your name. It clashes with Maya's recital, so I moved that reminder too."
         ]
-      }
+      },
+      "topic": "Build AI agents from scratch",
+      "tech": [
+        "AI agents",
+        "Tool calling",
+        "ReAct loop",
+        "MCP",
+        "Agent memory",
+        "Planning",
+        "Agentic RAG",
+        "Human-in-the-loop",
+        "Sandboxing"
+      ]
     },
     {
       "id": "multi",
@@ -2486,7 +2741,17 @@
           "The checker found two numbers that don't match.",
           "Yes. The researcher fixed both numbers, the writer cut a page, and the skeptic finally ran out of complaints."
         ]
-      }
+      },
+      "topic": "Multi-agent systems",
+      "tech": [
+        "Multi-agent systems",
+        "Agent roles",
+        "Shared tools",
+        "Handoffs",
+        "Shared memory",
+        "Orchestration patterns",
+        "Cost tracking"
+      ]
     },
     {
       "id": "scale",
@@ -2582,7 +2847,17 @@
           "Box 900. Forty of us, and two keep grabbing the same folder.",
           "Finished. Nobody told us what to do next, and we still only opened each box once."
         ]
-      }
+      },
+      "topic": "Agent swarms at scale",
+      "tech": [
+        "Agent swarms",
+        "Microsoft Agensh",
+        "Decentralized coordination",
+        "Task claiming",
+        "Git workflows",
+        "Sandboxing",
+        "Scaling tests"
+      ]
     },
     {
       "id": "playbook",
@@ -2662,7 +2937,17 @@
           "A simple checklist agent would cover most of it.",
           "One agent, one checklist, one human stop before money moves. It costs a tenth of the other plan, and here's how it fails."
         ]
-      }
+      },
+      "topic": "AI agent design patterns",
+      "tech": [
+        "Agent design patterns",
+        "Prompt chaining",
+        "Routing",
+        "Reflection",
+        "Cost optimization",
+        "Human-in-the-loop",
+        "Prompt optimization"
+      ]
     },
     {
       "id": "matrix",
@@ -2742,7 +3027,16 @@
           "The thinking was fine. It was handed an old price list.",
           "Found it. The price list refreshes at 9 and the agent runs at 8. Moved it, tested it ten times, done."
         ]
-      }
+      },
+      "topic": "AI agent debugging and architecture",
+      "tech": [
+        "Agent debugging",
+        "Failure analysis",
+        "Agent architecture",
+        "Tracing",
+        "Cost analysis",
+        "Human approval"
+      ]
     },
     {
       "id": "context",
@@ -2827,7 +3121,17 @@
           "Your policy page says 14 days.",
           "Fourteen days, unless it's marked final sale. This one is, but she's a ten-year customer, and your manual says to make an exception."
         ]
-      }
+      },
+      "topic": "Context engineering for LLMs",
+      "tech": [
+        "Context engineering",
+        "Prompt design",
+        "Claude Skills",
+        "RAG",
+        "MCP & live data",
+        "Agent memory",
+        "Evaluation"
+      ]
     },
     {
       "id": "improve",
@@ -2903,7 +3207,17 @@
           "86 of 100. I keep misreading the old vendor forms.",
           "97 of 100. I tried three ways to read those forms, kept the second, and threw the others out."
         ]
-      }
+      },
+      "topic": "Self-improving AI agents",
+      "tech": [
+        "Self-improving agents",
+        "LLM judges",
+        "Evals",
+        "Prompt versioning",
+        "A/B testing",
+        "User feedback loops",
+        "Reward hacking"
+      ]
     },
     {
       "id": "memory",
@@ -2984,7 +3298,17 @@
           "You're waiting on their signed copy. You told me Tuesday.",
           "They signed this morning. Last time you waited a day to call and wished you hadn't. Want the number?"
         ]
-      }
+      },
+      "topic": "Long-term memory for AI agents",
+      "tech": [
+        "Agent memory",
+        "Knowledge graphs",
+        "Entity resolution",
+        "Temporal memory",
+        "Source tracking",
+        "Hybrid search",
+        "Memory expiration"
+      ]
     },
     {
       "id": "graphrag",
@@ -3074,7 +3398,18 @@
           "It's serviced in July. The new filter came in the same month.",
           "The July crew uses a filter the maker recalled in 2021. Three documents, one answer, and here they are."
         ]
-      }
+      },
+      "topic": "GraphRAG and knowledge graphs",
+      "tech": [
+        "GraphRAG",
+        "Knowledge graphs",
+        "Vector search",
+        "Entity extraction",
+        "Text-to-graph queries",
+        "Graph traversal",
+        "Agentic RAG",
+        "RAG evaluation"
+      ]
     },
     {
       "id": "gnn",
@@ -3165,7 +3500,17 @@
           "Andre. They know three of the same people.",
           "Andre, and then Priya. Nobody's introduced those two yet, and the last four companies that started here began just like that."
         ]
-      }
+      },
+      "topic": "Graph neural networks (GNNs)",
+      "tech": [
+        "Graph neural networks",
+        "Message passing",
+        "Link prediction",
+        "Entity matching",
+        "Synthetic data",
+        "GPU training",
+        "On-device AI"
+      ]
     },
     {
       "id": "rag",
@@ -3246,7 +3591,18 @@
           "Up to five days, according to the handbook.",
           "Five days, used by March 31. Page 12, updated in October. Your contract's older, so check with Rosa. I can't see that one."
         ]
-      }
+      },
+      "topic": "RAG: AI search over your documents",
+      "tech": [
+        "RAG",
+        "Semantic chunking",
+        "Hybrid search",
+        "Reranking",
+        "Citations",
+        "Hallucination control",
+        "Access control",
+        "RAG evaluation"
+      ]
     },
     {
       "id": "data",
@@ -3331,7 +3687,17 @@
           "9,100 after I merged the doubles. Some of these phone numbers are poems.",
           "8,874 clean rows. I merged 1,500 doubles, kept the original, and left 38 for you because I wasn't sure."
         ]
-      }
+      },
+      "topic": "AI-assisted data engineering",
+      "tech": [
+        "Data pipelines",
+        "SQL",
+        "Python",
+        "Structured output",
+        "LLM data cleaning",
+        "Data validation",
+        "Scheduled agents"
+      ]
     },
     {
       "id": "causal",
@@ -3402,7 +3768,16 @@
           "Sales went up in the towns without the ad, too.",
           "A little. The ad brought in about a fifth of it and the holidays did the rest. Run it again, at half the price."
         ]
-      }
+      },
+      "topic": "Causal inference and causal AI",
+      "tech": [
+        "Causal inference",
+        "Causal graphs (DAGs)",
+        "Matching",
+        "Natural experiments",
+        "Counterfactuals",
+        "LLM fact-checking"
+      ]
     },
     {
       "id": "forecast",
@@ -3473,7 +3848,16 @@
           "About 220 plates, so five.",
           "Six. I expect 220, it could hit 260 with the concert, and one extra person costs less than a line out the door."
         ]
-      }
+      },
+      "topic": "Time series forecasting with AI",
+      "tech": [
+        "Time series forecasting",
+        "Foundation models",
+        "Zero-shot forecasting",
+        "Outside variables",
+        "Fine-tuning",
+        "Prediction intervals"
+      ]
     },
     {
       "id": "recs",
@@ -3549,7 +3933,17 @@
           "You liked two slow mysteries. Here's a third.",
           "This one isn't a mystery at all. But you always finish the books with a stubborn old woman in them, and she's the best one yet."
         ]
-      }
+      },
+      "topic": "Recommendation systems",
+      "tech": [
+        "Recommender systems",
+        "Collaborative filtering",
+        "Ranking pipelines",
+        "Cold start",
+        "LLM explanations",
+        "Graph recommendations",
+        "Responsible AI"
+      ]
     },
     {
       "id": "eval",
@@ -3639,7 +4033,17 @@
           "It got 86 of 100. The misses are all about warranties.",
           "Not yet. Here's one page: what it's great at, the one thing that'd end up in the news, and what to fix by Friday."
         ]
-      }
+      },
+      "topic": "LLM evaluation and testing",
+      "tech": [
+        "LLM evals",
+        "Test sets",
+        "LLM-as-judge",
+        "Human review",
+        "Hallucination detection",
+        "Red teaming",
+        "Regression testing (CI)"
+      ]
     },
     {
       "id": "proto",
@@ -3724,7 +4128,17 @@
           "We'd show an error and apologize.",
           "It did, at 9:14 last night. The backup took over in four seconds and the cap held. Nobody noticed but me."
         ]
-      }
+      },
+      "topic": "Production engineering for AI apps",
+      "tech": [
+        "Production AI",
+        "RAG grounding",
+        "Guardrails",
+        "Model fallbacks",
+        "Monitoring",
+        "Caching & cost control",
+        "Incident response"
+      ]
     },
     {
       "id": "mlops",
@@ -3814,7 +4228,18 @@
           "Version 14. It shipped on the 3rd.",
           "Version 14, healthy. Version 15 is better by two points and ready. If you hate it, we're back on 14 in a minute."
         ]
-      }
+      },
+      "topic": "MLOps and AI platform engineering",
+      "tech": [
+        "MLOps",
+        "Docker",
+        "Experiment tracking",
+        "ML pipelines",
+        "Model serving",
+        "Data validation",
+        "Drift monitoring",
+        "Rollbacks"
+      ]
     },
     {
       "id": "serve",
@@ -3895,7 +4320,17 @@
           "Up to thirty. After that I start to crawl.",
           "All fifty, with room for a dozen more. Here's who used it today and what it cost for each of you."
         ]
-      }
+      },
+      "topic": "Self-hosted LLM infrastructure",
+      "tech": [
+        "vLLM",
+        "OpenNebula",
+        "Private cloud",
+        "GPU passthrough",
+        "OpenAI-style APIs",
+        "Load testing",
+        "Access control"
+      ]
     },
     {
       "id": "gov",
@@ -3971,7 +4406,17 @@
           "No. Never patient letters.",
           "Not that one. Use the private tool, it's two clicks away, and it strips the name for you before anything's sent."
         ]
-      }
+      },
+      "topic": "AI governance, risk and compliance",
+      "tech": [
+        "AI governance",
+        "Shadow AI",
+        "Risk classification",
+        "Data privacy",
+        "Policy as code",
+        "Audit logs",
+        "Incident response"
+      ]
     },
     {
       "id": "red",
@@ -4061,7 +4506,17 @@
           "I can't share that.",
           "Nice try. I can't share that, I've logged it, and the file you hid the request in has been set aside for a human."
         ]
-      }
+      },
+      "topic": "AI security and red teaming",
+      "tech": [
+        "AI red teaming",
+        "Prompt injection",
+        "Security agents",
+        "Cyber ranges",
+        "Reconnaissance",
+        "Vulnerability triage",
+        "Remediation"
+      ]
     },
     {
       "id": "cc101",
@@ -4152,7 +4607,17 @@
           "Sort of. It works, and I'm scared to touch it.",
           "Yeah. Here's the link. I broke it twice and fixed it twice. I'm adding photos tonight."
         ]
-      }
+      },
+      "topic": "Claude Code for beginners",
+      "tech": [
+        "Claude Code",
+        "Vibe coding",
+        "Plan mode",
+        "CLAUDE.md",
+        "Debugging",
+        "Git & GitHub",
+        "Web deployment"
+      ]
     },
     {
       "id": "vibe",
@@ -4237,7 +4702,17 @@
           "It runs. My helper found four bugs I didn't.",
           "Fourteen people used it Saturday. One of them asked who my developers are."
         ]
-      }
+      },
+      "topic": "Professional software development with Claude Code",
+      "tech": [
+        "Claude Code",
+        "Vibe coding",
+        "Skills",
+        "MCP",
+        "Subagents",
+        "Automated testing",
+        "Web deployment"
+      ]
     },
     {
       "id": "decode",
@@ -4317,7 +4792,17 @@
           "It's in the booking part. I found the front door.",
           "Line 212 of one file. I fixed it, tested it, and the people who own the project just said thanks."
         ]
-      }
+      },
+      "topic": "AI-assisted code analysis",
+      "tech": [
+        "Claude Code",
+        "Codebase mapping",
+        "Architecture diagrams",
+        "Code knowledge graphs",
+        "Request tracing",
+        "Regression testing",
+        "Open source pull requests"
+      ]
     },
     {
       "id": "ship",
@@ -4407,7 +4892,16 @@
           "Done. Do they work on sale items? You didn't say.",
           "Done, all nine points on your page. The tenth was a question you hadn't thought of, so I asked you first."
         ]
-      }
+      },
+      "topic": "Spec-driven development with AI agents",
+      "tech": [
+        "Spec-driven development",
+        "AI coding agents",
+        "Task breakdown",
+        "Test generation",
+        "Code review",
+        "Legacy refactoring"
+      ]
     },
     {
       "id": "claude101",
@@ -4488,7 +4982,17 @@
           "Here's a draft. Which numbers should I use?",
           "On your desk since six. Returns doubled in Ohio, so I put that first. The rest is the way you like it."
         ]
-      }
+      },
+      "topic": "Claude for business leaders",
+      "tech": [
+        "Claude",
+        "Prompting",
+        "Document analysis",
+        "Connectors",
+        "Skills",
+        "Scheduled tasks",
+        "Team AI policy"
+      ]
     },
     {
       "id": "copilot101",
@@ -4574,7 +5078,17 @@
           "84 emails and three meetings. Here's a summary.",
           "Two things need you. The vendor moved the date, and Dana's waiting on a yes. I've drafted both replies."
         ]
-      }
+      },
+      "topic": "Microsoft 365 Copilot for business leaders",
+      "tech": [
+        "Microsoft 365 Copilot",
+        "Outlook",
+        "Teams",
+        "Word & PowerPoint",
+        "Excel",
+        "Copilot agents",
+        "Permissions & security"
+      ]
     },
     {
       "id": "emp",
@@ -4664,7 +5178,17 @@
           "The numbers work if rent stays under $4,000.",
           "Two say yes, one says no, and the no is the one to listen to. Your first shop still can't run a week without you."
         ]
-      }
+      },
+      "topic": "Multi-agent AI teams for business",
+      "tech": [
+        "AI agents",
+        "Multi-agent teams",
+        "Agent memory",
+        "Tool use & guardrails",
+        "Multi-agent debate",
+        "Audit trails",
+        "Scheduled agents"
+      ]
     },
     {
       "id": "leaders",
@@ -4757,7 +5281,17 @@
           "We picked the three chores people hate most.",
           "Ninety days, three wins, and the first one's running in the next room. Want to see it?"
         ]
-      }
+      },
+      "topic": "AI strategy for executives",
+      "tech": [
+        "AI strategy",
+        "Prompting",
+        "Data analysis",
+        "Custom AI assistants",
+        "Tool selection",
+        "AI agents",
+        "90-day roadmap"
+      ]
     },
     {
       "id": "product",
@@ -4833,7 +5367,17 @@
           "Three of five people finished without any help.",
           "Yes, without the map. Nobody used it. Here's what it costs per customer, and here's who's asked to pay."
         ]
-      }
+      },
+      "topic": "AI product management",
+      "tech": [
+        "AI product management",
+        "User research",
+        "Rapid prototyping",
+        "AI UX design",
+        "Unit economics",
+        "User testing",
+        "Build vs. buy"
+      ]
     },
     {
       "id": "think",
@@ -4909,7 +5453,16 @@
           "It solved one nobody's ever seen. Then I changed a name and it fell apart.",
           "Here's my notebook, here's what it can't do, and here's the moment that still bothers me."
         ]
-      }
+      },
+      "topic": "AI reasoning and philosophy of mind",
+      "tech": [
+        "How LLMs work",
+        "Turing test",
+        "Next-word prediction",
+        "Reasoning vs. memorizing",
+        "AI experiments",
+        "Philosophy of mind"
+      ]
     },
     {
       "id": "voice",
@@ -4990,7 +5543,17 @@
           "We open at nine on Saturday.",
           "Sure. Nia has 10:30, and she did your last cut. I'll text you the details. Anything else?"
         ]
-      }
+      },
+      "topic": "Voice AI agents",
+      "tech": [
+        "Voice agents",
+        "Speech recognition",
+        "Text to speech",
+        "Conversation design",
+        "Tool calling",
+        "Interruption handling",
+        "Human handoff"
+      ]
     },
     {
       "id": "market",
@@ -5305,6 +5868,18 @@
             ]
           ]
         }
+      ],
+      "topic": "AI marketing agents and automation",
+      "tech": [
+        "Marketing agents",
+        "SEO",
+        "GA4",
+        "PostHog",
+        "UTM tracking",
+        "Lighthouse",
+        "Sentry",
+        "GoHighLevel",
+        "Ad testing"
       ]
     },
     {
@@ -5390,7 +5965,17 @@
           "Same candle, same table. The light's a little off in two.",
           "Ten that belong together, in your colors, and one wild card you'll pretend you planned."
         ]
-      }
+      },
+      "topic": "AI image generation on your own computer",
+      "tech": [
+        "Local image generation",
+        "Open image models",
+        "Prompting",
+        "Consistent characters",
+        "Inpainting",
+        "LoRA style training",
+        "Batch generation"
+      ]
     },
     {
       "id": "twin",
@@ -5480,7 +6065,18 @@
           "The soil's at 40%. Probably.",
           "The tomatoes can wait. The lemon tree can't. I tried it on the copy, and it drops its leaves by Sunday."
         ]
-      }
+      },
+      "topic": "Digital twins and IoT",
+      "tech": [
+        "Digital twins",
+        "IoT sensors",
+        "Simulation",
+        "Document data extraction",
+        "Live data sync",
+        "Dashboards",
+        "Predictive maintenance",
+        "IoT security"
+      ]
     },
     {
       "id": "token",
@@ -5565,7 +6161,17 @@
           "You earn it by showing up and spend it on tomatoes.",
           "Because it remembers who did the work. And if we ever stop giving points, 60% told us they'd still come."
         ]
-      }
+      },
+      "topic": "Crypto token design (tokenomics)",
+      "tech": [
+        "Tokenomics",
+        "Smart contracts",
+        "Blockchain",
+        "Utility vs. speculation",
+        "Token governance",
+        "Testnets",
+        "Community incentives"
+      ]
     }
   ],
   "flagships": [

@@ -45,8 +45,8 @@ const text = new Map(
   classes.map((c) => [
     c.id,
     {
-      strong: ` ${[alias[c.id] ?? "", c.name, c.own ?? ""].join(" ").toLowerCase()} `,
-      all: [alias[c.id] ?? "", c.name, c.subtitle, c.promise, c.wins.own, c.wins.able, c.wins.use, c.own ?? "", c.formerly ?? "", ...c.chapters.flatMap((h) => [h.title, h.theory, h.build])].join(" ").toLowerCase(),
+      strong: ` ${[alias[c.id] ?? "", c.name, c.topic, ...c.tech, c.own ?? ""].join(" ").toLowerCase()} `,
+      all: [alias[c.id] ?? "", c.name, c.topic, ...c.tech, c.subtitle, c.promise, c.wins.own, c.wins.able, c.wins.use, c.own ?? "", c.formerly ?? "", ...c.chapters.flatMap((h) => [h.title, h.theory, h.build])].join(" ").toLowerCase(),
     },
   ])
 );

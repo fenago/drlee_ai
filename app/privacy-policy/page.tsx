@@ -55,7 +55,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - Content you create: lesson comments, notes, study notebooks, documents and files you upload for study, bookmarks, and questions you ask the AI assistant. Instructors who use the App's Studio may also upload or record lesson videos, audio and images.
 - Reports and blocks: if you report content or block another user, we keep a record of the report or block.
 - Email list: if you join our email list on the Website, we keep your email address and the page you signed up on, so we can send you news about our masterclasses. You can ask to be taken off at any time.
-- Support messages: anything you send us by email.
+- Support messages: anything you send us by email or in the chat window on the Website.
 - Purchases: when you buy a program on the Website, our payment processor Stripe collects your payment details. We receive your name, email address, what you bought and the status of the payment. We do not receive or store your full card number.
 
 1.2 Information collected automatically
@@ -67,7 +67,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - AI usage: we record how many AI requests you make, and related technical data such as the number of tokens used, to run the service and enforce daily usage limits.
 - Website technical data: like most websites, our servers and hosting provider receive standard log information such as IP address, browser type and the pages requested. If you sign in on the Website, we use cookies to keep you signed in.
 
-We do not collect your location, contacts, health information or device advertising ID. We do not use third-party advertising or cross-app tracking.
+We do not collect your precise location, contacts, health information or device advertising ID. We do not use third-party advertising or cross-app tracking.
 
 1.3 Information from other sources
 
@@ -108,6 +108,7 @@ AI responses are generated automatically and can be inaccurate. Please do not in
 We share personal information only with service providers that help us run the Service, and only as needed for the purposes in this policy:
 
 - Supabase: Website and App accounts, our email list, sign-in, database and file storage (hosted in the United States).
+- tawk.to: the live chat window on the Website, including your messages and basic technical information such as your browser, the pages you visit and your approximate location based on your IP address.
 - Mux: video hosting, streaming and playback analytics.
 - Anthropic: processing AI assistant and study tool requests.
 - Expo (and Apple Push Notification service or Google Firebase Cloud Messaging): delivering push notifications.

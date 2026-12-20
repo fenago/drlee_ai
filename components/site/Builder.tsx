@@ -8,6 +8,7 @@ import { closest } from "@/lib/search";
 import Cover from "./Cover";
 import { ideas } from "@/lib/ideas";
 import Scene from "./Scenes";
+import Tech from "./Tech";
 
 // Five flat backdrops, in turn, so two in a row never match.
 const backs: [string, boolean][] = [["#FF5CAD", false], ["#544AE9", true], ["#61D8FE", false], ["#C9C4FF", false], ["#1A184C", true]];
@@ -118,6 +119,7 @@ export default function Builder() {
                   <Link href={`/courses/${x.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card text-ink ring-1 ring-white/20">
                     <Cover c={x} className="block aspect-[16/9] w-full" />
                     <span className="flex flex-1 flex-col p-5">
+                      <Tech c={x} className="mb-4" topic="text-accent" chip="bg-line" />
                       <span className="text-xl font-bold group-hover:text-accent">{x.name}</span>
                       <span className="mt-2 text-mute">{x.promise}</span>
                       <span className="mt-auto pt-4 text-sm font-semibold">{x.status === "open" ? "Open now" : "Coming soon"} · {levelLabel[x.level]}</span>
@@ -141,7 +143,8 @@ export default function Builder() {
         ) : (
           <div className={`lit relative overflow-hidden rounded-[32px] transition-colors duration-500 ${dark ? "on-dark" : ""}`} style={{ background: bg, color: dark ? "#fff" : "#0D1117" }}>
             {/* Only the idea on screen is built. The rest load as you reach them. */}
-            <div key={s.slug} className="scene-in grid min-h-[1000px] content-start items-center gap-10 p-6 pb-24 md:min-h-[860px] md:p-12 md:pb-24 lg:min-h-[600px] lg:content-center lg:grid-cols-[5fr_6fr]">
+            <div key={s.slug} className="scene-in grid min-h-[1385px] min-[380px]:min-h-[1270px] content-start items-center gap-10 p-6 pb-24 md:min-h-[1155px] md:p-12 md:pb-24 lg:min-h-[810px] xl:min-h-[724px] lg:content-center lg:grid-cols-[5fr_6fr]">
+              <Tech c={k} className="lg:col-span-2" topic="text-xl md:text-2xl" chip={dark ? "bg-white/15" : "bg-ink/10"} />
               <div>
                 <p className="font-semibold">You bring the idea</p>
                 <p className="display mt-3 text-[28px] !leading-[1.12] md:text-4xl">&ldquo;{s.ask}&rdquo;</p>

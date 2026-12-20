@@ -8,6 +8,7 @@ import { matches } from "@/lib/search";
 import Chips from "@/components/site/Chips";
 import Cover from "@/components/site/Cover";
 import ClassCard from "@/components/site/ClassCard";
+import Tech from "@/components/site/Tech";
 
 const kinds = [
   { id: "all", name: "Everything", count: classes.length },
@@ -22,6 +23,7 @@ function Feature({ c }: { c: CatalogClass }) {
     <div className="grid overflow-hidden rounded-[28px] bg-card md:grid-cols-2">
       <Cover c={c} className="block h-full min-h-[220px] w-full" />
       <div className="p-7 md:p-10">
+        <Tech c={c} className="mb-5" topic="text-lg text-accent" chip="bg-line" />
         <h3 className="text-3xl font-bold">{c.name}</h3>
         <p className="mt-3 text-lg text-mute">{c.promise}</p>
         <p className="mt-4 font-semibold">Coming soon</p>
