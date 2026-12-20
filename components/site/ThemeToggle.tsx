@@ -24,7 +24,7 @@ export default function ThemeToggle() {
   return (
     <div role="group" aria-label="Theme" className="flex rounded-xl bg-line/60 p-1">
       {modes.map(([m, label, Icon]) => (
-        <button key={m} type="button" aria-label={label} title={label} aria-pressed={mode === m} onClick={() => apply(m)} className={`grid h-9 w-10 place-items-center rounded-lg ${mode === m ? "bg-ink text-paper" : "text-mute hover:text-ink"}`}>
+        <button key={m} type="button" aria-label={label} title={label} aria-pressed={mode === m} data-track="theme_change" data-what={m} onClick={() => apply(m)} className={`grid h-9 w-10 place-items-center rounded-lg ${mode === m ? "bg-ink text-paper" : "text-mute hover:text-ink"}`}>
           <Icon className="h-[18px] w-[18px]" aria-hidden />
         </button>
       ))}

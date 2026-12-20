@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
+import { track } from "@/lib/track";
 import EmailSignup, { ON_LIST } from "./EmailSignup";
 
 const SEEN = "drlee-leaving-note";
@@ -41,6 +42,7 @@ export default function LeavingNote() {
         // checked above
       }
       setShow(true);
+      track("leaving_note_shown", {});
     };
     const mouseOut = (e: MouseEvent) => {
       if (!e.relatedTarget && e.clientY <= 0 && Date.now() - start > 8000) open();
@@ -71,13 +73,13 @@ export default function LeavingNote() {
   if (!show) return null;
   return (
     <aside aria-label="Newsletter" className="on-dark fixed bottom-24 left-4 right-4 z-[60] rounded-2xl border border-white/20 bg-plum p-6 text-white shadow-2xl sm:bottom-6 sm:left-6 sm:right-auto sm:w-[420px]">
-      <button type="button" onClick={() => setShow(false)} aria-label="Close" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-xl hover:bg-white/10">
+      <button type="button" onClick={() => setShow(false)} aria-label="Close" data-track="leaving_note_closed" className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-xl hover:bg-white/10">
         <X aria-hidden className="h-5 w-5" />
       </button>
       <p className="pr-10 text-2xl font-bold leading-tight">Heading out? Take the next chapter with you.</p>
       <p className="mt-2 text-white/80">I&apos;ll email you when a free chapter or a new masterclass comes out.</p>
       <EmailSignup spot="leaving" className="mt-4" onDone={() => setTimeout(() => setShow(false), 4000)} />
-      <button type="button" onClick={() => setShow(false)} className="mt-2 min-h-[44px] font-semibold text-white/80 underline underline-offset-4 hover:text-white">
+      <button type="button" data-track="leaving_note_closed" onClick={() => setShow(false)} className="mt-2 min-h-[44px] font-semibold text-white/80 underline underline-offset-4 hover:text-white">
         No thanks
       </button>
     </aside>

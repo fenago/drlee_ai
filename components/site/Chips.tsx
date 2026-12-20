@@ -13,6 +13,8 @@ export default function Chips({ items, active, onPick, label, tone = "white" }: 
           key={x.id}
           type="button"
           aria-pressed={x.id === active}
+          data-track="filter_catalog"
+          data-what={x.name}
           onClick={() => onPick(x.id)}
           className={`min-h-[44px] shrink-0 rounded-xl px-4 py-2 text-[15px] font-semibold transition-colors ${x.id === active ? "bg-ink text-paper" : `${tone === "white" ? "bg-card" : "bg-paper"} text-ink hover:bg-line`}`}
         >

@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     metadata,
     payment_intent_data: { description: offer.name, metadata },
     success_url: `${site}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${site}/courses/${c.slug}#join`,
+    cancel_url: `${site}/courses/${c.slug}?left=checkout#join`,
   };
   const price = { currency: "usd", unit_amount: offer.price * 100 };
   // The fixed product is what lets a coupon work on one masterclass only.

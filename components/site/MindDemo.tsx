@@ -59,7 +59,7 @@ export default function MindDemo({ top = false }: { top?: boolean }) {
       <div>
         <div role="group" aria-label="Pick an app" className="flex flex-wrap gap-2">
           {apps.map((a, i) => (
-            <button key={a.name} type="button" aria-pressed={i === app} onClick={() => pick(i * 3 + day)} className={pill(i === app)}>
+            <button key={a.name} type="button" data-track="demo_step" data-what={`Mind: ${a.name}`} aria-pressed={i === app} onClick={() => pick(i * 3 + day)} className={pill(i === app)}>
               {a.name}
             </button>
           ))}
@@ -74,7 +74,7 @@ export default function MindDemo({ top = false }: { top?: boolean }) {
         )}
         <div role="group" aria-label="How long people have used it" className={`${top ? "mt-3" : "mt-7"} grid grid-cols-3 gap-2`}>
           {days.map((d, i) => (
-            <button key={d} type="button" aria-pressed={i === day} onClick={() => pick(app * 3 + i)} className={pill(i === day)}>
+            <button key={d} type="button" data-track="demo_step" data-what={`Mind: ${d}`} aria-pressed={i === day} onClick={() => pick(app * 3 + i)} className={pill(i === day)}>
               {d}
             </button>
           ))}

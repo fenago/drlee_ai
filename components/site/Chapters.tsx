@@ -15,7 +15,7 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
           <h2 className="display text-3xl md:text-4xl">What&apos;s inside</h2>
           <p className="mt-2 text-mute">{chapters.length} modules. Every one ends with something you built.</p>
         </div>
-        <button type="button" onClick={() => setOpen(all ? [] : chapters.map((_, i) => i))} className="min-h-[44px] font-medium text-accent hover:underline">
+        <button type="button" data-track={all ? undefined : "open_module"} data-what="All of them" onClick={() => setOpen(all ? [] : chapters.map((_, i) => i))} className="min-h-[44px] font-medium text-accent hover:underline">
           {all ? "Close all" : "Open all"}
         </button>
       </div>
@@ -29,6 +29,8 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
                   type="button"
                   aria-expanded={on}
                   aria-controls={`ch-${i}`}
+                  data-track={on ? undefined : "open_module"}
+                  data-what={h.title}
                   onClick={() => setOpen(on ? open.filter((x) => x !== i) : [...open, i])}
                   className="flex min-h-[64px] w-full items-center gap-4 px-5 py-4 text-left md:px-6"
                 >
