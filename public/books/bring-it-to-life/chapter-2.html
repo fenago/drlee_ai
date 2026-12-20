@@ -1,0 +1,415 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Guess, Check, Nudge: Chapter 2 of Bring It to Life | DrLee.ai</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Every AI learns by the same three steps, and your hand already does them on the shower handle. Find out how a machine knows which way to turn before it turns."><link rel="canonical" href="https://drlee.ai/books/bring-it-to-life/chapter-2"><link rel="icon" href="/icon.png"><meta property="og:title" content="Guess, Check, Nudge: The Whole Secret in Three Steps"><meta property="og:description" content="Every AI learns by the same three steps, and your hand already does them on the shower handle. Find out how a machine knows which way to turn before it turns."><meta property="og:url" content="https://drlee.ai/books/bring-it-to-life/chapter-2"><meta property="og:image" content="https://drlee.ai/books/bring-it-to-life/img/cover.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;800&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1520);--ink:light-dark(#152033,#e8edf6);--mute:light-dark(#55627a,#a9b5c9);--soft:light-dark(#eef3fb,#1a2333);--blue:light-dark(#1b57b8,#8db8ff);--or:#f28c28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,summary,figcaption,nav,th,.by{font-family:Inter,system-ui,sans-serif}
+header{background:#0f2f66;color:#fff}header>div{max-width:1080px;margin:auto;padding:48px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+header img{width:100%;border-radius:6px;display:block}h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}header p{font-size:20px;line-height:1.5;margin:0 0 18px;color:#dbe6fb}.by{font-size:15px!important}
+main{max-width:720px;margin:auto;padding:36px 20px 90px}main figure{margin:34px 0}main figure img{width:100%;height:auto;background:#fff;border-radius:8px;display:block}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:60px 0 14px;text-wrap:balance}h3{font-size:21px;line-height:1.25;margin:38px 0 8px}h4{font-size:16px;margin:0 0 8px}
+figcaption{font-size:14.5px;line-height:1.5;color:var(--mute);margin-top:10px}.code figcaption{margin:0 0 6px;font-weight:600}
+pre{background:var(--soft);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,monospace;margin:16px 0}.code pre{margin:0}code{font:.87em ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.box,details{background:var(--soft);border-radius:12px;padding:20px 22px;margin:26px 0}.box>:last-child,details>:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:650;min-height:28px}
+.math{overflow-x:auto;overflow-y:hidden}table{border-collapse:collapse;margin:22px 0}td,th{padding:8px 22px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);text-align:left}
+a{color:var(--blue)}dt{font:650 16px Inter,sans-serif;margin-top:16px}dd{margin:2px 0 0}li{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:700px){header>div{grid-template-columns:1fr;padding:32px 20px}header img{max-width:300px}}nav{background:#0b244f}nav div{max-width:1080px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}nav a{color:#fff;font-size:15px;text-decoration:none;padding:10px 0}nav img{height:38px;width:auto;filter:invert(1) brightness(2);display:block}.next{background:#0f2f66;color:#fff;padding:56px 20px;text-align:center}.next h2{margin:0 auto 12px;max-width:20ch}.next p{margin:0 auto 24px;max-width:46ch;color:#dbe6fb}.next a{display:inline-block;background:#fff;color:#0f2f66;font:650 17px Inter,sans-serif;padding:15px 26px;border-radius:12px;text-decoration:none}
+.wide{width:min(1000px,100vw - 40px);margin-left:calc(50% - min(1000px,100vw - 40px)/2)}.wide figcaption{max-width:720px;margin-inline:auto}
+.zoom{display:block;width:100%;padding:0;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}.zoom img{border-radius:0!important}.zoom:focus-visible,.bar :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wide video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:#fff}
+.codebox{border-radius:12px;overflow:hidden;background:var(--soft);margin:16px 0}.codebox pre{margin:0!important;border-radius:0}.bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#14305f;color:#c9d8f3;font:600 14px Inter,sans-serif}.bar span{margin-right:auto}.bar button,.bar a{font:650 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}.bar button{background:#f28c28;color:#16233a}.bar a{background:#fff;color:#14305f}
+dialog{border:0;padding:0;background:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}dialog::backdrop{background:#0b244f}dialog img{display:block;margin:auto;width:100%;max-width:1400px;min-height:100%;object-fit:contain}dialog button{position:fixed;top:12px;right:12px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#14305f;color:#fff;font:650 16px Inter,sans-serif;cursor:pointer;z-index:1}@media(max-width:700px) and (orientation:portrait){dialog img{width:auto;max-width:none;height:70dvh;min-height:0;margin:15dvh 0}}
+
+.tab{margin:20px 0}math{font-size:1.1em}.box h4{font-size:17px}
+.next form{max-width:520px;margin:48px auto 0;padding-top:36px;border-top:1px solid #ffffff40}.next label{font:650 18px/1.4 Inter,sans-serif}.next form div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.next input[type=email]{flex:1;min-width:190px;min-height:52px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:17px Inter,sans-serif;padding:0 16px}.next input::placeholder{color:#dbe6fb}.next button{min-height:52px;border:0;border-radius:12px;background:#f28c28;color:#1a1206;font:650 17px Inter,sans-serif;padding:0 22px;cursor:pointer}.next form p{margin:14px auto 0;color:#fff;font-weight:600}.next :focus-visible{outline:3px solid #fff;outline-offset:2px}</style></head><body>
+<nav><div><a href="/"><img src="/DrLeeAI_Logo.png" alt="DrLee.ai home"></a><a href="/courses/bring-it-to-life">See the masterclass</a></div></nav>
+<header><div><div><h1>Guess, Check, Nudge: The Whole Secret in Three Steps</h1><p>Every AI learns by the same three steps, and your hand already does them on the shower handle. Find out how a machine knows which way to turn before it turns.</p><p class="by">Chapter 2 of <i>Bring It to Life</i>, by Dr. Ernesto Lee. Free to read.</p></div><img src="img/cover.jpg" alt="Cover of Bring It to Life"></div></header>
+<main><figure class="wide" id="fig-ch02-overview"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-overview-still.png?v=1797748542"><img src="img/ch02-overview.gif?v=1797748542" alt="A shower with a handle and a thermometer. Guess: the handle is at 1 and the water is 68 degrees. Check: it should be 104, so it is 36 too cold. Nudge: the handle turns up. Round after round the water goes to 91, 99, 102 and then 104, and the red gap closes." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 1.</b> Three steps, over and over. Set the handle, feel how far off the water is, and turn it a little in the direction that helps.</figcaption></figure>
+<p>Every morning, half awake and with your eyes closed, you solve a problem that held up artificial intelligence for years.</p>
+<p>You reach into the shower and turn the handle. You hold out your hand. Too cold. You turn it up. Still cold, but better. A bit more. Now it’s a touch too hot, so you ease it back. And there it is. You step in, and you think about something else entirely.</p>
+<p>Nobody told you the right setting. You couldn’t write it down if I asked. You’ve never seen the pipes, the valve or the water heater, and you couldn’t say what temperature you were after. And still, in about five seconds, with wet hands, you found it.</p>
+<p>How did you know which way to turn?</p>
+<p>That sounds like a silly question. If it’s cold, you turn it toward hot. But think about what that takes. At some point in your life you put your hand on a handle that you knew nothing about. You moved it a little, you felt what changed, and that tiny change told you which way to go <em>before you went there</em>. You had a compass, and you made it yourself, out of one small wiggle.</p>
+<p>At the end of Chapter 1 I handed you a recipe without explaining it. New dial equals old dial, minus step times miss times clue. It worked, and I owe you a reason. By the end of this chapter you’ll have it, and you’ll have found it with your own hand. Then we’ll let go of the handle and see how far the same three steps can travel. The last stop is Mars.</p>
+<h2>A shower in four lines</h2>
+<p>Let’s build one we can play with. Real plumbing is complicated, so here’s the simplest shower that still behaves like one.</p>
+<p>Cold water comes in at 60 degrees Fahrenheit. The handle is numbered, and each number you turn it adds 8 degrees. We’d like the water at 104, which is a good hot shower. (That’s 40 degrees Celsius.)</p>
+<figure class="code"><figcaption>A shower you can keep on your desk</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">cold, pull, goal = 60, 8, 104
+
+handle = 1
+water = cold + pull * handle
+print("water:", water)
+print("miss:", water - goal)</pre></div></figure>
+<pre tabindex="0">water: 68
+miss: -36</pre>
+<p>With the handle at 1, the water is 68 degrees. We wanted 104, so the miss is 36 degrees, and the minus sign says it’s too cold.</p>
+<p>Look at the fourth line, because you’ve met it before. <code>pull * handle</code> is a clue times a dial. In Chapter 1, the dial said how many minutes a mile costs and the clue was the number of miles. Here the dial is the handle, and the clue is the <strong>pull</strong>: how much the water changes when the handle moves by one. Keep your eye on that word. It’s going to solve the mystery.</p>
+<p>Now the three steps have names you can use for the rest of your life.</p>
+<ol>
+<li><strong>Guess.</strong> Use the handle where it is now, and see what comes out.</li>
+<li><strong>Check.</strong> Put a number on how wrong that was.</li>
+<li><strong>Nudge.</strong> Turn the handle a little, in the direction that makes the number smaller.</li>
+</ol>
+<p>Then do it again. A network that reads X-rays does this. The model that finishes your sentences was built by doing this. They have more handles, a lot more, but there isn’t a fourth step hiding in the back room.</p>
+<p>The guess is easy: one line of multiplication. The other two steps are where the thinking went, so let’s give each of them a proper look.</p>
+<h2>Check: one honest number</h2>
+<p>Suppose you want to know how good a whole week of showers was. On Monday the water was 10 degrees too hot. On Tuesday it was 10 degrees too cold. What was your average miss?</p>
+<p>Add them up. Plus 10 and minus 10 make zero. Divide by two. Still zero. According to the average, you had two perfect showers. You were scalded and then you were frozen, and the arithmetic says everything went fine.</p>
+<p>So we need a better way to keep score. Being off should always count against you, whichever side you landed on. One old and beautiful fix is to multiply the miss by itself. Ten times ten is 100. Minus ten times minus ten is <em>also</em> 100, because two minuses make a plus. Now Monday and Tuesday both look as bad as they felt.</p>
+<figure class="wide" id="fig-ch02-honest-score"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-honest-score-still.png?v=1797748542"><img src="img/ch02-honest-score.gif?v=1797748542" alt="Monday&#x27;s shower is 10 degrees too hot and Tuesday&#x27;s is 10 too cold. Averaged, the two cancel to zero and a sign says perfect. Squared, each becomes a red tile of 100, and the average is 100." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 2.</b> Average the misses and they cancel, so two bad showers look perfect. Square them and they can’t hide.</figcaption></figure>
+<p>There’s a bonus. Picture the miss as the side of a square tile. A miss of 2 makes a tile of 4. A miss of 10 makes a tile of 100. Five times as wrong costs twenty-five times as much. So a score made of squares shrugs at tiny errors and hates big ones, which is roughly how you feel about shower temperature too.</p>
+<p>Engineers call this number the <strong>loss</strong>. When there are many examples, they average the tiles and call it the <strong>mean squared error</strong>. Other jobs use other ways of keeping score, and choosing one is a real decision, because the machine will chase whatever number you give it. It will never ask whether you meant it. But the purpose never changes. One number. Never below zero. Smaller is better.</p>
+<aside class="box"><h4>What a machine wants</h4><p>A learning machine has no goals, except this one: make the loss smaller. Everything it ever becomes is downstream of how you keep score.</p>
+</aside>
+<h2>Nudge: which way is down?</h2>
+<p>Now the heart of it. The handle is at 1. The loss is 36 times 36, which is 1,296. Which way should we turn?</p>
+<p>You could peek at the minus sign, the way we did in Chapter 1. But pretend for a minute that you can’t. Pretend you know nothing about this shower, not even which way is hot. All you can do is move the handle and read the loss.</p>
+<p>Then do what your hand does. Wiggle it. Turn the handle by a hair, see whether things got better or worse, and you’ll know.</p>
+<figure class="code"><figcaption>Wiggle it and see</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">def loss(handle):
+    water = 60 + 8 * handle
+    return (water - 104) ** 2
+
+here = loss(1)
+hair = 0.001
+there = loss(1 + hair)
+
+print(f"before the wiggle: {here:.3f}")
+print(f"after the wiggle:  {there:.3f}")
+print(f"change for each full turn: {(there - here) / hair:.0f}")</pre></div></figure>
+<pre tabindex="0">before the wiggle: 1296.000
+after the wiggle:  1295.424
+change for each full turn: -576</pre>
+<p>The <code>** 2</code> means <em>multiplied by itself</em>. We turned the handle by one thousandth, and the loss dropped a little, from 1296 to just over 1295.4. So turning <em>up</em> helps. And we learned something else for free. Divide the change by the size of the wiggle and you get about minus 576, which says how <em>steeply</em> things are improving. This isn’t a gentle slope. A little turn buys a lot.</p>
+<figure class="wide" id="fig-ch02-wiggle"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-wiggle-still.png?v=1797748542"><img src="img/ch02-wiggle.gif?v=1797748542" alt="A hiker in thick fog on a hillside taps one foot to each side. To the left the ground rises. To the right it drops. An arrow points right: step that way. Below, a handle wiggles and the loss ticks down." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 3.</b> You’re on a hill in thick fog, and you want the bottom. You can’t see it. You can still feel which way the ground tilts under your foot, and that’s enough.</figcaption></figure>
+<p>Picture yourself on a hillside in fog so thick you can’t see your own boots. Somewhere below you is a valley with a warm cabin in it. You don’t have a map. What do you do? You shift your weight from foot to foot, feel which way the ground falls, and take a step. Then you do it again. You never need to see the cabin.</p>
+<p>That tilt under your foot has a name. It’s the <strong>gradient</strong>, which is a grand word for slope. And walking downhill by feel, one step at a time, is called <strong>gradient descent</strong>. If you’ve heard people talk about the mathematics of AI in a hushed voice, this is most of what they were talking about.</p>
+<p>Except the fog picture is wrong in one important way. A real hillside is a place you stand on. This one is made of <em>settings</em>. Moving left or right means turning the handle, and height means how wrong you’d be. The machine isn’t traveling anywhere. It’s changing its mind, and the landscape is every mind it could have.</p>
+<h3>The wiggle, without the wiggling</h3>
+<p>There’s a catch with wiggling. To take one step, you have to run the shower twice: once to see where you are, and once more to feel the tilt. For one handle, that’s nothing. But GPT-3 has 175 billion dials. If you wiggled each of them in turn, and tried a thousand every second, one single step would take you about five and a half years.</p>
+<p>Somebody needed to know the tilt without touching the handle. And we can work it out right now, with a square tile and a pair of scissors.</p>
+<p>Here’s the loss at handle 1 again: a red tile, 36 degrees on each side. Now turn the handle up by a hair. Each full turn adds 8 degrees, so a hair adds 8 hairs of warmth, and the miss shrinks by that much. The tile gets smaller. What exactly did we cut off? A thin strip from one side, and a thin strip from the top.</p>
+<figure class="wide" id="fig-ch02-two-strips"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-two-strips-still.png?v=1797748542"><img src="img/ch02-two-strips.gif?v=1797748542" alt="A red square tile, 36 on each side. Turning the handle by a hair trims a thin strip off the side and another off the top. Each strip is as long as the miss and as wide as the pull. Two strips, each miss times pull." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 4.</b> Shrink the miss and you trim two strips off the tile. Each one is as long as the miss and as wide as the pull. That’s the whole formula.</figcaption></figure>
+<p>Each strip is as long as the miss, which is 36. Each strip is as wide as the pull, which is 8 for each turn. There are two of them. So the tile changes at a rate of two strips:</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>slope</mtext><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000D7;</mo><mtext>miss</mtext><mo>&#x000D7;</mo><mtext>pull</mtext><mo>&#x0003D;</mo><mn>2</mn><mo>&#x000D7;</mo><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mn>36</mn><mo stretchy="false">&#x00029;</mo><mo>&#x000D7;</mo><mn>8</mn><mo>&#x0003D;</mo><mo>&#x02212;</mo><mn>576</mn></mrow></math></div>
+<p>Minus 576. The same number the wiggle gave us, and we never touched the handle. (There’s also a speck in the corner where the two strips overlap. Make the hair thin enough and the speck stops mattering. That last sentence is the idea at the bottom of calculus, and you’ve just used it.)</p>
+<p>Now look at what’s sitting in that formula. Miss, times <em>pull</em>. Miss, times <em>clue</em>.</p>
+<p>That’s the answer to the question I left you with. The clue isn’t in the recipe because somebody decided it should be. It’s there because it’s the width of the strip. It says how much this dial matters to the answer. A handle that barely affects the water makes a thin strip, so turning it won’t help much. A handle that swings the water by 20 degrees makes a fat one.</p>
+<aside class="box"><h4>The nudge</h4><p>To improve a dial, move it <em>against</em> the slope of the loss:</p>
+<div class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>new&#x000A0;dial</mtext><mo>&#x0003D;</mo><mtext>old&#x000A0;dial</mtext><mo>&#x02212;</mo><mtext>step</mtext><mo>&#x000D7;</mo><mtext>miss</mtext><mo>&#x000D7;</mo><mtext>clue</mtext></mrow></math></div>
+<p>The 2 has been folded into the step, since the step is a number we pick anyway.</p>
+</aside>
+<h2>Let go of the handle</h2>
+<p>So here’s everything in one place: the shower, and the three steps, with a comment beside each one so that you can see where it lives.</p>
+<figure class="code"><figcaption>The shower that sets itself</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">cold, pull, goal = 60, 8, 104
+handle = 1.0
+step = 0.01
+
+for turn in range(1, 8):
+    water = cold + pull * handle              # guess
+    miss = water - goal                       # check
+    print(f"turn {turn}: handle {handle:.2f}  water {water:5.1f}  miss {miss:+5.1f}")
+    handle = handle - step * miss * pull      # nudge</pre></div></figure>
+<pre tabindex="0">turn 1: handle 1.00  water  68.0  miss -36.0
+turn 2: handle 3.88  water  91.0  miss -13.0
+turn 3: handle 4.92  water  99.3  miss  -4.7
+turn 4: handle 5.29  water 102.3  miss  -1.7
+turn 5: handle 5.42  water 103.4  miss  -0.6
+turn 6: handle 5.47  water 103.8  miss  -0.2
+turn 7: handle 5.49  water 103.9  miss  -0.1</pre>
+<p>Turn 1 is a cold shock. By turn 2 it’s bearable. By turn 5 you’d step in, and by turn 7 no hand alive could tell the difference. It finds a setting of five and a half, and that number isn’t anywhere in the code.</p>
+<p>Read the miss column slowly: 36, 13, 4.7, 1.7. Each turn leaves a little over a third of the miss that was there before. That’s not a coincidence, and you can see where it comes from. Each nudge removes step times pull times pull of the miss, and here that’s 0.01 times 8 times 8, or 0.64. So 64 percent goes away each time, and 36 percent stays for the next turn.</p>
+<p>Remember that little product, <em>step times pull times pull</em>. It’s about to cause trouble.</p>
+<h2>Two hotels</h2>
+<p>You’ve had this experience. You check into a hotel, you reach for the shower, you do exactly what you do at home, and you jump backward with a yell.</p>
+<h3>The touchy one</h3>
+<p>In this hotel, every number on the handle adds 20 degrees. Everything else is the same as at home: same cold water, same goal, same step of 0.01. Make a prediction before you look. A stronger handle ought to get there faster. Does it?</p>
+<figure class="code"><figcaption>The same hand in a touchy shower</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">cold, pull, goal = 60, 20, 104
+for step in [0.01, 0.002]:
+    handle = 1.0
+    temps = []
+    for turn in range(5):
+        water = cold + pull * handle
+        temps.append(round(water))
+        handle = handle - step * (water - goal) * pull
+    print("step", step, "-&gt;", temps)</pre></div></figure>
+<pre tabindex="0">step 0.01 -&gt; [80, 176, -112, 752, -1840]
+step 0.002 -&gt; [80, 99, 103, 104, 104]</pre>
+<p>With the old step, the water goes from 80 to 176 to minus 112. That’s scalding, then a block of ice, then numbers no plumbing has ever produced. Our little product, step times pull times pull, has become 0.01 times 20 times 20, which is 4. Each nudge tries to remove <em>four times</em> the miss. It leaps across the valley and lands three times as far away on the other side.</p>
+<p>Turn the step down to 0.002 and the product is 0.8. Now the same shower is nearly right in three turns.</p>
+<p>So here’s a rule you can keep. If step times pull times pull is under 1, you walk down to the bottom. Between 1 and 2, you overshoot and swing back and forth, but you settle. Above 2, every swing is bigger than the last, and you’re out of the valley. When engineers say that training “blew up,” this is nearly always what happened.</p>
+<figure class="wide" id="fig-ch02-touchy-shower"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-touchy-shower-still.png?v=1797748542"><img src="img/ch02-touchy-shower.gif?v=1797748542" alt="Two showers with the same step. At home, where each number adds 8 degrees, the thermometer climbs smoothly to 104. In the hotel, where each number adds 20, it jumps from 80 to 176 and bursts. With a smaller step, the hotel shower settles at 104 too." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 5.</b> The same hand, with the same habits, in two bathrooms. What feels gentle at home is violent here. The cure is a smaller step.</figcaption></figure>
+<p>Your own hand does one more thing that our loop doesn’t. In a real shower there’s a <em>delay</em>. Water already in the pipe has to run out before you feel what you did. So you turn, nothing happens, you turn again, and then both turns arrive together. Our machine gets its answer at once. If you’ve ever danced back and forth between too hot and too cold, you weren’t bad at this. You were nudging on old news.</p>
+<h3>The backwards one</h3>
+<p>The second hotel is stranger. Whoever put the handle in did it the wrong way round. Turn it <em>up</em>, toward the red mark, and the water gets <em>colder</em>, by 8 degrees for each number. There’s no sign on the wall to warn you.</p>
+<p>Let’s send in two machines. The first one uses common sense: if the water is too hot, turn the handle down, and if it’s too cold, turn it up. The second uses our recipe, with the pull in it.</p>
+<figure class="code"><figcaption>Two machines meet a handle that’s on backwards</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">def shower(handle):
+    return 140 - 8 * handle          # turning it up makes it colder
+
+goal, pull = 104, -8
+
+sense = recipe = 1.0
+for turn in range(1, 6):
+    miss_s = shower(sense) - goal
+    miss_r = shower(recipe) - goal
+    print(f"turn {turn}: common sense {shower(sense):4.0f}   recipe {shower(recipe):4.0f}")
+    sense = sense - 0.05 * miss_s             # too hot? turn it down
+    recipe = recipe - 0.01 * miss_r * pull    # ask the pull first</pre></div></figure>
+<pre tabindex="0">turn 1: common sense  132   recipe  132
+turn 2: common sense  143   recipe  114
+turn 3: common sense  159   recipe  108
+turn 4: common sense  181   recipe  105
+turn 5: common sense  212   recipe  104</pre>
+<p>Common sense burns the house down. It feels heat, so it turns the handle down, which makes the water hotter, so it turns it down harder. It’s doing the right thing with total confidence and making everything worse.</p>
+<p>The recipe walks straight to 104. And look at what we changed to make that happen. Nothing. It’s the same line of code that ran your shower at home. Nobody wrote “if the handle is on backwards, turn it the other way.” The pull is minus 8 now, and a minus times a plus flips the direction of the nudge. The machine asked the handle what it does, and it believed the answer.</p>
+<figure class="wide" id="fig-ch02-backwards-handle"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-backwards-handle-still.png?v=1797748542"><img src="img/ch02-backwards-handle.gif?v=1797748542" alt="Two showers whose handles are installed backwards. On the left, common sense feels hot water and turns the handle down, and the thermometer climbs into the red until steam pours out. On the right, the recipe checks which way the handle works, turns it up, and settles at 104." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 6.</b> Both start at 132 degrees. One acts on what handles usually do. The other finds out what <em>this</em> handle does.</figcaption></figure>
+<p>Sit with that for a moment, because it’s the reason neural networks work at all. Inside a real one, plenty of the dials are on backwards. Turn one up and the answer goes down. No engineer knows which ones, and no one has to. Each dial’s own clue carries the sign, so each dial finds out for itself which way is better.</p>
+<h3>Somebody flushes</h3>
+<p>One more, and then we’ll leave the bathroom. You’ve found the perfect setting. You’re singing. Somewhere else in the house, somebody turns on a tap, and the water coming in drops from 60 degrees to 50.</p>
+<p>You never told the machine this could happen. Do we need to write some new code?</p>
+<figure class="code"><figcaption>The cold water changes, and nobody says so</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">cold, pull, goal = 60, 8, 104
+handle, step = 5.5, 0.01
+
+for turn in range(1, 8):
+    if turn == 3:
+        cold = 50                 # somebody turns on a tap
+    water = cold + pull * handle
+    print(f"turn {turn}: handle {handle:.2f}  water {water:5.1f}")
+    handle = handle - step * (water - goal) * pull</pre></div></figure>
+<pre tabindex="0">turn 1: handle 5.50  water 104.0
+turn 2: handle 5.50  water 104.0
+turn 3: handle 5.50  water  94.0
+turn 4: handle 6.30  water 100.4
+turn 5: handle 6.59  water 102.7
+turn 6: handle 6.69  water 103.5
+turn 7: handle 6.73  water 103.8</pre>
+<p>Two perfect turns, then a ten-degree shock at turn 3, and by turn 6 it’s comfortable again at a new setting of about six and three quarters. It didn’t know what happened. It doesn’t know what a tap is. It only knew that the miss had come back, and a miss is something to push against.</p>
+<figure class="wide" id="fig-ch02-flush"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-flush-still.png?v=1797748542"><img src="img/ch02-flush.gif?v=1797748542" alt="A moving chart of water temperature running level at 104. Somebody turns on a tap and it drops to 94. The handle turns itself from 5.5 up to 6.75 and the line climbs back to 104." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 7.</b> Nothing in the program mentions a tap. The miss came back, so the machine went back to work.</figcaption></figure>
+<p>That’s worth more than it looks. A list of instructions is finished on the day it’s written. Something that keeps checking itself can live in a world that moves.</p>
+<h2>Who found the way down</h2>
+<p>This part is a detective story with three rooms in it, and they’re centuries apart.</p>
+<p><strong>The first room is warm, and it smells of chickens.</strong> In the early 1600s, a Dutch inventor in London named Cornelis Drebbel built an oven for hatching eggs. Eggs are fussy. A few degrees too hot or too cold and they die, and nobody wants to sit up every night watching a fire. So Drebbel let the heat watch itself. As the oven warmed, alcohol in a tube expanded and pushed up a column of mercury, and the mercury moved a damper that changed the air. Too hot, and the air cooled it. Too cold, and the fire came back. It’s often called the first thermostat, and one of the first machines that ever checked its own work.</p>
+<p>But it had only the first two steps and a fixed reply. It could hold a temperature. It couldn’t <em>learn</em> one.</p>
+<p><strong>The second room is in Paris, in October 1847.</strong> Augustin-Louis Cauchy, one of the great mathematicians of the century, had an astronomer’s problem. He wanted the orbit of a body in the heavens, and the equations had six unknowns tangled together. The standard way was to untangle them by hand, getting rid of one unknown after another, and Cauchy complained that this often couldn’t be done at all, or left you with something monstrous.</p>
+<p>So he proposed something else. Roll the whole mess into a single number that can never go below zero. Start from any guess. Work out the slope in every direction. Take a step against it, and get a smaller number. Repeat. It was three pages long. He promised a fuller paper later, and as far as anyone can tell he moved on to other things. Gradient descent was sitting in a French journal, nearly a century before there was an electronic computer to run it on.</p>
+<p><strong>The third room has a blackboard in it.</strong> It’s a Friday afternoon in the autumn of 1959, at Stanford University in California. Bernard Widrow, a young professor who had just arrived, is working at the board with his first doctoral student, Ted Hoff. They want a machine that tunes itself. The textbook way to find the slope needs averages over piles of data. Then they see that they can skip the averages. Take one example. Take its miss. Multiply by the input. Nudge. Then take the next example.</p>
+<p>Step, times miss, times clue. They’d written the line you’ve been using since Chapter 1.</p>
+<p>Across the hallway was a large analog computer, and the room was empty. “We just went in, picked up a plug board, and Hoff wired it together,” Widrow remembered. Within half an hour of going up on the blackboard, it was running.</p>
+<figure class="wide" id="fig-ch02-three-rooms"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-three-rooms-still.png?v=1797748542"><img src="img/ch02-three-rooms.gif?v=1797748542" alt="Three rooms side by side. Around 1620, an egg oven whose mercury column moves a damper. 1847, a desk with an orbit drawn on paper and a curve going downhill. 1959, a blackboard reading new dial equals old dial minus step times miss times clue, with a wall of plugs and wires beside it." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 8.</b> An oven that checks itself, a way downhill, and a line on a blackboard. It took about 340 years to get all three into one machine.</figcaption></figure>
+<p>They named it <strong>LMS</strong>, for least mean squares, and within a year Widrow was using it to train a box of knobs called ADALINE. But the line outgrew the box. It was exactly what telephone engineers needed to cancel echoes and what modem builders needed to read a signal off a noisy wire. In a paper in 1975, Widrow and his colleagues used it to pull the heartbeat of an unborn baby out from under its mother’s. The mother’s heartbeat was far louder. So the machine learned to guess the mother’s part, over and over, until it could subtract her, and what was left was the child.</p>
+<p>One line. Step, times miss, times clue.</p>
+<p>As for Ted Hoff, he went on to a young company called Intel, where he became an architect of the first microprocessor. One of the two people who wrote down the rule went on to help build the thing that runs it.</p>
+<h2>Cauchy’s problem, on your desk</h2>
+<p>He wanted an orbit, so let’s find him one.</p>
+<p>Here are seven places where Mars really was between January 2022 and June 2023, each one given as a direction from the Sun and a distance. Distances are in <strong>astronomical units</strong>: 1 is the distance from the Earth to the Sun. In a circle, the distance would never change. Look at the column. It runs from 1.38 up to 1.66. Mars isn’t going around in a circle, and for a very long time, that drove astronomers to despair.</p>
+<p>We’ll guess an oval. It takes three dials to describe one: one for the size, and two that say how far it’s stretched and in which direction. We’ll start from a circle the size of the <em>Earth’s</em> orbit, which is badly wrong, and we’ll give it the three steps.</p>
+<figure class="code"><figcaption>Finding the orbit of Mars</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">import numpy as np
+
+angle = np.radians([235.7, 285.5, 341.6, 36.8, 85.3, 127.6, 167.1])
+dist  = np.array([1.5366, 1.4254, 1.3812, 1.4441, 1.5578, 1.6445, 1.6621])
+
+clues = np.stack([np.ones(7), np.cos(angle), np.sin(angle)], axis=1)
+truth = 1 / dist
+dials = np.array([1.0, 0.0, 0.0])          # a circle, the size of Earth's orbit
+
+for turn in range(101):
+    guess = clues @ dials
+    miss = guess - truth
+    if turn in (0, 1, 5, 20, 100):
+        off = np.mean(np.abs(1 / guess - dist))
+        print(f"turn {turn:3d}: off by {off * 93:6.2f} million miles on average")
+    dials = dials - 0.3 * clues.T @ miss / 7
+
+print("dials:", dials.round(4))</pre></div></figure>
+<pre tabindex="0">turn   0: off by  48.52 million miles on average
+turn   1: off by  37.83 million miles on average
+turn   5: off by  11.43 million miles on average
+turn  20: off by   0.40 million miles on average
+turn 100: off by   0.03 million miles on average
+dials: [ 0.6623  0.0566 -0.025 ]</pre>
+<p>Guess, check, nudge. You can find all three in there. The <code>@</code> is a shorthand that multiplies every clue by its dial and adds up the results, which Chapter 3 will take apart. (We’re guessing 1 divided by the distance, because that’s the form in which an oval around the Sun comes out as plain clues times dials.) The 93 at the end turns astronomical units into millions of miles.</p>
+<p>It starts out wrong by almost 50 million miles. A hundred nudges later it’s off by a few <em>hundredths</em> of a million, on an orbit nearly 300 million miles across.</p>
+<figure class="wide" id="fig-ch02-mars"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-mars-still.png?v=1797748542"><img src="img/ch02-mars.gif?v=1797748542" alt="The Sun with seven blue dots around it, where Mars really was. An orange circle the size of Earth&#x27;s orbit swells and stretches with each nudge until it passes through all seven dots. Then Mars travels on around the oval and later real positions land on the line." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 9.</b> A circle becomes an orbit, one nudge at a time. The open dots are where Mars was later on. The machine never saw those, and they fall on the line.</figcaption></figure>
+<p>And now the part that gives me chills. Those seven positions stop in June 2023. But you can point the machine in any direction you like and ask how far out Mars will be when it gets there. The notebook for this chapter has seven later positions to check it with, from March 2024 to September 2025, and none of them were in the lesson. Its line passes within about 55,000 miles of every one. That sounds like a lot until you remember that Mars itself is 4,200 miles wide, and more than a hundred million miles away. With three dials, it misses by about thirteen planets at the very worst.</p>
+<p>It took Johannes Kepler years of pencil work to show that Mars travels in an oval. He had to discover what shape to look for, and that’s the part we were handed. I chose the dials that could describe an oval, and the machine only had to set them. Keep that difference in mind. Nudging finds the best setting of the machine you built. It can’t tell you that you built the wrong machine.</p>
+<h3>One minute: from a shower to a planet</h3>
+<p>Here’s the chapter in motion. Watch for the two strips coming off the square, and then watch the same nudge, on three dials at once, catch a planet.</p>
+<figure class="wide" id="fig-ch02-film"><video controls playsinline preload="metadata" poster="img/ch02-film.jpg" width="1920" height="1080" aria-label="Silent captioned film. A shower handle turns and the miss becomes a red square. Turning by a hair trims two strips off the square, which gives the slope. The handle sets itself. A handle installed backwards still finds its way. Then a circle is nudged, step by step, into the real orbit of Mars, and later positions land on the line."><source src="img/ch02-film.mp4" type="video/mp4"></video><figcaption><b>Figure 10.</b> The same three steps set a shower and find an orbit. The planet’s positions are real ones, worked out from standard astronomical formulas.</figcaption></figure>
+<h2>The map: where all this fits</h2>
+<p>You now understand the engine. So this is a good moment to climb a hill and look at the country around it, because people use a handful of words for this as if they all meant the same thing, and they don’t.</p>
+<p><strong>Artificial intelligence</strong> is the biggest word. It covers any attempt to get a machine to do something that seems to take intelligence, including ways that involve no learning at all. A chess program built from rules that a person typed in counts as AI.</p>
+<p><strong>Machine learning</strong> is one kind of AI: the kind where the behavior comes from examples instead of from typed-in rules. Arthur Samuel made the phrase famous in 1959, with a checkers program. He showed that a computer could learn to play a better game than the person who wrote it, after 8 or 10 hours of practice. Read that again, because it’s still a strange sentence. <em>Better than the person who wrote it.</em></p>
+<p><strong>Deep learning</strong> is one kind of machine learning: the kind that uses many layers of dials, stacked up. It’s the kind this book teaches, and since 2012 or so it’s the kind behind most of the AI you read about.</p>
+<figure class="wide" id="fig-ch02-inside-each-other"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-inside-each-other-still.png?v=1797748542"><img src="img/ch02-inside-each-other.gif?v=1797748542" alt="Three nesting boxes open one inside another. The largest is artificial intelligence, any machine that seems smart. Inside it is machine learning, which learns from examples. Inside that is deep learning, with many layers of dials. At the center is one handle: guess, check, nudge." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 11.</b> Each one fits inside the last. And right in the middle, doing the work, is a handle that turns itself.</figcaption></figure>
+<p>That’s the first question to ask of anything that claims to be AI: did somebody write the rules, or did it learn them from examples? There are two more, and each one splits the country in half.</p>
+<h3>Does somebody give it the answers?</h3>
+<p>In everything we’ve built so far, the machine got to see the truth. The pizza took 12 minutes. The water should be 104. Learning from examples that come with the right answers is called <strong>supervised learning</strong>. You have something that’s easy to get, you want something that’s hard to get, and you have a pile of cases where you know both. Photo in, name of the bird out. Email in, junk or not junk out. Much of the AI that people pay for works like this.</p>
+<p>But what if there are no answers? Suppose all you have is the log from the bathroom of a house: how hot each shower was and how long it lasted. Nobody wrote down who was in there.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">Degrees</th>
+<th style="text-align:right">Minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">101</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td style="text-align:right">108</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td style="text-align:right">102</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">110</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td style="text-align:right">100</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td style="text-align:right">109</td>
+<td style="text-align:right">13</td>
+</tr>
+</tbody>
+</table>
+<p>You can see it, can’t you? Two people live here. One takes short, mild showers. One stays in until the mirror fogs. Nobody told you, and nobody told you there was anything to find.</p>
+<p>A machine can see it too, and the lovely thing is <em>how</em>. Give it two markers, dropped in carelessly. Each shower goes to whichever marker is closer, and that marker shifts a little toward it.</p>
+<figure class="code"><figcaption>Finding two people that nobody mentioned</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">import numpy as np
+
+showers = np.array([[101, 4], [108, 14], [102, 5],
+                    [110, 12], [100, 5], [109, 13]], dtype=float)
+markers = np.array([[104.0, 8.0], [106.0, 9.0]])
+
+for again in range(20):
+    for s in showers:
+        gaps = np.linalg.norm(markers - s, axis=1)      # guess: whose is it?
+        near = gaps.argmin()
+        miss = markers[near] - s                        # check: how far off?
+        markers[near] = markers[near] - 0.2 * miss      # nudge
+
+print(markers.round(1))</pre></div></figure>
+<pre tabindex="0">[[100.9   4.7]
+ [109.1  12.9]]</pre>
+<p>One marker has settled around 101 degrees and 5 minutes, the other around 109 and 13. There they are. Two people, found by a guess, a check and a nudge, with no right answers anywhere.</p>
+<p>This is <strong>unsupervised learning</strong>. It finds structure: groups, patterns, things that go together. What it won’t do is tell you what the groups <em>mean</em>. It found two clusters. It took you to say that they’re two people, and for all the machine knows, it’s one person on weekdays and weekends.</p>
+<figure class="wide" id="fig-ch02-with-and-without-answers"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-with-and-without-answers-still.png?v=1797748542"><img src="img/ch02-with-and-without-answers.gif?v=1797748542" alt="On the left, cards with a photo on the front and the right answer on the back are used to teach a machine. On the right, six unlabeled showers are dots on a chart, and two markers drift until each sits in the middle of its own group." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 12.</b> With answers, it learns to give the answer. Without them, it learns what belongs together.</figcaption></figure>
+<p>There’s a clever trick that sits between the two, and you use it every day. Take a sentence somebody wrote, hide the last word, and ask the machine to guess it. The right answer was there all along. Nobody had to label anything, so every page ever written becomes a lesson. That’s called <strong>self-supervised learning</strong>, and it’s how the model on your phone first learned language: guess the next word, check, nudge, a staggering number of times. You’ll build a small one in Chapter 11.</p>
+<p>(There’s another well-known branch, <strong>reinforcement learning</strong>, where the machine tries things and gets a score instead of an answer. Samuel’s checkers player belongs to that family. It gets a whole masterclass of its own, <em>The Machine That Learns by Trying</em>.)</p>
+<h3>Does it have a set number of dials?</h3>
+<p>Here’s the last fork in the road. There are two quite different ways to remember.</p>
+<p>You could keep a <strong>notebook</strong>. Every morning, write down how cold the pipes were and where the handle ended up. Tomorrow, flip through it for the most similar morning and copy what worked. No dials. No nudging. No theory about how showers work, either. You only count on the past to repeat itself.</p>
+<p>Or you could keep a <strong>dial</strong>. Squeeze every morning you’ve ever had into one number, or three, and throw the mornings away.</p>
+<figure class="code"><figcaption>A notebook and a dial, on two new mornings</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">import numpy as np
+
+pipes  = np.array([45, 52, 60, 68, 75])
+handle = np.array([7.4, 6.5, 5.5, 4.5, 3.6])
+
+def notebook(cold):
+    return handle[np.abs(pipes - cold).argmin()]   # copy the closest morning
+
+pull = 4.0                                         # a poor first guess
+for again in range(200):
+    miss = pull * handle - (104 - pipes)
+    pull = pull - 0.01 * np.mean(miss * handle)
+
+for cold in [61, 35]:
+    n = notebook(cold)
+    d = (104 - cold) / pull
+    print(f"pipes at {cold}: notebook {n:.1f} gives {cold + 8 * n:.0f},",
+          f"dial {d:.1f} gives {cold + 8 * d:.0f}")</pre></div></figure>
+<pre tabindex="0">pipes at 61: notebook 5.5 gives 105, dial 5.4 gives 104
+pipes at 35: notebook 7.4 gives 94, dial 8.6 gives 104</pre>
+<p>On an ordinary morning, both do fine. The notebook finds a day that was nearly the same and copies it. But on the coldest morning of your life, with the pipes at 35, the notebook has nothing like it. It hands you the closest day it has, and you get a lukewarm shower. The dial has never seen such a morning either. But it picked up that each number on the handle adds about 8 degrees, and that goes on being true in the cold.</p>
+<p>Engineers call the dial kind <strong>parametric</strong>. The number of parameters is fixed before you begin, and no matter how much you show it, the machine stays the same size. The notebook kind is <strong>nonparametric</strong>, which is a bad name, because it doesn’t mean there’s nothing inside. It means that what’s inside grows with the data. Every new morning is another page.</p>
+<figure class="wide" id="fig-ch02-notebook-or-dial"><button class="zoom" aria-label="Enlarge picture"><picture><source media="(prefers-reduced-motion:reduce)" srcset="img/ch02-notebook-or-dial-still.png?v=1797748542"><img src="img/ch02-notebook-or-dial.gif?v=1797748542" alt="On the left, a notebook gets thicker with each morning until it is a tall stack. On the right, a single handle absorbs the same mornings and stays the same size. On a 35-degree morning the notebook gives a lukewarm 94 and the dial gives 104." loading="lazy" width="1120" height="720"></picture></button><figcaption><b>Figure 13.</b> A notebook remembers everything and grows forever. A dial keeps the pattern and forgets the days.</figcaption></figure>
+<p>Don’t conclude that dials always win. I rigged that contest a little. The dial did well because I’d already told it what <em>kind</em> of pattern to look for, and I happened to be right. If showers behaved in some way I hadn’t thought of, the notebook would go on quietly copying what worked, while the dial went on confidently misleading me. Plenty of excellent systems use notebooks. When a chat assistant looks something up in a pile of documents before it answers you, it’s a dial machine that’s been handed a notebook.</p>
+<p>The three questions, then, for anyone who tries to sell you an AI:</p>
+<ol>
+<li>Did somebody write the rules, or did it learn them?</li>
+<li>If it learned, did it get the answers, or only the data?</li>
+<li>Is it looking things up, or has it boiled them down?</li>
+</ol>
+<p>Most of the mystery goes out of the sales pitch by about the second one.</p>
+<h2>Make it yours</h2>
+<p>You have a shower already. What you need is something in your own life with a handle on it: something you can turn, with a result you can measure, where you don’t know the right setting in advance.</p>
+<p>It’s a bigger category than it sounds. How long to steep the tea. How far ahead to start the rice so that it’s done when the fish is. How many posts a week before people stop reading them. How much to water the fern.</p>
+<p>Try this with one of them, on paper, this week.</p>
+<ol>
+<li><strong>Guess.</strong> Use the setting you use now. Write it down.</li>
+<li><strong>Check.</strong> Decide how you’ll keep score <em>before</em> you look. One number, smaller is better.</li>
+<li><strong>Nudge.</strong> Change that one thing by a little, and only that thing. Better or worse? There’s your slope. Keep going if it’s better, and turn around if it’s not.</li>
+</ol>
+<p>Then write down what your step size is, because you have one. Some people change the fern’s water by a teaspoon and never learn anything. Some people flood it on Monday and starve it on Tuesday. You know what both of those look like on a chart now.</p>
+<p>Once you have five or six results, put them in <a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb">this chapter’s notebook</a>, which runs in your browser for free, and let the machine take over the handle. If you use an AI assistant alongside it, I mostly use Claude Code, but any capable one will do. Ask it for harder thinking, and not for the answer:</p>
+<pre tabindex="0">I want to understand why the nudge multiplies by the clue.
+Don't explain it. Give me a tiny example where leaving the
+clue out goes wrong, and let me find out why.
+
+Act as my shower. I'll tell you a handle setting and you tell
+me only the water temperature. Pick a secret pull, and maybe
+put the handle on backwards. See if I can find 104.
+
+Here is something in my life I'd like to tune: ______.
+Ask me questions until we agree on how I should keep score.
+Then tell me how someone could cheat that score.</pre>
+<p>That last one is the most useful question in the chapter. Anything that chases a number will find the cheapest way to get it. Better to find the loophole yourself, while the machine is still a fern.</p>
+<h2>A puzzle to take with you</h2>
+<p>Here’s a machine that will try hard, reach a perfect score, and still let you down.</p>
+<p>Plenty of old bathrooms have <em>two</em> handles, one for hot and one for cold. So give our shower a second handle. Each number on the hot handle adds 6 degrees. Each number on the cold one takes away 4. With both at zero, the water sits at 90.</p>
+<p>Now there are two dials and still one thermometer. Let the recipe nudge both of them, each with its own clue, starting from three different places.</p>
+<figure class="code"><figcaption>Two handles, one thermometer</figcaption><div class="codebox"><div class="bar"><span>Python</span><button class="copy">Copy code</button><a href="https://colab.research.google.com/github/fenago/drlee_ai/blob/main/notebooks/bring-it-to-life-ch02.ipynb" target="_blank" rel="noopener">Open in Colab</a></div><pre tabindex="0">for hot, chilly in [(2.0, 2.0), (5.0, 5.0), (8.0, 1.0)]:
+    start = (hot, chilly)
+    for turn in range(200):
+        miss = 90 + 6 * hot - 4 * chilly - 104
+        hot    = hot    - 0.01 * miss * 6
+        chilly = chilly - 0.01 * miss * -4
+    water = 90 + 6 * hot - 4 * chilly
+    print(f"start {start} -&gt; hot {hot:.2f}, cold {chilly:.2f}, water {water:.0f}")</pre></div></figure>
+<pre tabindex="0">start (2.0, 2.0) -&gt; hot 3.15, cold 1.23, water 104
+start (5.0, 5.0) -&gt; hot 5.46, cold 4.69, water 104
+start (8.0, 1.0) -&gt; hot 4.54, cold 3.31, water 104</pre>
+<p>All three end at exactly 104 degrees. The loss is zero. The machine is as happy as a machine can be. And all three found <em>different</em> answers. Which one is right? What is the machine missing? Think about it before you open the box.</p>
+<details><summary>Open this after you've had a go</summary><p>They’re all right, and that’s the problem. One thermometer reading can’t settle two handles. Turn both of them up together, in the right proportion, and the temperature stays at 104 while the water roars. Turn both down and it’s still 104, at a trickle. The valley isn’t a bowl with one lowest point. It’s a long trench with a flat floor, and where you end up depends on where you happened to walk in.</p>
+<p>More nudging won’t help, because there’s no miss left to push. What’s missing is a second thing to check. Add “and I’d like it to come out this hard,” and suddenly only one pair of settings will do.</p>
+<p>You’ll meet this again and again. When a network has more dials than its examples can pin down, many different settings look perfect on everything you’ve tested, and they can disagree wildly about the next case. Zero loss means the machine has explained what you showed it. It doesn’t mean that it found the truth.</p>
+</details>
+<p>Here’s the thing I’d like you to notice, though. When there were two handles, the recipe nudged each one by <em>its own</em> clue. The hot handle got the bigger push, because it has the bigger pull, and the cold one got pushed the other way. One miss, shared out between two handles, each according to how much it had to do with it.</p>
+<p>We didn’t plan that. It fell out of the strips.</p>
+<h2>What your hand knows</h2>
+<p>Go back into the bathroom for a moment. It’s morning, and your hand is on the handle.</p>
+<p>You don’t know the right setting. You never have. If somebody had stopped you on the way in and said, <em>before you touch that, tell me exactly where it needs to go</em>, you’d still be standing there in a towel.</p>
+<p>And yet people do this to themselves all the time. They won’t start the business until they know how it ends. They won’t have the conversation until they’ve worked out every word. They’re standing in the fog on the hillside, waiting for a map of the valley, and the ground is tilting under their feet the whole time.</p>
+<p>The machine can’t see the valley either. It’s as blind as you are. It just asks a smaller question. It doesn’t ask <em>what’s the answer?</em> It asks <em>which way is better from here?</em> And that second question can nearly always be settled by turning something a little and paying attention.</p>
+<p><strong>You don’t need to know the answer. You need to know which way is better.</strong></p>
+<p>So turn something a little.</p>
+<p>And when you’ve done that, here’s what comes next. Tomorrow you’ll bake a cake, and it will come out wrong. Was it the sugar? The oven? The eggs, the flour, the twenty extra minutes on the phone? You have ten handles now, and one disappointing cake. You can’t wiggle them one at a time, because you’d be baking until spring. So how do you look at one bad cake and know how much of the blame belongs to each ingredient?</p>
+<p>Turn the page. It’s the question that runs the whole field.</p>
+<h2>Words you now own</h2>
+<dl><dt>Artificial intelligence</dt><dd>Any machine doing something that seems to take intelligence, whether it learned how or was given rules.</dd><dt>Gradient</dt><dd>The slope of the loss: which way, and how steeply, it changes when you turn a dial.</dd><dt>Gradient descent</dt><dd>Learning by taking small steps against the slope, over and over.</dd><dt>LMS</dt><dd>Least mean squares, the rule Widrow and Hoff wrote down in 1959. Nudge each weight by the step, times the error, times its input.</dd><dt>Loss</dt><dd>One number that says how wrong the machine is. Training makes it smaller.</dd><dt>Machine learning</dt><dd>Getting a machine’s behavior from examples instead of from rules that somebody wrote.</dd><dt>Mean squared error</dt><dd>A loss made by squaring every miss and averaging the results.</dd><dt>Nonparametric</dt><dd>Said of a model whose memory grows with the data, like a notebook.</dd><dt>Parametric</dt><dd>Said of a model with a set number of dials, however much data it sees.</dd><dt>Reinforcement learning</dt><dd>Learning by trying things and getting a score, instead of being shown the right answer.</dd><dt>Self-supervised learning</dt><dd>Learning from data that contains its own answers, such as guessing a hidden word in a sentence.</dd><dt>Supervised learning</dt><dd>Learning from examples that come with the right answers.</dd><dt>Unsupervised learning</dt><dd>Finding patterns or groups in examples that come with no answers.</dd></dl>
+<h2>References</h2>
+<ol>
+<li>Lemaréchal, C. (2012). <em>Cauchy and the gradient method.</em> Documenta Mathematica, Extra Volume ISMP, 251–254. <a href="https://ems.press/books/dms/251/4938">ems.press</a></li>
+<li><em>Least squares adaptive processing in military applications.</em> IEEE Signal Processing Magazine. Contains Widrow’s account of the Friday in 1959. <a href="https://zenodo.org/records/1276073/files/article.pdf">zenodo.org</a></li>
+<li>Stanford Magazine. <em>Trailblazer of computers that learn.</em> <a href="https://stanfordmag.org/contents/trailblazer-of-computers-that-learn">stanfordmag.org</a></li>
+<li>Stanford Engineering (2025). <em>Bernard Widrow, pioneer of adaptive neural networks, dies at 95.</em> <a href="https://engineering.stanford.edu/news/bernard-widrow-obituary">engineering.stanford.edu</a></li>
+<li>Widrow, B. and Winter, R. (1988). <em>Neural nets for adaptive filtering and adaptive pattern recognition.</em> <a href="https://isl.stanford.edu/people/widrow/papers/j1988neuralnets.pdf">isl.stanford.edu</a></li>
+<li>Widrow, B. and colleagues (1975). <em>Adaptive noise cancelling: principles and applications.</em> Proceedings of the IEEE. <a href="https://ieeexplore.ieee.org/document/1451965">ieeexplore.ieee.org</a></li>
+<li><em>Extraction of clinical information from the non-invasive fetal electrocardiogram.</em> On the 1975 fetal heartbeat work. <a href="https://arxiv.org/abs/1606.01093">arxiv.org</a></li>
+<li>Encyclopedia.com. <em>Development of the self-regulating oven.</em> <a href="https://encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/development-self-regulating-oven">encyclopedia.com</a></li>
+<li>Nautilus (2014). <em>The vulgar mechanic and his magical oven.</em> <a href="https://nautil.us/the-vulgar-mechanic-and-his-magical-oven-234872">nautil.us</a></li>
+<li>Samuel, A. (1959). <em>Some studies in machine learning using the game of checkers.</em> IBM Journal. <a href="https://people.csail.mit.edu/brooks/idocs/Samuel.pdf">people.csail.mit.edu</a></li>
+<li>Brown, T. and colleagues (2020). <em>Language models are few-shot learners.</em> For GPT-3’s 175 billion parameters. <a href="https://arxiv.org/abs/2005.14165">arxiv.org</a></li>
+<li>The Mars positions were computed with Astropy, a free astronomy library. <a href="https://www.astropy.org">astropy.org</a></li>
+</ol>
+</main><section class="next"><h2>Build the rest of it</h2><p>In the Bring It to Life masterclass you keep going until the whole thing is yours.</p><a href="/courses/bring-it-to-life">See the masterclass</a><p style="margin-top:24px">Chapters 1 to 3 are free to read. The rest come with the masterclass.</p>
+<form id="list"><label for="list-email">Want to know when a new chapter is out? I'll email you. It's free.</label><div><input id="list-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><button>Sign me up</button></div><input name="website" tabindex="-1" autocomplete="off" hidden><p role="status"></p></form></section>
+<dialog id="big" aria-label="Enlarged picture"><button id="shut">Close</button><img alt=""></dialog><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const was=b.textContent,t=b.closest('.codebox').querySelector('pre').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>b.textContent=was,1800)}));
+const list=document.getElementById('list'),says=list.querySelector('p');list.addEventListener('submit',async e=>{e.preventDefault();const b=list.querySelector('button');b.disabled=true;says.textContent='Saving...';let m="That didn't save. Please try again.",ok=false;try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:list.email.value,website:list.website.value,source:location.pathname+' (chapter end)'})});ok=r.ok;if(!ok)m=(await r.json()).error||m}catch{}if(ok){(window.track||function(){})('generate_lead',{where:'chapter end'});try{localStorage.setItem('drlee-on-list','1')}catch{}list.querySelector('div').remove();m="You're in. I'll write when the next one is ready."}says.textContent=m;b.disabled=false});
+const big=document.getElementById('big');document.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>{const i=z.querySelector('img'),o=big.querySelector('img');o.src=i.currentSrc;o.alt=i.alt;big.showModal()}));document.getElementById('shut').addEventListener('click',()=>big.close());big.addEventListener('click',e=>{if(e.target!==big.querySelector('img'))big.close()});
+</script><script src="/track.js" defer></script></body></html>
