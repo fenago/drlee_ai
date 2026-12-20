@@ -12,7 +12,7 @@ onmessage = async ({ data: { id, code, check } }) => {
     const py = await ready;
     py.setStdout({ batched: (s) => postMessage({ id, out: s + "\n" }) });
     py.setStderr({ batched: () => {} });
-    await py.loadPackagesFromImports(code + "\n" + (check || ""));
+    await py.loadPackagesFromImports(code + "\n" + (check || ""), { messageCallback() {}, errorCallback() {} });
     const globals = py.toPy({ __name__: "__main__" }); // a fresh start for every run
     await py.runPythonAsync(code, { globals });
     let verdict = null;
