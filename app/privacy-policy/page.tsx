@@ -72,7 +72,7 @@ We do not collect your precise location, contacts, health information or device 
 1.3 Information from other sources
 
 - Purchases made elsewhere: if you buy a program on the Website or on CourseLabs.io, we receive the email address and purchase details so that we can unlock that content in the App for the account with the same email address.
-- Sign-in providers: if you sign in to the Website with Google, we receive your name, email address and profile picture from Google.
+- Sign-in providers: if you sign in to the Website with Google, we receive your name, email address and profile picture from Google. If you add a passkey, we store only its public key. Your face, fingerprint or PIN never leaves your device.
 
 
 2. How we use information
