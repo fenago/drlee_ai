@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 // Public account-deletion page (required by Google Play's Data safety form; linked from the
 // App Store review notes). Explains in-app deletion and offers an email fallback.
-const SUPPORT_EMAIL = "support@drlee.ai";
+const SUPPORT_EMAIL = "socrates73@gmail.com";
 const MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
   "Delete my DrLee.ai account"
 )}&body=${encodeURIComponent(

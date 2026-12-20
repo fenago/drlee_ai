@@ -16,7 +16,7 @@ apiClient.interceptors.response.use(
 
     if (error.response?.status === 401) {
       // There are no website accounts (the NextAuth sign-in and /dashboard were removed)
-      message = "Please try again or contact support@drlee.ai";
+      message = "Please try again or contact socrates73@gmail.com";
     } else if (error.response?.status === 403) {
       // User not authorized, must subscribe/purchase/pick a plan
       message = "Pick a plan to use this feature";

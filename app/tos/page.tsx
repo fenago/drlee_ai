@@ -54,7 +54,7 @@ We may add, change or remove features, lessons or programs over time.
 
 You must be at least 18 years old (or the age of majority where you live) to use the Service.
 
-You need an account to use the App. You sign in with your email address and a one-time code (or a password, where offered). You agree to give us accurate information, keep access to your email account secure, and not share your account with others. You are responsible for activity on your account. Tell us right away at support@drlee.ai if you think someone else has accessed it.
+You need an account to use the App. You sign in with your email address and a one-time code (or a password, where offered). You agree to give us accurate information, keep access to your email account secure, and not share your account with others. You are responsible for activity on your account. Tell us right away at socrates73@gmail.com if you think someone else has accessed it.
 
 
 3. Purchases and access
@@ -70,7 +70,7 @@ Prices may change, but a change will not affect a purchase you have already comp
 
 4. Refunds
 
-Purchases made on the Website for Self-Paced and Cohort-Based programs come with a 30-day money-back guarantee: if you are not satisfied, email support@drlee.ai within 30 days of purchase for a full refund. Founder's Edition purchases follow the satisfaction guarantee described on the program page at the time of purchase.
+Purchases made on the Website for Self-Paced and Cohort-Based programs come with a 30-day money-back guarantee: if you are not satisfied, email socrates73@gmail.com within 30 days of purchase for a full refund. Founder's Edition purchases follow the satisfaction guarantee described on the program page at the time of purchase.
 
 Refunds for purchases made on CourseLabs.io are handled under CourseLabs.io's refund policy. After a refund, access to the refunded program ends.
 
@@ -126,7 +126,7 @@ Certificates of completion confirm that you completed a masterclass or program i
 
 The Service, the Content, and the DrLee.ai name, logos and trademarks belong to us or our licensors and are protected by law. These Terms do not give you any right to use them except as stated in section 5.
 
-If you believe content in the Service infringes your copyright, email support@drlee.ai with a description of the work, where it appears in the Service, your contact details, and a statement that you have a good-faith belief the use is not authorized.
+If you believe content in the Service infringes your copyright, email socrates73@gmail.com with a description of the work, where it appears in the Service, your contact details, and a statement that you have a good-faith belief the use is not authorized.
 
 If you send us feedback or suggestions, we may use them without any obligation to you.
 
@@ -140,7 +140,7 @@ If you downloaded the App from the Apple App Store, you also agree that: these T
 
 11. Ending your use
 
-You can stop using the Service at any time and delete your account in the App under Settings, then Delete Account, or by emailing support@drlee.ai.
+You can stop using the Service at any time and delete your account in the App under Settings, then Delete Account, or by emailing socrates73@gmail.com.
 
 We may suspend or end your access if you break these Terms, if required by law, or to protect the Service or other users. Sections that by their nature should survive (including sections 5 to 9 and 12 to 14) survive termination. Deleting your account or having it terminated for breach does not entitle you to a refund, except as required by law or as stated in section 4.
 
@@ -161,7 +161,7 @@ Some jurisdictions do not allow certain disclaimers or limits, so some of the ab
 
 14. Governing law and disputes
 
-These Terms are governed by the laws of the State of Florida, United States, without regard to its conflict-of-law rules. Any dispute arising from these Terms or the Service will be resolved in the state or federal courts located in Broward County, Florida, and you and we consent to the jurisdiction of those courts. Before filing a claim, please contact us at support@drlee.ai so we can try to resolve it informally.
+These Terms are governed by the laws of the State of Florida, United States, without regard to its conflict-of-law rules. Any dispute arising from these Terms or the Service will be resolved in the state or federal courts located in Broward County, Florida, and you and we consent to the jurisdiction of those courts. Before filing a claim, please contact us at socrates73@gmail.com so we can try to resolve it informally.
 
 
 15. Changes to these Terms
@@ -178,7 +178,7 @@ These Terms, together with the Privacy Policy and any terms shown at checkout, a
 
 Learning Science Inc.
 7027 Broward Blvd #744, Plantation, FL 33317, United States
-Email: support@drlee.ai`}
+Email: socrates73@gmail.com`}
         </pre>
       </div>
     </main>

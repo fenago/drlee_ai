@@ -14,7 +14,7 @@ npm run dev
 Built with Next.js, Tailwind and React. Every class, price and chapter lives in `lib/catalog.json` (types and helpers in `lib/catalog.ts`).
 Change it there and the landing page, catalog, class pages and bundles all follow.
 
-Stripe isn't connected yet: `config.ts` has placeholder price IDs, so enroll buttons open an email to support@drlee.ai.
+Stripe isn't connected yet: `config.ts` has placeholder price IDs, so enroll buttons open an email to socrates73@gmail.com.
 
 ## Legal pages
 
@@ -23,4 +23,4 @@ Stripe isn't connected yet: `config.ts` has placeholder price IDs, so enroll but
 
 The DrLee.ai mobile app links to both pages.
 
-Support: support@drlee.ai
+Support: socrates73@gmail.com

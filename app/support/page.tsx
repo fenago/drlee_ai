@@ -4,7 +4,7 @@ import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 
 // Support page (App Store Connect "Support URL").
-const SUPPORT_EMAIL = "support@drlee.ai";
+const SUPPORT_EMAIL = "socrates73@gmail.com";
 
 export const metadata: Metadata = {
   title: "Support | DrLee.ai",

@@ -1,6 +1,5 @@
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
-import config from "@/config";
 import { ENROLL_EMAIL, formatNames, FormatId } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
@@ -8,13 +7,17 @@ export const dynamic = "force-dynamic";
 // The email buyers get stays off until Dr. Lee approves its wording.
 const WELCOME_EMAIL_ON = false;
 
+// Resend's shared sender. It can only write to the address that owns the Resend account, which is enough for sale
+// alerts. Writing to buyers needs drlee.ai verified in Resend first, then change this to a drlee.ai address.
+const FROM = "DrLee.ai <onboarding@resend.dev>";
+
 // One plain-text email through Resend. The key makes sure a retry never sends the same email twice.
 async function send(key: string, to: string, replyTo: string, subject: string, text: string) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     cache: "no-store",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": key },
-    body: JSON.stringify({ from: config.resend.fromAdmin, to, reply_to: replyTo, subject, text }),
+    body: JSON.stringify({ from: FROM, to, reply_to: replyTo, subject, text }),
   });
   if (!r.ok) throw new Error(`email ${r.status}: ${(await r.text()).slice(0, 200)}`);
 }
