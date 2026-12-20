@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { CatalogClass, levelLabel, money } from "@/lib/catalog";
 import Cover from "./Cover";
+import Tech from "./Tech";
 
 export default function ClassCard({ c }: { c: CatalogClass }) {
   return (
     <Link href={`/courses/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[24px] bg-card text-ink transition-shadow hover:shadow-[0_18px_40px_-18px_rgba(13,17,23,.35)]">
       <Cover c={c} className="block aspect-[16/9] w-full" />
       <span className="flex flex-1 flex-col p-6">
+        <Tech c={c} className="mb-4" topic="text-accent" chip="bg-line" />
         <span className="text-xl font-bold leading-snug group-hover:text-accent">{c.name}</span>
         <span className="mt-2.5 text-mute">
           {c.promise}

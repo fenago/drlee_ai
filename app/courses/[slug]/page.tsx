@@ -9,6 +9,7 @@ import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
 import JoinButton from "@/components/site/JoinButton";
 import SampleLab from "@/components/site/SampleLab";
+import Tech from "@/components/site/Tech";
 import Team from "@/components/site/Team";
 import Setup from "@/components/site/Setup";
 import StoryDemo from "@/components/site/StoryDemo";
@@ -31,7 +32,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const c = getClass(params.slug);
   if (!c) return { title: "Masterclass not found" };
   const title = `${c.name} | DrLee.ai`;
-  const description = c.promise;
+  const description = `${c.topic}. ${c.promise}`;
   const url = `/courses/${c.slug}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
 }
@@ -85,6 +86,7 @@ export default function ClassPage({ params }: Props) {
                 <span className="rounded-full bg-white/10 px-3 py-1">{levelLabel[c.level]}</span>
                 {isFlagship(c) && <span className="rounded-full bg-white px-3 py-1 text-[#0B0E17]">Flagship</span>}
               </div>
+              <Tech c={c} className="mb-7" topic="text-xl text-aqua md:text-2xl" chip="bg-white/15 text-white" />
               <h1 className="display text-[clamp(2.4rem,1.5rem+2.9vw,4rem)]">{c.name.replace(/(\w)-(\w)/g, "$1\u2011$2")}</h1>
               <p className="mt-6 max-w-[36ch] text-xl font-semibold leading-snug md:text-[27px]">{c.promise}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">

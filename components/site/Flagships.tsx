@@ -2,6 +2,7 @@ import Link from "next/link";
 import { classes, flagships } from "@/lib/catalog";
 import { sampleLab } from "@/lib/samples";
 import Cover from "./Cover";
+import Tech from "./Tech";
 
 // The Making of a Mind has its own section right above this one.
 const list = flagships.filter((f) => f.c.id !== "mind");
@@ -20,6 +21,7 @@ export default function Flagships() {
             <li key={c.id} className={[0, 1, 5, 6, 10, 11].includes(i) ? "lg:col-span-3" : "lg:col-span-2"}>
               <Link href={`/courses/${c.slug}`} className="group block">
                 <Cover c={c} className="block aspect-[16/9] w-full rounded-[24px]" />
+                <Tech c={c} className="mt-4" topic="text-lg" chip="bg-card" />
                 <span className="mt-4 block font-semibold text-accent">{line}</span>
                 <span className={`mt-1 block font-bold leading-tight group-hover:text-accent ${[0, 1, 5, 6, 10, 11].includes(i) ? "text-2xl md:text-3xl" : "text-2xl"}`}>{c.name}</span>
                 <span className="mt-2 block text-lg text-mute">{c.promise}</span>
