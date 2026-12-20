@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 // A small chart kit: no chart library, just React and viz.css. Every chart has a "See the numbers" table.
 
@@ -8,14 +8,15 @@ export type Pair = [string, number];
 const whole = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 1 });
 const short = (n: number) => (Math.abs(n) >= 10000 ? n.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 }) : whole(n));
 
+/** Knows its own width, even if the chart was empty at first and only drew itself later. */
 function useWidth() {
-  const ref = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
-  useEffect(() => {
-    if (!ref.current) return;
-    const o = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
-    o.observe(ref.current);
-    return () => o.disconnect();
+  const eye = useRef<ResizeObserver | null>(null);
+  const ref = useCallback((el: HTMLDivElement | null) => {
+    eye.current?.disconnect();
+    if (!el) return;
+    eye.current = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
+    eye.current.observe(el);
   }, []);
   return [ref, w] as const;
 }
