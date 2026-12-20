@@ -23,6 +23,7 @@
       else if (e.key !== "Tab") delete ta.dataset.free;
     });
     again.addEventListener("click", () => { ta.value = start; fit(); out.replaceChildren(); out.hidden = true; });
+    const cp = box.querySelector(".copyit"); cp?.addEventListener("click", async () => { try { await navigator.clipboard.writeText(ta.value); cp.textContent = "Copied"; } catch { ta.select(); cp.textContent = "Press Ctrl+C"; } setTimeout(() => (cp.textContent = "Copy"), 2000); });
     let mine;
     const end = () => { run.disabled = false; run.textContent = check ? "Check my code" : "Run"; halt.hidden = true; waiting.delete(mine); };
     const line = (t, c) => { const p = document.createElement(c ? "p" : "span"); if (c) p.className = c; p.textContent = t; out.append(p); out.hidden = false; return p; };
