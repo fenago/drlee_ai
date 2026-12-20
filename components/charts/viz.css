@@ -1,0 +1,29 @@
+/* Colors for components/charts/charts.tsx. The order was checked for color blindness on both backgrounds. */
+:root, .lit { --viz-1: #544AE9; --viz-2: #E0388B; --viz-3: #0B8FB8; --viz-4: #D97A06; --viz-good: #0E9A24; --viz-ok: #E7A100; --viz-bad: #D63A3B; --viz-ink: #0D1117; --viz-mute: #545C69; --viz-grid: #E3E6ED; --viz-track: #E4E2FC; --viz-surface: #fff; --viz-old: #A4ABB8; --viz-on: #fff; }
+.dark { --viz-1: #8B83F5; --viz-2: #E24D8B; --viz-3: #1E9FC4; --viz-4: #CC7F14; --viz-good: #12B32B; --viz-ok: #FBB315; --viz-bad: #E5484A; --viz-ink: #E6EDF3; --viz-mute: #A8B1BD; --viz-grid: #232B36; --viz-track: #26244A; --viz-surface: #11161E; --viz-old: #5F6979; --viz-on: #0D1117; }
+.viz { border: 1px solid var(--viz-grid); background: var(--viz-surface); color: var(--viz-ink); border-radius: 20px; padding: 24px; min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.viz-title { font-size: 18px; font-weight: 650; line-height: 1.3; }
+.viz-note { color: var(--viz-mute); margin-top: 2px; }
+.viz-body { margin-top: 18px; flex: 1; min-width: 0; }
+.viz svg text { font-family: inherit; }
+.viz-plot { position: relative; outline-offset: 4px; }
+.viz-tip { position: absolute; top: 0; z-index: 5; pointer-events: none; background: var(--viz-ink); color: var(--viz-surface); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.4; white-space: nowrap; max-width: 260px; }
+.viz-tip b { font-weight: 700; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--viz-mute); margin: 0 0 10px; padding: 0; list-style: none; }
+.viz-legend li { display: flex; align-items: center; gap: 8px; }
+.viz-more { margin-top: 14px; font-size: 14px; }
+.viz-more summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; color: var(--viz-mute); text-decoration: underline; text-underline-offset: 4px; }
+.viz-more div { max-height: 260px; overflow: auto; margin-top: 8px; }
+.viz-more table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.viz-more th, .viz-more td { text-align: left; padding: 6px 12px 6px 0; border-top: 1px solid var(--viz-grid); overflow-wrap: anywhere; }
+.viz-grow { transform-origin: left; animation: viz-x .8s cubic-bezier(.16,1,.3,1); }
+.viz-rise { transform-box: fill-box; transform-origin: bottom; animation: viz-y .8s cubic-bezier(.16,1,.3,1); }
+.viz-wipe { animation: viz-w 1s cubic-bezier(.16,1,.3,1); }
+.viz-needle { transition: transform 1.1s cubic-bezier(.2,1.3,.4,1); }
+.viz-arc { transition: stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1); }
+.viz-hit:hover .viz-mark, .viz-hit:focus-visible .viz-mark { filter: brightness(1.15); }
+.viz-hit:focus-visible { outline: 2px solid var(--viz-1); outline-offset: 2px; }
+@keyframes viz-x { from { transform: scaleX(0); } }
+@keyframes viz-y { from { transform: scaleY(0); } }
+@keyframes viz-w { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -20px 0 0); } }
+@media (prefers-reduced-motion: reduce) { .viz *, .viz *::before { animation: none !important; transition: none !important; } }

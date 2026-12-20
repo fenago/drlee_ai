@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Role, roles, Sale, StaffRole, staffRoles } from "@/lib/admin";
+import { Card, Columns, Gauge, Lines, RankBars, scoreZones, Split } from "@/components/charts/charts";
 import { api, day, Empty, everyone, field, getAccounts, getSales, Person, Problem, rpc, saveCsv, small, Table, Tag, useLoad, useMe, usd, Wait, when } from "./shared";
 
 const out = { target: "_blank", rel: "noopener noreferrer" };
@@ -12,9 +13,29 @@ const getPeople = async () => {
   const [accounts, sales] = await Promise.all([getAccounts(), getSales().catch((e): { sales: Sale[]; more: boolean; error: string } => ({ sales: [], more: false, error: e.message }))]);
   return { people: everyone(accounts, sales.sales), sales: sales.sales, salesError: "error" in sales ? sales.error : "" };
 };
+type Speed = { path: string; device: string; result: { scores: { performance: number } } }[];
+const getOverview = async () => {
+  const [x, checks] = await Promise.all([getPeople(), rpc<Speed>("admin_lighthouse").catch((): Speed => [])]);
+  return { ...x, speed: checks.find((c) => c.path === "/" && c.device === "mobile")?.result.scores.performance ?? null };
+};
+
+/** Adds things up by day for the last n days. */
+const byDay = (n: number, items: { at: number; v: number }[]) => {
+  const list = Array.from({ length: n }, (_, i) => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - (n - 1 - i));
+    return { start: d.getTime(), label: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) };
+  });
+  return {
+    labels: list.map((d) => d.label),
+    values: list.map((d, i) => items.filter((x) => x.at >= d.start && (i === n - 1 || x.at < list[i + 1].start)).reduce((a, x) => a + x.v, 0)),
+    before: items.filter((x) => x.at < list[0].start).reduce((a, x) => a + x.v, 0),
+  };
+};
 
 export function Overview() {
-  const { data, error, load } = useLoad(getPeople);
+  const { data, error, load } = useLoad(getOverview);
   if (error) return <Problem text={error} retry={() => void load()} />;
   if (!data) return <Wait />;
   const month = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime() / 1000;
@@ -33,8 +54,15 @@ export function Overview() {
         ] as [string, string, string][])),
     [String(count("prospect")), count("prospect") === 1 ? "prospect" : "prospects", "They know you, but haven't bought yet."],
   ];
+  const money = byDay(30, paid.map((s) => ({ at: s.at * 1000, v: s.cents / 100 })));
+  const joined = byDay(90, data.people.map((p) => ({ at: Date.parse(p.joined), v: 1 })));
+  let running = joined.before;
+  const people = joined.values.map((v) => (running += v));
+  const weekly = Array.from({ length: 12 }, (_, i) => [joined.labels[6 + i * 7], joined.values.slice(6 + i * 7, 13 + i * 7).reduce((a, b) => a + b, 0)] as [string, number]);
+  const tried = paid.length + data.sales.filter((s) => s.status === "unfinished").length;
+  const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       {data.salesError && <Problem text={data.salesError} retry={() => void load()} />}
       <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         {stats.map(([n, what, means]) => (
@@ -46,6 +74,29 @@ export function Overview() {
           </div>
         ))}
       </dl>
+      <div className="grid gap-6 xl:grid-cols-2">
+        {!data.salesError && (
+          <Card title="Money in, last 30 days" note={`${dollars(money.values.reduce((a, b) => a + b, 0))} in all.`} head={["Day", "Paid"]} rows={money.labels.map((l, i) => [l, dollars(money.values[i])])}>
+            <Columns data={money.labels.map((l, i) => [l, money.values[i]] as [string, number])} show={dollars} unit="paid" height={220} />
+          </Card>
+        )}
+        <Card title="People you can reach" note="Everyone with an account, on your list, or who bought something. Last 90 days." head={["Day", "People"]} rows={joined.labels.map((l, i) => [l, people[i]])}>
+          <Lines name="People you can reach" labels={joined.labels} series={[{ name: "people", values: people }]} height={220} />
+        </Card>
+      </div>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Card title="Two dials to watch">
+          <div className="grid gap-8 sm:grid-cols-2">
+            <Gauge value={tried ? (paid.length / tried) * 100 : null} label="Finished paying" show={(n) => `${Math.round(n)}%`} means={tried ? `${paid.length} of the ${tried} times someone opened the payment page.` : "Fills in after the first checkout."} />
+            <Gauge value={data.speed} zones={scoreZones} label="Front page speed" means={data.speed === null ? "Run a check under Site health." : "On a phone, from your last Lighthouse check."} />
+          </div>
+        </Card>
+        <Card title="Who they are" note="Prospects know you but haven't bought. Customers have.">
+          <Split parts={[["Prospects", count("prospect")], ["Customers", count("customer")], ["Staff", data.people.filter((p) => p.role).length]]} none="Nobody yet." />
+          <h4 className="mb-3 mt-8 font-semibold">New people each week</h4>
+          <Columns data={weekly} color={3} unit="new people" height={170} />
+        </Card>
+      </div>
       <div className="flex flex-wrap gap-3">
         <Link href="/admin/coupons" className="btn-iris">
           Make a coupon
@@ -104,8 +155,24 @@ export function Sales() {
   if (error) return <Problem text={error} retry={() => void load()} />;
   if (!data) return <Wait />;
   const list = all ? data.sales : data.sales.filter((s) => s.status === "paid" || s.status === "clearing");
+  const paid = data.sales.filter((s) => s.status === "paid");
+  const add = (key: (s: Sale) => string) => Array.from(paid.reduce((m, s) => m.set(key(s), (m.get(key(s)) ?? 0) + s.cents / 100), new Map<string, number>())).sort((a, b) => b[1] - a[1]);
+  const dollars = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(new Date().getFullYear(), new Date().getMonth() - 11 + i, 1);
+    const total = paid.filter((s) => new Date(s.at * 1000).getMonth() === d.getMonth() && new Date(s.at * 1000).getFullYear() === d.getFullYear()).reduce((n, s) => n + s.cents / 100, 0);
+    return [d.toLocaleDateString("en-US", { month: "short" }), total] as [string, number];
+  });
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
+      <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
+        <Card title="Money in by month" note="The last 12 months." head={["Month", "Paid"]} rows={months.map(([m, n]) => [m, dollars(n)])}>
+          <Columns data={months} show={dollars} unit="paid" height={240} />
+        </Card>
+        <Card title="What sells">
+          <RankBars rows={add((s) => s.what).slice(0, 6)} show={dollars} none="Your best sellers show up here after the first sale." />
+        </Card>
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <label className="flex min-h-[44px] items-center gap-3 font-semibold">
           <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} className="h-5 w-5 accent-iris" />
@@ -312,12 +379,15 @@ export function Masterclasses() {
 }
 
 export const Chat = () => (
-  <div className="max-w-[640px] space-y-5 text-lg">
-    <p>Visitors start a chat from the bubble on the site. You answer them in tawk.to, on your computer or in its phone app.</p>
-    <a href="https://dashboard.tawk.to/" {...out} className="btn-iris">
-      Open tawk.to
-    </a>
-    <p className="text-mute">Want someone else to answer too? In tawk.to, open Administration, then Property Members, and invite them by email. Giving someone a role here doesn&apos;t add them there.</p>
+  <div className="space-y-5">
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <p className="max-w-[640px] text-mute">The first time, sign in to tawk.to right here. If it won&apos;t keep you signed in, your browser is blocking it, so use the button.</p>
+      <a href="https://dashboard.tawk.to/" {...out} className={`btn-line ${small}`}>
+        Open in its own tab
+      </a>
+    </div>
+    <iframe src="https://dashboard.tawk.to/" title="tawk.to live chat" allow="clipboard-write; microphone; autoplay" className="h-[78vh] min-h-[560px] w-full rounded-2xl border border-line bg-white" />
+    <p className="max-w-[640px] text-mute">Want someone else to answer too? In tawk.to, open Administration, then Property Members, and invite them by email. Giving someone a role here doesn&apos;t add them there.</p>
   </div>
 );
 
@@ -334,6 +404,7 @@ const links: [string, string, string][] = [
   ["Supabase", "Accounts and the database", "https://supabase.com/dashboard/project/hplmrlvzbqeiimzgzmbw"],
   ["Google Analytics", "The full traffic reports", "https://analytics.google.com/"],
   ["PostHog", "Recordings, heatmaps and funnels", "https://us.posthog.com/"],
+  ["Sentry", "What broke, with the details", "https://sentry.io/"],
   ["Netlify", "Hosting and secret keys", "https://app.netlify.com/"],
   ["Google sign-in", "The \"Continue with Google\" button", "https://console.cloud.google.com/auth/overview?project=drlee-ai-website"],
   ["tawk.to", "Live chat", "https://dashboard.tawk.to/"],

@@ -11,7 +11,7 @@ import { groups, roles, Section, sections, StaffRole } from "@/lib/admin";
 import { ClassRow, field, Me, Problem, rpc, Wait } from "./shared";
 import Coupons from "./Coupons";
 import Prices from "./Prices";
-import { Behavior, Connections, Events, Health, Traffic } from "./insights";
+import { Behavior, Connections, Errors, Events, Health, Traffic } from "./insights";
 import { Activity, Chat, Masterclasses, Overview, People, Roles, Sales, Settings } from "./pages";
 
 const built: Record<string, React.ComponentType> = {
@@ -22,6 +22,7 @@ const built: Record<string, React.ComponentType> = {
   traffic: Traffic,
   behavior: Behavior,
   events: Events,
+  errors: Errors,
   health: Health,
   connections: Connections,
   people: People,

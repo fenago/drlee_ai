@@ -11,6 +11,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     checkout: !!stripeFor(req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? ""),
     posthog: !!process.env.POSTHOG_KEY,
+    sentry: !!process.env.SENTRY_TOKEN,
     alerts: !!process.env.STRIPE_WEBHOOK_SECRET && !!process.env.GMAIL_APP_PASSWORD,
   });
 }

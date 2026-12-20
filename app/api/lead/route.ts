@@ -1,3 +1,4 @@
+import { report } from "@/lib/report";
 import { NextResponse, NextRequest } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 
@@ -18,9 +19,9 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({ email, source }),
     });
     if (r.ok || r.status === 409) return NextResponse.json({ ok: true }); // 409: already on the list
-    console.error("email signup:", r.status, (await r.text()).slice(0, 200));
+    await report("email signup", new Error(`${r.status} ${(await r.text()).slice(0, 200)}`));
   } catch (e) {
-    console.error("email signup:", e instanceof Error ? e.message : e);
+    await report("email signup", e);
   }
   return NextResponse.json({ error: "That didn't save. Please try again." }, { status: 502 });
 }
