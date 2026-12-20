@@ -288,7 +288,12 @@ export function Masterclasses() {
               <Tag key="s" on={c.open}>
                 {c.open ? "Open" : "Soon"}
               </Tag>,
-              c.prices.length ? c.prices.map((p) => <p key={p.id} className="text-sm">{`${p.name} ${usd(p.price * 100)}`}</p>) : "Not set",
+              <div key="p">
+                {c.prices.length ? c.prices.map((p) => <p key={p.id} className="text-sm">{`${p.name} ${usd(p.price * 100)}`}</p>) : "Not set"}
+                <Link href={`/admin/prices?class=${c.slug}`} aria-label={`Change the price of ${c.name}`} className="text-sm font-semibold text-accent underline underline-offset-4">
+                  Change
+                </Link>
+              </div>,
               c.open ? (
                 <Link key="c" href={`/admin/coupons?class=${c.slug}`} aria-label={`Make a coupon for ${c.name}`} className="font-semibold text-accent underline underline-offset-4">
                   Make a coupon
@@ -327,6 +332,8 @@ export function Activity() {
 const links: [string, string, string][] = [
   ["Stripe", "Payments, refunds and payouts", "https://dashboard.stripe.com/"],
   ["Supabase", "Accounts and the database", "https://supabase.com/dashboard/project/hplmrlvzbqeiimzgzmbw"],
+  ["Google Analytics", "The full traffic reports", "https://analytics.google.com/"],
+  ["PostHog", "Recordings, heatmaps and funnels", "https://us.posthog.com/"],
   ["Netlify", "Hosting and secret keys", "https://app.netlify.com/"],
   ["Google sign-in", "The \"Continue with Google\" button", "https://console.cloud.google.com/auth/overview?project=drlee-ai-website"],
   ["tawk.to", "Live chat", "https://dashboard.tawk.to/"],

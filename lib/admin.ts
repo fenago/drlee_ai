@@ -23,13 +23,13 @@ export const roles: Record<Role, { name: string; who: string; how: string; can: 
     name: "Manager",
     who: "Someone who runs things day to day.",
     how: "A super admin picks them.",
-    can: ["See people, sales and activity", `Make coupons up to ${MANAGER_MAX_PERCENT}% off`, "Answer live chat, once you invite them in tawk.to"],
+    can: ["See people, sales, traffic and activity", `Make coupons up to ${MANAGER_MAX_PERCENT}% off`, "Answer live chat, once you invite them in tawk.to"],
   },
   admin: {
     name: "Admin",
     who: "Someone you trust with money and content.",
     how: "A super admin picks them.",
-    can: ["Everything a manager can do", "Make any coupon, including free ones", "Turn any coupon off or on", "Edit content, once that page is built"],
+    can: ["Everything a manager can do", "Make any coupon, including free ones", "Change prices and connections", "Turn any coupon off or on", "Edit content, once that page is built"],
   },
   super_admin: {
     name: "Super admin",
@@ -56,6 +56,7 @@ export const groups: { name: string; sections: Section[] }[] = [
       { id: "", name: "Overview", about: "How things are going, at a glance." },
       { id: "sales", name: "Sales", about: "Who bought what, and who started to buy but stopped." },
       { id: "coupons", name: "Coupons", about: "Give a masterclass away or take some off the price." },
+      { id: "prices", name: "Prices", about: "Change what a masterclass or a bundle costs. It goes live right away." },
       {
         id: "reports",
         name: "Reports",
@@ -65,6 +66,14 @@ export const groups: { name: string; sections: Section[] }[] = [
           first: "A few weeks of real sales, so there's something to compare.",
         },
       },
+    ],
+  },
+  {
+    name: "Your website",
+    sections: [
+      { id: "traffic", name: "Traffic", about: "How many people visit and where they come from. From Google Analytics." },
+      { id: "behavior", name: "Behavior", about: "What people do once they're here, and where they stop. From PostHog." },
+      { id: "health", name: "Site health", about: "Speed and quality scores from Google Lighthouse." },
     ],
   },
   {
@@ -144,6 +153,7 @@ export const groups: { name: string; sections: Section[] }[] = [
     name: "System",
     sections: [
       { id: "activity", name: "Activity", about: "Who on your team did what, and when." },
+      { id: "connections", name: "Connections", about: "Set up Google Analytics, PostHog and Lighthouse, one step at a time." },
       { id: "settings", name: "Settings", about: "What's connected, and quick links to everything behind the site." },
     ],
   },
@@ -176,3 +186,14 @@ export interface Sale {
   offCents: number;
   status: "paid" | "clearing" | "unfinished" | "open";
 }
+export interface PriceRow {
+  item: string;
+  name: string;
+  about: string;
+  open: boolean;
+  prices: Partial<Record<"selfPaced" | "cohort" | "founder" | "bootcamp", number>>;
+  formats: ("selfPaced" | "cohort" | "founder" | "bootcamp")[];
+}
+export type Behavior =
+  | { ready: false }
+  | { ready: true; visitors: number; looked: number; checkout: number; bought: number; signedUp: number; rage: number; clicks: [string, number][]; ragePages: [string, number][] };

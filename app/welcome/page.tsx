@@ -5,6 +5,7 @@ import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import { ENROLL_EMAIL, formatNames, FormatId, getClass } from "@/lib/catalog";
 import { stripeFor } from "@/lib/pay";
+import TrackPurchase from "@/components/site/TrackPurchase";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Welcome | DrLee.ai", robots: { index: false, follow: false } };
@@ -31,6 +32,7 @@ export default async function Welcome({ searchParams }: { searchParams: { sessio
   return (
     <>
       <HeaderNew />
+      {paid && c && <TrackPurchase id={s.id} cents={s.amount_total ?? 0} item={`${c.slug}_${s.metadata.format}`} name={`${c.name}: ${formatNames[s.metadata.format as FormatId]}`} />}
       <main className="bg-paper text-ink">
         <section className="wrap min-h-[70vh] pb-24 pt-[150px]">
           <h1 className="display max-w-[14ch] text-5xl md:text-7xl">{paid ? "You're in." : done ? "Your payment is on its way." : "Let's find your order."}</h1>

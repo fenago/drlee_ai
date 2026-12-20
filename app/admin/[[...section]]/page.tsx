@@ -1,14 +1,18 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Admin from "@/components/admin/Admin";
-import { classes, formatNames } from "@/lib/catalog";
+import { formatNames } from "@/lib/catalog";
+import { priced } from "@/lib/prices";
 import { sections } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Admin | DrLee.ai", robots: { index: false, follow: false } };
-export const dynamicParams = false;
 export const generateStaticParams = () => sections.map((s) => ({ section: s.id ? [s.id] : [] }));
 
 // The page itself holds nothing private. Everything real is loaded after sign-in, and the server checks the role each time.
-export default function AdminPage({ params }: { params: { section?: string[] } }) {
+export default async function AdminPage({ params }: { params: { section?: string[] } }) {
+  const id = params.section?.join("/") ?? "";
+  if (!sections.some((s) => s.id === id)) notFound();
+  const { classes } = await priced();
   const list = classes.map((c) => ({
     slug: c.slug,
     name: c.name,
@@ -19,5 +23,5 @@ export default function AdminPage({ params }: { params: { section?: string[] } }
       ...(c.price ? (["selfPaced", "cohort", "founder"] as const).map((k) => ({ id: k as string, name: formatNames[k], price: c.price![k] })) : []),
     ],
   }));
-  return <Admin section={params.section?.[0] ?? ""} classes={list} />;
+  return <Admin section={id} classes={list} />;
 }

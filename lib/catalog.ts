@@ -65,8 +65,8 @@ export const classesIn = (trackId: string) => classes.filter((c) => c.track === 
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const leadPrice = (c: CatalogClass) => c.headline?.price ?? c.price?.selfPaced ?? null;
 
-export function priceRange(tier: "selfPaced" | "cohort" | "founder") {
-  const all = classes.map((c) => c.price?.[tier] ?? 0).filter(Boolean);
+export function priceRange(tier: "selfPaced" | "cohort" | "founder", list: CatalogClass[]) {
+  const all = list.map((c) => c.price?.[tier] ?? 0).filter(Boolean);
   return `${money(Math.min(...all))} to ${money(Math.max(...all))}`;
 }
 

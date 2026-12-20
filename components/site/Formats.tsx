@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import JoinButton from "./JoinButton";
-import { CatalogClass, joinLink, money, priceRange } from "@/lib/catalog";
+import { CatalogClass, joinLink, money } from "@/lib/catalog";
 
 type Tier = "selfPaced" | "cohort" | "founder";
 
@@ -34,8 +34,8 @@ const tiers: { id: Tier; name: string; who: string; gets: string[]; frame: strin
   },
 ];
 
-/** The three ways to take a class. With a class it shows that class's prices, without one it shows the range. */
-export default function Formats({ course }: { course?: CatalogClass }) {
+/** The three ways to take a class, with that class's prices. */
+export default function Formats({ course }: { course: CatalogClass }) {
   return (
     <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
       {tiers.map((t) => (
@@ -43,8 +43,7 @@ export default function Formats({ course }: { course?: CatalogClass }) {
           <div className="flex h-full flex-col rounded-3xl bg-card p-8">
             <h3 className="text-xl font-bold text-ink">{t.name}</h3>
             <p className="mt-1 text-mute">{t.who}</p>
-            <p className={`mt-6 font-extrabold tracking-tight ${course ? "text-5xl" : "text-2xl"} ${t.text}`}>{course?.price ? money(course.price[t.id]) : priceRange(t.id)}</p>
-            {!course && <p className="mt-1 text-sm text-mute">per masterclass</p>}
+            <p className={`mt-6 font-extrabold tracking-tight text-5xl ${t.text}`}>{course.price && money(course.price[t.id])}</p>
             <ul className="mb-8 mt-6 space-y-3">
               {t.gets.map((x) => (
                 <li key={x} className="flex gap-2.5 text-ink">
@@ -52,15 +51,9 @@ export default function Formats({ course }: { course?: CatalogClass }) {
                 </li>
               ))}
             </ul>
-            {course ? (
-              <JoinButton slug={course.slug} format={t.id} email={joinLink(course.name, t.name)} className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
+            <JoinButton slug={course.slug} format={t.id} email={joinLink(course.name, t.name)} className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
                 Join {t.name}
               </JoinButton>
-            ) : (
-              <a href="/catalog" className={`mt-auto block rounded-xl py-4 text-center font-semibold transition-transform hover:scale-[1.02] ${t.btn}`}>
-                Pick a Masterclass
-              </a>
-            )}
           </div>
         </div>
       ))}

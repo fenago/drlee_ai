@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/track";
 
 export const ON_LIST = "drlee-on-list";
 
@@ -33,6 +34,7 @@ export default function EmailSignup({ spot, className = "", onDone }: Props) {
         } catch {
           // storage is blocked, which is fine
         }
+        track("generate_lead", { where: spot });
         setState("done");
         return onDone?.();
       }

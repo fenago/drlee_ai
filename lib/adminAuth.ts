@@ -5,7 +5,7 @@ import type { StaffRole } from "@/lib/admin";
 import { stripeFor } from "@/lib/pay";
 
 /** Calls a database function as the person who sent this request, so the database decides what they may do. */
-const asCaller = (req: NextRequest, fn: string, args: object = {}) =>
+export const asCaller = (req: NextRequest, fn: string, args: object = {}) =>
   fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: { apikey: SUPABASE_KEY, Authorization: req.headers.get("authorization") ?? "", "Content-Type": "application/json" },

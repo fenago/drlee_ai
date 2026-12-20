@@ -2,17 +2,21 @@ import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
 import { getClass } from "@/lib/catalog";
 import { ensureProducts, offers, stripeFor } from "@/lib/pay";
+import { priced } from "@/lib/prices";
 
 export const dynamic = "force-dynamic";
 
 // Starts a Stripe checkout for one masterclass. The browser only says which class, which format and maybe a coupon code.
-// The price always comes from lib/catalog.json, so nobody can change what they pay.
+// The price always comes from us, read fresh each time, so nobody can change what they pay.
 // Until Stripe's key is in place this answers 503, and the button opens an email instead.
 export async function POST(req: NextRequest) {
   const body = await req.json().catch((): null => null);
   const c = typeof body?.slug === "string" ? getClass(body.slug) : undefined;
-  const offer = c && typeof body?.format === "string" ? offers(c.slug).find((o) => o.format === body.format) : undefined;
-  if (!c || !offer) return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
+  if (!c || typeof body?.format !== "string") return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
+  const list = await priced(true).catch((e): null => (console.error("checkout:", e instanceof Error ? e.message : e), null));
+  if (!list) return NextResponse.json({ error: "Checkout didn't open." }, { status: 502 }); // better to stop than to charge an old price
+  const offer = offers(c.slug, undefined, list.classes).find((o) => o.format === body.format);
+  if (!offer) return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
 
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
   const stripe = stripeFor(host);
@@ -56,7 +60,7 @@ export async function POST(req: NextRequest) {
   for (const go of tries) {
     try {
       const session = await go();
-      return NextResponse.json({ url: session.url });
+      return NextResponse.json({ url: session.url, name: offer.name, price: offer.price });
     } catch (e) {
       why = e;
       // Only a "that request isn't right" answer is worth another try. If Stripe is down, stop here.

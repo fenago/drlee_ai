@@ -5,16 +5,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import ThemeToggle from "@/components/site/ThemeToggle";
+import { rememberStaff } from "@/components/site/StaffLink";
 import { supabase } from "@/lib/supabaseBrowser";
 import { groups, roles, Section, sections, StaffRole } from "@/lib/admin";
 import { ClassRow, field, Me, Problem, rpc, Wait } from "./shared";
 import Coupons from "./Coupons";
+import Prices from "./Prices";
+import { Behavior, Connections, Health, Traffic } from "./insights";
 import { Activity, Chat, Masterclasses, Overview, People, Roles, Sales, Settings } from "./pages";
 
 const built: Record<string, React.ComponentType> = {
   "": Overview,
   sales: Sales,
   coupons: Coupons,
+  prices: Prices,
+  traffic: Traffic,
+  behavior: Behavior,
+  health: Health,
+  connections: Connections,
   people: People,
   roles: Roles,
   masterclasses: Masterclasses,
@@ -47,7 +55,11 @@ export default function Admin({ section, classes }: { section: string; classes: 
     if (!id) return;
     let here = true;
     rpc<StaffRole | null>("my_site_role")
-      .then((r) => here && setRole(r))
+      .then((r) => {
+        if (!here) return;
+        setRole(r);
+        rememberStaff(r);
+      })
       .catch((e) => here && setError(e.message));
     return () => {
       here = false;

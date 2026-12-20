@@ -11,6 +11,7 @@ import MindDemo from "@/components/site/MindDemo";
 import NotAFeed from "@/components/site/NotAFeed";
 import Setup from "@/components/site/Setup";
 import { classes, getClass, levelLabel, money, priceRange, tracks } from "@/lib/catalog";
+import { priced } from "@/lib/prices";
 
 // Deal one class from each track at a time, so neighbors never share a color.
 const dealt = (() => {
@@ -21,14 +22,16 @@ const dealt = (() => {
 })();
 const half = Math.ceil(dealt.length / 2);
 const rows = [dealt.slice(0, half), dealt.slice(half)];
-const first = ["the-10x-developer", "private-ai-lab", "agentic-systems"].map((s) => getClass(s)!);
+const starters = ["the-10x-developer", "private-ai-lab", "agentic-systems"];
 const ways: [string, string, "selfPaced" | "cohort" | "founder"][] = [
   ["On your own time", "Every module, all the code, yours for good.", "selfPaced"],
   ["With a live group", "Weekly sessions, office hours and feedback on what you're building.", "cohort"],
   ["One-on-one with Dr. Lee", "Six private sessions on your project.", "founder"],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const now = (await priced()).classes;
+  const first = starters.map((s) => now.find((c) => c.slug === s)!);
   return (
     <>
       <HeaderNew />
@@ -151,7 +154,7 @@ export default function Home() {
                 <li key={k} className="grid items-baseline gap-x-8 gap-y-1 border-t-2 border-ink py-7 md:grid-cols-[1.1fr_1.4fr_190px]">
                   <h3 className="text-2xl font-bold">{n}</h3>
                   <p className="text-lg text-mute">{d}</p>
-                  <p className="text-xl font-bold tabular-nums md:text-right">{priceRange(k)}</p>
+                  <p className="text-xl font-bold tabular-nums md:text-right">{priceRange(k, now)}</p>
                 </li>
               ))}
             </ul>

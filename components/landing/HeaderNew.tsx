@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import SignInLink from "@/components/site/SignInLink";
+import StaffLink from "@/components/site/StaffLink";
 import config from "@/config";
 
 const nav = [
@@ -37,6 +38,7 @@ export default function HeaderNew() {
           <div className="mr-2 hidden xl:block">
             <ThemeToggle />
           </div>
+          <StaffLink className="mr-2 whitespace-nowrap font-medium text-mute hover:text-accent" />
           <SignInLink className="mr-2 hidden whitespace-nowrap font-medium text-ink hover:text-accent sm:block" />
           <Link href="/#build" className="btn-ink !min-h-[44px] whitespace-nowrap !px-4 !py-2 text-[15px] sm:!px-5 sm:text-base">
             Find yours

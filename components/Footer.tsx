@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import EmailSignup from "@/components/site/EmailSignup";
+import PrivacyChoices from "@/components/site/PrivacyChoices";
 import config from "@/config";
 
 const groups: [string, [string, string][]][] = [
@@ -46,7 +47,10 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <p className="wrap border-t border-white/15 py-6 text-sm text-white/65">© {new Date().getFullYear()} Learning Science Inc. DrLee.ai is operated by Learning Science Inc.</p>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/15 py-6 text-sm text-white/65">
+        <p>© {new Date().getFullYear()} Learning Science Inc. DrLee.ai is operated by Learning Science Inc.</p>
+        <PrivacyChoices />
+      </div>
     </footer>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Provider, User } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 import { supabase } from "@/lib/supabaseBrowser";
+import { rememberStaff } from "./StaffLink";
 
 // Each button shows up by itself once that provider is switched on in Supabase.
 const names: [Provider, string][] = [["google", "Google"], ["apple", "Apple"], ["azure", "Microsoft"], ["linkedin_oidc", "LinkedIn"], ["github", "GitHub"]];
@@ -52,7 +53,11 @@ export default function SignIn() {
     let here = true;
     supabase()
       .rpc("my_site_role")
-      .then(({ data }) => here && setStaff(!!data));
+      .then(({ data, error: e }) => {
+        if (!here || e) return;
+        setStaff(!!data);
+        rememberStaff(data);
+      });
     supabase()
       .auth.passkey.list()
       .then(({ data }) => here && data && setPasskeys(data.length))

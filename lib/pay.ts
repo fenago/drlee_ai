@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { CatalogClass, formatNames, FormatId, openClasses } from "@/lib/catalog";
+import { CatalogClass, formatNames, FormatId, openClasses as startingClasses } from "@/lib/catalog";
 
 // Server only. The real site takes only a live key, so a test key can never hand out a free class there.
 // Previews and local runs take only a test key, so nobody gets charged by accident.
@@ -22,10 +22,13 @@ export interface Offer {
   price: number;
 }
 
-/** Everything that's for sale, or just one masterclass, or just one of its formats. */
-export const offers = (slug?: string, format?: FormatId): Offer[] =>
-  openClasses
-    .filter((c) => !slug || c.slug === slug)
+/**
+ * Everything that's for sale, or just one masterclass, or just one of its formats.
+ * For anything that charges or shows a price, pass the list from priced().
+ */
+export const offers = (slug?: string, format?: FormatId, list: CatalogClass[] = startingClasses): Offer[] =>
+  list
+    .filter((c) => c.status === "open" && (!slug || c.slug === slug))
     .flatMap((c) =>
       (Object.keys(formatNames) as FormatId[])
         .filter((f) => (!format || f === format) && priceOf(c, f))
