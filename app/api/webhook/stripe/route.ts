@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
       [
         `${buyer?.name ?? "Someone"} just joined ${name}, ${formatName}.`,
         "",
-        `Paid: ${dollars(s.amount_total)}`,
+        `Paid: ${dollars(s.amount_total)}${s.total_details?.amount_discount ? ` (a coupon took off ${dollars(s.total_details.amount_discount)})` : ""}`,
         `Email: ${buyer?.email ?? "not given"}`,
         `Phone: ${buyer?.phone ?? "not given"}`,
         `What they want to build: ${project || "not given"}`,

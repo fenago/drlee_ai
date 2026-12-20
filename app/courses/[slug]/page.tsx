@@ -8,6 +8,7 @@ import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
 import JoinButton from "@/components/site/JoinButton";
+import CouponNote from "@/components/site/CouponNote";
 import SampleLab from "@/components/site/SampleLab";
 import Tech from "@/components/site/Tech";
 import Team from "@/components/site/Team";
@@ -226,7 +227,8 @@ export default function ClassPage({ params }: Props) {
                   </div>
                 )}
                 <Formats course={c} />
-                <p className="mt-10 text-mute">
+                <CouponNote />
+                <p className="mt-3 text-mute">
                   {c.headline ? "Bringing your whole team?" : "Want it as a bootcamp, or for your whole team?"}{" "}
                   <a className="font-medium text-accent hover:underline" href={joinLink(c.name, "team or bootcamp")}>
                     Email us

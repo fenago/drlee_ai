@@ -2,11 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient, Provider, SupabaseClient, User } from "@supabase/supabase-js";
+import { Provider, User } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
-
-let client: SupabaseClient;
-const supabase = (): SupabaseClient => (client ??= createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { experimental: { passkey: true } } }));
+import { supabase } from "@/lib/supabaseBrowser";
 
 // Each button shows up by itself once that provider is switched on in Supabase.
 const names: [Provider, string][] = [["google", "Google"], ["apple", "Apple"], ["azure", "Microsoft"], ["linkedin_oidc", "LinkedIn"], ["github", "GitHub"]];
@@ -19,6 +17,7 @@ export default function SignIn() {
   const [providers, setProviders] = useState<typeof names>([]);
   const [canPasskey, setCanPasskey] = useState(false);
   const [passkeys, setPasskeys] = useState<number | null>(null); // how many this account has, once we know
+  const [staff, setStaff] = useState(false); // people with a staff role get a way into the admin
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [code, setCode] = useState("");
@@ -48,8 +47,12 @@ export default function SignIn() {
   const userId = user?.id;
   useEffect(() => {
     setPasskeys(null);
+    setStaff(false);
     if (!userId) return;
     let here = true;
+    supabase()
+      .rpc("my_site_role")
+      .then(({ data }) => here && setStaff(!!data));
     supabase()
       .auth.passkey.list()
       .then(({ data }) => here && data && setPasskeys(data.length))
@@ -115,6 +118,11 @@ export default function SignIn() {
           </div>
         )}
         <div className="mt-10 flex flex-wrap gap-3">
+          {staff && (
+            <Link href="/admin" className="btn-iris">
+              Open the admin
+            </Link>
+          )}
           <Link href="/catalog" className="btn-ink">
             See the masterclasses
           </Link>
