@@ -1,167 +1,90 @@
 import { NextResponse, NextRequest } from "next/server";
-import { headers } from "next/headers";
 import Stripe from "stripe";
-import connectMongo from "@/libs/mongoose";
-import configFile from "@/config";
-import User from "@/models/User";
-import { findCheckoutSession } from "@/libs/stripe";
+import config from "@/config";
+import { ENROLL_EMAIL, formatNames, FormatId } from "@/lib/catalog";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-08-16",
-  typescript: true,
-});
-const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
+export const dynamic = "force-dynamic";
 
-// This is where we receive Stripe webhook events
-// It's used to update user data, send emails, etc...
-// By default, it'll store the user in the database
-// See more: https://shipfa.st/docs/features/payments
+// The email buyers get stays off until Dr. Lee approves its wording.
+const WELCOME_EMAIL_ON = false;
+
+// One plain-text email through Resend. The key makes sure a retry never sends the same email twice.
+async function send(key: string, to: string, replyTo: string, subject: string, text: string) {
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": key },
+    body: JSON.stringify({ from: config.resend.fromAdmin, to, reply_to: replyTo, subject, text }),
+  });
+  if (!r.ok) throw new Error(`email ${r.status}: ${(await r.text()).slice(0, 200)}`);
+}
+
+// Only checks signatures, which needs no key.
+const signer = new Stripe("unused", { apiVersion: "2023-08-16", typescript: true });
+
+const dollars = (cents: number | null) => `$${((cents ?? 0) / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })}`;
+
+// Stripe calls this when someone pays. If anything fails we answer with an error, and Stripe tries again later.
 export async function POST(req: NextRequest) {
-  await connectMongo();
+  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  if (!secret) return NextResponse.json({ error: "Webhook secret isn't set." }, { status: 503 });
+  if (!process.env.RESEND_API_KEY) return NextResponse.json({ error: "Email isn't set up." }, { status: 503 });
 
-  const body = await req.text();
-
-  const signature = headers().get("stripe-signature");
-
-  let eventType;
-  let event;
-
-  // verify Stripe event is legit
+  let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, signature, webhookSecret);
-  } catch (err) {
-    console.error(`Webhook signature verification failed. ${err.message}`);
-    return NextResponse.json({ error: err.message }, { status: 400 });
+    event = signer.webhooks.constructEvent(await req.text(), req.headers.get("stripe-signature") ?? "", secret);
+  } catch {
+    return NextResponse.json({ error: "Not signed by Stripe." }, { status: 400 });
   }
 
-  eventType = event.type;
+  // Cards pay right away. Bank payments finish days later and arrive as async_payment_succeeded.
+  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") return NextResponse.json({ ok: true });
+  const s = event.data.object as Stripe.Checkout.Session;
+  const { masterclass, name, format } = s.metadata ?? {};
+  // "unpaid" is a bank payment still clearing. No masterclass means the sale came from somewhere else.
+  if (s.payment_status === "unpaid" || !masterclass) return NextResponse.json({ ok: true });
 
+  const buyer = s.customer_details;
+  const formatName = formatNames[format as FormatId] ?? format;
+  const project = s.custom_fields?.find((f) => f.key === "project")?.text?.value;
   try {
-    switch (eventType) {
-      case "checkout.session.completed": {
-        // First payment is successful and a subscription is created (if mode was set to "subscription" in ButtonCheckout)
-        // ✅ Grant access to the product
-        const stripeObject: Stripe.Checkout.Session = event.data
-          .object as Stripe.Checkout.Session;
-
-        const session = await findCheckoutSession(stripeObject.id);
-
-        const customerId = session?.customer;
-        const priceId = session?.line_items?.data[0]?.price.id;
-        const userId = stripeObject.client_reference_id;
-        const plan = configFile.stripe.plans.find((p) => p.priceId === priceId);
-
-        if (!plan) break;
-
-        const customer = (await stripe.customers.retrieve(
-          customerId as string
-        )) as Stripe.Customer;
-
-        let user;
-
-        // Get or create the user. userId is normally passed in the checkout session (clientReferenceID) to identify the user when we get the webhook event
-        if (userId) {
-          user = await User.findById(userId);
-        } else if (customer.email) {
-          user = await User.findOne({ email: customer.email });
-
-          if (!user) {
-            user = await User.create({
-              email: customer.email,
-              name: customer.name,
-            });
-
-            await user.save();
-          }
-        } else {
-          console.error("No user found");
-          throw new Error("No user found");
-        }
-
-        // Update user data + Grant user access to your product. It's a boolean in the database, but could be a number of credits, etc...
-        user.priceId = priceId;
-        user.customerId = customerId;
-        user.hasAccess = true;
-        await user.save();
-
-        // Extra: send email with user link, product page, etc...
-        // try {
-        //   await sendEmail(...);
-        // } catch (e) {
-        //   console.error("Email issue:" + e?.message);
-        // }
-
-        break;
-      }
-
-      case "checkout.session.expired": {
-        // User didn't complete the transaction
-        // You don't need to do anything here, but you can send an email to the user to remind them to complete the transaction, for instance
-        break;
-      }
-
-      case "customer.subscription.updated": {
-        // The customer might have changed the plan (higher or lower plan, cancel soon etc...)
-        // You don't need to do anything here, because Stripe will let us know when the subscription is canceled for good (at the end of the billing cycle) in the "customer.subscription.deleted" event
-        // You can update the user data to show a "Subscription ending soon" badge for instance
-        break;
-      }
-
-      case "customer.subscription.deleted": {
-        // The customer subscription stopped
-        // ❌ Revoke access to the product
-        const stripeObject: Stripe.Subscription = event.data
-          .object as Stripe.Subscription;
-
-        const subscription = await stripe.subscriptions.retrieve(
-          stripeObject.id
-        );
-        const user = await User.findOne({ customerId: subscription.customer });
-
-        // Revoke access to your product
-        user.hasAccess = false;
-        await user.save();
-
-        break;
-      }
-
-      case "invoice.paid": {
-        // Customer just paid an invoice (for instance, a recurring payment for a subscription)
-        // ✅ Grant access to the product
-
-        const stripeObject: Stripe.Invoice = event.data
-          .object as Stripe.Invoice;
-
-        const priceId = stripeObject.lines.data[0].price.id;
-        const customerId = stripeObject.customer;
-
-        const user = await User.findOne({ customerId });
-
-        // Make sure the invoice is for the same plan (priceId) the user subscribed to
-        if (user.priceId !== priceId) break;
-
-        // Grant user access to your product. It's a boolean in the database, but could be a number of credits, etc...
-        user.hasAccess = true;
-        await user.save();
-
-        break;
-      }
-
-      case "invoice.payment_failed":
-        // A payment failed (for instance the customer does not have a valid payment method)
-        // ❌ Revoke access to the product
-        // ⏳ OR wait for the customer to pay (more friendly):
-        //      - Stripe will automatically email the customer (Smart Retries)
-        //      - We will receive a "customer.subscription.deleted" when all retries were made and the subscription has expired
-
-        break;
-
-      default:
-      // Unhandled event type
-    }
+    await send(
+      `sale-${s.id}`,
+      ENROLL_EMAIL,
+      buyer?.email ?? ENROLL_EMAIL,
+      `New sale: ${name}, ${formatName} (${dollars(s.amount_total)})`,
+      [
+        `${buyer?.name ?? "Someone"} just joined ${name}, ${formatName}.`,
+        "",
+        `Paid: ${dollars(s.amount_total)}`,
+        `Email: ${buyer?.email ?? "not given"}`,
+        `Phone: ${buyer?.phone ?? "not given"}`,
+        `What they want to build: ${project || "not given"}`,
+        "",
+        "Next: send them their access. Replying to this email writes to them.",
+      ].join("\n")
+    );
+    if (WELCOME_EMAIL_ON && buyer?.email)
+      await send(
+        `welcome-${s.id}`,
+        buyer.email,
+        ENROLL_EMAIL,
+        `You're in: ${name}`,
+        [
+          `Hi ${buyer.name?.split(" ")[0] ?? "there"},`,
+          "",
+          `You're in! I'm really glad you're joining ${name} (${formatName}).`,
+          "",
+          "I'll follow up with another email that has your access and where to start. In the meantime, keep thinking about what you want to build. The clearer that is, the more you'll get out of this.",
+          "",
+          "Got a question? Just hit reply.",
+          "",
+          "Dr. Lee",
+        ].join("\n")
+      );
   } catch (e) {
-    console.error("stripe error: ", e.message);
+    console.error("stripe webhook:", e instanceof Error ? e.message : e);
+    return NextResponse.json({ error: "Couldn't send the email." }, { status: 500 });
   }
-
-  return NextResponse.json({});
+  return NextResponse.json({ ok: true });
 }
