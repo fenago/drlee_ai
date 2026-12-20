@@ -95,6 +95,14 @@
     });
   }
 
+  // Gone when the tab closes.
+  var num = "";
+  function visit() {
+    try { num = num || sessionStorage.getItem("drlee-visit") || ""; } catch (e) {}
+    if (!num) { num = Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8); try { sessionStorage.setItem("drlee-visit", num); } catch (e) {} }
+    return num;
+  }
+
   // Sentry's small loader. The full tool downloads only if something actually breaks.
   var watching = false;
   function watch() {
@@ -116,8 +124,9 @@
         },
         beforeSend: function (e) {
           if (get(CHOICE) === "no") return null;
-          delete e.user;
-          if (e.request) e.request = { url: clean(e.request.url || location.href) };
+          // A random number for this visit, so ten errors from one person count as one person. It says nothing about who they are.
+          e.user = { id: visit() };
+          e.request = { url: clean((e.request && e.request.url) || location.href), headers: { "User-Agent": navigator.userAgent } };
           ((e.exception || {}).values || []).forEach(function (x) { x.value = words(x.value); });
           if (e.message) e.message = words(e.message);
           e.tags = Object.assign(e.tags || {}, { side: "browser" });

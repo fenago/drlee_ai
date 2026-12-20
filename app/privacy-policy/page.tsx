@@ -118,7 +118,7 @@ We share personal information only with service providers that help us run the S
 - MongoDB: Website account and purchase records.
 - Google: optional "Sign in with Google" on the Website, and Google Analytics, which measures how the Website is used.
 - PostHog: measuring how the Website is used, including recordings of visits with form entries hidden.
-- Sentry: telling us when something on the Website breaks, with the page, the type of device and browser, and what went wrong. We remove email addresses and do not keep IP addresses there.
+- Sentry: telling us when something on the Website breaks, with the page, the type of device and browser, what went wrong, and a random number for the visit that is gone when the tab closes. We remove email addresses and do not keep IP addresses there.
 - GitHub: optional "Sign in with GitHub" on the Website.
 - Our website hosting provider.
 
