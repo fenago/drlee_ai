@@ -80,7 +80,7 @@ export default function SignIn() {
     void run(() => supabase().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" }), "That code didn't work. Check it, or send a new one.");
   };
   const withProvider = (provider: Provider, label: string): void =>
-    void run(() => supabase().auth.signInWithOAuth({ provider, options: { redirectTo: back() } }), `${label} sign-in didn't open. Please try again.`);
+    void run(() => supabase().auth.signInWithOAuth({ provider, options: { redirectTo: back(), scopes: provider === "azure" ? "email" : undefined } }), `${label} sign-in didn't open. Please try again.`);
   const withPasskey = (): void =>
     void run(() => supabase().auth.signInWithPasskey(), "Passkey sign-in didn't finish. First time here? Sign in another way once, then add a passkey.");
   const addPasskey = async () => {

@@ -13,11 +13,21 @@ const groups: [string, [string, string][]][] = [
 export default function Footer() {
   return (
     <footer className="on-dark bg-coal text-white">
+      <section aria-labelledby="newsletter" className="bg-plum">
+        <div className="wrap grid items-center gap-x-16 gap-y-8 py-16 lg:grid-cols-2">
+          <div>
+            <h2 id="newsletter" className="display text-4xl md:text-5xl">
+              Get the next chapter free.
+            </h2>
+            <p className="mt-4 max-w-[46ch] text-lg text-white/80">My newsletter has free chapters, new masterclasses and what I&apos;m building right now. I only write when it&apos;s worth opening, and you can leave any time.</p>
+          </div>
+          <EmailSignup spot="band" />
+        </div>
+      </section>
       <div className="wrap grid gap-12 py-16 lg:grid-cols-[4fr_8fr]">
         <div>
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={180} height={60} className="h-14 w-auto [filter:invert(1)_brightness(2)]" />
           <p className="mt-5 max-w-[30ch] text-lg text-white/75">Everyone else uses AI. You&apos;ll build it.</p>
-          <EmailSignup />
         </div>
         <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {groups.map(([t, links]) => (
