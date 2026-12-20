@@ -2,18 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { createClient, SupabaseClient, User } from "@supabase/supabase-js";
+import { createClient, Provider, SupabaseClient, User } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 
 let client: SupabaseClient;
-const supabase = (): SupabaseClient => (client ??= createClient(SUPABASE_URL, SUPABASE_KEY));
+const supabase = (): SupabaseClient => (client ??= createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { experimental: { passkey: true } } }));
+
+// Each button shows up by itself once that provider is switched on in Supabase.
+const names: [Provider, string][] = [["google", "Google"], ["apple", "Apple"], ["azure", "Microsoft"], ["linkedin_oidc", "LinkedIn"], ["github", "GitHub"]];
 
 const field = "mt-2 min-h-[54px] w-full rounded-xl border border-line bg-paper px-4 text-lg text-ink placeholder:text-mute";
 
 /** One page for both signing in and signing up. A new email simply becomes a new account. */
 export default function SignIn() {
   const [user, setUser] = useState<User | null | undefined>(undefined); // undefined: still checking
-  const [google, setGoogle] = useState(false);
+  const [providers, setProviders] = useState<typeof names>([]);
+  const [canPasskey, setCanPasskey] = useState(false);
+  const [passkeys, setPasskeys] = useState<number | null>(null); // how many this account has, once we know
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [code, setCode] = useState("");
@@ -32,18 +37,32 @@ export default function SignIn() {
       // The library saves the session just after this runs, so tell the header a moment later.
       setTimeout(() => window.dispatchEvent(new Event("sessionchange")), 50);
     });
-    // The Google button shows up by itself once Google is switched on in Supabase.
+    setCanPasskey(typeof window.PublicKeyCredential === "function");
     fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
       .then((r) => r.json())
-      .then((s) => setGoogle(s?.external?.google === true))
+      .then((s) => setProviders(names.filter(([id]) => s?.external?.[id] === true)))
       .catch((): void => undefined);
     return () => data.subscription.unsubscribe();
   }, []);
 
+  const userId = user?.id;
+  useEffect(() => {
+    setPasskeys(null);
+    if (!userId) return;
+    let here = true;
+    supabase()
+      .auth.passkey.list()
+      .then(({ data }) => here && data && setPasskeys(data.length))
+      .catch((): void => undefined);
+    return () => {
+      here = false;
+    };
+  }, [userId]);
+
   const run = async (job: () => Promise<{ error: { status?: number; message: string } | null }>, failed: string) => {
     setBusy(true);
     setError("");
-    const { error: e } = await job();
+    const { error: e } = await job().catch((x) => ({ error: { status: undefined, message: String(x) } }));
     if (e) setError(e.status === 429 ? "Too many tries. Give it a minute, then try again." : failed);
     setBusy(false);
     return !e;
@@ -57,7 +76,15 @@ export default function SignIn() {
     e.preventDefault();
     void run(() => supabase().auth.verifyOtp({ email: email.trim(), token: code.trim(), type: "email" }), "That code didn't work. Check it, or send a new one.");
   };
-  const withGoogle = (): void => void run(() => supabase().auth.signInWithOAuth({ provider: "google", options: { redirectTo: back() } }), "Google sign-in didn't open. Please try again.");
+  const withProvider = (provider: Provider, label: string): void =>
+    void run(() => supabase().auth.signInWithOAuth({ provider, options: { redirectTo: back() } }), `${label} sign-in didn't open. Please try again.`);
+  const withPasskey = (): void =>
+    void run(() => supabase().auth.signInWithPasskey(), "Passkey sign-in didn't finish. First time here? Sign in another way once, then add a passkey.");
+  const addPasskey = async () => {
+    if (await run(() => supabase().auth.registerPasskey(), "The passkey wasn't added. Please try again.")) setPasskeys((n) => (n ?? 0) + 1);
+  };
+
+  const others = canPasskey || providers.length > 0;
 
   if (user === undefined) return <p className="text-lg text-mute">One second...</p>;
 
@@ -69,6 +96,24 @@ export default function SignIn() {
         <p className="mt-6 text-xl text-mute">
           Your account is <strong className="break-all text-ink">{user.email}</strong>. It also works in the DrLee.ai app.
         </p>
+        {canPasskey && passkeys !== null && (
+          <div className="mt-8 rounded-2xl border border-line p-6">
+            <p role="status" className="text-lg font-bold">{passkeys ? "You have a passkey. Next time, just tap it." : "Skip the email next time"}</p>
+            {!passkeys && (
+              <>
+                <p className="mt-2 text-mute">Add a passkey and sign in with your face, your fingerprint or your device&apos;s PIN.</p>
+                {error && (
+                  <p role="alert" className="mt-3 font-semibold text-ink">
+                    {error}
+                  </p>
+                )}
+                <button type="button" onClick={() => void addPasskey()} disabled={busy} className="btn-line mt-5">
+                  {busy ? "One second..." : "Add a passkey"}
+                </button>
+              </>
+            )}
+          </div>
+        )}
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/catalog" className="btn-ink">
             See the masterclasses
@@ -87,7 +132,7 @@ export default function SignIn() {
       <p className="mt-4 text-lg text-mute">
         {sent ? (
           <>
-            We sent a message to <strong className="break-all text-ink">{email.trim()}</strong>. Click the link in it, or type the code here if it has one.
+            We sent a message to <strong className="break-all text-ink">{email.trim()}</strong>. Type the code from it here.
           </>
         ) : (
           "No password to remember. New here? This makes your account."
@@ -113,21 +158,30 @@ export default function SignIn() {
         </form>
       ) : (
         <>
-          {google && (
+          {others && (
             <>
-              <button type="button" onClick={withGoogle} disabled={busy} className="btn-line mt-8 w-full">
-                Continue with Google
-              </button>
+              <div className="mt-8 space-y-3">
+                {providers.map(([id, label]) => (
+                  <button key={id} type="button" onClick={() => withProvider(id, label)} disabled={busy} className="btn-line w-full">
+                    Continue with {label}
+                  </button>
+                ))}
+                {canPasskey && (
+                  <button type="button" onClick={withPasskey} disabled={busy} className="btn-line w-full">
+                    Sign in with a passkey
+                  </button>
+                )}
+              </div>
               <p className="mt-6 text-center text-mute">or use your email</p>
             </>
           )}
-          <form onSubmit={sendCode} className={google ? "mt-4" : "mt-8"}>
+          <form onSubmit={sendCode} className={others ? "mt-4" : "mt-8"}>
             <label htmlFor="email" className="font-semibold">
               Email
             </label>
             <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required maxLength={254} placeholder="you@example.com" className={field} />
             <button type="submit" disabled={busy} className="btn-ink mt-4 w-full">
-              {busy ? "Sending..." : "Email me a sign-in link"}
+              {busy ? "Sending..." : "Email me a code"}
             </button>
           </form>
           <p className="mt-6 text-sm text-mute">
