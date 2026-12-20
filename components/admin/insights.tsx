@@ -426,7 +426,8 @@ export function Health() {
   if (!data) return <Wait />;
   return (
     <div className="space-y-10">
-      <div className="flex flex-wrap items-end gap-4">
+      {!g.connected && <NeedsGoogle g={g} why="Connect your Google account to run a check. It's free, and Google asks again about once an hour." />}
+      <div className={g.connected ? "flex flex-wrap items-end gap-4" : "hidden"}>
         <label className="min-w-[240px] flex-1 font-semibold sm:max-w-[380px]">
           Page
           <select value={path} disabled={busy} onChange={(e) => setPath(e.target.value)} className={field}>
@@ -451,12 +452,7 @@ export function Health() {
       <p role="status" className="text-mute">
         {busy ? "Google is opening the page and testing it. This can take up to a minute." : "Phone scores run lower, because Google pretends to be a slow phone on a slow connection."}
       </p>
-      {wrong && (
-        <div className="space-y-4">
-          <Problem text={wrong} />
-          {!g.connected && <NeedsGoogle g={g} why="Connecting Google gives these checks their own free daily allowance." />}
-        </div>
-      )}
+      {wrong && <Problem text={wrong} />}
       {last ? (
         <>
           <section>
@@ -544,9 +540,9 @@ export function Connections() {
       <PostHogCard s={s} save={save} />
       <section className="rounded-2xl border border-line p-6 md:p-8">
         <h2 className="flex flex-wrap items-center gap-3 text-2xl font-bold">
-          Lighthouse <Tag on>Ready</Tag>
+          Lighthouse
         </h2>
-        <p className="mt-2 text-lg text-mute">Scores your pages for speed, ease of use, safety and search. There&apos;s nothing to set up.</p>
+        <p className="mt-2 text-lg text-mute">Scores your pages for speed, ease of use, safety and search. It uses the same Google connection, so there&apos;s nothing else to set up.</p>
         <Link href="/admin/health" className="btn-line mt-5">
           Check a page
         </Link>
