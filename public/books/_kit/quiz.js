@@ -14,7 +14,7 @@
       e.preventDefault(); if (go.disabled || go.hidden) return;
       const a = picks(), open = a.indexOf(null);
       if (open >= 0) { Q.forEach((q, i) => q.classList.toggle("miss", a[i] === null)); say.textContent = `Question ${open + 1} still needs an answer.`; Q[open].querySelector("input").focus(); return; }
-      if (!name.value.trim()) { say.textContent = "Type your name first, so the receipt is yours."; name.focus(); return; }
+      if (!name.value.trim()) { say.textContent = "Your name is required. Type it above, then check your answers."; name.focus(); return; }
       go.disabled = true; say.textContent = "Checking..."; const attempt = (+store.get(tries) || 0) + 1;
       try {
         const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quiz: f.dataset.quiz, name: name.value, answers: a, browser: me, attempt }) }), d = await r.json();
@@ -31,11 +31,11 @@
       left.append(el("small", "", r.quiz), el("strong", "", r.name), el("b", "qscore", r.score.replace("/", " out of ")));
       [["Finished", when], ["Try", r.attempt], ["Browser", r.browser], ["Receipt", code]].forEach(([k, v]) => { const d = el("div"); d.append(el("dt", "", k), el("dd", "", v)); dl.append(d); });
       left.append(dl); const card = el("div", "card"); card.append(left);
-      try { await qr(); const q = window.qrcode(0, "M"); q.addData(location.origin + "/books/check.html#" + btoa(String.fromCharCode(...new TextEncoder().encode(line))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")); q.make(); const h = el("div", "qr"); h.innerHTML = q.createSvgTag({ scalable: true, margin: 2 }); h.firstChild.setAttribute("role", "img"); h.firstChild.setAttribute("aria-label", "A code your teacher can scan to check this receipt"); card.append(h); } catch { /* the receipt still works without the picture */ }
+      try { await qr(); const q = window.qrcode(0, "M"); q.addData(location.origin + "/books/check.html#" + btoa(String.fromCharCode(...new TextEncoder().encode(line))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")); q.make(); const h = el("div", "qr"); h.innerHTML = q.createSvgTag({ scalable: true, margin: 2 }); h.firstChild.setAttribute("role", "img"); h.firstChild.setAttribute("aria-label", "A code to scan that checks this receipt"); card.append(h); } catch { /* the receipt still works without the picture */ }
       const copy = el("button", "", "Copy receipt"), again = el("button", "", "Take it again"); copy.type = again.type = "button";
       copy.onclick = async () => { try { await navigator.clipboard.writeText(line); copy.textContent = "Copied"; } catch { const t = el("textarea", "", line); t.readOnly = true; copy.replaceWith(t); t.select(); } setTimeout(() => (copy.textContent = "Copy receipt"), 2000); };
       again.onclick = () => { Q.forEach((q) => { q.disabled = false; q.className = ""; q.querySelectorAll("label").forEach((l) => l.classList.remove("key")); q.querySelector(".qwhy").hidden = true; }); f.reset(); name.value = store.get("drlee-name") || ""; name.disabled = false; go.hidden = false; out.hidden = true; mix(); count(); f.scrollIntoView({ block: "start" }); };
-      bar.append(copy, again); out.replaceChildren(card, el("p", "", "If this is for a class, take a screenshot of the card above, or copy the receipt and paste it in. Your teacher can check that it's real."), bar); out.hidden = false; out.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+      bar.append(copy, again); out.replaceChildren(card, el("p", "", "To hand this in, take a screenshot of the card above, or copy the receipt and paste it. Scanning the square shows that it's real."), bar); out.hidden = false; out.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
     }
   });
 })();

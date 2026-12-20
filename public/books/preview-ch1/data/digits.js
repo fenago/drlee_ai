@@ -29,22 +29,22 @@ window.DG ??= (() => {
   }
   const think = (n, p) => { const h = n.b1.map((b, j) => Math.max(0, p.reduce((t, v, i) => t + (v / 16) * n.W1[i][j], b))), z = n.b2.map((b, k) => h.reduce((t, v, j) => t + v * n.W2[j][k], b)), m = Math.max(...z), e = z.map((v) => Math.exp(v - m)), s = e.reduce((a, b) => a + b); return e.map((v) => v / s); };
 
-  // Play, pause, step, start over, slower. Plays once when it comes into view.
-  function player(box, n, wait, draw) {
-    const bar = el("div", "ctl"), b = ["Play", "Step", "Start over", "Slower"].map((t) => { const x = el("button", "", t); x.type = "button"; bar.append(x); return x; }), track = document.createElement("input"); Object.assign(track, { type: "range", min: 0, max: n - 1, step: 1, value: 0 }); track.setAttribute("aria-label", "Where you are in the animation"); box.querySelector(".player").append(track, bar);
-    let i = 0, slow = false, timer = null; const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const show = (k) => { i = Math.max(0, Math.min(n - 1, k)); track.value = i; draw(i); };
-    const stop = () => { clearTimeout(timer); timer = null; b[0].textContent = i >= n - 1 ? "Play again" : "Play"; };
-    const tick = () => { if (i >= n - 1) return stop(); show(i + 1); timer = setTimeout(tick, wait(i) * (slow ? 2.5 : 1)); };
-    const play = () => { if (i >= n - 1) show(0); b[0].textContent = "Pause"; timer = setTimeout(tick, wait(i) * (slow ? 2.5 : 1)); };
-    b[0].onclick = () => (timer ? stop() : play()); b[1].onclick = () => { stop(); show(i + 1); stop(); }; b[2].onclick = () => { stop(); show(0); stop(); }; b[3].onclick = () => { slow = !slow; b[3].textContent = slow ? "Normal speed" : "Slower"; };
-    track.oninput = () => { stop(); show(+track.value); stop(); };
-    show(still ? n - 1 : 0); stop();
-    if (!still) { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { o.disconnect(); if (!i && !timer) play(); } }, { threshold: .55 }); o.observe(box); }
+  // Back, Next, Play, Start over. It waits for the reader: nothing moves until they press something.
+  function player(box, n, wait, draw, { steps = false } = {}) {
+    const bar = el("div", "ctl"), mk = (t) => { const x = el("button", "", t); x.type = "button"; bar.append(x); return x; }, track = document.createElement("input"); Object.assign(track, { type: "range", min: 0, max: n - 1, step: 1, value: 0 }); track.setAttribute("aria-label", "Where you are in the animation");
+    const first = mk(steps ? "Next step" : "Play"), fwd = steps ? first : mk("Next"), back = mk("Back"), auto = steps ? mk("Play it all") : first, again = mk("Start over"), at = el("span", "count"); (steps ? fwd : auto).classList.add("main"); bar.append(at); box.querySelector(".player").append(track, bar);
+    let i = 0, timer = null;
+    const label = () => { auto.textContent = timer ? "Pause" : i >= n - 1 && !steps ? "Play again" : steps ? "Play it all" : "Play"; fwd.disabled = i >= n - 1; back.disabled = i <= 0; at.textContent = steps ? `Step ${i + 1} of ${n}` : ""; };
+    const show = (k) => { i = Math.max(0, Math.min(n - 1, k)); track.value = i; draw(i); if (i >= n - 1) halt(); label(); };
+    const halt = () => { clearTimeout(timer); timer = null; };
+    const tick = () => { timer = setTimeout(() => { show(i + 1); if (i < n - 1) tick(); }, wait(i)); };
+    auto.onclick = () => { if (timer) { halt(); return label(); } if (i >= n - 1) show(0); tick(); label(); };
+    fwd.onclick = () => { halt(); show(i + 1); }; back.onclick = () => { halt(); show(i - 1); }; again.onclick = () => { halt(); show(0); }; track.oninput = () => { halt(); show(+track.value); };
+    show(0);
   }
   document.head.append(Object.assign(document.createElement("style"), { textContent: `
 .dg{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid #cfd8e6;background:#fff}
-.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ctl button,.pads button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.ctl button:first-child{background:#14305f;color:#fff;min-width:112px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.ctl button,.pads button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.ctl{align-items:center}.ctl button.main{background:#f07f1b;border-color:#f07f1b;color:#16233a;min-width:112px}.ctl button:disabled{opacity:.4;cursor:default}.ctl .count{font:650 16px Inter,sans-serif;color:#4d5b70;margin-left:4px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:16px 0}.two h4{font:700 16px Inter,sans-serif;margin:0 0 8px;color:#4d5b70}.ink{display:block;width:100%;aspect-ratio:1;border:2px solid #14305f;border-radius:14px;background:#fff;cursor:crosshair}.pads{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.two{grid-template-columns:1fr;gap:18px}.two.keep{grid-template-columns:1fr 1fr;gap:12px}.ctl button{padding:0 14px}}` }));
   return { data, pic, el, count, pad, think, player, shade };
