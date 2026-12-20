@@ -25,7 +25,7 @@ function country(req: NextRequest): string {
 export async function GET(req: NextRequest) {
   const s: Record<string, string> = {};
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/site_settings?select=key,value`, { headers: { apikey: SUPABASE_KEY }, next: { revalidate: 60 } });
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/site_settings?select=key,value`, { headers: { apikey: SUPABASE_KEY }, cache: "no-store" });
     if (r.ok) for (const x of await r.json()) s[x.key] = x.value;
   } catch {
     // no settings means nothing gets measured
@@ -33,6 +33,6 @@ export async function GET(req: NextRequest) {
   const where = country(req);
   return NextResponse.json(
     { ga: s.ga_id ?? null, posthog: s.posthog_token ?? null, host: s.posthog_host === "eu" ? "eu" : "us", replay: s.posthog_replay === "on", ask: !where || ASK.has(where) },
-    { headers: { "Cache-Control": "private, max-age=300" } }
+    { headers: { "Cache-Control": "private, max-age=30" } }
   );
 }
