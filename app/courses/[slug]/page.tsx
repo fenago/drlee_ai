@@ -16,6 +16,7 @@ import Setup from "@/components/site/Setup";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
+import { lessonFor } from "@/lib/learn";
 import { classes, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
 
@@ -108,6 +109,11 @@ export default async function ClassPage({ params }: Props) {
                     </a>
                   ))}
                   <span className="w-full text-white/75">The first chapter is free. The rest come with the masterclass.</span>
+                </p>
+              )}
+              {lessonFor(c.slug) && (
+                <p className="mt-6">
+                  <Link href={`/learn/${lessonFor(c.slug)!.slug}`} className="font-semibold text-aqua underline underline-offset-4">Read module 1 free: {lessonFor(c.slug)!.title}</Link>
                 </p>
               )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
