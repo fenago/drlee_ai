@@ -34,7 +34,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const title = `${c.name} | DrLee.ai`;
   const description = `${c.topic}. ${c.promise}`;
   const url = `/courses/${c.slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] } };
 }
 
 export default async function ClassPage({ params }: Props) {
