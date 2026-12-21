@@ -25,5 +25,32 @@
       "AI holds machine learning, which holds deep learning, which holds large language models. GPTs are one family of those.",
       "Predict, compare, learn stays the same. The numbers going in are sound, and the answers are words."
     ]
+  },
+  "bring-it-to-life-2": {
+    "title": "Bring It to Life, Chapter 2",
+    "key": [
+      1,
+      2,
+      1,
+      3,
+      1,
+      0,
+      2,
+      3,
+      0,
+      2
+    ],
+    "why": [
+      "2 × 100 is 200, 4 × 10 is 40, and 20 × −1 is −20. Together that's 220.",
+      "A weight is a sensitivity. It says how much the guess moves when that input moves by one.",
+      "A negative weight subtracts. The more of that input, the lower the guess. A weight of 0 is the one that ignores an input.",
+      "Multiply first with first, second with second, and so on, then add. That's the weighted sum.",
+      "Each of the 4 guesses is a neuron with one weight for each of the 3 inputs. That's a table of 4 rows and 3 columns.",
+      "A row belongs to one guess, so it holds that neuron's weights. A column shows one input's influence on every guess.",
+      "We never see those numbers in the table, and they aren't what the network reports. They're its own in-between judgments.",
+      "For @, the columns on the left must match the rows on the right. (50, 3) @ (3, 2) works and gives (50, 2).",
+      "The shape is fine, so nothing complains. The network doesn't know what the numbers mean, so the guess is a thousand times too big.",
+      "Multiplying two weight tables gives one table that does the same job. Something has to bend in between for depth to help."
+    ]
   }
 }
