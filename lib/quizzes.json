@@ -90,7 +90,7 @@
       "The model is a file on your own disk. Your computer loads it into memory and does the work itself, which is why it keeps answering with the Wi-Fi off.",
       "16 bits is 2 bytes. 8 billion numbers at 2 bytes each is 16 billion bytes, about 16 GB, before any room to work.",
       "Every number is kept, but each one is moved to the nearest of 16 allowed values. Each needs only 4 bits instead of 16, so the file is four times smaller, at the cost of a little detail.",
-      "gemma3:12b at 4 bits is about 5.9 GB of numbers, about 7.1 GB with room to work: under the 12 GB you can spare. gemma3:27b needs about 16 GB, your whole memory.",
+      "gemma4:12b at 4 bits is about 6 GB of numbers, about 7.1 GB with room to work, and about 9.6 GB with its real 8 GB download: under the 12 GB you can spare. gemma4:26b needs about 15 GB, more than you can spare. Only 3.8 billion of its numbers work on each word, but all 25.2 billion must be in memory.",
       "Once the file is on your disk, loading it and chatting happen on your computer. That's why you can unplug and keep talking."
     ]
   },

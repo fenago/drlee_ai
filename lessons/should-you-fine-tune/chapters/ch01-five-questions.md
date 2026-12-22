@@ -1,7 +1,7 @@
 ---
-title: "Should You Fine-Tune a Model? Five Questions Before You Rent a GPU"
+title: "Fine-Tuning vs RAG vs Prompting: Which Does Your Project Need?"
 short_title: "Should you fine-tune?"
-description: "Many people training models needed a better prompt, not a better model. Watch a tiny model learn from examples, break it, fix it, and answer five questions about your own project."
+description: "Prompt, RAG or fine-tune? Watch a tiny model learn from examples, break it, fix it, then answer five questions to choose for your own project."
 promise:
   - "You'll know the three ways to change what a model does, and which one to try first."
   - "You'll tell a missing fact from a missing habit, and know which one fine-tuning fixes."
@@ -9,7 +9,7 @@ promise:
   - "You'll answer five questions about your own project and know whether it's worth the weekend."
 ---
 
-# Should You Fine-Tune a Model? Five Questions Before You Rent a GPU
+# Fine-Tuning vs RAG vs Prompting: Which Does Your Project Need?
 
 :::{epigraph}
 The first principle is that you must not fool yourself—and you are the easiest person to fool.

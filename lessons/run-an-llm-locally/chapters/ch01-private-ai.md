@@ -1,5 +1,5 @@
 ---
-title: "Run a Private ChatGPT on Your Own Computer"
+title: "Run a Local LLM: Gemma 4 on Your Own Computer"
 short_title: "Run an LLM locally"
 description: "A whole AI model can live on your computer: no account, no monthly bill, nothing uploaded. See what a model really is, work out whether one fits on your machine, and have your first private conversation."
 promise:
@@ -9,7 +9,7 @@ promise:
   - "You'll have the exact commands to start your first private conversation."
 ---
 
-# Run a Private ChatGPT on Your Own Computer
+# Run a Local LLM: Gemma 4 on Your Own Computer
 
 :::{epigraph}
 Privacy is the power to selectively reveal oneself to the world.
@@ -44,12 +44,12 @@ So the first step isn't technical. **Make your list.** Before installing anythin
 :::{figure} ../images/pl-file.png
 :label: fig-pl-file
 :kind: diagram
-:alt: A row of eight decimal numbers, followed by a dashed box saying "and billions more". Below it, a table of four Gemma 3 models on Ollama with how many numbers each holds and its download size.
-:see: The blue boxes are eight numbers, made up to show what's inside a model. The table lists four real models from the Gemma 3 family, as Ollama lists them: how many numbers each one holds, and how big its download is. The highlighted row is the one you'll run first.
+:alt: A row of eight decimal numbers, followed by a dashed box saying "and billions more". Below it, a table of five Gemma 4 models on Ollama with how many numbers each holds and its download size.
+:see: The blue boxes are eight numbers, made up to show what's inside a model. The table lists the five models in the Gemma 4 family, as Ollama lists them: how many numbers each one holds, and how big its download is. The highlighted row is the one you'll run first.
 :so: A bigger model holds more numbers, so its file is bigger. More numbers usually means a smarter model, and also more memory to run it.
 :width: 100%
 
-Sizes as listed on ollama.com. People call these numbers "parameters", so "12b" means about 12 billion parameters.
+Sizes as listed on ollama.com. People call these numbers "parameters", so "12b" means about 12 billion parameters. The "e" in e2b and e4b means "effective", explained below.
 :::
 
 To run a model, your computer has to hold the whole file in its memory at once. So the one question that matters is: **how big is the file?**
@@ -65,13 +65,13 @@ So the arithmetic is short. Multiply how many billion numbers by how many bytes 
 [in 12|billion numbers] × [w 0.5|bytes each, at 4 bits] = [sum 6|GB of numbers] × [plain 1.2|room to work] = [out 7.2|GB, roughly]
 :::
 
-Here is the same arithmetic in Python, for the four models in the table, at 16 bits and at 4 bits. Press **Run** to see it.
+Here is the same arithmetic in Python, for the five models in the table, at 16 bits and at 4 bits. Press **Run** to see it.
 
 ```{code-block} python
 :class: run
 :caption: The size of each model's numbers, at two precisions
-# Four real models, as listed on ollama.com: name and billions of numbers inside
-models = [("gemma3:1b", 1.0), ("gemma3:4b", 3.88), ("gemma3:12b", 11.8), ("gemma3:27b", 27)]
+# Five real models, as listed on ollama.com: name and billions of numbers inside
+models = [("gemma4:e2b", 4.65), ("gemma4:e4b", 7.52), ("gemma4:12b", 11.9), ("gemma4:26b", 25.2), ("gemma4:31b", 30.7)]
 
 for name, billions in models:
     full = billions * 2       # 16 bits = 2 bytes for each number
@@ -80,13 +80,16 @@ for name, billions in models:
 ```
 
 ```text
-gemma3:1b     2.0 GB at 16 bits     0.5 GB at 4 bits
-gemma3:4b     7.8 GB at 16 bits     1.9 GB at 4 bits
-gemma3:12b   23.6 GB at 16 bits     5.9 GB at 4 bits
-gemma3:27b   54.0 GB at 16 bits    13.5 GB at 4 bits
+gemma4:e2b    9.3 GB at 16 bits     2.3 GB at 4 bits
+gemma4:e4b   15.0 GB at 16 bits     3.8 GB at 4 bits
+gemma4:12b   23.8 GB at 16 bits     6.0 GB at 4 bits
+gemma4:26b   50.4 GB at 16 bits    12.6 GB at 4 bits
+gemma4:31b   61.4 GB at 16 bits    15.3 GB at 4 bits
 ```
 
-Look at the two columns. At 4 bits, every model is a quarter of its 16-bit size. The real downloads in the table come out bigger than the 4-bit column, because some parts are kept at more bits and the larger files carry a part for reading images. So treat the arithmetic as a floor, not the final word. A model that needs a big workstation at full size can fit on a laptop. That shrinking has a name: **quantization**.
+Look at the two columns. At 4 bits, every model is a quarter of its 16-bit size. The real downloads in the table come out bigger than the 4-bit column, because some parts are kept at more bits and every Gemma 4 file carries a part for reading images. So treat the arithmetic as a floor, not the final word.
+
+Two of the names need a word. The "e" in **e2b** and **e4b** means "effective": e2b does the work of a model with about 2 billion numbers, but its file holds all 4.65 billion, plus parts for reading images and hearing audio. Memory follows the file, not the name. And **26b** is a "mixture of experts": only 3.8 billion of its numbers do work for each word, which makes it fast for its size. But all 25.2 billion still have to sit in memory, so it is fast, not small. A model that needs a big workstation at full size can fit on a laptop. That shrinking has a name: **quantization**.
 
 ## Squeezing a model down
 
@@ -129,7 +132,7 @@ for bits in (8, 4, 2):
 2 bits,   4 values:  0.82 -0.35  0.24 -0.93  0.82  0.24 -0.35  0.82   worst error 0.270
 ```
 
-At 8 bits you can barely see a change. At 4 bits the numbers drift a little. At 2 bits, 0.55 and 0.82 have become the same number, and a model that loses that much detail gets noticeably worse. The standard Gemma 3 downloads on Ollama are 4-bit, the middle row.
+At 8 bits you can barely see a change. At 4 bits the numbers drift a little. At 2 bits, 0.55 and 0.82 have become the same number, and a model that loses that much detail gets noticeably worse. The standard Gemma 4 downloads on Ollama are 4-bit, the middle row.
 
 ## Will it fit on your computer?
 
@@ -138,9 +141,9 @@ Now put it together. Find out how much memory your computer has. On a Mac, open 
 :::{figure} ../images/pl-fit.png
 :label: fig-pl-fit
 :kind: interactive
-:alt: Buttons to pick one of four Gemma 3 models, a slider for any model size, buttons for 16, 8 or 4 bits, and buttons or a box for your computer's memory. Below, the arithmetic in colored boxes, and a bar comparing what the model needs with the memory it can use.
+:alt: Buttons to pick one of five Gemma 4 models, a slider for any model size, buttons for 16, 8 or 4 bits, and buttons or a box for your computer's memory. Below, the arithmetic in colored boxes, and a bar comparing what the model needs with the memory it can use.
 :see: The colored boxes are the same arithmetic as above: blue is how many numbers, orange is bytes for each, purple is the size of the numbers, green is what it needs with room to work. The purple bar is what the model needs. The dashed line is about three quarters of your memory, since your computer needs the rest for everything else.
-:do: Start with **gemma3:4b** at 16 bits, then switch to 4 bits. Then type your own computer's memory into the box and find the biggest model that fits.
+:do: Start with **gemma4:e4b** at 16 bits, then switch to 4 bits. Then type your own computer's memory into the box and find the biggest model that fits.
 :so: The bits matter as much as the model. The same model can be far too big at 16 bits and fit easily at 4. On your own machine, this tells you which model to download first.
 :width: 100%
 
@@ -181,10 +184,10 @@ curl -fsSL https://ollama.com/install.sh | sh
 **2. Start a chat.** Open a terminal (Terminal on a Mac, PowerShell on Windows) and type:
 
 ```bash
-ollama run gemma3
+ollama run gemma4
 ```
 
-The first time, this downloads the model, 3.4 GB, and then opens a chat. Type a question and press Return.
+The first time, this downloads the model, gemma4:e4b, 6.6 GB, and then opens a chat. Type a question and press Return.
 
 :::{figure} ../images/pl-run.png
 :label: fig-pl-run
@@ -204,13 +207,13 @@ One command, from the download to your first answer.
 /bye                   leave the chat
 ollama ls              list the models on your computer
 ollama ps              show which model is loaded, and how big it is
-ollama run gemma3:1b   start a smaller model, for a computer with less memory
-ollama rm gemma3:1b    delete a model you no longer want
+ollama run gemma4:e2b  start a smaller model, for a computer with less memory
+ollama rm gemma4:e2b   delete a model you no longer want
 ```
 
 `ollama ps` is worth a look. It shows how much memory the running model really takes, so you can compare it with your estimate from the box above.
 
-**4. Prove it.** Turn off your Wi-Fi and ask another question. It still answers. One caution: Ollama also offers cloud models, which run on its servers instead of yours. The Gemma 3 models in this lesson are downloaded and run on your own computer.
+**4. Prove it.** Turn off your Wi-Fi and ask another question. It still answers. One caution: Ollama also offers cloud models, which run on its servers instead of yours, such as `gemma4:cloud` and `gemma4:31b-cloud`. Anything with "cloud" in its name sends your words away. The Gemma 4 models in this lesson are downloaded and run on your own computer.
 
 ## What to expect
 
@@ -241,13 +244,13 @@ Five questions. They're graded as soon as you press the button, with a reason un
 - [x] It rounds every number to one of 16 values, so the file is a quarter of its 16-bit size
 - [ ] It squeezes the file like a zip file, and unsqueezes it when you chat
 > Every number is kept, but each one is moved to the nearest of 16 allowed values. Each needs only 4 bits instead of 16, so the file is four times smaller, at the cost of a little detail.
-4. Your laptop has 16 GB of memory. By this lesson's rough rule, which is the biggest Gemma 3 model whose 4-bit version fits?
-- [ ] gemma3:27b
-- [x] gemma3:12b
-- [ ] gemma3:1b
+4. Your laptop has 16 GB of memory. By this lesson's rough rule, which is the biggest Gemma 4 model whose 4-bit version fits?
+- [ ] gemma4:26b
+- [x] gemma4:12b
+- [ ] gemma4:e2b
 - [ ] None of them
-> gemma3:12b at 4 bits is about 5.9 GB of numbers, about 7.1 GB with room to work: under the 12 GB you can spare. gemma3:27b needs about 16 GB, your whole memory.
-5. Which part of `ollama run gemma3` needs the internet?
+> gemma4:12b at 4 bits is about 6 GB of numbers, about 7.1 GB with room to work, and about 9.6 GB with its real 8 GB download: under the 12 GB you can spare. gemma4:26b needs about 15 GB, more than you can spare. Only 3.8 billion of its numbers work on each word, but all 25.2 billion must be in memory.
+5. Which part of `ollama run gemma4` needs the internet?
 - [ ] Every question you ask
 - [ ] Every answer it writes
 - [ ] Nothing, ever, not even the first time
@@ -261,6 +264,6 @@ Five questions. They're graded as soon as you press the button, with a reason un
 - **A model is a file of numbers**, billions of them, and your computer has to hold the whole file in memory to run it.
 - **The size is simple arithmetic:** billions of numbers times bytes for each number gives gigabytes. Add some room to work.
 - **Quantization rounds the numbers** to fewer bits. At 4 bits a model is a quarter of its 16-bit size, which is how good models fit on ordinary laptops.
-- **One command starts a private chat:** `ollama run gemma3`. After the first download, it needs no internet at all.
+- **One command starts a private chat:** `ollama run gemma4`. After the first download, it needs no internet at all.
 
 This was the first step. In the masterclass you go from that first chat to a real private lab: picking the right model for your machine, giving it a chat window of your own, letting it read your own folders, and setting it up for your household or office. No coding required.

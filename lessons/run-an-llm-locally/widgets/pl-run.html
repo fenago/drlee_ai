@@ -1,4 +1,4 @@
-<h3>What happens when you type ollama run gemma3</h3>
+<h3>What happens when you type ollama run gemma4</h3>
 <div class="prn">
   <div class="prgrid" aria-hidden="true">
     <div data-k="net"><b>ollama.com</b><small>where models are shared</small></div>
@@ -14,9 +14,9 @@
 <script src="/learn-pages/run-an-llm-locally/pl.js"></script>
 <script>{
   const b = document.currentScript.closest(".teach"), say = b.querySelector(".say"), wire = b.querySelector(".prwire");
-  const box = (k) => b.querySelector(`[data-k="${k}"]`), m = PL.MODELS.find((x) => x.tag === "gemma3:4b");
+  const box = (k) => b.querySelector(`[data-k="${k}"]`), m = PL.MODELS.find((x) => x.tag === "gemma4:e4b");
   const S = [
-    [{ you: "on" }, "> ollama run gemma3", "You type one line into your computer's terminal. Ollama looks for the model on your disk."],
+    [{ you: "on" }, "> ollama run gemma4", "You type one line into your computer's terminal. Ollama looks for the model on your disk."],
     [{ net: "on", disk: "go" }, `ollama.com → your disk: ${PL.gb(m.file)}`, `The first time only, it downloads the model file, ${PL.gb(m.file)}, from ollama.com. This is the one step that needs the internet.`],
     [{ disk: "on", mem: "go", net: "off" }, "your disk → your memory", "It loads the file from your disk into your computer's memory. That's why the memory has to be big enough to hold it."],
     [{ you: "on", mem: "go", net: "off" }, ">>> What does this letter mean?", "You type a question. It goes from your keyboard to the model in your memory, and nowhere else."],

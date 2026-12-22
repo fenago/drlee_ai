@@ -27,7 +27,7 @@
     });
     if (s === 0) say.textContent = `Eight made-up numbers like the ones inside a model, in blue. The orange marks are the only 16 values a 4-bit number is allowed to be, spread evenly from the smallest number, ${f(lo)}, to the largest, ${f(hi)}. Press Next step to round the first one.`;
     else if (s <= 8) { const x = W[s - 1], q = Q[s - 1], e = Math.abs(x - q); say.textContent = e < 0.005 ? `${f(x)} sits right on a mark, so it stays ${f(q)}. Nothing lost.` : `${f(x)} moves to the nearest mark, ${f(q)}. It's off by ${e.toFixed(3)}, a small error the model has to live with.`; }
-    else say.textContent = `All eight are rounded. The biggest error is ${worst.toFixed(3)}. Each number now needs only 4 bits, one of 16 choices, instead of 16 bits. The file shrinks to a quarter of its size. The standard gemma3 downloads on Ollama are 4-bit, just like this.`;
+    else say.textContent = `All eight are rounded. The biggest error is ${worst.toFixed(3)}. Each number now needs only 4 bits, one of 16 choices, instead of 16 bits. The file shrinks to a quarter of its size. The standard gemma4 downloads on Ollama are 4-bit, just like this.`;
   };
   PL.player(b, 10, () => 1300, draw);
 }</script>

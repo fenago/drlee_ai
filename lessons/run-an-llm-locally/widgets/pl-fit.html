@@ -17,7 +17,7 @@
 <script src="/learn-pages/run-an-llm-locally/pl.js"></script>
 <script>{
   const b = document.currentScript.closest(".teach"), $ = (q) => b.querySelector(q), say = $(".say");
-  const st = { name: "gemma3:4b", bn: 3.88, bits: 16, mem: 16 };
+  const st = { name: "gemma4:e4b", bn: 7.52, bits: 16, mem: 16 };
   const PREC = [[16, "16 bits (2 bytes)"], [8, "8 bits (1 byte)"], [4, "4 bits (half a byte)"]];
   const MEM = [8, 16, 32, 64];
   const btn = (box, text, on) => { const x = PL.el("button", "", text); x.type = "button"; x.onclick = on; $(box).append(x); return x; };
@@ -45,10 +45,11 @@
     $(".fithave").textContent = `Dashed line: ${PL.gb(room)} of your ${st.mem} GB is free for it`;
     const m = PL.MODELS.find((x) => x.tag === st.name);
     const rn = m ? m.file * PL.ROOM : 0;
-    const real = m && st.bits === 4 ? ` One more check: the real 4-bit download of ${m.tag} on ollama.com is ${PL.gb(m.file)}, bigger than the plain arithmetic, because some parts are kept at more bits${m.tag === "gemma3:1b" ? "" : " and it carries a part for reading images"}. With that file it needs about ${PL.gb(rn)}, so ${rn <= room ? "it still fits" : "it does not fit"}.` : "";
+    const why = !m ? "" : m.kind === "e" ? ` The "e" means "effective": it does the work of a model about half that size, but the file still holds all ${m.params} billion numbers, plus parts for reading images and hearing audio, and some parts are kept at more bits.` : m.kind === "moe" ? ` It is a mixture of experts: only 3.8 billion of its numbers do work for each word, which makes it fast for its size. But all ${m.params} billion must still sit in memory, so it is not small. Its file also holds a part for reading images, and some parts are kept at more bits.` : ` Its file also holds a part for reading images, and some parts are kept at more bits.`;
+    const real = m && st.bits === 4 ? ` One more check: the real 4-bit download of ${m.tag} on ollama.com is ${PL.gb(m.file)}, bigger than the plain arithmetic.${why} With that file it needs about ${PL.gb(rn)}, so ${rn <= room ? "it still fits" : "it does not fit"}.` : "";
     const verdict = ok ? `It fits, with room to spare.` : close ? `Too tight. It would take almost all of your ${st.mem} GB and leave too little for everything else your computer is doing.` : `It won't fit. It needs more memory than your whole computer has.`;
     const tip = ok ? "" : st.bits > 4 ? " Try 4 bits: the same model at a quarter of the 16-bit size." : " Pick a smaller model, or a computer with more memory.";
     say.textContent = `${lead} ${verdict}${tip}${real}`;
   }
-  draw("This is gemma3:4b, the model you get with ollama run gemma3, stored at full 16-bit size, on a computer with 16 GB.");
+  draw("This is gemma4:e4b, the model you get with ollama run gemma4, stored at full 16-bit size, on a computer with 16 GB.");
 }</script>

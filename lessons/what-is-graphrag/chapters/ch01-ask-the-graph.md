@@ -1,7 +1,7 @@
 ---
-title: "What Is GraphRAG? Why Plain Search Misses the Answer"
+title: "What Is GraphRAG? Why Plain RAG Misses the Answer"
 short_title: "What is GraphRAG"
-description: "Search finds pages with the right words and still misses answers that sit between documents. Watch it fail, turn pages into a graph of facts, and walk it to the answer."
+description: "Plain RAG finds pages with the right words and still misses answers that sit between documents. Watch it fail, turn pages into a graph of facts, and walk it to the answer."
 promise:
   - "You'll see exactly why plain search misses answers that are split across several pages."
   - "You'll turn pages into a knowledge graph by hand: two things and the link between them, again and again."
@@ -9,7 +9,7 @@ promise:
   - "You'll know when GraphRAG is worth it, and when good plain search is enough."
 ---
 
-# What Is GraphRAG? Why Plain Search Misses the Answer
+# What Is GraphRAG? Why Plain RAG Misses the Answer
 
 :::{epigraph}
 Often, the information has been recorded, it just cannot be found.

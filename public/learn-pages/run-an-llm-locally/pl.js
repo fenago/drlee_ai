@@ -1,12 +1,14 @@
-// Shared by this lesson's live visuals: the real Gemma 3 files on Ollama, the memory arithmetic, and the step player.
+// Shared by this lesson's live visuals: the real Gemma 4 files on Ollama, the memory arithmetic, and the step player.
 // Blue is how many numbers a model has, orange is the bytes for each number, purple is the total, green is the answer.
 window.PL ??= (() => {
-  // Checked at ollama.com/library/gemma3: parameters and download size of each 4-bit (Q4_K_M) file.
+  // Checked at ollama.com/library/gemma4 and each tag page: parameters and download size of each 4-bit (Q4_K_M) file.
+  // kind: "e" = an edge model named for its effective size, "moe" = mixture of experts, "dense" = every number works on every word.
   const MODELS = [
-    { tag: "gemma3:1b", params: 1.0, file: 0.806 },
-    { tag: "gemma3:4b", params: 3.88, file: 3.4 },
-    { tag: "gemma3:12b", params: 11.8, file: 8.2 },
-    { tag: "gemma3:27b", params: 27, file: 17 },
+    { tag: "gemma4:e2b", params: 4.65, file: 4.6, kind: "e" },
+    { tag: "gemma4:e4b", params: 7.52, file: 6.6, kind: "e" },
+    { tag: "gemma4:12b", params: 11.9, file: 8.0, kind: "dense" },
+    { tag: "gemma4:26b", params: 25.2, file: 19, kind: "moe" },
+    { tag: "gemma4:31b", params: 30.7, file: 20, kind: "dense" },
   ];
   const ROOM = 1.2;  // add a fifth for working memory while it talks: a rough allowance, not a rule
   const SHARE = 0.75; // keep about a quarter of your memory for everything else on the computer

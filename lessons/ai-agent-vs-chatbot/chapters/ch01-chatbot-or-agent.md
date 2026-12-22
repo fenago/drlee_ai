@@ -1,7 +1,7 @@
 ---
-title: "AI Agent vs Chatbot: The Loop That Makes the Difference"
+title: "What Is an AI Agent? The Loop That Makes It More Than a Chatbot"
 short_title: "Chatbot or agent?"
-description: "A chatbot tells you how to book the table. An agent books it. See the loop inside every AI agent, step through it, and build one you can run in the page."
+description: "What is an AI agent? A chatbot tells you how to book the table. An agent books it. See the loop inside every AI agent, step through it, and build one you can run in the page."
 promise:
   - "You'll be able to say exactly what separates an agent from a chatbot, in one sentence."
   - "You'll watch an agent think, act and look, one step at a time."
@@ -9,7 +9,7 @@ promise:
   - "You'll know the three things that make an agent safe to trust."
 ---
 
-# AI Agent vs Chatbot: The Loop That Makes the Difference
+# What Is an AI Agent? The Loop That Makes It More Than a Chatbot
 
 :::{epigraph}
 Feedback is the control of a system by reinserting into the system the results of its performance.
