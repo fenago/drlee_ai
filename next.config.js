@@ -13,12 +13,8 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    // Book chapters and free lessons are plain pages in public/. Netlify serves /x from x.html
-    // itself; these rules do the same for local runs.
-    return [
-      { source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" },
-      { source: "/learn/:slug([a-z0-9-]+)", destination: "/learn/:slug.html" },
-    ];
+    // Book chapters are plain pages in public/books. Free lessons are served by app/learn/[slug]/route.ts.
+    return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
   },
   images: {
     domains: [

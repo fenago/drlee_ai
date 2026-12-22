@@ -1,5 +1,5 @@
 // Free lessons: a masterclass's first module, built like a chapter (visuals, Python that runs
-// in the page, a quiz). Each page is public/learn/<slug>.html, built from lessons/<slug>
+// in the page, a quiz). Each page is public/learn-pages/<slug>.html, built from lessons/<slug>
 // (see lessons/README.md). This list feeds /learn and the course pages' "Read module 1 free" link.
 
 export interface Lesson {

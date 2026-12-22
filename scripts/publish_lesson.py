@@ -43,11 +43,11 @@ for left in ("Chapter 1", "chapter-1", "/books/" + book):
 
 out = f"{site}/public/learn-pages"
 os.makedirs(f"{out}/{slug}", exist_ok=True)
-os.makedirs(f"{site}/public/learn", exist_ok=True); open(f"{site}/public/learn/{slug}.html", "w").write(h)
+open(f"{out}/{slug}.html", "w").write(h)
 for f in os.listdir(f"{lesson}/assets"):
     shutil.copy(f"{lesson}/assets/{f}", f"{out}/{slug}/")
 shutil.copy(f"{built}/notebooks/{book}-ch01.ipynb", f"{site}/notebooks/")
 
 Q = f"{site}/lib/quizzes.json"
 q = json.load(open(Q)); q.update(json.load(open(f"{built}/lib/quizzes.json"))); json.dump(q, open(Q, "w"), indent=2, ensure_ascii=False); open(Q, "a").write("\n")
-print("wrote", f"{site}/public/learn/{slug}.html", len(h), "bytes")
+print("wrote", f"{out}/{slug}.html", len(h), "bytes")
