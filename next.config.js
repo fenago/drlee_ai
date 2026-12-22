@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The free lesson pages, read by app/learn/[slug]/route.ts.
+  experimental: { outputFileTracingIncludes: { "/learn/[slug]": ["./public/learn-pages/*.html"] } },
   async redirects() {
     // An old copy of the LLM class page. The real one lives under /courses.
     return [
