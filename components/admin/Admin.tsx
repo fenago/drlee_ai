@@ -10,6 +10,7 @@ import { supabase } from "@/lib/supabaseBrowser";
 import { groups, roles, Section, sections, StaffRole } from "@/lib/admin";
 import { ClassRow, field, Me, Problem, rpc, Wait } from "./shared";
 import Coupons from "./Coupons";
+import Partners from "./Partners";
 import Prices from "./Prices";
 import { Behavior, Connections, Errors, Events, Health, Traffic } from "./insights";
 import { Activity, Chat, Masterclasses, Overview, People, Roles, Sales, Settings } from "./pages";
@@ -18,6 +19,7 @@ const built: Record<string, React.ComponentType> = {
   "": Overview,
   sales: Sales,
   coupons: Coupons,
+  partners: Partners,
   prices: Prices,
   traffic: Traffic,
   behavior: Behavior,

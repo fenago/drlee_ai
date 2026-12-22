@@ -56,6 +56,7 @@ export const groups: { name: string; sections: Section[] }[] = [
       { id: "", name: "Overview", about: "How things are going, at a glance." },
       { id: "sales", name: "Sales", about: "Who bought what, and who started to buy but stopped." },
       { id: "coupons", name: "Coupons", about: "Give a masterclass away or take some off the price." },
+      { id: "partners", name: "Partners", about: "People who share the masterclasses for a share of each sale, and what you owe them." },
       { id: "prices", name: "Prices", about: "Change what a masterclass or a bundle costs. It goes live right away." },
       {
         id: "reports",

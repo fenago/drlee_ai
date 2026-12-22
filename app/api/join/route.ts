@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { getClass } from "@/lib/catalog";
 import { ensureProducts, offers, stripeFor } from "@/lib/pay";
 import { priced } from "@/lib/prices";
+import { isPartner } from "@/lib/partnersServer";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +25,20 @@ export async function POST(req: NextRequest) {
   if (!stripe) return NextResponse.json({ error: "Checkout isn't on yet." }, { status: 503 });
 
   const site = `${/^localhost/.test(host) ? "http" : "https"}://${host}`;
-  const metadata = { masterclass: c.slug, name: c.name, format: offer.format };
+  const metadata: Record<string, string> = { masterclass: c.slug, name: c.name, format: offer.format };
+
+  // A coupon that came in the link, or a partner's code the site remembered. If anything is wrong with it, checkout still opens with the usual code box.
+  let promo: string | undefined;
+  if (typeof body.code === "string" && /^[A-Za-z0-9]{3,40}$/.test(body.code)) {
+    const found = await stripe.promotionCodes
+      .list({ code: body.code, active: true, limit: 1 })
+      .then((r) => r.data[0])
+      .catch((): undefined => undefined);
+    promo = found?.id;
+    // A partner's code: the sale is theirs, at the share agreed when they joined.
+    if (found && isPartner(found)) Object.assign(metadata, { partner: found.code, partner_rate: found.metadata.partner_rate ?? "" });
+  }
+
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: "payment",
     customer_creation: "always",
@@ -41,14 +55,6 @@ export async function POST(req: NextRequest) {
   const loose = { quantity: 1, price_data: { ...price, product_data: { name: offer.name, description: c.promise } } };
   const open = (item: Stripe.Checkout.SessionCreateParams.LineItem, promo?: string) =>
     stripe.checkout.sessions.create({ ...params, line_items: [item], ...(promo ? { discounts: [{ promotion_code: promo }] } : { allow_promotion_codes: true }) });
-
-  // A coupon that came in the link. If anything is wrong with it, checkout still opens with the usual code box.
-  let promo: string | undefined;
-  if (typeof body.code === "string" && /^[A-Za-z0-9]{3,40}$/.test(body.code))
-    promo = await stripe.promotionCodes
-      .list({ code: body.code, active: true, limit: 1 })
-      .then((r) => r.data[0]?.id)
-      .catch((): undefined => undefined);
 
   const tries: (() => Promise<Stripe.Checkout.Session>)[] = [
     ...(promo ? [() => open(tied, promo)] : []),
