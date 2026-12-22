@@ -28,10 +28,19 @@ export default function LearnPage() {
         </section>
         <ul className="mx-auto grid max-w-[900px] gap-5 px-5 py-12">
           {lessons.map((l) => (
-            <li key={l.slug} className="rounded-3xl border border-line bg-card p-6">
-              <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
-              <p className="mt-2 text-lg">{l.description}</p>
-              <p className="mt-3 text-mute">Hands-on, about {l.minutes} minutes · from {getClass(l.course)?.name}</p>
+            <li key={l.slug} className="grid items-center gap-6 rounded-3xl border border-line bg-card p-6 sm:grid-cols-[260px_1fr]">
+              {/* The lesson's own visual, captured from the page in each theme (public/learn-pages/<slug>/hero-*.webp). */}
+              <Link href={`/learn/${l.slug}`} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-2xl border border-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/learn-pages/${l.slug}/hero-light.webp`} alt="" loading="lazy" className="block w-full dark:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/learn-pages/${l.slug}/hero-dark.webp`} alt="" loading="lazy" className="hidden w-full dark:block" />
+              </Link>
+              <div>
+                <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
+                <p className="mt-2 text-lg">{l.description}</p>
+                <p className="mt-3 text-mute">Hands-on, about {l.minutes} minutes · from {getClass(l.course)?.name}</p>
+              </div>
             </li>
           ))}
         </ul>

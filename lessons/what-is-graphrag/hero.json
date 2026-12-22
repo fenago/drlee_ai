@@ -1,0 +1,11 @@
+{
+ "fig": "fig-gr-build",
+ "alt": "A knowledge graph linking Machine 4, the July crew and part F-220 across three pages",
+ "cta": "Build the graph live",
+ "setup": "const b=[...f.querySelectorAll('button')].find(b=>/^Next/.test(b.textContent.trim()));for(let i=0;i<9;i++)b.click();",
+ "select": ".graph",
+ "share": [
+  "What is GraphRAG?",
+  "Why plain RAG misses the answer"
+ ]
+}

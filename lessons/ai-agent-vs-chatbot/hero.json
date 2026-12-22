@@ -1,0 +1,11 @@
+{
+ "fig": "fig-ag-loop",
+ "alt": "An agent going round its think, act, look loop until it books dinner",
+ "cta": "Watch the agent work",
+ "setup": "const b=[...f.querySelectorAll('button')].find(b=>/^Next/.test(b.textContent.trim()));for(let i=0;i<11;i++)b.click();",
+ "select": ".goal,.lo",
+ "share": [
+  "What is an AI agent?",
+  "The loop that makes it more than a chatbot"
+ ]
+}

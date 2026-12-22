@@ -1,0 +1,11 @@
+{
+ "fig": "fig-lm-count",
+ "alt": "A word guesser counting which word comes next, with bars showing its guesses",
+ "cta": "Step through it live",
+ "setup": "const b=[...f.querySelectorAll('button')].find(b=>/^Next/.test(b.textContent.trim()));for(let i=0;i<13;i++)b.click();",
+ "select": ".lm2",
+ "share": [
+  "How does ChatGPT work?",
+  "Build a word guesser and train it on your own words"
+ ]
+}
