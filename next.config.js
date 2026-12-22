@@ -1,6 +1,7 @@
 const fs = require("fs");
 // Free lessons built with the masterclass chapter builder are plain pages in public/learn-pages.
-const interactiveLessons = fs.existsSync("public/learn-pages") ? fs.readdirSync("public/learn-pages").filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)) : [];
+const pagesDir = require("path").join(__dirname, "public/learn-pages");
+const interactiveLessons = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)) : [];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
