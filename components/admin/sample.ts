@@ -1,5 +1,5 @@
 import { eventGroups, keyEvents } from "@/lib/events";
-import type { Behavior, Errors } from "@/lib/admin";
+import type { Behavior, Errors, Search, SearchSide } from "@/lib/admin";
 import type { Check, EventData, TrafficData } from "./insights";
 
 // Made-up numbers for "Show me with sample numbers". Nothing here is ever saved or sent.
@@ -134,4 +134,25 @@ export function sampleErrors(n: number): Errors {
     ],
     browsers: [["Chrome", 51], ["Mobile Safari", 29], ["Firefox", 7]],
   };
+}
+
+export function sampleSearch(n: number): Search {
+  const side = (base: number, seed: number, place: number, engine: string): SearchSide => {
+    const shown = wave(n, base * 22, 1.4, seed);
+    const clicks = wave(n, base, 1.6, seed + 4);
+    const c = sum(clicks);
+    const s = sum(shown);
+    const part = (rows: [string, number, number][]) => rows.map(([a, x, y]): [string, number, number] => [a, Math.round(c * x), Math.round(s * y)]);
+    return {
+      state: "ready",
+      clicks: c,
+      shown: s,
+      place,
+      daily: days(n).map((d, i) => [name(d), clicks[i], shown[i]]),
+      queries: part([["dr lee ai", 0.31, 0.06], ["learn ai with claude", 0.14, 0.13], ["deep learning for beginners", 0.09, 0.22], ["ai masterclass", 0.08, 0.17], ["vibe coding class", 0.05, 0.08]]),
+      pages: part([["/", 0.42, 0.3], ["/catalog", 0.21, 0.24], ["/books/bring-it-to-life/chapter-1", 0.17, 0.21], ["/newsletter", 0.05, 0.04]]),
+      sitemaps: [{ url: "https://drlee.ai/sitemap.xml", status: "Good", read: new Date(Date.now() - (engine === "google" ? 9 : 31) * 36e5).toISOString(), pages: 34 }],
+    };
+  };
+  return { google: side(9, 61, 14.2, "google"), bing: side(3, 71, 9.6, "bing") };
 }
