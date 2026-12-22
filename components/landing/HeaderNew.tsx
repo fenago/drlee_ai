@@ -22,11 +22,11 @@ export default function HeaderNew() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
-      <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-6">
+      <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-6 xl:gap-4 min-[1480px]:gap-6">
         <Link href="/" className="shrink-0">
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={160} height={53} priority className="logo h-10 w-auto sm:h-12" />
         </Link>
-        <ul className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+        <ul className="hidden items-center gap-4 whitespace-nowrap text-sm xl:flex min-[1480px]:gap-6 min-[1480px]:text-base">
           {nav.map((x) => (
             <li key={x.href}>
               <Link href={x.href} className="font-medium text-ink hover:text-accent">
