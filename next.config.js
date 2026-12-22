@@ -13,8 +13,11 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    // Book chapters are plain pages in public/books.
-    return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
+    // Book chapters and free lessons are plain pages in public/.
+    return [
+      { source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" },
+      { source: "/learn/:slug([a-z0-9-]+)", destination: "/learn-pages/:slug.html" },
+    ];
   },
   images: {
     domains: [

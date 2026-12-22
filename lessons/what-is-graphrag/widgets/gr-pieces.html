@@ -1,0 +1,7 @@
+<h3>The answer is in the pages, in four pieces</h3>
+<div class="gq">Why does machine 4 break down every August?</div>
+<div class="gdocs"></div>
+<div class="step"><b>Put the four pieces side by side</b><span>Machine 4 breaks down in August. It's serviced in July, by the July crew. The July crew installs filter F-220. And F-220 clogs in summer heat. Together they point to a likely cause: a filter that fails in the heat, fitted just before the hottest weeks. No single page says so.</span></div>
+<script src="/learn-pages/what-is-graphrag/gr.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),P={"repair log":[1,"Machine 4 broke down in August"],"service log":[2,"by the July crew"],"crew notes":[3,"The July crew installs filter F-220"],"maker notice":[4,"It clogs in summer heat"]};
+b.querySelector(".gdocs").innerHTML=GR.DOCS.map(([n,t])=>{const p=P[n];return `<div class="gdoc ${p?"top":"dim"}"><h5>${GR.esc(n)}</h5>${p?GR.esc(t).replace(GR.esc(p[1]),"<mark>"+GR.esc(p[1])+"</mark>"):GR.esc(t)}${p?`<span class="sc">Piece ${p[0]} of 4</span>`:`<span class="sc" style="color:#4d5b70">Not part of this answer</span>`}</div>`}).join("")}</script>

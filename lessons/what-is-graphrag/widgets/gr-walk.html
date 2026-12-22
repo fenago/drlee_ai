@@ -1,0 +1,17 @@
+<h3>Walk the graph: follow the links out from the question</h3>
+<div class="gq">Why does machine 4 break down every August?</div>
+<div class="step"><b></b><span></span></div>
+<div class="graph"></div>
+<h4 style="font:700 16px Inter,sans-serif;color:#4d5b70;margin:12px 0 4px">What it has gathered, with the page each fact came from</h4>
+<div class="got"></div>
+<div class="player"></div>
+<script src="/learn-pages/what-is-graphrag/gr.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),g=b.querySelector(".graph"),got=b.querySelector(".got");
+const S=[
+ {h:"Start from the thing the question names: Machine 4",t:"Plain search looked for the question's words in the pages. The walk does something else. It finds the thing the question is about, and starts there.",hot:[],lit:["Machine 4"],got:[]},
+ {h:"One step out: Machine 4 has three links. Follow all three",t:"It broke down in August, which is the problem we're asking about. It's serviced in July. And it's serviced by the July crew. Three pages so far.",hot:[0,1,2],lit:["Machine 4","August","July","July crew"],got:[0,1,2]},
+ {h:"Two steps out: from the July crew, one link: it installs filter F-220",t:"This page never mentions machine 4. Plain search ranked it low for that reason. The walk reached it anyway, because the July crew connects the two.",hot:[2,3],lit:["Machine 4","July crew","F-220"],got:[0,1,2,3]},
+ {h:"Three steps out: from F-220, two links: recalled in 2021, and clogs in summer heat",t:"This is the page plain search ranked near the bottom. It shares no words with the question, and it holds the cause.",hot:[2,3,4,5],lit:["Machine 4","July crew","F-220","2021","summer heat"],got:[0,1,2,3,4,5]},
+ {h:"The answer, and its proof",t:"Machine 4 is serviced in July by the July crew, who fit filter F-220, a filter that clogs in summer heat. That's the likely reason it breaks in August. Every step points back to a page, so you can check it.",hot:[0,2,3,5],lit:["Machine 4","August","July crew","F-220","summer heat"],got:[0,2,3,5]}];
+const draw=(i)=>{const s=S[i];hd.textContent=s.h;tx.textContent=s.t;g.innerHTML=GR.draw({hot:s.hot,lit:s.lit,label:s.h});got.innerHTML=s.got.length?s.got.map(k=>GR.fact(k,s.hot.includes(k))).join(""):'<p style="color:#4d5b70;margin:6px 0">Nothing yet.</p>'};
+GR.player(b,S.length,()=>2600,draw)}</script>

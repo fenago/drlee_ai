@@ -1,0 +1,15 @@
+<h3>A model is a file full of numbers</h3>
+<p class="lead" style="margin-top:12px">Here are eight of them, made up for the picture. A real model is nothing but numbers like these, billions of them, stored one after another in a file.</p>
+<div class="plnums" aria-hidden="true"><span>0.82</span><span>-0.41</span><span>0.07</span><span>-0.93</span><span>0.55</span><span>0.30</span><span>-0.12</span><span>0.66</span><span class="more">… and billions more</span></div>
+<table class="pltbl">
+  <thead><tr><th>Model on Ollama</th><th>Numbers inside</th><th>Download size</th></tr></thead>
+  <tbody>
+    <tr><td>gemma3:1b</td><td>1 billion</td><td>806 MB</td></tr>
+    <tr class="hot"><td>gemma3:4b (what <code>gemma3</code> gives you)</td><td>3.88 billion</td><td>3.4 GB</td></tr>
+    <tr><td>gemma3:12b</td><td>11.8 billion</td><td>8.2 GB</td></tr>
+    <tr><td>gemma3:27b</td><td>27 billion</td><td>17 GB</td></tr>
+  </tbody>
+</table>
+<style>.plnums{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.plnums span{min-width:64px;text-align:center;padding:10px 8px;border-radius:10px;border:3px solid #1b57b8;background:#fff;font:700 18px Inter,sans-serif;color:#1b57b8;font-variant-numeric:tabular-nums}.plnums .more{border-style:dashed;color:#4d5b70;border-color:#9aa7ba;min-width:0}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{ const b = document.currentScript.closest(".teach"); b.querySelector(".pltbl").setAttribute("data-models", String(PL.MODELS.length)); }</script>

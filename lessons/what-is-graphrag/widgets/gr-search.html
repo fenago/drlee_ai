@@ -1,0 +1,17 @@
+<h3>Plain search: score each page by the words it shares with your question</h3>
+<label class="gl">Your question<input class="gin" maxlength="120" value="Why does machine 4 break down every August?"></label>
+<div class="ctl qs" aria-label="Questions to try"></div>
+<div class="step"><b></b><span></span></div>
+<div class="gdocs"></div>
+<script src="/learn-pages/what-is-graphrag/gr.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),inp=b.querySelector(".gin"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),box=b.querySelector(".gdocs"),qs=b.querySelector(".qs");
+const SKIP=new Set("why does do the a in is what which when and of for on by to".split(" ")),words=(t)=>new Set((t.toLowerCase().match(/[a-z0-9-]+/g)||[]).filter(w=>!SKIP.has(w)));
+["Why does machine 4 break down every August?","What is wrong with filter F-220?","When does the plant close?"].forEach(q=>{const x=GR.el("button","",q);x.type="button";x.onclick=()=>{inp.value=q;run()};qs.append(x)});
+const mark=(t,S)=>t.replace(/[A-Za-z0-9-]+/g,w=>S.has(w.toLowerCase())?`<mark>${GR.esc(w)}</mark>`:GR.esc(w));
+function run(){const Q=words(inp.value),R=GR.DOCS.map(([n,t],i)=>({n,t,s:[...words(t)].filter(w=>Q.has(w)).length,i})).sort((a,c)=>c.s-a.s||a.i-c.i);
+ box.innerHTML=R.map((r,k)=>`<div class="gdoc ${k<3&&r.s>0?"top":"dim"}"><h5>#${k+1} ${GR.esc(r.n)}</h5>${mark(r.t,Q)}<span class="sc">${r.s} shared word${r.s===1?"":"s"}${k<3&&r.s>0?" · the model reads this":""}</span></div>`).join("");
+ if(!Q.size){hd.textContent="No words to search with yet";tx.textContent="Type a question with at least one word that isn't a small word like \"why\" or \"the\".";return}
+ const top=R.filter((r,k)=>k<3&&r.s>0),mk=R.findIndex(r=>r.n==="maker notice"),m=R[mk];
+ hd.textContent=top.length?`The model gets to read the top ${top.length}: ${top.map(r=>r.n).join(", ")}`:"No page shares a word with your question";
+ tx.textContent=`The words that count: ${[...Q].join(", ")}. The maker notice, the page that says F-220 clogs in summer heat, shares ${m.s} word${m.s===1?"":"s"} with your question and ranks #${mk+1} of 8. `+(mk<3&&m.s>0?"This time plain search finds it, because your question already uses the words of the answer.":"So the model never sees it, and can't give the cause.")}
+inp.addEventListener("input",run);run()}</script>

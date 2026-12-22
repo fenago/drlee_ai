@@ -42,5 +42,73 @@
       "When it reaches \"the\", it can't see that a cat has already sat. Looking further back is what fixes this.",
       "A model can only sound like what it learned from. With one word of memory, it mixes what it read into new sentences."
     ]
+  },
+  "learn-ai-agent-vs-chatbot": {
+    "title": "Chatbot or agent, free lesson",
+    "key": [
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "why": [
+      "The model can be exactly the same. The difference is the tools and the loop around it.",
+      "Look is the feedback. Without it, every turn looks like the first one.",
+      "Nobody told it to try Saturday. It read the result of its last action and changed its plan.",
+      "With no way to act, all that's left is talking. A model with no tools is a chatbot.",
+      "Brakes are what it may not do alone. The turn limit is one too, which is why removing it is the wrong answer."
+    ]
+  },
+  "learn-should-you-fine-tune": {
+    "title": "Should you fine-tune? Free lesson",
+    "key": [
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    "why": [
+      "Prices are facts, and they change. Fetch them when the question comes in. Fine-tuned facts go stale the day they change.",
+      "A prompt changes what you say to the model, and lookup changes what it reads. Only fine-tuning changes the model.",
+      "It believes every example completely. In the lesson, one wrong label dropped the test from 5 of 6 right to 4 of 6.",
+      "A model can look good on the examples it learned from. Tickets it has never seen show how it will do on real ones.",
+      "The examples never covered that kind of ticket. Better examples, checked against the test, are most of the work."
+    ]
+  },
+  "learn-run-an-llm-locally": {
+    "title": "Run an LLM locally, free lesson",
+    "key": [
+      1,
+      1,
+      2,
+      1,
+      3
+    ],
+    "why": [
+      "The model is a file on your own disk. Your computer loads it into memory and does the work itself, which is why it keeps answering with the Wi-Fi off.",
+      "16 bits is 2 bytes. 8 billion numbers at 2 bytes each is 16 billion bytes, about 16 GB, before any room to work.",
+      "Every number is kept, but each one is moved to the nearest of 16 allowed values. Each needs only 4 bits instead of 16, so the file is four times smaller, at the cost of a little detail.",
+      "gemma3:12b at 4 bits is about 5.9 GB of numbers, about 7.1 GB with room to work: under the 12 GB you can spare. gemma3:27b needs about 16 GB, your whole memory.",
+      "Once the file is on your disk, loading it and chatting happen on your computer. That's why you can unplug and keep talking."
+    ]
+  },
+  "learn-what-is-graphrag": {
+    "title": "What is GraphRAG, free lesson",
+    "key": [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "why": [
+      "Search scores pages by the words they share with the question. The page with the cause uses none of them.",
+      "Every fact has the same shape: a thing, a link, another thing. Facts that share a thing join up.",
+      "Building the graph is the expensive part, done once ahead of time. Then every question can use it.",
+      "Each link in the walk points back to its page, so every step of the answer can be checked.",
+      "When one page holds the answer, plain search finds it and costs less. Add a graph where search falls short."
+    ]
   }
 }

@@ -1,0 +1,54 @@
+<h3>Will it fit on your computer?</h3>
+<div class="fit">
+  <p class="fitq">1. Pick a model, or drag to any size</p>
+  <div class="ctl fitm"></div>
+  <label class="fitsl">Billions of numbers: <output class="fitb"></output><input class="fitr" type="range" min="0.5" max="72" step="0.5" aria-label="Billions of numbers in the model"></label>
+  <p class="fitq">2. How many bits for each number?</p>
+  <div class="ctl fitp"></div>
+  <p class="fitq">3. How much memory does your computer have?</p>
+  <div class="ctl fitg"></div>
+  <label class="fitown">Or type yours, in GB: <input class="fiti" type="number" min="1" max="1024" step="1" inputmode="numeric" aria-label="Your computer's memory in gigabytes"></label>
+  <div class="alg fitalg" aria-hidden="true"><div></div></div>
+  <div class="pllab"><span class="fitneed"></span><span class="fithave"></span></div>
+  <div class="plbar" aria-hidden="true"><em></em><b></b></div>
+  <p class="say" aria-live="polite"></p>
+</div>
+<style>.fitq{font:800 17px Inter,sans-serif;color:#14305f;margin:16px 0 0}.fit .ctl{margin-top:8px}.fitsl,.fitown{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font:650 16px Inter,sans-serif;color:#16233a}.fitsl output{font-weight:800;color:#1b57b8;min-width:3ch}.fitr{flex:1 1 220px;min-height:44px;accent-color:#1b57b8}.fiti{width:110px;min-height:46px;font:700 17px Inter,sans-serif;border:1.5px solid #14305f;border-radius:12px;padding:0 12px}.fitalg{margin-top:18px}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), $ = (q) => b.querySelector(q), say = $(".say");
+  const st = { name: "gemma3:4b", bn: 3.88, bits: 16, mem: 16 };
+  const PREC = [[16, "16 bits (2 bytes)"], [8, "8 bits (1 byte)"], [4, "4 bits (half a byte)"]];
+  const MEM = [8, 16, 32, 64];
+  const btn = (box, text, on) => { const x = PL.el("button", "", text); x.type = "button"; x.onclick = on; $(box).append(x); return x; };
+  const mBtns = PL.MODELS.map((m) => btn(".fitm", m.tag, () => { st.name = m.tag; st.bn = m.params; draw(`You picked ${m.tag}.`); }));
+  const pBtns = PREC.map(([v, t]) => btn(".fitp", t, () => { st.bits = v; draw(`Now each number gets ${v} bits.`); }));
+  const gBtns = MEM.map((g) => btn(".fitg", `${g} GB`, () => { st.mem = g; $(".fiti").value = ""; draw(`Now your computer has ${g} GB.`); }));
+  $(".fitr").oninput = (e) => { st.bn = +e.target.value; st.name = null; draw(`A made-up model with ${st.bn} billion numbers.`); };
+  $(".fiti").oninput = (e) => { const g = +e.target.value; if (!(g >= 1)) return; st.mem = Math.min(g, 1024); draw(`You typed ${st.mem} GB.`); };
+  const tok = (cls, big, small) => { const s = PL.el("span", cls); s.append(PL.el("b", "", big), PL.el("small", "", small)); return s; };
+  const op = (x) => PL.el("i", "", x);
+  function draw(lead) {
+    const bytes = st.bits / 8, file = PL.plain(st.bn, st.bits), need = file * PL.ROOM, room = st.mem * PL.SHARE;
+    mBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(PL.MODELS[i].tag === st.name)));
+    pBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(PREC[i][0] === st.bits)));
+    gBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(MEM[i] === st.mem)));
+    $(".fitr").value = st.bn; $(".fitb").textContent = `${st.bn}`;
+    const row = $(".fitalg div"); row.replaceChildren(
+      tok("in", `${st.bn}`, "billion numbers"), op("×"), tok("w", `${bytes}`, bytes === 1 ? "byte each" : "bytes each"), op("="),
+      tok("sum", PL.gb(file).replace(" GB", ""), "GB of numbers"), op("×"), tok("plain", `${PL.ROOM}`, "room to work"), op("="),
+      tok("out", PL.gb(need).replace(" GB", ""), "GB, roughly"));
+    const top = Math.max(need, st.mem) * 1.05, ok = need <= room, close = !ok && need <= st.mem;
+    const bar = $(".plbar em"); bar.style.width = `${Math.min(100, (need / top) * 100)}%`; bar.classList.toggle("over", !ok);
+    $(".plbar b").style.left = `${(room / top) * 100}%`;
+    $(".fitneed").textContent = `Purple: it needs about ${PL.gb(need)}`;
+    $(".fithave").textContent = `Dashed line: ${PL.gb(room)} of your ${st.mem} GB is free for it`;
+    const m = PL.MODELS.find((x) => x.tag === st.name);
+    const rn = m ? m.file * PL.ROOM : 0;
+    const real = m && st.bits === 4 ? ` One more check: the real 4-bit download of ${m.tag} on ollama.com is ${PL.gb(m.file)}, bigger than the plain arithmetic, because some parts are kept at more bits${m.tag === "gemma3:1b" ? "" : " and it carries a part for reading images"}. With that file it needs about ${PL.gb(rn)}, so ${rn <= room ? "it still fits" : "it does not fit"}.` : "";
+    const verdict = ok ? `It fits, with room to spare.` : close ? `Too tight. It would take almost all of your ${st.mem} GB and leave too little for everything else your computer is doing.` : `It won't fit. It needs more memory than your whole computer has.`;
+    const tip = ok ? "" : st.bits > 4 ? " Try 4 bits: the same model at a quarter of the 16-bit size." : " Pick a smaller model, or a computer with more memory.";
+    say.textContent = `${lead} ${verdict}${tip}${real}`;
+  }
+  draw("This is gemma3:4b, the model you get with ollama run gemma3, stored at full 16-bit size, on a computer with 16 GB.");
+}</script>

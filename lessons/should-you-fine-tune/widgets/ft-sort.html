@@ -1,0 +1,18 @@
+<h3>Which fix fits? Prompt, look it up, or fine-tune</h3>
+<style>.fs{display:grid;gap:12px;margin-top:14px}.fs .card{background:#f7f9fc;border-radius:14px;padding:14px}.fs .p{font:700 17px/1.4 Inter,sans-serif;color:#1b57b8;margin:0 0 10px}.fs .ch{display:flex;flex-wrap:wrap;gap:8px}.fs .ch button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.fs .ch button[aria-pressed=true]{background:#14305f;color:#fff}.fs .why{margin:10px 0 0;font:16px/1.45 Inter,sans-serif;padding:9px 12px;border-radius:10px}.fs .why.ok{background:#e4f5ea;color:#17703f}.fs .why.no{background:#fff3e4;color:#7a3a05}.fs .why b{font-weight:800}.fssum{margin-top:12px}</style>
+<div class="fs"></div>
+<div class="say fssum" role="status"></div>
+<div class="ctl"><button type="button" class="again">Start over</button></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),box=b.querySelector(".fs"),sum=b.querySelector(".fssum"),K=["Prompt","Look it up","Fine-tune"],
+P=[["It answers in long paragraphs. You want three short bullet points.",0,"Just ask for it. Say \"answer in three bullet points\" and show one example. No training needed."],
+["It doesn't know this month's prices.",1,"Prices are facts, and they change. Fetch the price list when the question comes in, so it's always current."],
+["It must sort thousands of support tickets a day into your twelve queues, the way your best agent would, on a small model that runs in your own building.",2,"That's a habit, a judgment made the same way every time, and it needs to be small and private. This is what fine-tuning is for."],
+["It doesn't know your refund policy.",1,"A policy is a fact, and policies change. Look it up at question time. If you trained it in, you'd have to train again every time the policy changed."],
+["It should write product notes in your brand's voice. Examples in the prompt got close, but the prompt is now three pages long and still slips.",2,"A voice is a habit. You tried the prompt first and it stopped being enough, which is exactly when fine-tuning starts to pay."],
+["It sometimes forgets to end with a question for the customer.",0,"Put it in the instructions: \"always end with one question for the customer.\" Try the cheap fix first."]],
+pick=new Map([[0,0]]);
+const draw=()=>{box.innerHTML="";P.forEach(([q,a,w],i)=>{const c=FT.el("div","card"),ch=FT.el("div","ch"),got=pick.get(i);c.append(FT.el("p","p",`${i+1}. ${q}`));K.forEach((k,j)=>{const x=FT.el("button","",k);x.type="button";x.setAttribute("aria-pressed",String(got===j));x.onclick=()=>{pick.set(i,j);draw();say(i)};ch.append(x)});c.append(ch);
+ if(got!=null){const ok=got===a,y=FT.el("p","why "+(ok?"ok":"no"));y.innerHTML=ok?`<b>Right: ${K[a]}.</b> ${FT.esc(w)}`:`<b>Not quite. The best fit is ${K[a]}.</b> ${FT.esc(w)}`;c.append(y)}box.append(c)})};
+const say=(i)=>{const n=pick.size,r=[...pick].filter(([k,v])=>P[k][1]===v).length;sum.textContent=n===1&&i==null?"The first one is answered for you, as an example. Pick an answer for each of the others.":n<P.length?`${n} of ${P.length} answered, ${r} right so far. Each answer explains itself.`:`All ${P.length} answered, ${r} right. Notice the pattern: facts go to "Look it up", habits go to "Fine-tune", and anything you can just ask for goes to "Prompt".`};
+b.querySelector(".again").onclick=()=>{pick.clear();pick.set(0,0);draw();say()};draw();say()}</script>
