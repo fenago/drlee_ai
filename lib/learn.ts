@@ -16,6 +16,9 @@ export interface Lesson {
   searchTitle: string;
   description: string;
   minutes: number;
+  /** Built with the masterclass chapter builder: visuals, Python that runs in the page, a quiz.
+   *  Its page is public/learn-pages/<slug>.html, and the body below is not shown. */
+  interactive?: boolean;
   body: Block[];
 }
 
@@ -23,10 +26,11 @@ export const lessons: Lesson[] = [
   {
     slug: "build-an-llm-from-scratch",
     course: "large-language-models",
-    title: "How ChatGPT works: build a word guesser in 20 lines",
+    interactive: true,
+    title: "How ChatGPT works: build a word guesser and train it on your own words",
     searchTitle: "How to build an LLM from scratch: the first step",
-    description: "Every large language model plays one game: guess the next word. Build the simplest possible version in 20 lines of Python and see where ChatGPT comes from.",
-    minutes: 7,
+    description: "Every chatbot plays one game: guess the next word. Build the simplest version that works, train it on your own words, and see where ChatGPT comes from.",
+    minutes: 20,
     body: [
       { p: "ChatGPT does one thing. It guesses the next word. Then it guesses the one after that, and the one after that, until it decides to stop. Everything you've felt from it, the jokes, the code, the patient explanations, comes out of that one game played extremely well." },
       { p: "That sounds too simple to be true, so let's prove it the only way that sticks: by building the dumbest possible word guesser and watching it talk." },
