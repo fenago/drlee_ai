@@ -12,6 +12,7 @@ import { ClassRow, field, Me, Problem, rpc, Wait } from "./shared";
 import Coupons from "./Coupons";
 import Partners from "./Partners";
 import Prices from "./Prices";
+import Search from "./Search";
 import { Behavior, Connections, Errors, Events, Health, Traffic } from "./insights";
 import { Activity, Chat, Masterclasses, Overview, People, Roles, Sales, Settings } from "./pages";
 
@@ -22,6 +23,7 @@ const built: Record<string, React.ComponentType> = {
   partners: Partners,
   prices: Prices,
   traffic: Traffic,
+  search: Search,
   behavior: Behavior,
   events: Events,
   errors: Errors,

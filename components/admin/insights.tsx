@@ -6,15 +6,16 @@ import type { Behavior as BehaviorData, Errors as ErrorData } from "@/lib/admin"
 import { eventGroups, keyEvents } from "@/lib/events";
 import { Card, Columns, Flow, Funnel, Gauge, Goal, Heat, Lines, RankBars, scoreZones, Split, Stat } from "@/components/charts/charts";
 import { google, useGoogle } from "./google";
+import { SearchCards } from "./Search";
 import { dayNames, hourNames, longHours, sampleBehavior, sampleChecks, sampleErrors, sampleEvents, sampleTraffic } from "./sample";
 import { api, Empty, field, Problem, rpc, small, Table, Tag, useLoad, useMe, Wait, when } from "./shared";
 
 type Settings = Partial<Record<"ga_id" | "ga_property" | "posthog_token" | "posthog_project" | "posthog_host" | "posthog_replay" | "sentry_dsn" | "sentry_org", string>>;
 const getSettings = () => rpc<Settings>("admin_settings");
-const out = { target: "_blank", rel: "noopener noreferrer" };
-const link = "font-semibold text-accent underline underline-offset-4";
+export const out = { target: "_blank", rel: "noopener noreferrer" };
+export const link = "font-semibold text-accent underline underline-offset-4";
 
-const Days = ({ days, set }: { days: number; set: (n: number) => void }) => (
+export const Days = ({ days, set }: { days: number; set: (n: number) => void }) => (
   <div role="group" aria-label="How far back" className="flex gap-2">
     {[7, 28, 90].map((n) => (
       <button key={n} type="button" aria-pressed={days === n} onClick={() => set(n)} className={`min-h-[44px] rounded-xl px-4 font-semibold ${days === n ? "bg-iris text-white" : "border border-line hover:bg-card"}`}>
@@ -25,12 +26,12 @@ const Days = ({ days, set }: { days: number; set: (n: number) => void }) => (
 );
 
 /** Switches a page to made-up numbers, so the charts can be seen before there are visitors. */
-const SampleSwitch = ({ on, set }: { on: boolean; set: (b: boolean) => void }) => (
+export const SampleSwitch = ({ on, set }: { on: boolean; set: (b: boolean) => void }) => (
   <button type="button" aria-pressed={on} onClick={() => set(!on)} className="min-h-[44px] font-semibold text-accent underline underline-offset-4">
     {on ? "Back to my real numbers" : "Show me with sample numbers"}
   </button>
 );
-const SampleNote = () => (
+export const SampleNote = () => (
   <p role="status" className="rounded-2xl border-2 border-dashed border-accent p-4 text-lg">
     <strong>These are sample numbers.</strong> They&apos;re made up to show you the charts. None of them are yours.
   </p>
@@ -848,7 +849,7 @@ interface Streams {
   dataStreams?: { webStreamData?: { measurementId: string; defaultUri: string } }[];
 }
 
-const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
+export const Step = ({ n, children }: { n: number; children: React.ReactNode }) => (
   <li className="grid grid-cols-[32px_1fr] gap-3">
     <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full border border-line font-bold">
       {n}
@@ -870,6 +871,7 @@ export function Connections() {
   return (
     <div className="max-w-[760px] space-y-12">
       <GoogleCard s={s} save={save} />
+      <SearchCards />
       <PostHogCard s={s} save={save} />
       <SentryCard s={s} save={save} />
       <section className="rounded-2xl border border-line p-6 md:p-8">
