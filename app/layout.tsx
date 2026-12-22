@@ -31,7 +31,10 @@ export const viewport: Viewport = {
 
 // This adds default SEO tags to all pages in our app.
 // You can override them in each page passing params to getSOTags() function.
-export const metadata = getSEOTags();
+export const metadata = getSEOTags({
+	// Proves to Bing Webmaster Tools that this site is ours. Bing re-checks it, so it has to stay.
+	extraTags: { verification: { other: { "msvalidate.01": "73A710CB8C4C023F6B4D309170B73281" } } },
+});
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
