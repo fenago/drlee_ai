@@ -1,0 +1,11 @@
+{
+ "fig": "fig-pl-fit",
+ "alt": "The fit check: gemma4:e4b at 4 bits needs about 5 GB, which fits on a 16 GB computer",
+ "cta": "Check your own computer",
+ "setup": "const B=n=>[...f.querySelectorAll('button')].find(b=>b.textContent.trim()===n);B('gemma4:e4b').click();B('4 bits (half a byte)').click();B('16 GB').click();",
+ "select": ".alg,.pllab,.plbar",
+ "share": [
+  "Will Gemma 4 fit on your computer?",
+  "Run a local LLM with Ollama"
+ ]
+}
