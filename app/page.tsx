@@ -12,6 +12,9 @@ import NotAFeed from "@/components/site/NotAFeed";
 import Setup from "@/components/site/Setup";
 import { classes, getClass, levelLabel, money, priceRange, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Deal one class from each track at a time, so neighbors never share a color.
 const dealt = (() => {
