@@ -1,8 +1,3 @@
-const fs = require("fs");
-// Free lessons built with the masterclass chapter builder are plain pages in public/learn-pages.
-const pagesDir = require("path").join(__dirname, "public/learn-pages");
-const interactiveLessons = fs.existsSync(pagesDir) ? fs.readdirSync(pagesDir).filter((f) => f.endsWith(".html")).map((f) => f.slice(0, -5)) : [];
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -19,11 +14,7 @@ const nextConfig = {
   },
   async rewrites() {
     // Book chapters are plain pages in public/books.
-    // Interactive lessons are checked before the app's own /learn/[slug] page, so they win.
-    return [
-      ...interactiveLessons.map((slug) => ({ source: `/learn/${slug}`, destination: `/learn-pages/${slug}.html` })),
-      { source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" },
-    ];
+    return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
   },
   images: {
     domains: [
