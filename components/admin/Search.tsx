@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { Search as SearchData, SearchSide } from "@/lib/admin";
-import { bingKeys, bingTools, googleApi, searchConsole, searchConsoleUsers } from "@/lib/searchLinks";
+import { bingTools, googleApi, searchConsole, searchConsoleUsers } from "@/lib/searchLinks";
 import { Card, Lines, Stat } from "@/components/charts/charts";
 import { Days, link, out, SampleNote, SampleSwitch, Step } from "./insights";
 import { sampleSearch } from "./sample";
@@ -241,11 +241,11 @@ export function SearchCards() {
           <ol className="mt-6 space-y-6">
             <Step n={1}>
               <p>
-                In Bing Webmaster Tools, open{" "}
-                <a href={bingKeys} {...out} className={link}>
-                  Settings
+                Open{" "}
+                <a href={bingTools} {...out} className={link}>
+                  Bing Webmaster Tools
                 </a>
-                , choose API access, then API Key, and make a key.
+                . Choose the gear at the top, then API access, then API Key, and make a key.
               </p>
             </Step>
             <Step n={2}>
