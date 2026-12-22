@@ -10,7 +10,8 @@ import { sampleLab } from "@/lib/samples";
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return lessons.map((l) => ({ slug: l.slug }));
+  // An interactive lesson is a page of its own in public/learn-pages (see next.config.js).
+  return lessons.filter((l) => !l.interactive).map((l) => ({ slug: l.slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {

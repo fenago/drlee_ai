@@ -1,0 +1,11 @@
+<h3>How it picks the next word: draw one card at random</h3>
+<p class="lead" style="margin-top:12px">After "the", it has six cards, one for each time it saw a word come next. Two say cat, two say dog, one says mat and one says rug.</p>
+<div class="cards" aria-hidden="true"></div>
+<p class="say" aria-live="polite"></p>
+<style>.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}.cards span{display:grid;place-items:center;aspect-ratio:3/4;border-radius:14px;border:3px solid #17703f;background:#e4f5ea;font:800 20px Inter,sans-serif;color:#17703f}.cards span.hot{background:#17703f;color:#fff;transform:translateY(-8px);box-shadow:0 8px 0 #f07f1b}@media(max-width:600px){.cards{grid-template-columns:repeat(3,1fr)}}</style>
+<script src="/learn-pages/build-an-llm-from-scratch/lm.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),c=b.querySelector(".cards"),say=b.querySelector(".say"),deck=["cat","cat","mat","dog","rug","dog"],tally={};deck.forEach(w=>c.append(LM.el("span","",w)));
+const btn=LM.el("button","lmbtn main","Draw a card");btn.type="button";const many=LM.el("button","lmbtn","Draw 600 cards");many.type="button";const row=LM.el("div","ctl");row.append(btn,many);say.before(row);
+say.textContent="Cat and dog have two cards each, so they come up twice as often as mat or rug.";
+btn.onclick=()=>{const i=Math.floor(Math.random()*6);[...c.children].forEach((x,j)=>x.classList.toggle("hot",j===i));tally[deck[i]]=(tally[deck[i]]||0)+1;say.textContent=`It drew "${deck[i]}". Press it again: you won't always get the same word. That's why a chatbot gives different answers to the same question.`};
+many.onclick=()=>{const t={cat:0,dog:0,mat:0,rug:0};for(let k=0;k<600;k++)t[deck[Math.floor(Math.random()*6)]]++;[...c.children].forEach(x=>x.classList.remove("hot"));say.textContent=`Out of 600 draws: cat ${t.cat}, dog ${t.dog}, mat ${t.mat}, rug ${t.rug}. Cat and dog land near 200 each, mat and rug near 100. Random each time, but steady over many.`}}</script>

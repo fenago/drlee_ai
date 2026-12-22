@@ -31,7 +31,7 @@ export default function LearnPage() {
             <li key={l.slug} className="rounded-3xl border border-line bg-card p-6">
               <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
               <p className="mt-2 text-lg">{l.description}</p>
-              <p className="mt-3 text-mute">{l.minutes} minute read · from {getClass(l.course)?.name}</p>
+              <p className="mt-3 text-mute">{l.interactive ? `Hands-on, about ${l.minutes} minutes` : `${l.minutes} minute read`} · from {getClass(l.course)?.name}</p>
             </li>
           ))}
         </ul>

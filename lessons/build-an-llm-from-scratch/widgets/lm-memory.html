@@ -1,0 +1,7 @@
+<h3>Why one word of memory isn't enough</h3>
+<p style="margin-top:12px">The sentence so far: <b class="sofar">the cat sat on the</b> ___. What should come next?</p>
+<div class="mm"></div>
+<style>.mm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.mm>div{background:#f7f9fc;border-radius:16px;padding:16px}.mm h4{font:800 18px Inter,sans-serif;margin:0 0 4px;color:#14305f}.mm p{font-size:16px!important;margin:0 0 10px!important}.mm .look{display:inline-block;background:#eef3fb;border:2px solid #1b57b8;color:#1b57b8;border-radius:8px;padding:2px 8px;font-weight:800}.mm .bad{color:#b3261e;font-weight:700}.mm .ok{color:#17703f;font-weight:700}@media(max-width:700px){.mm{grid-template-columns:1fr}}.sofar{font-family:Inter,sans-serif;color:#1b57b8}</style>
+<script src="/learn-pages/build-an-llm-from-scratch/lm.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),W=LM.split(LM.TEXT),one=LM.count(W,1).get("the"),two=LM.count(W,2).get("on the");
+b.querySelector(".mm").innerHTML=`<div><h4>Looking back 1 word</h4><p>It sees only <span class="look">the</span>. Everything that ever came after "the" is a possible next word.</p>${LM.bars(one)}<p class="bad" style="margin-top:10px!important">So it may say "the cat sat on the cat", 2 times in 6.</p></div><div><h4>Looking back 2 words</h4><p>It sees <span class="look">on the</span>. Only what came after those two words together counts.</p>${LM.bars(two)}<p class="ok" style="margin-top:10px!important">Mat or rug, both sensible. Cat and dog are gone.</p></div>`}</script>
