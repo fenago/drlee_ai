@@ -32,6 +32,11 @@ export default function LearnPage() {
             <span className="display mt-2 block text-2xl">Which Ollama models will run on your computer?</span>
             <span className="mt-2 block text-lg">Pick your Mac or PC and see which local models fit, with the command to start each one.</span>
           </Link>
+          <Link href="/labs" className="mt-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
+            <span className="font-semibold uppercase tracking-wide text-accent">Hands-on labs · CourseLabs</span>
+            <span className="display mt-2 block text-2xl">Want to practise it yourself?</span>
+            <span className="mt-2 block text-lg">Open a real environment in your browser, with a guide beside it. Some lab courses are free.</span>
+          </Link>
         </div>
         <ul className="mx-auto grid max-w-[900px] gap-5 px-5 pb-12 pt-5">
           {lessons.map((l) => (

@@ -6,7 +6,7 @@ import config from "@/config";
 
 const groups: [string, [string, string][]][] = [
   ["Masterclasses", [["All masterclasses", "/catalog"], ["The Making of a Mind", "/courses/the-making-of-a-mind"], ["AI in your pocket", "/catalog#pocket"], ["No coding needed", "/catalog#leaders"], ["Bundles", "/catalog#bundles"]]],
-  ["Good to know", [["How it works", "/#how"], ["Prices", "/#prices"], ["Payment plans", "/financing"], ["Ways to learn", "/modalities"], ["Free lessons", "/learn"], ["Will a model fit my computer?", "/tools/ollama-models"], ["Become a partner", "/partners"], ["About Dr. Lee", "/#about"]]],
+  ["Good to know", [["How it works", "/#how"], ["Prices", "/#prices"], ["Payment plans", "/financing"], ["Ways to learn", "/modalities"], ["Free lessons", "/learn"], ["Hands-on labs (CourseLabs)", "/labs"], ["Will a model fit my computer?", "/tools/ollama-models"], ["Become a partner", "/partners"], ["About Dr. Lee", "/#about"]]],
   ["Help", [["Support", "/support"], ["Email us", `mailto:${config.resend.supportEmail}`], ["Get the app", "/app"], ["Delete account", "/delete-account"]]],
   ["Legal", [["Terms and refunds", "/tos"], ["Privacy", "/privacy-policy"]]],
 ];

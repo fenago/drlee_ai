@@ -19,6 +19,8 @@ import { sampleLab } from "@/lib/samples";
 import { lessonFor } from "@/lib/learn";
 import { classes, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
+import LabCard from "@/components/site/LabCard";
+import { labCourses, labsFor } from "@/lib/courselabs";
 
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
@@ -45,6 +47,9 @@ export default async function ClassPage({ params }: Props) {
 
   const track = tracks.find((t) => t.id === c.track)!;
   const more = now.filter((x) => x.track === c.track && x.slug !== c.slug).slice(0, 3);
+  // The CourseLabs labs that go with this masterclass, if any.
+  const want = labsFor[c.slug] ?? [];
+  const labs = want.length ? (await labCourses()).filter((l) => want.includes(l.slug)).sort((a, b) => want.indexOf(a.slug) - want.indexOf(b.slug)) : [];
   const open = c.status === "open";
   const facts: [string, string][] = [
     ["Modules", String(c.chapters.length)],
@@ -257,6 +262,24 @@ export default async function ClassPage({ params }: Props) {
             )}
           </div>
         </section>
+
+        {labs.length > 0 && (
+          <section aria-labelledby="more-labs" className="border-t border-line py-24">
+            <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
+              <p className="font-semibold uppercase tracking-wide text-accent">Hands-on labs · CourseLabs</p>
+              <h2 id="more-labs" className="mt-2 display text-3xl md:text-4xl">Want more practice? Lab courses that go with this one</h2>
+              <p className="mt-3 max-w-[60ch] text-lg text-mute">
+                This masterclass&apos;s own labs are included and run on CourseLabs. These separate lab courses, also on CourseLabs, are for more practice on your own: a real environment in your browser, with hints when you&apos;re stuck. Each is sold on CourseLabs, and some are free.
+              </p>
+              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {labs.map((l) => (
+                  <LabCard key={l.slug} c={l} from={c.slug} />
+                ))}
+              </div>
+              <Link href="/labs" className="mt-8 inline-block font-semibold text-accent underline underline-offset-4">See all hands-on labs</Link>
+            </div>
+          </section>
+        )}
 
         {more.length > 0 && (
           <section className="py-24">
