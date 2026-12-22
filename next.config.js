@@ -18,11 +18,11 @@ const nextConfig = {
   },
   async rewrites() {
     // Book chapters are plain pages in public/books.
-    return {
-      // Checked before the app's own /learn/[slug] page, so the interactive version wins.
-      beforeFiles: interactiveLessons.map((slug) => ({ source: `/learn/${slug}`, destination: `/learn-pages/${slug}.html` })),
-      afterFiles: [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }],
-    };
+    // Interactive lessons are checked before the app's own /learn/[slug] page, so they win.
+    return [
+      ...interactiveLessons.map((slug) => ({ source: `/learn/${slug}`, destination: `/learn-pages/${slug}.html` })),
+      { source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" },
+    ];
   },
   images: {
     domains: [
