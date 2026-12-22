@@ -13,4 +13,4 @@ python3 scripts/publish_lesson.py lessons/<slug> /tmp/lesson-build . <slug> <cou
 
 The first command checks the code and writes a chapter page into a scratch folder. The second turns it into a lesson: its own address, byline and ending, and its quiz answers in `lib/quizzes.json`. It never adds a chapter link to a masterclass page.
 
-Also set `interactive: true` on the lesson in `lib/learn.ts`. `next.config.js` serves every page in `public/learn-pages` at `/learn/<slug>`, and the sitemap lists it.
+Also set `interactive: true` on the lesson in `lib/learn.ts`. On Netlify, the rule the script adds to `netlify.toml` serves the page at `/learn/<slug>`; `next.config.js` does the same for local runs, and the sitemap lists it.

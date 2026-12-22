@@ -48,6 +48,10 @@ for f in os.listdir(f"{lesson}/assets"):
     shutil.copy(f"{lesson}/assets/{f}", f"{out}/{slug}/")
 shutil.copy(f"{built}/notebooks/{book}-ch01.ipynb", f"{site}/notebooks/")
 
+T = f"{site}/netlify.toml"; toml = open(T).read()   # Netlify serves the page itself; next.config.js only covers local runs
+if f'from = "/learn/{slug}"' not in toml:
+    open(T, "a").write(f'\n[[redirects]]\n  from = "/learn/{slug}"\n  to = "/learn-pages/{slug}.html"\n  status = 200\n  force = true\n')
+
 Q = f"{site}/lib/quizzes.json"
 q = json.load(open(Q)); q.update(json.load(open(f"{built}/lib/quizzes.json"))); json.dump(q, open(Q, "w"), indent=2, ensure_ascii=False); open(Q, "a").write("\n")
 print("wrote", f"{out}/{slug}.html", len(h), "bytes")

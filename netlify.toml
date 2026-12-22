@@ -14,3 +14,11 @@
   for = "/.well-known/assetlinks.json"
   [headers.values]
     Content-Type = "application/json"
+
+# Interactive free lessons are plain pages in public/learn-pages (see lessons/README.md).
+# Netlify serves them itself, before the app's own /learn/[slug] page.
+[[redirects]]
+  from = "/learn/build-an-llm-from-scratch"
+  to = "/learn-pages/build-an-llm-from-scratch.html"
+  status = 200
+  force = true
