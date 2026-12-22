@@ -1,0 +1,15 @@
+<h3>Turn pages into facts: two things and the link between them</h3>
+<div class="step"><b></b><span></span></div>
+<div class="g2 gpair"><div><h4>The page</h4><div class="gdoc src"></div></div><div><h4>The fact it gives</h4><div class="out"></div></div></div>
+<div class="graph" style="margin-top:12px"></div>
+<div class="player"></div>
+<script src="/learn-pages/what-is-graphrag/gr.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),src=b.querySelector(".src"),out=b.querySelector(".out"),g=b.querySelector(".graph"),F=GR.FACTS,n=F.length+2,doc=(name)=>GR.DOCS.find(d=>d[0]===name)[1];
+const draw=(s)=>{const k=Math.min(s,F.length);
+ if(s===0){hd.textContent="Eight pages, no facts yet";tx.textContent="It reads one page at a time and writes down every fact it finds in the same shape: a thing, a link, another thing. Press Next step to read the first page.";src.innerHTML="<h5>repair log</h5>"+GR.esc(doc("repair log"));out.innerHTML='<p style="color:#4d5b70;margin:6px 0">Nothing yet.</p>';g.innerHTML=GR.draw({show:[],label:"An empty graph."});return}
+ if(s<=F.length){const [a,l,c,name,ev]=F[s-1],t=doc(name);src.innerHTML=`<h5>${GR.esc(name)}</h5>`+GR.esc(t).replace(GR.esc(ev),"<mark>"+GR.esc(ev)+"</mark>");out.innerHTML=GR.fact(s-1,true);
+  hd.textContent=`Fact ${s} of ${F.length}: ${a} ${l} ${c}`;tx.textContent=`The marked words in the ${name} become one fact. "${a}" and "${c}" are things, so they become boxes. "${l}" is how they're connected, so it becomes an arrow.`+(F.slice(0,s-1).some(f=>f[0]===a||f[2]===a||f[0]===c||f[2]===c)?` One of these things is already in the graph, so the new arrow joins on to it.`:"");
+  g.innerHTML=GR.draw({show:[...Array(s).keys()],hot:[s-1],lit:[a,c],label:`The graph after ${s} facts.`});return}
+ hd.textContent="Done. That picture is a knowledge graph";tx.textContent="Eight things and seven links, each link taken from a sentence in a page. To keep the picture small we left out the facts about machine 7 and the safety memo. Notice the path from Machine 4 through the July crew to F-220: it crosses three pages.";
+ src.innerHTML="<h5>all pages</h5>Read.";out.innerHTML=`<p style="margin:6px 0;font:600 16px Inter,sans-serif">${F.length} facts</p>`;g.innerHTML=GR.draw({hot:[2,3,5],lit:["Machine 4","July crew","F-220","summer heat"]})};
+GR.player(b,n,()=>1600,draw)}</script>

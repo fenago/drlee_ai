@@ -1,0 +1,31 @@
+<h3>Set up the world, then hand it the errand</h3>
+<style>.bw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.bw fieldset{border:2px solid #dde3ec;border-radius:14px;padding:10px 12px;margin:0}.bw legend{font:800 15px Inter,sans-serif;color:#14305f;padding:0 4px}.bw .row{display:flex;flex-wrap:wrap;gap:8px}.bw .agbtn{font-size:15px;padding:0 14px}.bw .agbtn.tool{font-family:ui-monospace,Menlo,monospace}.bw .agbtn.tool[aria-pressed=true]{background:#f07f1b;border-color:#f07f1b;color:#16233a}.bw .agbtn.day[aria-pressed=true]{background:#17703f;border-color:#17703f;color:#fff}.bw .note{font:14px/1.4 Inter,sans-serif;color:#4d5b70;margin:6px 0 0}.out{margin-top:12px}.out .sum{font:750 15px Inter,sans-serif;color:#4d5b70;margin:4px 0}.yn{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}@media(max-width:700px){.bw{grid-template-columns:1fr}}</style>
+<div class="goal">Goal: <span class="gtext"></span></div>
+<div class="bw">
+<fieldset><legend>Which evenings are you free?</legend><div class="row days"></div><p class="note">Green means free. The agent can't see this. It has to check.</p></fieldset>
+<fieldset><legend>Which tools may it use?</legend><div class="row tools"></div><p class="note">Orange means it has that tool.</p></fieldset>
+<fieldset><legend>The errand</legend><div class="row"><button type="button" class="agbtn" data-o="invite" aria-pressed="false">Also tell Sam the time</button></div></fieldset>
+<fieldset><legend>Brakes</legend><div class="row"><button type="button" class="agbtn" data-o="brake" aria-pressed="false">Ask me before it books or sends</button></div></fieldset>
+</div>
+<div class="say" role="status" aria-live="polite"></div>
+<div class="out"></div>
+<script src="/learn-pages/ai-agent-vs-chatbot/ag.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),W={free:{Friday:false,Saturday:true,Sunday:false},tools:new Set(["check_calendar","book_table"]),invite:false,brake:false,said:{}},
+say=b.querySelector(".say"),out=b.querySelector(".out"),gt=b.querySelector(".gtext"),TOOLS=["check_calendar","book_table","send_message"],
+mk=(box,txt,cls)=>{const x=AG.el("button","agbtn "+cls,txt);x.type="button";b.querySelector(box).append(x);return x};
+AG.DAYS.forEach(d=>{const x=mk(".days",d,"day");x.onclick=()=>{W.free[d]=!W.free[d];W.said={};go(`You made ${d} ${W.free[d]?"free":"busy"}.`)};x.dataset.d=d});
+TOOLS.forEach(t=>{const x=mk(".tools",t,"tool");x.onclick=()=>{W.tools.has(t)?W.tools.delete(t):W.tools.add(t);W.said={};go(`You ${W.tools.has(t)?"gave it":"took away"} ${t}.`)};x.dataset.t=t});
+b.querySelectorAll("[data-o]").forEach(x=>x.onclick=()=>{const o=x.dataset.o;W[o]=!W[o];W.said={};go(o==="invite"?(W.invite?"You added a second job: tell Sam.":"You took the Sam job off the errand."):(W.brake?"You turned the brakes on. It must ask before booking or sending.":"You turned the brakes off. It acts without asking."))});
+const LAB={done:"It finished the job",talk:"It can't look, so it can only talk",half:"It stopped short",stuck:"It stopped",ask:"It stopped to ask you"};
+function go(why){
+ gt.textContent="Book dinner for two this weekend"+(W.invite?", and tell Sam":"");
+ b.querySelectorAll(".day").forEach(x=>x.setAttribute("aria-pressed",W.free[x.dataset.d]));
+ b.querySelectorAll(".tool").forEach(x=>x.setAttribute("aria-pressed",W.tools.has(x.dataset.t)));
+ b.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-pressed",W[x.dataset.o]));
+ const R=AG.run(W),T=R.turns,used=T.map(x=>x.tool);
+ out.innerHTML=(T.length?`<p class="sum">${T.length} turn${T.length>1?"s":""} round the loop</p>`:"")+T.map((x,i)=>`<div class="turn3"><h4>Turn ${i+1}</h4><p><span class="k th">Think</span>${AG.esc(x.think)}</p><p><span class="k ac">Act</span><span class="tl">${AG.esc(x.tool)}("${AG.esc(x.input)}")</span></p><p><span class="k lo">Look</span>${AG.esc(x.got)}</p></div>`).join("")+`<div class="fin ${R.end.kind}"><b>${LAB[R.end.kind]}</b>${AG.esc(R.end.text)}</div>`;
+ if(R.end.kind==="ask"){const yn=AG.el("div","yn");[["Yes, go ahead",true],["No",false]].forEach(([t,v])=>{const x=AG.el("button","agbtn"+(v?" main":""),t);x.type="button";x.onclick=()=>{W.said[R.key]=v;go(v?"You said yes, so it carries on from where it stopped.":"You said no.")};yn.append(x)});out.querySelector(".fin").append(yn)}
+ const what=R.end.kind==="talk"?"With no way to look anything up, it does what a chatbot does: it writes you instructions.":R.end.kind==="ask"?`It went round ${T.length} time${T.length===1?"":"s"}, then stopped before a step that matters. Press Yes or No below.`:T.length?`This time it went round ${T.length} time${T.length===1?"":"s"}, using ${used.join(", then ")}.`:"";
+ const idle=R.end.kind==="done"?[...W.tools].filter(t=>!used.includes(t)):[],spare=idle.length?` It has ${idle.join(" and ")} but didn't use ${idle.length>1?"them":"it"}, because this errand doesn't need ${idle.length>1?"them":"it"}.`:"";
+ say.textContent=(why?why+" ":"Here is the agent with Friday busy and Saturday free. ")+what+spare+(why?"":" Change anything above and it runs again.")}
+go("")}</script>

@@ -1,0 +1,394 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fine-Tuning vs RAG vs Prompting: Which Should You Use? (Free Lesson) | DrLee.ai</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Prompt, RAG or fine-tune? Watch a tiny model learn from examples, break it, fix it, then answer five questions to choose for your own project."><link rel="canonical" href="https://drlee.ai/learn/should-you-fine-tune"><link rel="icon" href="/icon.png"><meta property="og:title" content="Fine-Tuning vs RAG vs Prompting: Which Does Your Project Need?"><meta property="og:description" content="Prompt, RAG or fine-tune? Watch a tiny model learn from examples, break it, fix it, then answer five questions to choose for your own project."><meta property="og:url" content="https://drlee.ai/learn/should-you-fine-tune"><meta property="og:image" content="https://drlee.ai/opengraph-image"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;800&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1520);--ink:light-dark(#152033,#e8edf6);--mute:light-dark(#55627a,#a9b5c9);--soft:light-dark(#eef3fb,#1a2333);--blue:light-dark(#1b57b8,#8db8ff);--or:#f28c28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,summary,figcaption,nav,th,.by{font-family:Inter,system-ui,sans-serif}
+header{background:#0f2f66;color:#fff}header>div{max-width:1080px;margin:auto;padding:48px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+header img{width:100%;border-radius:6px;display:block}h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}header p{font-size:20px;line-height:1.5;margin:0 0 18px;color:#dbe6fb}.by{font-size:15px!important}
+main{max-width:720px;margin:auto;padding:36px 20px 90px}main figure{margin:34px 0}main figure img{width:100%;height:auto;background:#fff;border-radius:8px;display:block}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:60px 0 14px;text-wrap:balance}h3{font-size:21px;line-height:1.25;margin:38px 0 8px}h4{font-size:16px;margin:0 0 8px}
+figcaption{font-size:14.5px;line-height:1.5;color:var(--mute);margin-top:10px}.code figcaption{margin:0 0 6px;font-weight:600}
+pre{background:var(--soft);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,monospace;margin:16px 0}.code pre{margin:0}code{font:.87em ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.box,details{background:var(--soft);border-radius:12px;padding:20px 22px;margin:26px 0}.box>:last-child,details>:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:650;min-height:28px}
+.math{overflow-x:auto;overflow-y:hidden}table{border-collapse:collapse;margin:22px 0}td,th{padding:8px 22px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);text-align:left}
+a{color:var(--blue)}dt{font:650 16px Inter,sans-serif;margin-top:16px}dd{margin:2px 0 0}li{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:700px){header>div{grid-template-columns:1fr;padding:32px 20px}header img{max-width:300px}}nav{background:#0b244f}nav div{max-width:1080px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}nav a{color:#fff;font-size:15px;text-decoration:none;padding:10px 0}nav img{height:38px;width:auto;filter:invert(1) brightness(2);display:block}.next{background:#0f2f66;color:#fff;padding:56px 20px;text-align:center}.next h2{margin:0 auto 12px;max-width:20ch}.next p{margin:0 auto 24px;max-width:46ch;color:#dbe6fb}.next a{display:inline-block;background:#fff;color:#0f2f66;font:650 17px Inter,sans-serif;padding:15px 26px;border-radius:12px;text-decoration:none}
+.wide{width:min(1000px,100vw - 40px);margin-left:calc(50% - min(1000px,100vw - 40px)/2)}.wide figcaption{max-width:720px;margin-inline:auto}
+.zoom{display:block;width:100%;padding:0;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}.zoom img{border-radius:0!important}.zoom:focus-visible,.bar :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wide video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:#fff}
+.codebox{border-radius:12px;overflow:hidden;background:var(--soft);margin:16px 0}.codebox pre{margin:0!important;border-radius:0}.bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#14305f;color:#c9d8f3;font:600 14px Inter,sans-serif}.bar span{margin-right:auto}.bar button,.bar a{font:650 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}.bar button{background:#f28c28;color:#16233a}.bar a{background:#fff;color:#14305f}
+dialog{border:0;padding:0;background:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}dialog::backdrop{background:#0b244f}dialog img{display:block;margin:auto;width:100%;max-width:1400px;min-height:100%;object-fit:contain}dialog button{position:fixed;top:12px;right:12px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#14305f;color:#fff;font:650 16px Inter,sans-serif;cursor:pointer;z-index:1}@media(max-width:700px) and (orientation:portrait){dialog img{width:auto;max-width:none;height:70dvh;min-height:0;margin:15dvh 0}}
+
+.tab{margin:20px 0}math{font-size:1.1em}.box h4{font-size:17px}
+.next form{max-width:520px;margin:48px auto 0;padding-top:36px;border-top:1px solid #ffffff40}.next label{font:650 18px/1.4 Inter,sans-serif}.next form div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.next input[type=email]{flex:1;min-width:190px;min-height:52px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:17px Inter,sans-serif;padding:0 16px}.next input::placeholder{color:#dbe6fb}.next button{min-height:52px;border:0;border-radius:12px;background:#f28c28;color:#1a1206;font:650 17px Inter,sans-serif;padding:0 22px;cursor:pointer}.next form p{margin:14px auto 0;color:#fff;font-weight:600}.next :focus-visible{outline:3px solid #fff;outline-offset:2px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fine-Tuning vs RAG vs Prompting: Which Should You Use? (Free Lesson)", "description": "Prompt, RAG or fine-tune? Watch a tiny model learn from examples, break it, fix it, then answer five questions to choose for your own project.", "url": "https://drlee.ai/learn/should-you-fine-tune", "learningResourceType": "Interactive lesson", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "Dr. Ernesto Lee"}, "isPartOf": {"@type": "Course", "name": "One GPU, One Weekend, One Expert Model", "url": "https://drlee.ai/courses/the-art-of-adaptation"}}</script></head><body>
+<nav><div><a href="/"><img src="/DrLeeAI_Logo.png" alt="DrLee.ai home"></a><a href="/courses/the-art-of-adaptation">See the masterclass</a></div></nav>
+<header><div><div><h1>Fine-Tuning vs RAG vs Prompting: Which Does Your Project Need?</h1><p>Prompt, RAG or fine-tune? Watch a tiny model learn from examples, break it, fix it, then answer five questions to choose for your own project.</p><p class="by">A free lesson from the masterclass <i>One GPU, One Weekend, One Expert Model</i>, by Dr. Ernesto Lee. Hands-on, about 20 minutes.</p></div><img src="/covers/the-art-of-adaptation.webp" alt="Cover of the One GPU, One Weekend, One Expert Model masterclass"></div></header>
+<main><style>.teach,.turn{color-scheme:light;color:#16233a}.inside{background:var(--soft);border-radius:18px;padding:22px 26px;margin:0 0 28px}.inside h2{font:750 15px/1.3 Inter,sans-serif;margin:0 0 8px;color:var(--mute)}.inside ul{margin:0;padding:0;list-style:none}.inside a{display:block;padding:8px 0;font:600 17px/1.35 Inter,sans-serif;text-decoration:none}.inside li{margin:0}.py .bar>span{flex:none}.inside a:hover{text-decoration:underline}
+.epi{margin:36px 0 44px;padding:0;border:0}.epi p{font:italic 400 clamp(24px,3.6vw,32px)/1.35 "Source Serif 4",Georgia,serif;margin:0}.epi footer{font:600 15px/1.4 Inter,sans-serif;color:var(--mute);margin-top:12px}
+.teach>figcaption{font-size:15px;margin-top:14px}.teach button:not(.zoom){cursor:pointer}
+.teach,.turn{margin:44px calc(50% - min(50vw - 16px,460px));padding:28px;border:1px solid #cfd8e6;border-radius:20px;background:#fff;font-family:Inter,sans-serif}
+.teach h3,.turn h3{margin:0 0 6px;font:800 26px/1.25 Inter,sans-serif;color:#14305f}.teach p,.teach label,.teach dl{font:17px/1.5 Inter,sans-serif;margin:0}
+.teach svg{display:block;width:100%;height:auto;margin:14px 0}.teach svg text{font-family:Inter,sans-serif}.ax{font-size:16px;fill:#4d5b70}.ax.big{font-weight:650;fill:#16233a}
+.teach input{display:block;width:100%;height:44px;accent-color:#14305f;cursor:pointer}.teach dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 18px}.teach dl div{background:#f2f5fa;border-radius:14px;padding:14px 16px}.teach dt{font-size:15px;color:#4d5b70;font-weight:600}.teach dd{margin:2px 0 0;font:800 26px/1.2 Inter,sans-serif;color:#16233a;font-variant-numeric:tabular-nums}
+.teach .say{font-weight:650;min-height:3em;color:#14305f}.step{min-height:7.2em}.step b{display:block;font:800 21px/1.3 Inter,sans-serif;color:#b4560a;margin-top:8px}.step span{display:block;margin-top:4px;font:17px/1.5 Inter,sans-serif;color:#16233a}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 16px Inter,sans-serif;color:#4d5b70}.nav button,.py button{font:650 16px Inter,sans-serif;min-height:46px;border-radius:12px;padding:0 22px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.nav .next,.py .run{background:#14305f;color:#fff}.nav button:disabled{opacity:.35;cursor:default}
+.py{margin:28px 0}.py figcaption{font:600 15px/1.4 Inter,sans-serif;color:#4d5b70;margin:0 0 8px;text-align:left}.py .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#14305f;color:#fff;border-radius:14px 14px 0 0;padding:8px 10px 8px 18px;font:650 15px Inter,sans-serif}.py .bar button{min-height:40px;padding:0 16px;font-size:15px;margin-left:8px;border-color:#ffffff80;background:transparent;color:#fff}.py .bar .run{background:#f07f1b;border-color:#f07f1b;color:#16233a}.py button:disabled{opacity:.7}.py button[hidden]{display:none}.py .bar span:last-child{margin-left:auto}
+.py textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #cfd8e6;border-top:0;border-radius:0 0 14px 14px;background:#f2f5fa;color:#16233a;padding:18px;font:15.5px/1.65 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;resize:none;overflow:auto hidden;white-space:pre;tab-size:4}.py textarea:focus-visible,.teach :focus-visible,.py button:focus-visible{outline:3px solid #f07f1b;outline-offset:2px}
+.py output{display:block;white-space:pre-wrap;background:#0f1d38;color:#eaf1ff;border-radius:14px;padding:16px 18px;margin-top:8px;font:15.5px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}.py output[hidden]{display:none}.py output p{font:600 16px/1.5 Inter,sans-serif;margin:8px 0 0;white-space:normal;color:inherit}.py output p:first-child{margin-top:0}.py output .note{color:#b9c8e6}.py output .bad{color:#ffb3a8}.py output .good{color:#8ee6b4}
+.turn{background:#fff8ee;border-color:#f2cfa4;margin-left:0;margin-right:0}.turn>p{margin:8px 0 0}.turn details{margin-top:8px}
+@media(max-width:600px){.teach,.turn{padding:18px}.teach dl{grid-template-columns:1fr 1fr}.teach dl div:first-child{grid-column:1/-1}.ax{font-size:24px}.ax.big{font-size:26px}.step{min-height:11em}}
+@media(prefers-reduced-motion:reduce){.mk,.pt *{transition:none}}
+.quiz{margin:28px 0;font:17px/1.5 Inter,sans-serif}.quiz fieldset{border:1px solid #cfd8e6;border-radius:18px;background:#fff;color:#16233a;margin:0 0 14px;padding:20px 22px;color-scheme:light}.quiz legend{float:left;width:100%;font:750 18px/1.4 Inter,sans-serif;padding:0;margin:0 0 10px}.quiz legend+*{clear:both}
+.quiz fieldset label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1.5px solid transparent}.quiz fieldset label:hover{background:#f2f5fa}.quiz fieldset label:has(:checked){background:#e8effa;border-color:#14305f}.quiz fieldset:disabled label{cursor:default}.quiz input[type=radio]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#14305f}.quiz :focus-visible{outline:3px solid #f07f1b;outline-offset:2px}
+.quiz .miss{border-color:#f07f1b;box-shadow:0 0 0 2px #f07f1b}.quiz .yes{border-color:#1d8a4c}.quiz .no{border-color:#c5372c}.quiz fieldset label.key{background:#e4f5ea;border-color:#1d8a4c}.quiz label.key::after{content:"✓ answer";margin-left:auto;font-weight:750;color:#116b3a;white-space:nowrap}.quiz .no label:has(:checked):not(.key){background:#fdecea;border-color:#c5372c}.quiz .qwhy{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#f2f5fa;font-size:16px}
+.quiz .qwho{display:block;font-weight:650;margin:22px 0 14px}.quiz .qwho input{display:block;width:100%;max-width:420px;min-height:48px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid #7d8ba3;background:#fff;color:#16233a;font:17px Inter,sans-serif}.quiz .qgo,.quiz .qbar button{font:700 17px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:12px;border:1.5px solid #f07f1b;background:#f07f1b;color:#16233a;cursor:pointer}.quiz .qgo[hidden]{display:none}.quiz .qbar button{background:#fff;border-color:#14305f;color:#14305f}.quiz .qsay{margin:12px 0;font-weight:600}
+.receipt .card{display:grid;grid-template-columns:1fr 210px;gap:24px;align-items:center;background:#0f2f66;color:#fff;border-radius:22px;padding:26px}.receipt small{display:block;font:600 15px Inter,sans-serif;color:#c9d8f5}.receipt strong{display:block;font:800 28px/1.2 Inter,sans-serif;margin:4px 0;overflow-wrap:anywhere}.receipt .qscore{display:block;font:800 40px/1.1 Inter,sans-serif;color:#ffb266;margin:6px 0 14px}.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.receipt dl div{display:contents}.receipt dt{font:600 15px/1.5 Inter,sans-serif;color:#c9d8f5}.receipt dd{margin:0;font:700 16px/1.5 ui-monospace,Menlo,Consolas,monospace}.receipt .qr{background:#fff;border-radius:14px;padding:6px}.receipt .qr svg{display:block;width:100%;height:auto}.receipt p{font-size:16px;margin:14px 0}.receipt .qbar{display:flex;flex-wrap:wrap;gap:10px}.receipt textarea{width:100%;min-height:80px}
+@media(max-width:600px){.quiz fieldset{padding:16px}.receipt .card{grid-template-columns:1fr;padding:20px}.receipt .qr{max-width:240px}}
+.py .bar>span:last-child{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 auto;justify-content:flex-end}.py .bar .bar button,.py .bar>span button{margin-left:0}.receipt dt,.receipt dd{margin:0!important;line-height:1.5!important}
+@media(max-width:600px){.py .bar{padding:10px}.py .bar>span:last-child{width:100%;margin:0;justify-content:flex-start}.py .bar>span button{flex:1 1 auto;padding:0 10px}}
+.py .bar button{text-align:center;justify-content:center}
+.alg{font-family:Inter,sans-serif;margin:10px 0}.alg>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 10px;margin:8px 0}.alg span{display:grid;justify-items:center;border-radius:12px;padding:6px 14px;border:2.5px solid;background:#fff;min-width:58px}.alg b{font:800 26px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}.alg small{font:650 14.5px/1.25 Inter,sans-serif;color:#16233a;text-align:center}.alg i{font:800 24px/52px Inter,sans-serif;font-style:normal;color:#4d5b70}.alg .in{color:#1b57b8;background:#eef3fb}.alg .w{color:#b4560a;background:#fff0de;border-color:#f07f1b}.alg .sum{color:#6b3fa0;background:#f3edfa}.alg .out{color:#17703f;background:#e4f5ea}.alg .plain{color:#16233a;background:#f2f5fa;border-color:#9aa7ba}
+main .algebra{background:#fff;color-scheme:light;border:1px solid #cfd8e6;border-radius:18px;padding:16px;margin:26px 0}.algebra figcaption{text-align:center;font-size:15.5px;color:#4d5b70}
+.teach .kind{display:inline-block;font:750 14.5px/1.2 Inter,sans-serif;border-radius:20px;padding:7px 14px;margin:0 0 12px;background:#eef1f6;color:#16233a}.teach .kind.interactive{background:#f07f1b}.teach .kind.animation{background:#dfe9f8;color:#14305f}.teach .see{margin:6px 0 0}.teach .do{background:#fff3e4;border-left:5px solid #f07f1b;border-radius:0 10px 10px 0;padding:11px 14px;margin:14px 0 16px}.teach .so{background:#eef3fb;border-radius:12px;padding:13px 16px;margin:18px 0 0}.teach .so b,.teach .do b{font-weight:800}
+.inside h3{font:750 15px/1.3 Inter,sans-serif;margin:20px 0 6px;color:var(--mute)}.inside .promise{margin:0 0 4px;list-style:none;padding:0}.inside .promise li{font:650 19px/1.4 Inter,sans-serif;margin:0 0 8px;padding-left:28px;position:relative}.inside .promise li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}.hands{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}.hands b{font:750 16px Inter,sans-serif}.hands a{padding:5px 0;font-size:15.5px;font-weight:550}@media(max-width:600px){.hands{grid-template-columns:1fr}}
+.turn .lvl{display:inline-block;font:800 14.5px/1.2 Inter,sans-serif;border-radius:20px;padding:7px 14px;background:#14305f;color:#fff;margin:0 0 12px}.turn ul,.turn ol{font:17px/1.55 Inter,sans-serif}.turn>p{font:17px/1.55 Inter,sans-serif}.turn>.lvl{font:800 14.5px/1.2 Inter,sans-serif}
+@media(max-width:600px){.alg>div{gap:6px}.alg span{padding:5px 9px;min-width:46px}.alg b{font-size:21px}.alg i{font-size:19px;line-height:44px}.alg small{font-size:14px}}
+.teach .story{min-height:5.6em}.inside ul:not(.promise){columns:2;column-gap:26px}.inside .hands ul{columns:1!important}.inside li{break-inside:avoid}@media(max-width:600px){.teach .story{min-height:10.5em}.inside ul:not(.promise){columns:1}}
+.board button{font:650 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.board button:disabled{opacity:.4;cursor:default}.board .btabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.board .btabs [aria-pressed=true],.board .bbar [aria-pressed=true]{background:#14305f;color:#fff}.board .bask p{font:650 18px/1.5 Inter,sans-serif;margin:0 0 14px;background:#fff3e4;border-left:5px solid #f07f1b;border-radius:0 10px 10px 0;padding:12px 14px}.board .bbar,.board .bpal{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.board .bpal button{border-color:transparent;background:#f2f5fa;color:#16233a;display:flex;align-items:center;gap:9px}.board .bpal button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c)}.board .bpal [aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c);background:#fff}
+.board .bhold{position:relative}.board canvas{display:block;width:100%;height:auto;border:3px solid #14305f;border-radius:16px;background:#fff;touch-action:none}.board .bhold input{position:absolute;width:190px;height:46px;border:2.5px solid #f07f1b;border-radius:10px;padding:0 10px;font:700 18px Inter,sans-serif;background:#fff}.board .bsay,.board .bwho{display:block;font:650 17px/1.4 Inter,sans-serif;margin:16px 0}.board .bsay textarea,.board .bwho input{display:block;width:100%;margin-top:6px;border:1.5px solid #7d8ba3;border-radius:12px;padding:11px 14px;font:17px/1.5 Inter,sans-serif;background:#fff;color:#16233a}.board .bwho input{max-width:420px;height:48px}.board button.main{background:#f07f1b;border-color:#f07f1b;color:#16233a}.board .bnote{font:650 16.5px/1.4 Inter,sans-serif;color:#b4560a;margin:10px 0;min-height:1.4em}
+.board .bcheck{background:#f2f5fa;border-radius:16px;padding:18px}.board .bcheck h4{font:800 18px Inter,sans-serif;margin:0 0 8px}.board .bcheck label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font:600 17px/1.4 Inter,sans-serif;cursor:pointer}.board .bcheck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#17703f}.board .bcount{font:700 16.5px/1.45 Inter,sans-serif;margin:10px 0 0;color:#14305f}.board details{margin-top:14px}.board .model{margin:12px 0 0;padding:14px}.board :focus-visible{outline:3px solid #f07f1b;outline-offset:2px}.teach.board,.teach [hidden]{}.board [hidden]{display:none!important}
+.inside details{background:none;padding:0;margin:14px 0 0;border-top:1px solid #8fa3c455;border-radius:0}.inside summary{font:700 17px/1.3 Inter,sans-serif;padding:14px 0;cursor:pointer;min-height:44px}.inside details>ul{margin:0 0 10px}
+.turn .teach{margin:20px 0;padding:18px}.turn h4{font:800 18px/1.3 Inter,sans-serif;margin:24px 0 6px;color:#14305f}.turn ol li,.turn ul li{margin:0 0 8px}.turn pre{font-size:15px;background:#fff}
+</style><div class="inside" role="navigation" aria-label="The promise of this lesson"><h2>The promise of this lesson</h2><ul class="promise"><li>You’ll know the three ways to change what a model does, and which one to try first.</li><li>You’ll tell a missing fact from a missing habit, and know which one fine-tuning fixes.</li><li>You’ll watch a tiny model learn from examples, copy a mistake, and get fixed by an example you write.</li><li>You’ll answer five questions about your own project and know whether it’s worth the weekend.</li></ul><details><summary>Sections</summary><ul><li><a href="#s-three-ways-to-change-what-a-model-does">Three ways to change what a model does</a></li><li><a href="#s-what-fine-tuning-looks-like-in-miniature">What fine-tuning looks like, in miniature</a></li><li><a href="#s-the-sorter-in-python">The sorter in Python</a></li><li><a href="#s-can-you-tell-if-it-worked">Can you tell if it worked?</a></li><li><a href="#s-fix-it-with-an-example-of-your-own">Fix it with an example of your own</a></li><li><a href="#s-the-five-questions">The five questions</a></li><li><a href="#s-check-yourself">Check yourself</a></li><li><a href="#s-what-you-now-know">What you now know</a></li></ul></details><details><summary>Hands-on: everything you can touch</summary><div class="hands"><div><b>You control it</b><ul><li><a href="#fig-ft-sort">Which fix fits? Prompt, look it up, or fine-tune</a></li><li><a href="#fig-ft-test">Train it, test it, fix it with an example of your own</a></li><li><a href="#fig-ft-five">Answer the five questions for your own project</a></li></ul></div><div><b>Step through it</b><ul><li><a href="#fig-ft-train">How the ticket sorter learns from nine examples</a></li></ul></div><div><b>Run and change the code</b><ul><li><a href="#run-1">Train a ticket sorter on nine examples</a></li><li><a href="#run-2">Score it on tickets it never trained on, then train it with one mistake</a></li><li><a href="#run-3">Run the code</a></li></ul></div><div><b>Quiz</b><ul><li><a href="#quiz">A quiz that grades itself</a></li></ul></div></div></details></div><blockquote class="epi"><p>The first principle is that you must not fool yourself—and you are the easiest person to fool.</p><footer>Richard P. Feynman, <em>Cargo Cult Science</em>, 1974</footer></blockquote>
+<p>Fine-tuning means taking a model that already knows a lot and training it a little more on your own examples, so it does one job your way. Done well, a small tuned model can do one narrow job as well as a big general one, on hardware you own.</p>
+<p>Done for the wrong reason, it’s a weekend and a GPU bill spent fixing a problem a better sentence would have fixed.</p>
+<p>So this lesson does two things. First, it shows you what fine-tuning actually changes, with a model small enough to see all the way through. Then it gives you five questions to answer before you start.</p>
+<h2 id="s-three-ways-to-change-what-a-model-does">Three ways to change what a model does</h2>
+<p>When a model isn’t doing what you want, you have three tools. They cost very different amounts.</p>
+<section class="teach" id="fig-ft-three" aria-label="Three cards side by side. One, write a better prompt: changes the words you send. Two, let it look things up: changes what it reads before it answers. Three, fine-tune it: changes the model itself."><p class="kind diagram">Diagram</p><h3>Three ways to change what a model does</h3><p class="see">Each card is one tool. The colored bar on top names it, and the grey line under the title says what it costs. Read what each one changes, what it’s best for, and the example at the bottom.</p>
+<style>.f3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.f3>div{background:#f7f9fc;border-radius:16px;padding:16px;border-top:6px solid #1b57b8}.f3>div:nth-child(2){border-top-color:#6b3fa0}.f3>div:nth-child(3){border-top-color:#f07f1b}.f3 h4{margin:0 0 4px;font:800 19px Inter,sans-serif;color:#16233a}.f3 .c{font:650 14px Inter,sans-serif;color:#4d5b70;margin:0 0 10px}.f3 dl{margin:0;font:16px/1.45 Inter,sans-serif}.f3 dt{font:700 13.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#4d5b70;margin-top:10px}.f3 dd{margin:2px 0 0}.f3 .eg{display:block;margin-top:12px;background:#fff;border:2px solid #dfe5ee;border-radius:10px;padding:9px 11px;font:600 15px/1.4 Inter,sans-serif}.f3t{margin-top:14px;background:#fff3e4;border-left:5px solid #f07f1b;border-radius:0 10px 10px 0;padding:11px 14px;font:650 16px/1.45 Inter,sans-serif;color:#16233a}@media(max-width:760px){.f3{grid-template-columns:1fr}}</style>
+<div class="f3">
+<div><h4>1. Write a better prompt</h4><p class="c">Costs a few minutes</p><dl><dt>What changes</dt><dd>The words you send with every question. The model stays the same.</dd><dt>Best for</dt><dd>Telling it what you want: the job, the format, the tone, with a few examples.</dd></dl><span class="eg">"Sort this ticket into billing, login or shipping. Here are three sorted ones…"</span></div>
+<div><h4>2. Let it look things up</h4><p class="c">Costs some building</p><dl><dt>What changes</dt><dd>What it reads before it answers. Your documents are fetched at question time and put in front of it. This is called RAG.</dd><dt>Best for</dt><dd>Facts: prices, policies, products, anything that changes.</dd></dl><span class="eg">"What's our refund window?" It finds the policy page, then answers from it.</span></div>
+<div><h4>3. Fine-tune it</h4><p class="c">Costs examples, a GPU and a weekend</p><dl><dt>What changes</dt><dd>The model itself. It trains on your examples until the habit is part of it.</dd><dt>Best for</dt><dd>Habits: a way of sorting, a format, a voice, a judgment call made the same way every time.</dd></dl><span class="eg">A small model that sorts tickets like your best agent, with no long prompt at all.</span></div>
+</div>
+<p class="f3t">Read it from left to right. Each step costs more than the one before, so try them in that order, and only move right when the step you're on can't do the job.</p>
+<p class="so"><b>What this shows:</b> A prompt changes what you say to the model. Looking things up changes what it reads. Only fine-tuning changes the model itself, and it’s the most expensive of the three.</p><figcaption><b>Figure 1.</b> Try them from left to right.</figcaption></section>
+<p>The middle card is the one people skip. <strong>Fine-tuning teaches habits, not facts.</strong> If the model doesn’t know your prices, training it on your price list is the wrong move. Prices change, and you’d have to train again every time. It’s better to fetch the price list when the question comes in. That’s called retrieval, or RAG.</p>
+<p>Here’s the difference in practice. Sort each problem into the tool that fits it best.</p>
+<section class="teach" id="fig-ft-sort" aria-label="Six problems with a model, each with three buttons: Prompt, Look it up, Fine-tune. The first one is already answered."><p class="kind interactive">Interactive: you control it</p><h3>Which fix fits? Prompt, look it up, or fine-tune</h3><p class="see">Each grey card is one problem someone has with a model. The first one is answered for you. Under each card, a colored note says whether your pick fits, and why.</p><p class="do"><b>Try this:</b> Press <strong>Prompt</strong>, <strong>Look it up</strong> or <strong>Fine-tune</strong> for each problem. Change your mind as often as you like.</p>
+<style>.fs{display:grid;gap:12px;margin-top:14px}.fs .card{background:#f7f9fc;border-radius:14px;padding:14px}.fs .p{font:700 17px/1.4 Inter,sans-serif;color:#1b57b8;margin:0 0 10px}.fs .ch{display:flex;flex-wrap:wrap;gap:8px}.fs .ch button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.fs .ch button[aria-pressed=true]{background:#14305f;color:#fff}.fs .why{margin:10px 0 0;font:16px/1.45 Inter,sans-serif;padding:9px 12px;border-radius:10px}.fs .why.ok{background:#e4f5ea;color:#17703f}.fs .why.no{background:#fff3e4;color:#7a3a05}.fs .why b{font-weight:800}.fssum{margin-top:12px}</style>
+<div class="fs"></div>
+<div class="say fssum" role="status"></div>
+<div class="ctl"><button type="button" class="again">Start over</button></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),box=b.querySelector(".fs"),sum=b.querySelector(".fssum"),K=["Prompt","Look it up","Fine-tune"],
+P=[["It answers in long paragraphs. You want three short bullet points.",0,"Just ask for it. Say \"answer in three bullet points\" and show one example. No training needed."],
+["It doesn't know this month's prices.",1,"Prices are facts, and they change. Fetch the price list when the question comes in, so it's always current."],
+["It must sort thousands of support tickets a day into your twelve queues, the way your best agent would, on a small model that runs in your own building.",2,"That's a habit, a judgment made the same way every time, and it needs to be small and private. This is what fine-tuning is for."],
+["It doesn't know your refund policy.",1,"A policy is a fact, and policies change. Look it up at question time. If you trained it in, you'd have to train again every time the policy changed."],
+["It should write product notes in your brand's voice. Examples in the prompt got close, but the prompt is now three pages long and still slips.",2,"A voice is a habit. You tried the prompt first and it stopped being enough, which is exactly when fine-tuning starts to pay."],
+["It sometimes forgets to end with a question for the customer.",0,"Put it in the instructions: \"always end with one question for the customer.\" Try the cheap fix first."]],
+pick=new Map([[0,0]]);
+const draw=()=>{box.innerHTML="";P.forEach(([q,a,w],i)=>{const c=FT.el("div","card"),ch=FT.el("div","ch"),got=pick.get(i);c.append(FT.el("p","p",`${i+1}. ${q}`));K.forEach((k,j)=>{const x=FT.el("button","",k);x.type="button";x.setAttribute("aria-pressed",String(got===j));x.onclick=()=>{pick.set(i,j);draw();say(i)};ch.append(x)});c.append(ch);
+ if(got!=null){const ok=got===a,y=FT.el("p","why "+(ok?"ok":"no"));y.innerHTML=ok?`<b>Right: ${K[a]}.</b> ${FT.esc(w)}`:`<b>Not quite. The best fit is ${K[a]}.</b> ${FT.esc(w)}`;c.append(y)}box.append(c)})};
+const say=(i)=>{const n=pick.size,r=[...pick].filter(([k,v])=>P[k][1]===v).length;sum.textContent=n===1&&i==null?"The first one is answered for you, as an example. Pick an answer for each of the others.":n<P.length?`${n} of ${P.length} answered, ${r} right so far. Each answer explains itself.`:`All ${P.length} answered, ${r} right. Notice the pattern: facts go to "Look it up", habits go to "Fine-tune", and anything you can just ask for goes to "Prompt".`};
+b.querySelector(".again").onclick=()=>{pick.clear();pick.set(0,0);draw();say()};draw();say()}</script>
+<p class="so"><b>What this shows:</b> Facts that change go to “Look it up”. Things you can simply ask for go to “Prompt”. A habit that the prompt can’t hold, or that has to run small and private, goes to “Fine-tune”.</p><figcaption><b>Figure 2.</b> Six problems, three tools.</figcaption></section>
+<h2 id="s-what-fine-tuning-looks-like-in-miniature">What fine-tuning looks like, in miniature</h2>
+<p>A real fine-tune is hard to watch. It nudges a huge set of numbers inside a neural network, and you can’t see any one of them mean anything.</p>
+<p>So here’s a stand-in you can see all the way through: a ticket sorter that learns from examples. It’s not a neural network. It just counts words. But it learns the way a tuned model does, from examples a person sorted, and it has the same strengths and the same weaknesses. Everything you see it do, a real fine-tune does too.</p>
+<p>The job: sort customer tickets into <strong>billing</strong>, <strong>login</strong> or <strong>shipping</strong>.</p>
+<section class="teach" id="fig-ft-train" aria-label="Nine short support tickets in a row. One at a time, a ticket is highlighted, its common words are crossed out, and its other words are added to a table under its kind. At the end, a new ticket is scored against the table."><p class="kind animation">Animation: step through it</p><h3>How the ticket sorter learns from nine examples</h3><p class="see">The row at the top holds all nine training examples. At each step, the one in blue is being learned. On the left is that example, with the common words crossed out. On the right is the table it builds: for each kind of ticket, the words its examples used, and how many times.</p><p class="do"><b>Step through it:</b> Press <strong>Next step</strong> to learn one example at a time, or <strong>Play it all</strong> to watch them all. Use <strong>Back</strong> to go over a step again.</p>
+<div class="strip" aria-label="The nine training examples"></div>
+<div class="step"><b></b><span></span></div>
+<div class="ft2"><div><h4>This example</h4><div class="now"></div></div><div><h4>What it has learned so far</h4><table class="fttbl"><thead><tr><th>Kind</th><th>Words its examples used (and how many times)</th></tr></thead><tbody></tbody></table></div></div>
+<div class="player"></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),E=FT.EXAMPLES,st=b.querySelector(".strip"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),now=b.querySelector(".now"),tb=b.querySelector("tbody"),NEW="I was charged for a refund I never got";
+E.forEach(([t,k])=>st.append(FT.el("span","",`${t} → ${k}`)));
+const chips=(t)=>FT.all(t).map(w=>`<span class="wd${FT.COMMON.has(w)?" off":""}">${FT.esc(w)}</span>`).join("");
+const draw=(s)=>{const k=Math.min(s,E.length),C=FT.train(E.slice(0,k)),cur=s>=1&&s<=E.length?E[s-1]:null;
+ [...st.children].forEach((c,i)=>{c.className=cur&&i===s-1?"on":i<k&&!(cur&&i===s-1)?"done":""});
+ tb.innerHTML=C.size?[...C].map(([kind,m])=>`<tr class="${cur&&kind===cur[1]?"hot":""}"><td><span class="kd">${FT.esc(kind)}</span></td><td>${[...m].map(([w,c])=>`<span class="nx${cur&&kind===cur[1]&&FT.words(cur[0]).includes(w)?" new":""}">${FT.esc(w)}<b>${c}</b></span>`).join("")}</td></tr>`).join(""):'<tr><td colspan="2" style="color:#4d5b70;font-weight:500">Nothing yet. Press Next step.</td></tr>';
+ if(s===0){hd.textContent="Here is everything it will learn from";tx.textContent="Nine tickets, each sorted by a person who knows the job: billing, login or shipping. It will read them one at a time.";now.innerHTML='<p style="color:#4d5b70;font:16px Inter,sans-serif">The first example appears here when you press Next step.</p>'}
+ else if(cur){const W=FT.words(cur[0]);hd.textContent=`Example ${s} of ${E.length}: a ${cur[1]} ticket`;tx.textContent=`It crosses out the common words, which say nothing about the kind of ticket, and adds one to "${W.join('", "')}" under ${cur[1]}.`+(s===1?" Watch the table on the right.":"");now.innerHTML=`<p><span class="tk">${FT.esc(cur[0])}</span></p><p>${chips(cur[0])}</p><p>→ <span class="kd">${FT.esc(cur[1])}</span></p>`}
+ else{const r=FT.sort(C,NEW);hd.textContent="Done. Now it sorts a ticket it has never seen";tx.textContent=`For each kind, it adds up how often that kind's examples used the ticket's words. "Charged" and "refund" each appeared once in billing examples, so billing scores ${r.scores.get("billing")}. "Never" appeared once in a login example, so login scores ${r.scores.get("login")}. Billing wins.`;now.innerHTML=`<p><span class="tk">${FT.esc(NEW)}</span></p><p>${chips(NEW)}</p>${FT.scores(r)}<p>→ <span class="ans">${FT.esc(r.kind)}</span></p>`}};
+FT.player(b,E.length+2,()=>1300,draw)}</script>
+<p class="so"><b>What this shows:</b> Training is just this: reading sorted examples and remembering what each kind tends to look like. On the last step, it sorts a ticket it never saw by adding up those counts.</p><figcaption><b>Figure 3.</b> Nine examples are the whole training set.</figcaption></section>
+<p>On the last step it sorted “I was charged for a refund I never got”. Here’s the sum it did for billing:</p>
+<figure class="algebra"><div class="alg"><div><span class="w"><b>1</b><small>times "charged" was in a billing example</small></span><i>+</i><span class="w"><b>1</b><small>times "refund" was</small></span><i>+</i><span class="w"><b>0</b><small>times "never" was</small></span><i>=</i><span class="sum"><b>2</b><small>the billing score</small></span></div></div><figcaption>A kind’s score is how often its examples used each of the ticket’s words, added up. The biggest score wins.</figcaption></figure>
+<p>Login scored 1, because “never” was in a login example. Shipping scored 0. So billing wins.</p>
+<h2 id="s-the-sorter-in-python">The sorter in Python</h2>
+<p>Here is the same sorter as a short program. <code>words</code> cuts a ticket into words and drops the common ones. The loop does the training, counting the words under each kind. <code>sort_ticket</code> adds up the scores and returns the biggest.</p>
+<p>Press <strong>Run</strong>. Then change the two tickets at the bottom and run it again.</p>
+<figure class="py" id="run-1" data-files=""><figcaption>Train a ticket sorter on nine examples</figcaption><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Run</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1">examples = [
+    ("I was charged twice this month", "billing"),
+    ("Please refund my last payment", "billing"),
+    ("My card was billed the wrong amount", "billing"),
+    ("I can't log in to my account", "login"),
+    ("The password reset email never came", "login"),
+    ("My account is locked after too many tries", "login"),
+    ("My package hasn't arrived yet", "shipping"),
+    ("The tracking number doesn't work", "shipping"),
+    ("The box came damaged and late", "shipping"),
+]
+common = {"i", "my", "the", "a", "to", "was", "is", "and", "this", "it", "in", "of", "after", "too", "yet", "please", "can't", "doesn't", "hasn't"}
+
+def words(text):
+    return [w.strip(".,!?") for w in text.lower().split() if w.strip(".,!?") not in common]
+
+# Training: for each kind of ticket, count the words its examples use.
+counts = {}
+for text, kind in examples:
+    counts.setdefault(kind, {})
+    for w in words(text):
+        counts[kind][w] = counts[kind].get(w, 0) + 1
+
+def sort_ticket(text):
+    scores = {kind: sum(c.get(w, 0) for w in words(text)) for kind, c in counts.items()}
+    return max(scores, key=scores.get), scores
+
+print(sort_ticket("I was charged for a refund I never got"))
+print(sort_ticket("My password doesn't work"))</textarea><output hidden aria-live="polite"></output></figure>
+<pre tabindex="0">('billing', {'billing': 2, 'login': 1, 'shipping': 0})
+('login', {'billing': 0, 'login': 1, 'shipping': 1})</pre>
+<p>Look at the second line. “My password doesn’t work” came out as login, which is right, but only just. “Work” was in a shipping example, so shipping scored 1 too, and login won the tie only because it comes first. The model has nine examples. That isn’t much to go on.</p>
+<h2 id="s-can-you-tell-if-it-worked">Can you tell if it worked?</h2>
+<p>You can’t judge a model by trying it on a ticket or two and liking what you see. One good answer is easy to fall for. That’s the first principle in the quote at the top of this lesson.</p>
+<p>The fix is simple. Before you train, set aside some examples the model never sees, with the right answers. After training, score it on them. Here are six.</p>
+<figure class="py" id="run-2" data-files=""><figcaption>Score it on tickets it never trained on, then train it with one mistake</figcaption><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Run</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1">common = {"i", "my", "the", "a", "to", "was", "is", "and", "this", "it", "in", "of", "after", "too", "yet", "please", "can't", "doesn't", "hasn't", "where"}
+
+def words(text):
+    return [w.strip(".,!?") for w in text.lower().split() if w.strip(".,!?") not in common]
+
+def train(examples):
+    counts = {}
+    for text, kind in examples:
+        counts.setdefault(kind, {})
+        for w in words(text):
+            counts[kind][w] = counts[kind].get(w, 0) + 1
+    return counts
+
+def sort_ticket(counts, text):
+    scores = {kind: sum(c.get(w, 0) for w in words(text)) for kind, c in counts.items()}
+    return max(scores, key=scores.get)
+
+examples = [
+    ("I was charged twice this month", "billing"),
+    ("Please refund my last payment", "billing"),
+    ("My card was billed the wrong amount", "billing"),
+    ("I can't log in to my account", "login"),
+    ("The password reset email never came", "login"),
+    ("My account is locked after too many tries", "login"),
+    ("My package hasn't arrived yet", "shipping"),
+    ("The tracking number doesn't work", "shipping"),
+    ("The box came damaged and late", "shipping"),
+]
+# Tickets it never trains on, with the right answers, kept aside for the test.
+tests = [
+    ("I was billed twice", "billing"),
+    ("Refund the payment please", "billing"),
+    ("I forgot my password", "login"),
+    ("My account email is wrong", "login"),
+    ("The package came late", "shipping"),
+    ("Where is my order", "shipping"),
+]
+
+def test(counts):
+    right = 0
+    for text, answer in tests:
+        guess = sort_ticket(counts, text)
+        right += guess == answer
+        print(f"  {'right' if guess == answer else 'WRONG'}  {text!r} -&gt; {guess}")
+    print(f"  {right} of {len(tests)} right")
+
+print("Trained on good examples:")
+test(train(examples))
+
+sloppy = [(t, "billing" if t.startswith("My account") else k) for t, k in examples]
+print("Trained with one example labeled wrong:")
+test(train(sloppy))</textarea><output hidden aria-live="polite"></output></figure>
+<pre tabindex="0">Trained on good examples:
+  right  'I was billed twice' -&gt; billing
+  right  'Refund the payment please' -&gt; billing
+  right  'I forgot my password' -&gt; login
+  right  'My account email is wrong' -&gt; login
+  right  'The package came late' -&gt; shipping
+  WRONG  'Where is my order' -&gt; billing
+  5 of 6 right
+Trained with one example labeled wrong:
+  right  'I was billed twice' -&gt; billing
+  right  'Refund the payment please' -&gt; billing
+  right  'I forgot my password' -&gt; login
+  WRONG  'My account email is wrong' -&gt; billing
+  right  'The package came late' -&gt; shipping
+  WRONG  'Where is my order' -&gt; billing
+  4 of 6 right</pre>
+<p>Two things happened there.</p>
+<p>First, “Where is my order” is wrong. None of its words appear in any example, so every kind scores 0 and it falls back to the first one. The examples never covered that kind of ticket.</p>
+<p>Second, look at the line that builds <code>sloppy</code>. It changes the label on one example, “My account is locked after too many tries”, from login to billing. That’s one mistake in nine examples, the kind a tired person makes. The model believed it completely, and it got a test ticket wrong because of it. <strong>A model copies your examples, mistakes included.</strong></p>
+<p>Without the test, you’d never have known.</p>
+<div class="turn"><h3>Your turn: score it with one number</h3><p>“5 of 6 right” is easy to read. A single number is easier to compare, before and after. Finish <code>accuracy</code> so it returns the fraction of tests the sorter gets right: 5 of 6 should come out as 0.8333. Press <strong>Check my code</strong> to test it.</p>
+<figure class="py" id="run-3" data-files=""><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Check my code</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1">common = {"i", "my", "the", "a", "to", "was", "is", "and", "this", "it", "in", "of", "after", "too", "yet", "please", "can't", "doesn't", "hasn't", "where"}
+
+def words(text):
+    return [w.strip(".,!?") for w in text.lower().split() if w.strip(".,!?") not in common]
+
+examples = [
+    ("I was charged twice this month", "billing"),
+    ("Please refund my last payment", "billing"),
+    ("My card was billed the wrong amount", "billing"),
+    ("I can't log in to my account", "login"),
+    ("The password reset email never came", "login"),
+    ("My account is locked after too many tries", "login"),
+    ("My package hasn't arrived yet", "shipping"),
+    ("The tracking number doesn't work", "shipping"),
+    ("The box came damaged and late", "shipping"),
+]
+counts = {}
+for text, kind in examples:
+    counts.setdefault(kind, {})
+    for w in words(text):
+        counts[kind][w] = counts[kind].get(w, 0) + 1
+
+def sort_ticket(text):
+    scores = {kind: sum(c.get(w, 0) for w in words(text)) for kind, c in counts.items()}
+    return max(scores, key=scores.get)
+
+tests = [
+    ("I was billed twice", "billing"),
+    ("Refund the payment please", "billing"),
+    ("I forgot my password", "login"),
+    ("My account email is wrong", "login"),
+    ("The package came late", "shipping"),
+    ("Where is my order", "shipping"),
+]
+
+def accuracy(tests):
+    right = 0
+    for text, answer in tests:
+        guess = sort_ticket(text)
+        # add one to right when the guess matches the answer
+    return 0                    # change this line
+
+print(accuracy(tests))</textarea><output hidden aria-live="polite"></output><script type="text/check">assert callable(globals().get("accuracy")), "Keep the name accuracy, so the check can find it."
+_a = accuracy(tests)
+assert _a is not None, "It doesn't return anything. End the function with return, and the score after it."
+assert not isinstance(_a, str), "It returned words. Return a number: how many it got right, divided by how many tests there are."
+assert _a != 0, "It says 0. Either it still returns 0, or it divides with //, which rounds down to a whole number. Add one to right each time guess == answer, then return right / len(tests)."
+assert _a != 5, "5 is how many it got right. A score means right out of how many, so divide: return right / len(tests)."
+assert not (79 < _a < 88), "That's a percentage. Return a fraction between 0 and 1 instead: right / len(tests), with no * 100."
+assert _a != 1 and _a != 6, 'It says every test is right, but "Where is my order" comes out as billing, which is wrong. Only add one when the guess matches the answer: if guess == answer.'
+assert abs(_a - 5 / 6) < 1e-9, f"It should get 5 of the 6 tests right, which is 0.8333. It said {_a}. Count the right guesses, then divide by len(tests)."
+_t2 = [("Refund please", "billing"), ("My order is late", "billing")]
+_b = accuracy(_t2)
+assert abs(_b - 1 / 6) > 1e-9, "It divides by 6 every time. A new list of tests can be any length, so divide by len(tests)."
+assert abs(_b - 0.5) < 1e-9, f'It works on our six tests, but not on a new list of two, where it gets 1 right: it should say 0.5, and it said {_b}. Score the tests the function is given, not a number you typed in.'
+well_done = "Right on both lists: 0.8333 on our six tests, and 0.5 on two it had never seen. That one number is your answer to question 4. Score it before you train, score it after, and believe the number, not the one good answer you happened to see."
+</script></figure>
+<details><summary>Stuck? A hint</summary><p>Inside the loop, add one to <code>right</code> when the guess is right: <code>if guess == answer: right += 1</code>. After the loop, return <code>right / len(tests)</code>. Use <code>/</code>, not <code>//</code>, which rounds down to 0.</p>
+</details>
+</div>
+<h2 id="s-fix-it-with-an-example-of-your-own">Fix it with an example of your own</h2>
+<p>Now you can see the whole cycle: train, test, find the problem, fix the examples, test again. Here it is live. The examples on the left are what it learns from. The test on the right is scored again every time you change something.</p>
+<section class="teach" id="fig-ft-test" aria-label="On the left, the nine training examples, each with a menu for its kind, and a box to add an example of your own. On the right, the six test tickets, each marked right or WRONG, a score of 5 of 6 right, and an explanation of how it sorted the selected test ticket."><p class="kind interactive">Interactive: you control it</p><h3>Train it, test it, fix it with an example of your own</h3><p class="see">On the left are the nine examples it learns from, each with its kind in a menu. On the right is the test it never trains on: the big number is the score, and each ticket says right or WRONG. The box at the bottom right explains the ticket you selected, with its scores as bars.</p><p class="do"><b>Try this:</b> First, change the kind of one example on the left to a wrong one, and watch the score. Press <strong>Start over</strong>. Then type an example of your own that would teach it about “Where is my order”, choose <strong>shipping</strong>, and press <strong>Add it</strong>.</p>
+<style>.ftx label{font:650 15px Inter,sans-serif;color:#4d5b70}.ftx select,.ftx input{font:600 16px Inter,sans-serif;min-height:46px;border:1.5px solid #14305f;border-radius:10px;padding:0 10px;background:#fff;color:#16233a;max-width:100%;box-sizing:border-box}.ftx input{width:100%}.ftx .tr{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #dfe5ee;font:16px/1.35 Inter,sans-serif}.ftx .tr.mine{background:#fff3e4;border-radius:8px;padding:6px 8px}.ftx .tr.bad select{border-color:#b4560a;background:#fff3e4}.ftx .tr .x{display:flex;gap:6px}.ftx .add{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-top:12px;align-items:end}.ftx .tt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;min-height:46px;padding:6px 10px;margin:0 0 6px;border-radius:10px;border:1.5px solid #dfe5ee;background:#fff;font:600 16px Inter,sans-serif;color:#16233a;cursor:pointer}.ftx .tt[aria-pressed=true]{border-color:#14305f;box-shadow:0 0 0 2px #14305f}.ftx .tt .r{font:800 13px Inter,sans-serif;padding:5px 8px;border-radius:7px;color:#fff;background:#17703f}.ftx .tt.w .r{background:#b4560a}.ftx .big{font:800 24px Inter,sans-serif;color:#17703f;margin:4px 0 10px}.ftx .big.lo{color:#b4560a}.ftx .ex{background:#f7f9fc;border-radius:12px;padding:12px;margin-top:8px}@media(max-width:700px){.ftx .add{grid-template-columns:1fr}}</style>
+<div class="ftx ft2"><div><h4>What it learns from (you can change any label)</h4><div class="list"></div>
+<div class="add"><label>A new example of your own<input class="nt" maxlength="90" placeholder="e.g. Where is my order? It still hasn't come"></label><select class="nk" aria-label="Kind for your example"><option>billing</option><option>login</option><option selected>shipping</option></select><button type="button" class="ftbtn main go">Add it</button></div>
+<div class="ctl"><button type="button" class="reset">Start over</button></div></div>
+<div><h4>The test: six tickets it never trains on</h4><div class="big" aria-live="polite"></div><div class="tests"></div><div class="ex"></div></div></div>
+<div class="say" role="status"></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),K=["billing","login","shipping"],L=b.querySelector(".list"),T=b.querySelector(".tests"),big=b.querySelector(".big"),ex=b.querySelector(".ex"),say=b.querySelector(".say"),nt=b.querySelector(".nt"),nk=b.querySelector(".nk");
+let D=FT.EXAMPLES.map(([t,k])=>({t,k,orig:k})),sel=5,last=0;
+const sel_=(v,on)=>{const s=FT.el("select");s.setAttribute("aria-label","Kind");K.forEach(k=>{const o=FT.el("option","",k);o.selected=k===v;s.append(o)});s.onchange=()=>on(s.value);return s};
+const run=()=>{const C=FT.train(D.map(d=>[d.t,d.k]));return FT.TESTS.map(([t,a])=>({t,a,r:FT.sort(C,t)}))};
+const explain=(x)=>{const z=[...x.r.scores.values()].every(v=>v===0),W=x.r.words;return `<p><span class="tk">${FT.esc(x.t)}</span></p><p>${FT.all(x.t).map(w=>`<span class="wd${FT.COMMON.has(w)?" off":""}">${FT.esc(w)}</span>`).join("")}</p>${FT.scores(x.r)}<p style="font:16px/1.45 Inter,sans-serif;margin:8px 0 0">${z?`None of its words (${W.map(w=>`"${FT.esc(w)}"`).join(", ")||"none"}) appear in any example, so every kind scores 0. It falls back to the first kind it learned, billing. That's a guess, not knowledge.`:x.r.tie?`Two kinds tie, so it takes the one it learned first: ${FT.esc(x.r.kind)}.`:`${FT.esc(x.r.kind)} has the biggest total, so it says ${FT.esc(x.r.kind)}.`} ${x.r.kind===x.a?"That's right.":`The right answer is ${FT.esc(x.a)}.`}</p>`};
+const draw=(msg)=>{L.innerHTML="";D.forEach((d,i)=>{const r=FT.el("div","tr"+(d.orig?"":" mine")+(d.orig&&d.k!==d.orig?" bad":"")),x=FT.el("span","x");r.append(FT.el("span","",d.t));x.append(sel_(d.k,v=>{d.k=v;draw(d.orig?(v===d.orig?`You put "${d.t}" back under ${v}.`:`You labeled "${d.t}" as ${v}, a mistake a tired person could make. It believes you, completely.`):`Your example is now labeled ${v}.`)}));if(!d.orig){const rm=FT.el("button","ftbtn","Remove");rm.type="button";rm.onclick=()=>{D.splice(i,1);draw("You removed your example.")};x.append(rm)}r.append(x);L.append(r)});
+ const R=run(),n=R.filter(x=>x.r.kind===x.a).length;big.textContent=`${n} of ${R.length} right`;big.className="big"+(n<R.length?" lo":"");T.innerHTML="";
+ R.forEach((x,i)=>{const t=FT.el("button","tt"+(x.r.kind===x.a?"":" w"));t.type="button";t.setAttribute("aria-pressed",String(i===sel));t.innerHTML=`<span class="r">${x.r.kind===x.a?"right":"WRONG"}</span><span>${FT.esc(x.t)}</span><span class="kd">${FT.esc(x.r.kind)}</span>`;t.onclick=()=>{sel=i;draw(`Here's how it sorted "${x.t}".`)};T.append(t)});
+ ex.innerHTML=explain(R[sel]);const d=n-last;last=n;
+ say.textContent=(msg?msg+" ":"")+(msg?(d>0?`The test score went up to ${n} of ${R.length}.`:d<0?`The test score dropped to ${n} of ${R.length}.`+(/mistake/.test(msg)?" That's how a test catches a mistake you'd never spot by reading the examples.":""):`The test score stays at ${n} of ${R.length}.`):`It gets ${n} of ${R.length} right. "Where is my order" is wrong, and the box under the test says why.`)+(n===R.length&&msg?" Every test ticket is right now.":"")};
+b.querySelector(".go").onclick=()=>{const t=nt.value.trim();if(!t){say.textContent="Type a ticket in the box first, then choose its kind.";nt.focus();return}const W=FT.words(t);if(!W.length){say.textContent=`Every word in "${t}" is a common word it ignores, so it would teach nothing. Try one with a word like "order" or "delivery".`;return}D.push({t,k:nk.value,orig:null});nt.value="";const R=run(),i=R.findIndex(x=>x.r.kind!==x.a);if(i>=0)sel=i;draw(`You taught it "${t}" as ${nk.value}, so it now knows the words "${W.join('", "')}".`)};
+nt.onkeydown=(e)=>{if(e.key==="Enter")b.querySelector(".go").click()};
+b.querySelector(".reset").onclick=()=>{D=FT.EXAMPLES.map(([t,k])=>({t,k,orig:k}));sel=5;last=5;draw("Back to the nine original examples.")};
+last=run().filter(x=>x.r.kind===x.a).length;draw()}</script>
+<p class="so"><b>What this shows:</b> One wrong label lowers the score. One good example you wrote raises it. Fine-tuning is mostly this: better examples, checked against a test.</p><figcaption><b>Figure 4.</b> You wrote the example that fixed it.</figcaption></section>
+<p>This is most of the work in a real fine-tune too. The training run is the short part. The examples are where the weekend goes. <strong>They have to be right, and they have to cover the tickets that will actually come in.</strong></p>
+<h2 id="s-the-five-questions">The five questions</h2>
+<p>Now you know what fine-tuning changes, and what it needs. Before you rent a GPU, answer these, in order.</p>
+<section class="teach" id="fig-ft-path" aria-label="Five numbered questions in a column, joined by arrows. Next to each is what to do if the answer is no. At the bottom, a green box says yes to all five means it&#x27;s probably worth the weekend."><p class="kind diagram">Diagram</p><h3>The five questions, in order</h3><p class="see">Each numbered row is one question, in blue. Next to it, in the white box, is what to do instead if your answer is no. The arrows mean “if yes, go on to the next one”.</p>
+<style>.fp{display:grid;gap:8px;margin-top:16px}.fp>div{display:grid;grid-template-columns:44px 1fr 1.1fr;gap:12px;align-items:center;background:#f7f9fc;border-radius:14px;padding:12px 14px}.fp .n{width:40px;height:40px;border-radius:50%;background:#14305f;color:#fff;font:800 19px/40px Inter,sans-serif;text-align:center}.fp .q{font:700 17px/1.35 Inter,sans-serif;color:#1b57b8}.fp .no{font:600 15.5px/1.4 Inter,sans-serif;color:#16233a;background:#fff;border:2px solid #dfe5ee;border-radius:10px;padding:8px 10px}.fp .no b{color:#b4560a}.fp .go{display:block;text-align:center;background:#e4f5ea;border:3px solid #17703f;border-radius:14px;padding:12px;font:800 18px Inter,sans-serif;color:#17703f}.fp .dn{text-align:center;font:800 20px Inter,sans-serif;color:#4d5b70;line-height:1}@media(max-width:700px){.fp>div{grid-template-columns:44px 1fr}.fp .no{grid-column:1/-1}}</style>
+<div class="fp">
+<div><span class="n">1</span><span class="q">Have you really tried the prompt, with clear instructions and a few examples?</span><span class="no"><b>If not:</b> stop and try it. It may be all you need, and it costs nothing.</span></div>
+<p class="dn" aria-hidden="true">↓</p>
+<div><span class="n">2</span><span class="q">Is it missing a habit, not knowledge?</span><span class="no"><b>If it's knowledge:</b> let it look things up instead. Facts change, and you'd have to train again each time.</span></div>
+<p class="dn" aria-hidden="true">↓</p>
+<div><span class="n">3</span><span class="q">Do you have good examples, approved by someone who knows the job?</span><span class="no"><b>If not:</b> write them first. It will copy them, mistakes and all.</span></div>
+<p class="dn" aria-hidden="true">↓</p>
+<div><span class="n">4</span><span class="q">Can you tell if it worked, with test examples it never trains on?</span><span class="no"><b>If not:</b> set some aside and decide how you'll score them, before you train.</span></div>
+<p class="dn" aria-hidden="true">↓</p>
+<div><span class="n">5</span><span class="q">Does it need to be small, fast, cheap or private?</span><span class="no"><b>If not:</b> you can fine-tune, but a big model with a good prompt may be enough.</span></div>
+<p class="dn" aria-hidden="true">↓</p>
+<span class="go">Yes to all five: it's probably worth the weekend.</span>
+</div>
+<p class="so"><b>What this shows:</b> Each question is a gate. A no at any gate means there’s a cheaper or wiser thing to do first.</p><figcaption><b>Figure 5.</b> Answer them in order.</figcaption></section>
+<ol>
+<li><strong>Have you really tried the prompt?</strong> Clear instructions and three or four examples of exactly what you want, right in the prompt. If that gets you there, stop.</li>
+<li><strong>Is it missing a habit, or knowledge?</strong> Facts belong in retrieval. Fine-tuning is for a tone, a format, a way of sorting, a judgment call made the same way every time.</li>
+<li><strong>Do you have good examples?</strong> Real inputs and the answers you wanted, approved by someone who knows the job. You saw what one bad one does.</li>
+<li><strong>Can you tell if it worked?</strong> A test set it never trains on, and a score you decided on before training. You just wrote that score.</li>
+<li><strong>Does it need to be small, fast, cheap or private?</strong> This is where fine-tuning shines. A small open model, tuned on your job, can run on your own hardware, answer quickly, and keep your data in-house. If none of that matters, a big model with a good prompt may be all you need.</li>
+</ol>
+<p>Now answer them for something you actually want a model to do.</p>
+<section class="teach" id="fig-ft-five" aria-label="The five questions, each with two buttons, filled in for the ticket sorter. Below them, a verdict box that says it&#x27;s probably worth the weekend."><p class="kind interactive">Interactive: you control it</p><h3>Answer the five questions for your own project</h3><p class="see">The five questions, each with two answers. It starts filled in for the ticket sorter from this lesson. The box at the bottom is the verdict, and it changes with every answer. Greyed-out questions don’t matter yet, because an earlier answer already decided.</p><p class="do"><b>Try this:</b> Change an answer and read the verdict. Then press <strong>Clear it for my own project</strong> and answer for a job you want a model to be great at.</p>
+<style>.f5{display:grid;gap:10px;margin-top:14px}.f5 .q{background:#f7f9fc;border-radius:14px;padding:12px 14px}.f5 .q p{margin:0 0 8px;font:700 17px/1.35 Inter,sans-serif;color:#1b57b8}.f5 .q.off{opacity:.45}.f5 .ch{display:flex;flex-wrap:wrap;gap:8px}.f5 .ch button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.f5 .ch button[aria-pressed=true]{background:#14305f;color:#fff}.f5v{margin-top:14px;border-radius:14px;padding:14px 16px;font:16px/1.5 Inter,sans-serif;border:3px solid #dfe5ee;background:#fff}.f5v b{display:block;font:800 20px Inter,sans-serif;margin-bottom:4px}.f5v.go{border-color:#17703f;background:#e4f5ea}.f5v.go b{color:#17703f}.f5v.stop{border-color:#f07f1b;background:#fff3e4}.f5v.stop b{color:#b4560a}.f5who{font:650 15px Inter,sans-serif;color:#4d5b70;margin:0}</style>
+<p class="f5who"></p>
+<div class="f5"></div>
+<div class="f5v" role="status"></div>
+<div class="ctl"><button type="button" class="mine">Clear it for my own project</button><button type="button" class="eg">Show the example again</button></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),box=b.querySelector("div.f5"),v=b.querySelector(".f5v"),who=b.querySelector(".f5who"),
+Q=[["1. Have you really tried the prompt, with clear instructions and three or four examples?",["Yes, and it's not enough","Not really"]],
+["2. What is it missing?",["A habit: a way of doing the job","Knowledge: facts it doesn't have"]],
+["3. Do you have good examples, approved by someone who knows the job?",["Yes","Not yet"]],
+["4. Have you set aside test examples it never trains on, and decided how to score them?",["Yes","Not yet"]],
+["5. Does it need to be small, fast, cheap or private?",["Yes","Not really"]]],
+EG=[0,0,0,0,0];let A=EG.slice(),eg=true;
+const verdict=()=>{const stop=(h,t)=>["stop",h,t];
+ if(A[0]==null)return["","Start with question 1","Your answer appears here as soon as you pick."];
+ if(A[0]===1)return stop("Don't fine-tune yet: try the prompt","Write clear instructions and three or four examples of exactly what you want. If that does the job, you're done, and it cost nothing.");
+ if(A[1]==null)return["","So far, so good","Now question 2."];
+ if(A[1]===1)return stop("Fine-tuning is the wrong tool: let it look things up","Facts change, and you'd have to train again every time they did. Fetch them at question time instead. That's what RAG is for.");
+ if(A[2]==null)return["","A habit: that's what fine-tuning teaches","Now question 3."];
+ if(A[2]===1)return stop("Not yet: write the examples first","Gather real inputs and the answers you wanted, and have someone who knows the job approve them. The model will copy every mistake in them.");
+ if(A[3]==null)return["","Good examples, good start","Now question 4."];
+ if(A[3]===1)return stop("Not yet: decide how you'll know it worked","Set aside some examples it never trains on, and decide how you'll score its answers, before you train. Otherwise you'll judge by feel, and one good answer will fool you.");
+ if(A[4]==null)return["","You're a good candidate","One question left."];
+ if(A[4]===1)return["go","You're a good candidate, but check the cheaper road","You can fine-tune, and it may work well. Since size, speed, cost and privacy don't matter here, a big model with a good prompt may do the same job with less work. Compare the two on your test examples."];
+ return["go","It's probably worth the weekend","Yes to all five. A small open model, tuned on your examples, could do this job on your own hardware, quickly, with your data in-house. Prove it with your test examples."]};
+const draw=()=>{box.innerHTML="";const first=A.findIndex((a,i)=>a==null||(i===0&&a===1)||(i===1&&a===1)||(i>1&&i<4&&a===1));
+ who.textContent=eg?"Filled in for the ticket sorter from this lesson, as an example. Change any answer, or clear it for your own project.":"Your own project. Answer from the top; each answer changes the verdict.";
+ Q.forEach(([q,o],i)=>{const c=FT.el("div","q"+(first>=0&&i>first?" off":"")),ch=FT.el("div","ch");c.append(FT.el("p","",q));o.forEach((t,j)=>{const x=FT.el("button","",t);x.type="button";x.setAttribute("aria-pressed",String(A[i]===j));x.onclick=()=>{A[i]=j;draw()};ch.append(x)});c.append(ch);box.append(c)});
+ const [k,h,t]=verdict();v.className="f5v"+(k?" "+k:"");v.innerHTML=`<b>${FT.esc(h)}</b>${FT.esc(t)}`};
+b.querySelector(".mine").onclick=()=>{A=[null,null,null,null,null];eg=false;draw()};b.querySelector(".eg").onclick=()=>{A=EG.slice();eg=true;draw()};draw()}</script>
+<p class="so"><b>What this shows:</b> Most projects stop at question 1 or 2, and that’s good news: a better prompt or a lookup is far cheaper. The ones that get through all five are worth the weekend.</p><figcaption><b>Figure 6.</b> Your project, your verdict.</figcaption></section>
+<h2 id="s-check-yourself">Check yourself</h2>
+<p>Five questions. They’re graded as soon as you press the button, with a reason under each answer.</p>
+<form class="quiz" id="quiz" data-quiz="learn-should-you-fine-tune" novalidate><fieldset><legend>1. Your chatbot doesn’t know your store’s current prices. What should you try?</legend><label><input type="radio" name="q0" value="0"><span>Fine-tune it on your price list</span></label><label><input type="radio" name="q0" value="1"><span>Let it look up the price list at question time</span></label><label><input type="radio" name="q0" value="2"><span>Train a bigger model from scratch</span></label><label><input type="radio" name="q0" value="3"><span>Ask it to guess and correct it when it’s wrong</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>2. What does fine-tuning change that a better prompt doesn’t?</legend><label><input type="radio" name="q1" value="0"><span>The words you send with each question</span></label><label><input type="radio" name="q1" value="1"><span>The documents it reads before answering</span></label><label><input type="radio" name="q1" value="2"><span>The model itself, so the habit is part of it</span></label><label><input type="radio" name="q1" value="3"><span>Nothing. They do exactly the same thing</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>3. One of your nine training examples has the wrong label. What happens?</legend><label><input type="radio" name="q2" value="0"><span>The model spots it and ignores it</span></label><label><input type="radio" name="q2" value="1"><span>The model learns the mistake, and can get new tickets wrong because of it</span></label><label><input type="radio" name="q2" value="2"><span>Nothing, because one example out of nine is too few to matter</span></label><label><input type="radio" name="q2" value="3"><span>Training stops with an error</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>4. Why set aside test examples the model never trains on?</legend><label><input type="radio" name="q3" value="0"><span>To make training faster</span></label><label><input type="radio" name="q3" value="1"><span>So you have spare examples if some get lost</span></label><label><input type="radio" name="q3" value="2"><span>So you can measure whether it worked, instead of judging by one good answer</span></label><label><input type="radio" name="q3" value="3"><span>Because a model can only train on a few examples at a time</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>5. Your sorter gets “Where is my order” wrong because no example used those words. What’s the best fix?</legend><label><input type="radio" name="q4" value="0"><span>Rent a bigger GPU and train for longer</span></label><label><input type="radio" name="q4" value="1"><span>Remove that ticket from the test</span></label><label><input type="radio" name="q4" value="2"><span>Add good examples like it to the training set, then test again</span></label><label><input type="radio" name="q4" value="3"><span>Switch to a different kind of model</span></label><p class="qwhy" hidden></p></fieldset><label class="qwho">Your name (required)<input name="who" autocomplete="name" maxlength="60" required aria-required="true"></label><button class="qgo" type="submit">Check my answers</button><p class="qsay" role="status"></p><div class="receipt" hidden></div></form>
+<h2 id="s-what-you-now-know">What you now know</h2>
+<ul>
+<li>There are three ways to change what a model does: a better prompt, looking things up, and fine-tuning. Try them in that order.</li>
+<li>Fine-tuning teaches habits, not facts. Facts that change belong in a lookup.</li>
+<li>A tuned model learns from your examples and copies them, mistakes included. The examples are most of the work.</li>
+<li>You can’t tell if it worked by feel. Set aside a test it never trains on, and score it before and after.</li>
+<li>Fine-tuning shines when the job has to run small, fast, cheap or private.</li>
+</ul>
+<p>In the masterclass you take a general open model and, in one weekend on a rented GPU, turn it into an expert at a job you choose. You write two hundred good examples, train a small add-on called a LoRA adapter, prove it worked with a blind test against the model you started with, and bring it home to run on your own machine.</p>
+<script src="/books/_kit/quiz.js"></script><script src="/books/_kit/runner.js"></script></main><section class="next"><h2>Build the rest of it</h2><p>In <i>One GPU, One Weekend, One Expert Model</i> you keep going from this file until the whole thing is yours.</p><a href="/courses/the-art-of-adaptation">See the masterclass</a><a href="/courses/the-art-of-adaptation#sample" style="background:transparent;color:#fff;border:2px solid #fff;margin-left:8px">Try its free lab</a><p style="margin-top:24px"><a href="/learn" style="background:none;color:#fff;padding:0;text-decoration:underline">More free lessons</a></p><form id="list"><label for="list-email">Want the next free lesson? I'll email you when it's out. It's free.</label><div><input id="list-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><button>Sign me up</button></div><input name="website" tabindex="-1" autocomplete="off" hidden><p role="status"></p></form></section>
+<dialog id="big" aria-label="Enlarged picture"><button id="shut">Close</button><img alt=""></dialog><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const was=b.textContent,t=b.closest('.codebox').querySelector('pre').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>b.textContent=was,1800)}));
+const list=document.getElementById('list'),says=list.querySelector('p');list.addEventListener('submit',async e=>{e.preventDefault();const b=list.querySelector('button');b.disabled=true;says.textContent='Saving...';let m="That didn't save. Please try again.",ok=false;try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:list.email.value,website:list.website.value,source:location.pathname+' (lesson end)'})});ok=r.ok;if(!ok)m=(await r.json()).error||m}catch{}if(ok){(window.track||function(){})('generate_lead',{where:'lesson end'});try{localStorage.setItem('drlee-on-list','1')}catch{}list.querySelector('div').remove();m="You're in. I'll write when the next lesson is ready."}says.textContent=m;b.disabled=false});
+const big=document.getElementById('big');document.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>{const i=z.querySelector('img'),o=big.querySelector('img');o.src=i.currentSrc;o.alt=i.alt;big.showModal()}));document.getElementById('shut').addEventListener('click',()=>big.close());big.addEventListener('click',e=>{if(e.target!==big.querySelector('img'))big.close()});
+</script><script src="/track.js" defer></script></body></html>

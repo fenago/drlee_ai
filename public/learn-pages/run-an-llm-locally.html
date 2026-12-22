@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Run a Local LLM with Ollama and Gemma 4 (Free Lesson) | DrLee.ai</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A whole AI model can live on your computer: no account, no monthly bill, nothing uploaded. See what a model really is, work out whether one fits on your machine, and have your first private conversation."><link rel="canonical" href="https://drlee.ai/learn/run-an-llm-locally"><link rel="icon" href="/icon.png"><meta property="og:title" content="Run a Local LLM: Gemma 4 on Your Own Computer"><meta property="og:description" content="A whole AI model can live on your computer: no account, no monthly bill, nothing uploaded. See what a model really is, work out whether one fits on your machine, and have your first private conversation."><meta property="og:url" content="https://drlee.ai/learn/run-an-llm-locally"><meta property="og:image" content="https://drlee.ai/opengraph-image"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;650;800&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1520);--ink:light-dark(#152033,#e8edf6);--mute:light-dark(#55627a,#a9b5c9);--soft:light-dark(#eef3fb,#1a2333);--blue:light-dark(#1b57b8,#8db8ff);--or:#f28c28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,summary,figcaption,nav,th,.by{font-family:Inter,system-ui,sans-serif}
+header{background:#0f2f66;color:#fff}header>div{max-width:1080px;margin:auto;padding:48px 20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+header img{width:100%;border-radius:6px;display:block}h1{font-size:clamp(34px,5.4vw,52px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;text-wrap:balance}header p{font-size:20px;line-height:1.5;margin:0 0 18px;color:#dbe6fb}.by{font-size:15px!important}
+main{max-width:720px;margin:auto;padding:36px 20px 90px}main figure{margin:34px 0}main figure img{width:100%;height:auto;background:#fff;border-radius:8px;display:block}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:60px 0 14px;text-wrap:balance}h3{font-size:21px;line-height:1.25;margin:38px 0 8px}h4{font-size:16px;margin:0 0 8px}
+figcaption{font-size:14.5px;line-height:1.5;color:var(--mute);margin-top:10px}.code figcaption{margin:0 0 6px;font-weight:600}
+pre{background:var(--soft);border-radius:8px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,Menlo,monospace;margin:16px 0}.code pre{margin:0}code{font:.87em ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.box,details{background:var(--soft);border-radius:12px;padding:20px 22px;margin:26px 0}.box>:last-child,details>:last-child{margin-bottom:0}summary{cursor:pointer;font-weight:650;min-height:28px}
+.math{overflow-x:auto;overflow-y:hidden}table{border-collapse:collapse;margin:22px 0}td,th{padding:8px 22px 8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);text-align:left}
+a{color:var(--blue)}dt{font:650 16px Inter,sans-serif;margin-top:16px}dd{margin:2px 0 0}li{margin:8px 0;overflow-wrap:anywhere}
+@media(max-width:700px){header>div{grid-template-columns:1fr;padding:32px 20px}header img{max-width:300px}}nav{background:#0b244f}nav div{max-width:1080px;margin:auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}nav a{color:#fff;font-size:15px;text-decoration:none;padding:10px 0}nav img{height:38px;width:auto;filter:invert(1) brightness(2);display:block}.next{background:#0f2f66;color:#fff;padding:56px 20px;text-align:center}.next h2{margin:0 auto 12px;max-width:20ch}.next p{margin:0 auto 24px;max-width:46ch;color:#dbe6fb}.next a{display:inline-block;background:#fff;color:#0f2f66;font:650 17px Inter,sans-serif;padding:15px 26px;border-radius:12px;text-decoration:none}
+.wide{width:min(1000px,100vw - 40px);margin-left:calc(50% - min(1000px,100vw - 40px)/2)}.wide figcaption{max-width:720px;margin-inline:auto}
+.zoom{display:block;width:100%;padding:0;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}.zoom img{border-radius:0!important}.zoom:focus-visible,.bar :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wide video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:#fff}
+.codebox{border-radius:12px;overflow:hidden;background:var(--soft);margin:16px 0}.codebox pre{margin:0!important;border-radius:0}.bar{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;background:#14305f;color:#c9d8f3;font:600 14px Inter,sans-serif}.bar span{margin-right:auto}.bar button,.bar a{font:650 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;white-space:nowrap}.bar button{background:#f28c28;color:#16233a}.bar a{background:#fff;color:#14305f}
+dialog{border:0;padding:0;background:#fff;max-width:none;max-height:none;width:100vw;height:100dvh;overflow:auto}dialog::backdrop{background:#0b244f}dialog img{display:block;margin:auto;width:100%;max-width:1400px;min-height:100%;object-fit:contain}dialog button{position:fixed;top:12px;right:12px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#14305f;color:#fff;font:650 16px Inter,sans-serif;cursor:pointer;z-index:1}@media(max-width:700px) and (orientation:portrait){dialog img{width:auto;max-width:none;height:70dvh;min-height:0;margin:15dvh 0}}
+
+.tab{margin:20px 0}math{font-size:1.1em}.box h4{font-size:17px}
+.next form{max-width:520px;margin:48px auto 0;padding-top:36px;border-top:1px solid #ffffff40}.next label{font:650 18px/1.4 Inter,sans-serif}.next form div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.next input[type=email]{flex:1;min-width:190px;min-height:52px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff1a;color:#fff;font:17px Inter,sans-serif;padding:0 16px}.next input::placeholder{color:#dbe6fb}.next button{min-height:52px;border:0;border-radius:12px;background:#f28c28;color:#1a1206;font:650 17px Inter,sans-serif;padding:0 22px;cursor:pointer}.next form p{margin:14px auto 0;color:#fff;font-weight:600}.next :focus-visible{outline:3px solid #fff;outline-offset:2px}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Run a Local LLM with Ollama and Gemma 4 (Free Lesson)", "description": "A whole AI model can live on your computer: no account, no monthly bill, nothing uploaded. See what a model really is, work out whether one fits on your machine, and have your first private conversation.", "url": "https://drlee.ai/learn/run-an-llm-locally", "learningResourceType": "Interactive lesson", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "Dr. Ernesto Lee"}, "isPartOf": {"@type": "Course", "name": "Your Private AI Lab", "url": "https://drlee.ai/courses/private-ai-lab"}}</script></head><body>
+<nav><div><a href="/"><img src="/DrLeeAI_Logo.png" alt="DrLee.ai home"></a><a href="/courses/private-ai-lab">See the masterclass</a></div></nav>
+<header><div><div><h1>Run a Local LLM: Gemma 4 on Your Own Computer</h1><p>A whole AI model can live on your computer: no account, no monthly bill, nothing uploaded. See what a model really is, work out whether one fits on your machine, and have your first private conversation.</p><p class="by">A free lesson from the masterclass <i>Your Private AI Lab</i>, by Dr. Ernesto Lee. Hands-on, about 20 minutes.</p></div><img src="/covers/private-ai-lab.webp" alt="Cover of the Your Private AI Lab masterclass"></div></header>
+<main><style>.teach,.turn{color-scheme:light;color:#16233a}.inside{background:var(--soft);border-radius:18px;padding:22px 26px;margin:0 0 28px}.inside h2{font:750 15px/1.3 Inter,sans-serif;margin:0 0 8px;color:var(--mute)}.inside ul{margin:0;padding:0;list-style:none}.inside a{display:block;padding:8px 0;font:600 17px/1.35 Inter,sans-serif;text-decoration:none}.inside li{margin:0}.py .bar>span{flex:none}.inside a:hover{text-decoration:underline}
+.epi{margin:36px 0 44px;padding:0;border:0}.epi p{font:italic 400 clamp(24px,3.6vw,32px)/1.35 "Source Serif 4",Georgia,serif;margin:0}.epi footer{font:600 15px/1.4 Inter,sans-serif;color:var(--mute);margin-top:12px}
+.teach>figcaption{font-size:15px;margin-top:14px}.teach button:not(.zoom){cursor:pointer}
+.teach,.turn{margin:44px calc(50% - min(50vw - 16px,460px));padding:28px;border:1px solid #cfd8e6;border-radius:20px;background:#fff;font-family:Inter,sans-serif}
+.teach h3,.turn h3{margin:0 0 6px;font:800 26px/1.25 Inter,sans-serif;color:#14305f}.teach p,.teach label,.teach dl{font:17px/1.5 Inter,sans-serif;margin:0}
+.teach svg{display:block;width:100%;height:auto;margin:14px 0}.teach svg text{font-family:Inter,sans-serif}.ax{font-size:16px;fill:#4d5b70}.ax.big{font-weight:650;fill:#16233a}
+.teach input{display:block;width:100%;height:44px;accent-color:#14305f;cursor:pointer}.teach dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 18px}.teach dl div{background:#f2f5fa;border-radius:14px;padding:14px 16px}.teach dt{font-size:15px;color:#4d5b70;font-weight:600}.teach dd{margin:2px 0 0;font:800 26px/1.2 Inter,sans-serif;color:#16233a;font-variant-numeric:tabular-nums}
+.teach .say{font-weight:650;min-height:3em;color:#14305f}.step{min-height:7.2em}.step b{display:block;font:800 21px/1.3 Inter,sans-serif;color:#b4560a;margin-top:8px}.step span{display:block;margin-top:4px;font:17px/1.5 Inter,sans-serif;color:#16233a}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 16px Inter,sans-serif;color:#4d5b70}.nav button,.py button{font:650 16px Inter,sans-serif;min-height:46px;border-radius:12px;padding:0 22px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.nav .next,.py .run{background:#14305f;color:#fff}.nav button:disabled{opacity:.35;cursor:default}
+.py{margin:28px 0}.py figcaption{font:600 15px/1.4 Inter,sans-serif;color:#4d5b70;margin:0 0 8px;text-align:left}.py .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#14305f;color:#fff;border-radius:14px 14px 0 0;padding:8px 10px 8px 18px;font:650 15px Inter,sans-serif}.py .bar button{min-height:40px;padding:0 16px;font-size:15px;margin-left:8px;border-color:#ffffff80;background:transparent;color:#fff}.py .bar .run{background:#f07f1b;border-color:#f07f1b;color:#16233a}.py button:disabled{opacity:.7}.py button[hidden]{display:none}.py .bar span:last-child{margin-left:auto}
+.py textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #cfd8e6;border-top:0;border-radius:0 0 14px 14px;background:#f2f5fa;color:#16233a;padding:18px;font:15.5px/1.65 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;resize:none;overflow:auto hidden;white-space:pre;tab-size:4}.py textarea:focus-visible,.teach :focus-visible,.py button:focus-visible{outline:3px solid #f07f1b;outline-offset:2px}
+.py output{display:block;white-space:pre-wrap;background:#0f1d38;color:#eaf1ff;border-radius:14px;padding:16px 18px;margin-top:8px;font:15.5px/1.6 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace}.py output[hidden]{display:none}.py output p{font:600 16px/1.5 Inter,sans-serif;margin:8px 0 0;white-space:normal;color:inherit}.py output p:first-child{margin-top:0}.py output .note{color:#b9c8e6}.py output .bad{color:#ffb3a8}.py output .good{color:#8ee6b4}
+.turn{background:#fff8ee;border-color:#f2cfa4;margin-left:0;margin-right:0}.turn>p{margin:8px 0 0}.turn details{margin-top:8px}
+@media(max-width:600px){.teach,.turn{padding:18px}.teach dl{grid-template-columns:1fr 1fr}.teach dl div:first-child{grid-column:1/-1}.ax{font-size:24px}.ax.big{font-size:26px}.step{min-height:11em}}
+@media(prefers-reduced-motion:reduce){.mk,.pt *{transition:none}}
+.quiz{margin:28px 0;font:17px/1.5 Inter,sans-serif}.quiz fieldset{border:1px solid #cfd8e6;border-radius:18px;background:#fff;color:#16233a;margin:0 0 14px;padding:20px 22px;color-scheme:light}.quiz legend{float:left;width:100%;font:750 18px/1.4 Inter,sans-serif;padding:0;margin:0 0 10px}.quiz legend+*{clear:both}
+.quiz fieldset label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1.5px solid transparent}.quiz fieldset label:hover{background:#f2f5fa}.quiz fieldset label:has(:checked){background:#e8effa;border-color:#14305f}.quiz fieldset:disabled label{cursor:default}.quiz input[type=radio]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#14305f}.quiz :focus-visible{outline:3px solid #f07f1b;outline-offset:2px}
+.quiz .miss{border-color:#f07f1b;box-shadow:0 0 0 2px #f07f1b}.quiz .yes{border-color:#1d8a4c}.quiz .no{border-color:#c5372c}.quiz fieldset label.key{background:#e4f5ea;border-color:#1d8a4c}.quiz label.key::after{content:"✓ answer";margin-left:auto;font-weight:750;color:#116b3a;white-space:nowrap}.quiz .no label:has(:checked):not(.key){background:#fdecea;border-color:#c5372c}.quiz .qwhy{margin:10px 0 0;padding:12px 14px;border-radius:12px;background:#f2f5fa;font-size:16px}
+.quiz .qwho{display:block;font-weight:650;margin:22px 0 14px}.quiz .qwho input{display:block;width:100%;max-width:420px;min-height:48px;margin-top:6px;padding:0 14px;border-radius:12px;border:1.5px solid #7d8ba3;background:#fff;color:#16233a;font:17px Inter,sans-serif}.quiz .qgo,.quiz .qbar button{font:700 17px Inter,sans-serif;min-height:48px;padding:0 24px;border-radius:12px;border:1.5px solid #f07f1b;background:#f07f1b;color:#16233a;cursor:pointer}.quiz .qgo[hidden]{display:none}.quiz .qbar button{background:#fff;border-color:#14305f;color:#14305f}.quiz .qsay{margin:12px 0;font-weight:600}
+.receipt .card{display:grid;grid-template-columns:1fr 210px;gap:24px;align-items:center;background:#0f2f66;color:#fff;border-radius:22px;padding:26px}.receipt small{display:block;font:600 15px Inter,sans-serif;color:#c9d8f5}.receipt strong{display:block;font:800 28px/1.2 Inter,sans-serif;margin:4px 0;overflow-wrap:anywhere}.receipt .qscore{display:block;font:800 40px/1.1 Inter,sans-serif;color:#ffb266;margin:6px 0 14px}.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}.receipt dl div{display:contents}.receipt dt{font:600 15px/1.5 Inter,sans-serif;color:#c9d8f5}.receipt dd{margin:0;font:700 16px/1.5 ui-monospace,Menlo,Consolas,monospace}.receipt .qr{background:#fff;border-radius:14px;padding:6px}.receipt .qr svg{display:block;width:100%;height:auto}.receipt p{font-size:16px;margin:14px 0}.receipt .qbar{display:flex;flex-wrap:wrap;gap:10px}.receipt textarea{width:100%;min-height:80px}
+@media(max-width:600px){.quiz fieldset{padding:16px}.receipt .card{grid-template-columns:1fr;padding:20px}.receipt .qr{max-width:240px}}
+.py .bar>span:last-child{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 auto;justify-content:flex-end}.py .bar .bar button,.py .bar>span button{margin-left:0}.receipt dt,.receipt dd{margin:0!important;line-height:1.5!important}
+@media(max-width:600px){.py .bar{padding:10px}.py .bar>span:last-child{width:100%;margin:0;justify-content:flex-start}.py .bar>span button{flex:1 1 auto;padding:0 10px}}
+.py .bar button{text-align:center;justify-content:center}
+.alg{font-family:Inter,sans-serif;margin:10px 0}.alg>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 10px;margin:8px 0}.alg span{display:grid;justify-items:center;border-radius:12px;padding:6px 14px;border:2.5px solid;background:#fff;min-width:58px}.alg b{font:800 26px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}.alg small{font:650 14.5px/1.25 Inter,sans-serif;color:#16233a;text-align:center}.alg i{font:800 24px/52px Inter,sans-serif;font-style:normal;color:#4d5b70}.alg .in{color:#1b57b8;background:#eef3fb}.alg .w{color:#b4560a;background:#fff0de;border-color:#f07f1b}.alg .sum{color:#6b3fa0;background:#f3edfa}.alg .out{color:#17703f;background:#e4f5ea}.alg .plain{color:#16233a;background:#f2f5fa;border-color:#9aa7ba}
+main .algebra{background:#fff;color-scheme:light;border:1px solid #cfd8e6;border-radius:18px;padding:16px;margin:26px 0}.algebra figcaption{text-align:center;font-size:15.5px;color:#4d5b70}
+.teach .kind{display:inline-block;font:750 14.5px/1.2 Inter,sans-serif;border-radius:20px;padding:7px 14px;margin:0 0 12px;background:#eef1f6;color:#16233a}.teach .kind.interactive{background:#f07f1b}.teach .kind.animation{background:#dfe9f8;color:#14305f}.teach .see{margin:6px 0 0}.teach .do{background:#fff3e4;border-left:5px solid #f07f1b;border-radius:0 10px 10px 0;padding:11px 14px;margin:14px 0 16px}.teach .so{background:#eef3fb;border-radius:12px;padding:13px 16px;margin:18px 0 0}.teach .so b,.teach .do b{font-weight:800}
+.inside h3{font:750 15px/1.3 Inter,sans-serif;margin:20px 0 6px;color:var(--mute)}.inside .promise{margin:0 0 4px;list-style:none;padding:0}.inside .promise li{font:650 19px/1.4 Inter,sans-serif;margin:0 0 8px;padding-left:28px;position:relative}.inside .promise li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:800}.hands{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px}.hands b{font:750 16px Inter,sans-serif}.hands a{padding:5px 0;font-size:15.5px;font-weight:550}@media(max-width:600px){.hands{grid-template-columns:1fr}}
+.turn .lvl{display:inline-block;font:800 14.5px/1.2 Inter,sans-serif;border-radius:20px;padding:7px 14px;background:#14305f;color:#fff;margin:0 0 12px}.turn ul,.turn ol{font:17px/1.55 Inter,sans-serif}.turn>p{font:17px/1.55 Inter,sans-serif}.turn>.lvl{font:800 14.5px/1.2 Inter,sans-serif}
+@media(max-width:600px){.alg>div{gap:6px}.alg span{padding:5px 9px;min-width:46px}.alg b{font-size:21px}.alg i{font-size:19px;line-height:44px}.alg small{font-size:14px}}
+.teach .story{min-height:5.6em}.inside ul:not(.promise){columns:2;column-gap:26px}.inside .hands ul{columns:1!important}.inside li{break-inside:avoid}@media(max-width:600px){.teach .story{min-height:10.5em}.inside ul:not(.promise){columns:1}}
+.board button{font:650 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.board button:disabled{opacity:.4;cursor:default}.board .btabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}.board .btabs [aria-pressed=true],.board .bbar [aria-pressed=true]{background:#14305f;color:#fff}.board .bask p{font:650 18px/1.5 Inter,sans-serif;margin:0 0 14px;background:#fff3e4;border-left:5px solid #f07f1b;border-radius:0 10px 10px 0;padding:12px 14px}.board .bbar,.board .bpal{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.board .bpal button{border-color:transparent;background:#f2f5fa;color:#16233a;display:flex;align-items:center;gap:9px}.board .bpal button::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--c)}.board .bpal [aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c);background:#fff}
+.board .bhold{position:relative}.board canvas{display:block;width:100%;height:auto;border:3px solid #14305f;border-radius:16px;background:#fff;touch-action:none}.board .bhold input{position:absolute;width:190px;height:46px;border:2.5px solid #f07f1b;border-radius:10px;padding:0 10px;font:700 18px Inter,sans-serif;background:#fff}.board .bsay,.board .bwho{display:block;font:650 17px/1.4 Inter,sans-serif;margin:16px 0}.board .bsay textarea,.board .bwho input{display:block;width:100%;margin-top:6px;border:1.5px solid #7d8ba3;border-radius:12px;padding:11px 14px;font:17px/1.5 Inter,sans-serif;background:#fff;color:#16233a}.board .bwho input{max-width:420px;height:48px}.board button.main{background:#f07f1b;border-color:#f07f1b;color:#16233a}.board .bnote{font:650 16.5px/1.4 Inter,sans-serif;color:#b4560a;margin:10px 0;min-height:1.4em}
+.board .bcheck{background:#f2f5fa;border-radius:16px;padding:18px}.board .bcheck h4{font:800 18px Inter,sans-serif;margin:0 0 8px}.board .bcheck label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font:600 17px/1.4 Inter,sans-serif;cursor:pointer}.board .bcheck input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#17703f}.board .bcount{font:700 16.5px/1.45 Inter,sans-serif;margin:10px 0 0;color:#14305f}.board details{margin-top:14px}.board .model{margin:12px 0 0;padding:14px}.board :focus-visible{outline:3px solid #f07f1b;outline-offset:2px}.teach.board,.teach [hidden]{}.board [hidden]{display:none!important}
+.inside details{background:none;padding:0;margin:14px 0 0;border-top:1px solid #8fa3c455;border-radius:0}.inside summary{font:700 17px/1.3 Inter,sans-serif;padding:14px 0;cursor:pointer;min-height:44px}.inside details>ul{margin:0 0 10px}
+.turn .teach{margin:20px 0;padding:18px}.turn h4{font:800 18px/1.3 Inter,sans-serif;margin:24px 0 6px;color:#14305f}.turn ol li,.turn ul li{margin:0 0 8px}.turn pre{font-size:15px;background:#fff}
+</style><div class="inside" role="navigation" aria-label="The promise of this lesson"><h2>The promise of this lesson</h2><ul class="promise"><li>You’ll know where your words go when you use a chatbot, and how to keep them at home.</li><li>You’ll see what a model really is: one big file of numbers.</li><li>You’ll work out, with simple arithmetic, whether a model fits on your own computer.</li><li>You’ll have the exact commands to start your first private conversation.</li></ul><details><summary>Sections</summary><ul><li><a href="#s-where-your-words-go">Where your words go</a></li><li><a href="#s-a-model-is-a-file-of-numbers">A model is a file of numbers</a></li><li><a href="#s-how-big-is-the-file">How big is the file?</a></li><li><a href="#s-squeezing-a-model-down">Squeezing a model down</a></li><li><a href="#s-will-it-fit-on-your-computer">Will it fit on your computer?</a></li><li><a href="#s-your-first-private-conversation">Your first private conversation</a></li><li><a href="#s-what-to-expect">What to expect</a></li><li><a href="#s-check-yourself">Check yourself</a></li><li><a href="#s-what-you-now-know">What you now know</a></li></ul></details><details><summary>Hands-on: everything you can touch</summary><div class="hands"><div><b>You control it</b><ul><li><a href="#fig-pl-fit">Will it fit on your computer?</a></li></ul></div><div><b>Step through it</b><ul><li><a href="#fig-pl-squeeze">Squeezing a model: round every number to one of 16 values</a></li><li><a href="#fig-pl-run">What happens when you type ollama run gemma4</a></li></ul></div><div><b>Run and change the code</b><ul><li><a href="#run-1">The size of each model's numbers, at two precisions</a></li><li><a href="#run-2">Round eight numbers to fewer and fewer bits</a></li><li><a href="#run-3">Run the code</a></li></ul></div><div><b>Quiz</b><ul><li><a href="#quiz">A quiz that grades itself</a></li></ul></div></div></details></div><blockquote class="epi"><p>Privacy is the power to selectively reveal oneself to the world.</p><footer>Eric Hughes, <em>A Cypherpunk’s Manifesto</em>, 1993</footer></blockquote>
+<p>Think about what you typed into a free chatbot last week. A tax question with real numbers? A note about a health worry? Part of a work contract? Every time, you handed it to somebody else’s computer.</p>
+<p>It doesn’t have to work that way. Open models, ones whose makers publish them for anyone to download, can run entirely on your own machine. There’s no account and no bill, and your words stay with you.</p>
+<p>In this lesson you’ll see what a model really is, work out whether one fits on your computer, and get the exact steps for your first private conversation.</p>
+<h2 id="s-where-your-words-go">Where your words go</h2>
+<section class="teach" id="fig-pl-where" aria-label="Two rows. In the top row, a question travels across the internet to a company&#x27;s computer, shown in red, and the answer comes back. In the bottom row, the same question goes into your own computer&#x27;s memory, shown in purple, and the answer comes out in green without leaving."><p class="kind diagram">Diagram</p><h3>Where your words go: a cloud chatbot, and a private one</h3><p class="see">Each row is one trip a question takes, read from left to right. The blue box is your question. The middle box is where the work happens: red for someone else’s computer, purple for your own. The green box is the answer.</p>
+<div class="plw">
+  <div class="plrow">
+    <h4>A chatbot in the cloud</h4>
+    <div class="plbox">Your question<small>"Here is my tax letter. What does it mean?"</small></div>
+    <i>→</i>
+    <div class="plbox warn">Across the internet, to their computer<small>A company's computer reads it, runs the model and sends back an answer. What happens to your words next is up to them.</small></div>
+    <i>→</i>
+    <div class="plbox out">The answer<small>comes back to you</small></div>
+  </div>
+  <div class="plrow">
+    <h4>A private AI on your own computer</h4>
+    <div class="plbox">Your question<small>"Here is my tax letter. What does it mean?"</small></div>
+    <i>→</i>
+    <div class="plbox mid">Your computer's memory<small>The model is a file on your own disk. Your computer reads your words and runs the model. No internet needed.</small></div>
+    <i>→</i>
+    <div class="plbox out">The answer<small>never left the room</small></div>
+  </div>
+</div>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{ const b = document.currentScript.closest(".teach"); b.querySelector(".plw").setAttribute("data-ready", "1"); }</script>
+<p class="so"><b>What this shows:</b> The model does the same job in both rows. The only thing that changes is whose computer it runs on, and that decides who gets to read your words.</p><figcaption><b>Figure 1.</b> The same question, two different trips.</figcaption></section>
+<p>So the first step isn’t technical. <strong>Make your list.</strong> Before installing anything, write down the things you’d never paste into a public chatbot: family finances, medical notes, client files, your journal. That list is the reason to build this, and it’s what you’ll point your private AI at later in the masterclass.</p>
+<h2 id="s-a-model-is-a-file-of-numbers">A model is a file of numbers</h2>
+<p>“Downloading an AI” sounds mysterious. It isn’t. A language model is a file, and that file holds one thing: numbers. Billions of them. When the model answers you, your computer is doing arithmetic with those numbers, very fast.</p>
+<section class="teach" id="fig-pl-file" aria-label="A row of eight decimal numbers, followed by a dashed box saying &quot;and billions more&quot;. Below it, a table of five Gemma 4 models on Ollama with how many numbers each holds and its download size."><p class="kind diagram">Diagram</p><h3>A model is a file full of numbers</h3><p class="see">The blue boxes are eight numbers, made up to show what’s inside a model. The table lists the five models in the Gemma 4 family, as Ollama lists them: how many numbers each one holds, and how big its download is. The highlighted row is the one you’ll run first.</p>
+<p class="lead" style="margin-top:12px">Here are eight of them, made up for the picture. A real model is nothing but numbers like these, billions of them, stored one after another in a file.</p>
+<div class="plnums" aria-hidden="true"><span>0.82</span><span>-0.41</span><span>0.07</span><span>-0.93</span><span>0.55</span><span>0.30</span><span>-0.12</span><span>0.66</span><span class="more">… and billions more</span></div>
+<table class="pltbl">
+  <thead><tr><th>Model on Ollama</th><th>Numbers inside</th><th>Download size</th></tr></thead>
+  <tbody>
+    <tr><td>gemma4:e2b</td><td>4.65 billion</td><td>4.6 GB</td></tr>
+    <tr class="hot"><td>gemma4:e4b (what <code>gemma4</code> gives you)</td><td>7.52 billion</td><td>6.6 GB</td></tr>
+    <tr><td>gemma4:12b</td><td>11.9 billion</td><td>8.0 GB</td></tr>
+    <tr><td>gemma4:26b</td><td>25.2 billion</td><td>19 GB</td></tr>
+    <tr><td>gemma4:31b</td><td>30.7 billion</td><td>20 GB</td></tr>
+  </tbody>
+</table>
+<style>.plnums{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.plnums span{min-width:64px;text-align:center;padding:10px 8px;border-radius:10px;border:3px solid #1b57b8;background:#fff;font:700 18px Inter,sans-serif;color:#1b57b8;font-variant-numeric:tabular-nums}.plnums .more{border-style:dashed;color:#4d5b70;border-color:#9aa7ba;min-width:0}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{ const b = document.currentScript.closest(".teach"); b.querySelector(".pltbl").setAttribute("data-models", String(PL.MODELS.length)); }</script>
+<p class="so"><b>What this shows:</b> A bigger model holds more numbers, so its file is bigger. More numbers usually means a smarter model, and also more memory to run it.</p><figcaption><b>Figure 2.</b> Sizes as listed on ollama.com. People call these numbers “parameters”, so “12b” means about 12 billion parameters. The “e” in e2b and e4b means “effective”, explained below.</figcaption></section>
+<p>To run a model, your computer has to hold the whole file in its memory at once. So the one question that matters is: <strong>how big is the file?</strong></p>
+<h2 id="s-how-big-is-the-file">How big is the file?</h2>
+<p>Each number takes up some space. At full size, a model stores each number in 16 bits. A byte is 8 bits, so that’s 2 bytes per number. A billion numbers at 2 bytes each is 2 billion bytes, which is 2 gigabytes (GB).</p>
+<p>So the arithmetic is short. Multiply how many billion numbers by how many bytes each, and you get gigabytes. Then allow some extra, because while the model talks it needs working space too. This lesson uses a rough allowance of one fifth more. It’s a rule of thumb, not a measurement: the real amount depends on the model and on how long your conversation gets.</p>
+<figure class="algebra"><div class="alg"><div><span class="in"><b>12</b><small>billion numbers</small></span><i>×</i><span class="w"><b>0.5</b><small>bytes each, at 4 bits</small></span><i>=</i><span class="sum"><b>6</b><small>GB of numbers</small></span><i>×</i><span class="plain"><b>1.2</b><small>room to work</small></span><i>=</i><span class="out"><b>7.2</b><small>GB, roughly</small></span></div></div><figcaption>Billions of numbers, times bytes for each number, gives gigabytes. Add a fifth for room to work. Rough, but close enough to decide.</figcaption></figure>
+<p>Here is the same arithmetic in Python, for the five models in the table, at 16 bits and at 4 bits. Press <strong>Run</strong> to see it.</p>
+<figure class="py" id="run-1" data-files=""><figcaption>The size of each model’s numbers, at two precisions</figcaption><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Run</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1"># Five real models, as listed on ollama.com: name and billions of numbers inside
+models = [("gemma4:e2b", 4.65), ("gemma4:e4b", 7.52), ("gemma4:12b", 11.9), ("gemma4:26b", 25.2), ("gemma4:31b", 30.7)]
+
+for name, billions in models:
+    full = billions * 2       # 16 bits = 2 bytes for each number
+    small = billions * 0.5    # 4 bits = half a byte for each number
+    print(f"{name:11} {full:5.1f} GB at 16 bits   {small:5.1f} GB at 4 bits")</textarea><output hidden aria-live="polite"></output></figure>
+<pre tabindex="0">gemma4:e2b    9.3 GB at 16 bits     2.3 GB at 4 bits
+gemma4:e4b   15.0 GB at 16 bits     3.8 GB at 4 bits
+gemma4:12b   23.8 GB at 16 bits     6.0 GB at 4 bits
+gemma4:26b   50.4 GB at 16 bits    12.6 GB at 4 bits
+gemma4:31b   61.4 GB at 16 bits    15.3 GB at 4 bits</pre>
+<p>Look at the two columns. At 4 bits, every model is a quarter of its 16-bit size. The real downloads in the table come out bigger than the 4-bit column, because some parts are kept at more bits and every Gemma 4 file carries a part for reading images. So treat the arithmetic as a floor, not the final word.</p>
+<p>Two of the names need a word. The “e” in <strong>e2b</strong> and <strong>e4b</strong> means “effective”: e2b does the work of a model with about 2 billion numbers, but its file holds all 4.65 billion, plus parts for reading images and hearing audio. Memory follows the file, not the name. And <strong>26b</strong> is a “mixture of experts”: only 3.8 billion of its numbers do work for each word, which makes it fast for its size. But all 25.2 billion still have to sit in memory, so it is fast, not small. A model that needs a big workstation at full size can fit on a laptop. That shrinking has a name: <strong>quantization</strong>.</p>
+<h2 id="s-squeezing-a-model-down">Squeezing a model down</h2>
+<p>Quantization means rounding. Instead of letting each number be almost anything, you let it be one of a small set of values. With 4 bits there are 16 possible values, because 2 × 2 × 2 × 2 = 16. Each number gets moved to the nearest one.</p>
+<section class="teach" id="fig-pl-squeeze" aria-label="A number line with 16 orange marks. Eight blue dots, one for each number, move one at a time to the nearest mark and turn green. Below, a row of eight boxes shows each number before and after rounding."><p class="kind animation">Animation: step through it</p><h3>Squeezing a model: round every number to one of 16 values</h3><p class="see">The line runs from the smallest of the eight numbers to the largest. The orange marks are the 16 values a 4-bit number may take. Each blue dot is one number. When it’s rounded, it drops onto the nearest mark and turns green. The boxes below show its value before and after.</p><p class="do"><b>Step through it:</b> Press <strong>Next step</strong> to round one number at a time, or <strong>Play it all</strong> to watch them all.</p>
+<div class="sqz">
+  <div class="sqruler" aria-hidden="true"></div>
+  <div class="sqrow" aria-hidden="true"></div>
+  <p class="say" aria-live="polite"></p>
+  <div class="player"></div>
+</div>
+<style>.sqruler{position:relative;height:96px;margin:18px 10px 6px;border-bottom:3px solid #14305f}.sqruler .tk{position:absolute;bottom:-3px;width:3px;height:16px;background:#f07f1b;transform:translateX(-1px)}.sqruler .dot{position:absolute;top:8px;width:22px;height:22px;border-radius:50%;background:#1b57b8;transform:translateX(-11px);transition:left .45s,top .45s,background .3s}.sqruler .dot.done{background:#17703f;top:56px}.sqruler .dot.hot{box-shadow:0 0 0 5px #fff3e4,0 0 0 8px #f07f1b}.sqruler .lab{position:absolute;bottom:-28px;font:650 14px Inter,sans-serif;color:#4d5b70;transform:translateX(-50%)}
+.sqrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:38px 0 10px}.sqrow div{border-radius:10px;border:2px solid #cfd8e6;background:#fff;text-align:center;padding:8px 2px;font:700 16px/1.35 Inter,sans-serif;color:#1b57b8;font-variant-numeric:tabular-nums}.sqrow div b{display:block;color:#9aa7ba;font-weight:700}.sqrow div.done b{color:#17703f}.sqrow div.hot{border-color:#f07f1b;background:#fff3e4}@media(max-width:600px){.sqrow{grid-template-columns:repeat(4,1fr)}}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), R = b.querySelector(".sqruler"), row = b.querySelector(".sqrow"), say = b.querySelector(".say");
+  const W = [0.82, -0.41, 0.07, -0.93, 0.55, 0.30, -0.12, 0.66], Q = PL.squeeze(W, 4), lo = Math.min(...W), hi = Math.max(...W);
+  const at = (x) => `${((x - lo) / (hi - lo)) * 100}%`, f = (x) => x.toFixed(2);
+  for (let k = 0; k < 16; k++) { const t = PL.el("span", "tk"); t.style.left = at(lo + (k * (hi - lo)) / 15); R.append(t); }
+  [lo, hi].forEach((x) => { const l = PL.el("span", "lab", f(x)); l.style.left = at(x); R.append(l); });
+  const dots = W.map((x) => { const d = PL.el("span", "dot"); d.style.left = at(x); R.append(d); return d; });
+  const cells = W.map((x) => { const c = PL.el("div", ""); c.append(document.createTextNode(f(x)), PL.el("b", "", "?")); row.append(c); return c; });
+  const worst = Math.max(...W.map((x, i) => Math.abs(x - Q[i])));
+  const draw = (s) => {
+    W.forEach((x, i) => {
+      const done = i < s && s <= 8 || s === 9;
+      dots[i].classList.toggle("done", done); dots[i].classList.toggle("hot", i === s - 1 && s <= 8);
+      dots[i].style.left = at(done ? Q[i] : x);
+      cells[i].classList.toggle("done", done); cells[i].classList.toggle("hot", i === s - 1 && s <= 8);
+      cells[i].querySelector("b").textContent = done ? f(Q[i]) : "?";
+    });
+    if (s === 0) say.textContent = `Eight made-up numbers like the ones inside a model, in blue. The orange marks are the only 16 values a 4-bit number is allowed to be, spread evenly from the smallest number, ${f(lo)}, to the largest, ${f(hi)}. Press Next step to round the first one.`;
+    else if (s <= 8) { const x = W[s - 1], q = Q[s - 1], e = Math.abs(x - q); say.textContent = e < 0.005 ? `${f(x)} sits right on a mark, so it stays ${f(q)}. Nothing lost.` : `${f(x)} moves to the nearest mark, ${f(q)}. It's off by ${e.toFixed(3)}, a small error the model has to live with.`; }
+    else say.textContent = `All eight are rounded. The biggest error is ${worst.toFixed(3)}. Each number now needs only 4 bits, one of 16 choices, instead of 16 bits. The file shrinks to a quarter of its size. The standard gemma4 downloads on Ollama are 4-bit, just like this.`;
+  };
+  PL.player(b, 10, () => 1300, draw);
+}</script>
+<p class="so"><b>What this shows:</b> Every number moves a little, but none moves far. That small loss of detail buys a file four times smaller.</p><figcaption><b>Figure 3.</b> One row of numbers out of billions, rounded to 4 bits.</figcaption></section>
+<p>You can do the same squeeze in Python, at 8, 4 and 2 bits, and see how much each one costs. The fewer bits, the fewer values to choose from, and the bigger the error.</p>
+<figure class="py" id="run-2" data-files=""><figcaption>Round eight numbers to fewer and fewer bits</figcaption><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Run</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1">weights = [0.82, -0.41, 0.07, -0.93, 0.55, 0.30, -0.12, 0.66]   # made up, to show the idea
+
+def squeeze(numbers, bits):
+    levels = 2 ** bits                      # how many different values it may store
+    lo, hi = min(numbers), max(numbers)
+    step = (hi - lo) / (levels - 1)         # the gap between two neighboring values
+    return [lo + round((x - lo) / step) * step for x in numbers]
+
+for bits in (8, 4, 2):
+    kept = squeeze(weights, bits)
+    worst = max(abs(a - b) for a, b in zip(weights, kept))
+    print(f"{bits} bits, {2 ** bits:3} values:", " ".join(f"{x:5.2f}" for x in kept), f"  worst error {worst:.3f}")</textarea><output hidden aria-live="polite"></output></figure>
+<pre tabindex="0">8 bits, 256 values:  0.82 -0.41  0.07 -0.93  0.55  0.30 -0.12  0.66   worst error 0.002
+4 bits,  16 values:  0.82 -0.46  0.12 -0.93  0.59  0.35 -0.11  0.70   worst error 0.053
+2 bits,   4 values:  0.82 -0.35  0.24 -0.93  0.82  0.24 -0.35  0.82   worst error 0.270</pre>
+<p>At 8 bits you can barely see a change. At 4 bits the numbers drift a little. At 2 bits, 0.55 and 0.82 have become the same number, and a model that loses that much detail gets noticeably worse. The standard Gemma 4 downloads on Ollama are 4-bit, the middle row.</p>
+<h2 id="s-will-it-fit-on-your-computer">Will it fit on your computer?</h2>
+<p>Now put it together. Find out how much memory your computer has. On a Mac, open the Apple menu and choose <strong>About This Mac</strong>. On Windows, open <strong>Settings</strong>, then <strong>System</strong>, then <strong>About</strong>, and look for installed RAM. Then try it here.</p>
+<section class="teach" id="fig-pl-fit" aria-label="Buttons to pick one of five Gemma 4 models, a slider for any model size, buttons for 16, 8 or 4 bits, and buttons or a box for your computer&#x27;s memory. Below, the arithmetic in colored boxes, and a bar comparing what the model needs with the memory it can use."><p class="kind interactive">Interactive: you control it</p><h3>Will it fit on your computer?</h3><p class="see">The colored boxes are the same arithmetic as above: blue is how many numbers, orange is bytes for each, purple is the size of the numbers, green is what it needs with room to work. The purple bar is what the model needs. The dashed line is about three quarters of your memory, since your computer needs the rest for everything else.</p><p class="do"><b>Try this:</b> Start with <strong>gemma4:e4b</strong> at 16 bits, then switch to 4 bits. Then type your own computer’s memory into the box and find the biggest model that fits.</p>
+<div class="fit">
+  <p class="fitq">1. Pick a model, or drag to any size</p>
+  <div class="ctl fitm"></div>
+  <label class="fitsl">Billions of numbers: <output class="fitb"></output><input class="fitr" type="range" min="0.5" max="72" step="0.5" aria-label="Billions of numbers in the model"></label>
+  <p class="fitq">2. How many bits for each number?</p>
+  <div class="ctl fitp"></div>
+  <p class="fitq">3. How much memory does your computer have?</p>
+  <div class="ctl fitg"></div>
+  <label class="fitown">Or type yours, in GB: <input class="fiti" type="number" min="1" max="1024" step="1" inputmode="numeric" aria-label="Your computer's memory in gigabytes"></label>
+  <div class="alg fitalg" aria-hidden="true"><div></div></div>
+  <div class="pllab"><span class="fitneed"></span><span class="fithave"></span></div>
+  <div class="plbar" aria-hidden="true"><em></em><b></b></div>
+  <p class="say" aria-live="polite"></p>
+</div>
+<style>.fitq{font:800 17px Inter,sans-serif;color:#14305f;margin:16px 0 0}.fit .ctl{margin-top:8px}.fitsl,.fitown{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font:650 16px Inter,sans-serif;color:#16233a}.fitsl output{font-weight:800;color:#1b57b8;min-width:3ch}.fitr{flex:1 1 220px;min-height:44px;accent-color:#1b57b8}.fiti{width:110px;min-height:46px;font:700 17px Inter,sans-serif;border:1.5px solid #14305f;border-radius:12px;padding:0 12px}.fitalg{margin-top:18px}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), $ = (q) => b.querySelector(q), say = $(".say");
+  const st = { name: "gemma4:e4b", bn: 7.52, bits: 16, mem: 16 };
+  const PREC = [[16, "16 bits (2 bytes)"], [8, "8 bits (1 byte)"], [4, "4 bits (half a byte)"]];
+  const MEM = [8, 16, 32, 64];
+  const btn = (box, text, on) => { const x = PL.el("button", "", text); x.type = "button"; x.onclick = on; $(box).append(x); return x; };
+  const mBtns = PL.MODELS.map((m) => btn(".fitm", m.tag, () => { st.name = m.tag; st.bn = m.params; draw(`You picked ${m.tag}.`); }));
+  const pBtns = PREC.map(([v, t]) => btn(".fitp", t, () => { st.bits = v; draw(`Now each number gets ${v} bits.`); }));
+  const gBtns = MEM.map((g) => btn(".fitg", `${g} GB`, () => { st.mem = g; $(".fiti").value = ""; draw(`Now your computer has ${g} GB.`); }));
+  $(".fitr").oninput = (e) => { st.bn = +e.target.value; st.name = null; draw(`A made-up model with ${st.bn} billion numbers.`); };
+  $(".fiti").oninput = (e) => { const g = +e.target.value; if (!(g >= 1)) return; st.mem = Math.min(g, 1024); draw(`You typed ${st.mem} GB.`); };
+  const tok = (cls, big, small) => { const s = PL.el("span", cls); s.append(PL.el("b", "", big), PL.el("small", "", small)); return s; };
+  const op = (x) => PL.el("i", "", x);
+  function draw(lead) {
+    const bytes = st.bits / 8, file = PL.plain(st.bn, st.bits), need = file * PL.ROOM, room = st.mem * PL.SHARE;
+    mBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(PL.MODELS[i].tag === st.name)));
+    pBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(PREC[i][0] === st.bits)));
+    gBtns.forEach((x, i) => x.setAttribute("aria-pressed", String(MEM[i] === st.mem)));
+    $(".fitr").value = st.bn; $(".fitb").textContent = `${st.bn}`;
+    const row = $(".fitalg div"); row.replaceChildren(
+      tok("in", `${st.bn}`, "billion numbers"), op("×"), tok("w", `${bytes}`, bytes === 1 ? "byte each" : "bytes each"), op("="),
+      tok("sum", PL.gb(file).replace(" GB", ""), "GB of numbers"), op("×"), tok("plain", `${PL.ROOM}`, "room to work"), op("="),
+      tok("out", PL.gb(need).replace(" GB", ""), "GB, roughly"));
+    const top = Math.max(need, st.mem) * 1.05, ok = need <= room, close = !ok && need <= st.mem;
+    const bar = $(".plbar em"); bar.style.width = `${Math.min(100, (need / top) * 100)}%`; bar.classList.toggle("over", !ok);
+    $(".plbar b").style.left = `${(room / top) * 100}%`;
+    $(".fitneed").textContent = `Purple: it needs about ${PL.gb(need)}`;
+    $(".fithave").textContent = `Dashed line: ${PL.gb(room)} of your ${st.mem} GB is free for it`;
+    const m = PL.MODELS.find((x) => x.tag === st.name);
+    const rn = m ? m.file * PL.ROOM : 0;
+    const why = !m ? "" : m.kind === "e" ? ` The "e" means "effective": it does the work of a model about half that size, but the file still holds all ${m.params} billion numbers, plus parts for reading images and hearing audio, and some parts are kept at more bits.` : m.kind === "moe" ? ` It is a mixture of experts: only 3.8 billion of its numbers do work for each word, which makes it fast for its size. But all ${m.params} billion must still sit in memory, so it is not small. Its file also holds a part for reading images, and some parts are kept at more bits.` : ` Its file also holds a part for reading images, and some parts are kept at more bits.`;
+    const real = m && st.bits === 4 ? ` One more check: the real 4-bit download of ${m.tag} on ollama.com is ${PL.gb(m.file)}, bigger than the plain arithmetic.${why} With that file it needs about ${PL.gb(rn)}, so ${rn <= room ? "it still fits" : "it does not fit"}.` : "";
+    const verdict = ok ? `It fits, with room to spare.` : close ? `Too tight. It would take almost all of your ${st.mem} GB and leave too little for everything else your computer is doing.` : `It won't fit. It needs more memory than your whole computer has.`;
+    const tip = ok ? "" : st.bits > 4 ? " Try 4 bits: the same model at a quarter of the 16-bit size." : " Pick a smaller model, or a computer with more memory.";
+    say.textContent = `${lead} ${verdict}${tip}${real}`;
+  }
+  draw("This is gemma4:e4b, the model you get with ollama run gemma4, stored at full 16-bit size, on a computer with 16 GB.");
+}</script>
+<p class="so"><b>What this shows:</b> The bits matter as much as the model. The same model can be far too big at 16 bits and fit easily at 4. On your own machine, this tells you which model to download first.</p><figcaption><b>Figure 4.</b> The quarter held back for your other programs, like the fifth added for room to work, is a rough allowance. Treat a close call as a no.</figcaption></section>
+<p>One thing changes the picture. On a Mac with Apple silicon, the graphics chip shares the computer’s main memory, so the whole memory counts. On a PC with a separate graphics card, a model runs fastest when it fits in the card’s own memory. If it doesn’t, Ollama can split the model between the card and the main memory, and run more slowly.</p>
+<div class="turn"><h3>Your turn: work out the memory a model needs</h3><p>Finish <code>memory_needed</code> so it gives the rough memory, in GB, for a model with <code>billions</code> billion numbers stored at <code>bits</code> bits each. Right now it treats bits as if they were bytes. Fix the line marked <strong>change this line</strong>, then press <strong>Check my code</strong>.</p>
+<figure class="py" id="run-3" data-files=""><div class="bar"><span>Python</span><span><button type="button" class="stop" hidden>Stop</button><button type="button" class="copyit">Copy</button><button type="button" class="again">Start over</button><button type="button" class="run">Check my code</button></span></div><textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code you can change" rows="1">def memory_needed(billions, bits):
+    gigabytes = billions * bits      # change this line
+    return gigabytes * 1.2           # a fifth more, room to work
+
+print(memory_needed(12, 4))    # should be about 7.2
+print(memory_needed(4, 16))    # should be about 9.6</textarea><output hidden aria-live="polite"></output><script type="text/check">assert callable(globals().get("memory_needed")), "Keep the name memory_needed, so the check can find it."
+_r = memory_needed(12, 4)
+assert isinstance(_r, (int, float)) and not isinstance(_r, bool), f"memory_needed should give back a number of gigabytes, but it gave {_r!r}. Use return, not print."
+assert abs(_r - 57.6) > 0.01, "It says 57.6 GB for 12 billion numbers at 4 bits. That's bits, not bytes. A byte is 8 bits, so divide the bits by 8: billions * bits / 8."
+assert abs(_r - 460.8) > 0.01, "It says 460.8 GB. You multiplied by 8. A byte is 8 bits, so 4 bits is half a byte: divide by 8 instead."
+assert abs(_r - 6) > 0.01, "It says 6 GB. That's the numbers alone. Keep the * 1.2 on the last line: the model needs room to work while it talks."
+assert abs(_r - 7.2) < 0.01, f"For 12 billion numbers at 4 bits it should be about 7.2 GB (12 x 0.5 = 6, then 6 x 1.2 = 7.2), but it says {_r}."
+_s = memory_needed(4, 16)
+assert abs(_s - 2.4) > 0.01, "It gets 4 bits right, but at 16 bits it says 2.4 GB. It seems to use half a byte for every number, whatever the bits. Use bits / 8, so 16 bits gives 2 bytes."
+assert abs(_s - 9.6) < 0.01, f"For 4 billion numbers at 16 bits it should be about 9.6 GB (4 x 2 = 8, then 8 x 1.2 = 9.6), but it says {_s}."
+_t = memory_needed(27, 8)
+assert abs(_t - 32.4) < 0.01, f"It works on the two examples, but not on new ones. 27 billion numbers at 8 bits is 27 GB, plus room, about 32.4 GB. It said {_t}. Use billions and bits, not numbers you typed in."
+well_done = "Right for every size and every precision. Notice what the numbers say: the same 12-billion model needs about 29 GB at 16 bits and about 7 GB at 4 bits. Squeezing is what lets a good model live on an ordinary laptop."
+</script></figure>
+<details><summary>Stuck? A hint</summary><p>A byte is 8 bits. So the bytes for each number are <code>bits / 8</code>: 16 bits is 2 bytes, 4 bits is half a byte. Multiply <code>billions</code> by that.</p>
+</details>
+</div>
+<h2 id="s-your-first-private-conversation">Your first private conversation</h2>
+<p>Everything so far ran in this page. The next steps run <strong>on your own computer</strong>, not in this page. You’ll use Ollama, a free program for Mac, Windows and Linux that downloads open models and runs them for you. LM Studio is another popular one.</p>
+<p><strong>1. Install Ollama.</strong> On a Mac or Windows, download it from ollama.com/download and install it like any other app. On Linux, the download page gives one command for your terminal:</p>
+<pre tabindex="0">curl -fsSL https://ollama.com/install.sh | sh</pre>
+<p><strong>2. Start a chat.</strong> Open a terminal (Terminal on a Mac, PowerShell on Windows) and type:</p>
+<pre tabindex="0">ollama run gemma4</pre>
+<p>The first time, this downloads the model, gemma4:e4b, 6.6 GB, and then opens a chat. Type a question and press Return.</p>
+<section class="teach" id="fig-pl-run" aria-label="Four boxes: ollama.com, your disk, your memory and your screen. Step by step, the model file moves from ollama.com to your disk, then into memory, then a question and answer pass between memory and your screen while ollama.com fades out."><p class="kind animation">Animation: step through it</p><h3>What happens when you type ollama run gemma4</h3><p class="see">The four boxes are the places the model and your words pass through. Purple is where something is coming from, green is where it’s going. The orange strip shows what’s moving at each step. A faded, dashed box isn’t being used.</p><p class="do"><b>Step through it:</b> Press <strong>Next step</strong> to follow one command from start to finish.</p>
+<div class="prn">
+  <div class="prgrid" aria-hidden="true">
+    <div data-k="net"><b>ollama.com</b><small>where models are shared</small></div>
+    <div data-k="disk"><b>Your disk</b><small>where the file is kept</small></div>
+    <div data-k="mem"><b>Your memory</b><small>where the model runs</small></div>
+    <div data-k="you"><b>Your screen</b><small>where you chat</small></div>
+  </div>
+  <p class="prwire" aria-hidden="true"></p>
+  <p class="say" aria-live="polite"></p>
+  <div class="player"></div>
+</div>
+<style>.prgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.prgrid div{border:3px solid #cfd8e6;border-radius:14px;padding:12px 10px;background:#fff;transition:all .3s}.prgrid b{display:block;font:800 17px Inter,sans-serif;color:#14305f}.prgrid small{font:600 14.5px/1.35 Inter,sans-serif;color:#4d5b70}.prgrid div.on{border-color:#6b3fa0;background:#f3edfa}.prgrid div.go{border-color:#17703f;background:#e4f5ea}.prgrid div.off{opacity:.35;border-style:dashed}.prwire{font:700 16px/1.4 Inter,sans-serif;color:#b4560a;background:#fff0de;border-radius:10px;padding:10px 14px;margin:12px 0 0}@media(max-width:600px){.prgrid{grid-template-columns:repeat(2,1fr)}}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), say = b.querySelector(".say"), wire = b.querySelector(".prwire");
+  const box = (k) => b.querySelector(`[data-k="${k}"]`), m = PL.MODELS.find((x) => x.tag === "gemma4:e4b");
+  const S = [
+    [{ you: "on" }, "> ollama run gemma4", "You type one line into your computer's terminal. Ollama looks for the model on your disk."],
+    [{ net: "on", disk: "go" }, `ollama.com → your disk: ${PL.gb(m.file)}`, `The first time only, it downloads the model file, ${PL.gb(m.file)}, from ollama.com. This is the one step that needs the internet.`],
+    [{ disk: "on", mem: "go", net: "off" }, "your disk → your memory", "It loads the file from your disk into your computer's memory. That's why the memory has to be big enough to hold it."],
+    [{ you: "on", mem: "go", net: "off" }, ">>> What does this letter mean?", "You type a question. It goes from your keyboard to the model in your memory, and nowhere else."],
+    [{ mem: "on", you: "go", net: "off" }, "your memory → your screen", "The model writes its answer, one piece at a time, on your own computer. You can unplug the internet and it keeps going."],
+    [{ you: "on", net: "off" }, ">>> /bye", "Type /bye to leave. By default the model stays loaded for 5 minutes, then Ollama frees the memory. Next time there is no download: the file is already on your disk."],
+  ];
+  PL.player(b, S.length, () => 2200, (i) => {
+    const [st, w, t] = S[i];
+    ["net", "disk", "mem", "you"].forEach((k) => { const x = box(k); x.className = st[k] || ""; });
+    wire.textContent = w; say.textContent = t;
+  });
+}</script>
+<p class="so"><b>What this shows:</b> The internet is used once, to download the file. After that, every question and answer stays inside your own computer.</p><figcaption><b>Figure 5.</b> One command, from the download to your first answer.</figcaption></section>
+<p><strong>3. Leave, and look around.</strong> These are the commands you’ll use most:</p>
+<pre tabindex="0">/bye                   leave the chat
+ollama ls              list the models on your computer
+ollama ps              show which model is loaded, and how big it is
+ollama run gemma4:e2b  start a smaller model, for a computer with less memory
+ollama rm gemma4:e2b   delete a model you no longer want</pre>
+<p><code>ollama ps</code> is worth a look. It shows how much memory the running model really takes, so you can compare it with your estimate from the box above.</p>
+<p><strong>4. Prove it.</strong> Turn off your Wi-Fi and ask another question. It still answers. One caution: Ollama also offers cloud models, which run on its servers instead of yours, such as <code>gemma4:cloud</code> and <code>gemma4:31b-cloud</code>. Anything with “cloud” in its name sends your words away. The Gemma 4 models in this lesson are downloaded and run on your own computer.</p>
+<h2 id="s-what-to-expect">What to expect</h2>
+<p>A small model on a laptop won’t match the biggest models in the cloud. Those run on machines with far more memory than yours. But a small model is good at a lot of everyday work: summarizing, drafting, explaining, and answering questions about text you give it. And it’s yours: your machine, your files, your rules.</p>
+<h2 id="s-check-yourself">Check yourself</h2>
+<p>Five questions. They’re graded as soon as you press the button, with a reason under each answer.</p>
+<form class="quiz" id="quiz" data-quiz="learn-run-an-llm-locally" novalidate><fieldset><legend>1. When you chat with a model running on your own computer, where does your question go?</legend><label><input type="radio" name="q0" value="0"><span>To the company that made the model, so it can answer</span></label><label><input type="radio" name="q0" value="1"><span>Into your own computer’s memory, and nowhere else</span></label><label><input type="radio" name="q0" value="2"><span>To Ollama’s servers, which pass it to the model</span></label><label><input type="radio" name="q0" value="3"><span>Across the internet, but in a scrambled form</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>2. A model holds 8 billion numbers, each stored in 16 bits. Roughly how much space do the numbers take?</legend><label><input type="radio" name="q1" value="0"><span>8 GB</span></label><label><input type="radio" name="q1" value="1"><span>16 GB</span></label><label><input type="radio" name="q1" value="2"><span>128 GB</span></label><label><input type="radio" name="q1" value="3"><span>1 GB</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>3. What does quantizing a model to 4 bits do?</legend><label><input type="radio" name="q2" value="0"><span>It deletes three quarters of the numbers</span></label><label><input type="radio" name="q2" value="1"><span>It makes the model learn again from less text</span></label><label><input type="radio" name="q2" value="2"><span>It rounds every number to one of 16 values, so the file is a quarter of its 16-bit size</span></label><label><input type="radio" name="q2" value="3"><span>It squeezes the file like a zip file, and unsqueezes it when you chat</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>4. Your laptop has 16 GB of memory. By this lesson’s rough rule, which is the biggest Gemma 4 model whose 4-bit version fits?</legend><label><input type="radio" name="q3" value="0"><span>gemma4:26b</span></label><label><input type="radio" name="q3" value="1"><span>gemma4:12b</span></label><label><input type="radio" name="q3" value="2"><span>gemma4:e2b</span></label><label><input type="radio" name="q3" value="3"><span>None of them</span></label><p class="qwhy" hidden></p></fieldset><fieldset><legend>5. Which part of <code>ollama run gemma4</code> needs the internet?</legend><label><input type="radio" name="q4" value="0"><span>Every question you ask</span></label><label><input type="radio" name="q4" value="1"><span>Every answer it writes</span></label><label><input type="radio" name="q4" value="2"><span>Nothing, ever, not even the first time</span></label><label><input type="radio" name="q4" value="3"><span>Only the first download of the model file</span></label><p class="qwhy" hidden></p></fieldset><label class="qwho">Your name (required)<input name="who" autocomplete="name" maxlength="60" required aria-required="true"></label><button class="qgo" type="submit">Check my answers</button><p class="qsay" role="status"></p><div class="receipt" hidden></div></form>
+<h2 id="s-what-you-now-know">What you now know</h2>
+<ul>
+<li><strong>A cloud chatbot runs on someone else’s computer.</strong> A local model runs on yours, so your words never leave it.</li>
+<li><strong>A model is a file of numbers</strong>, billions of them, and your computer has to hold the whole file in memory to run it.</li>
+<li><strong>The size is simple arithmetic:</strong> billions of numbers times bytes for each number gives gigabytes. Add some room to work.</li>
+<li><strong>Quantization rounds the numbers</strong> to fewer bits. At 4 bits a model is a quarter of its 16-bit size, which is how good models fit on ordinary laptops.</li>
+<li><strong>One command starts a private chat:</strong> <code>ollama run gemma4</code>. After the first download, it needs no internet at all.</li>
+</ul>
+<p>This was the first step. In the masterclass you go from that first chat to a real private lab: picking the right model for your machine, giving it a chat window of your own, letting it read your own folders, and setting it up for your household or office. No coding required.</p>
+<script src="/books/_kit/quiz.js"></script><script src="/books/_kit/runner.js"></script></main><section class="next"><h2>Build the rest of it</h2><p>In <i>Your Private AI Lab</i> you keep going from this file until the whole thing is yours.</p><a href="/courses/private-ai-lab">See the masterclass</a><p style="margin-top:24px"><a href="/learn" style="background:none;color:#fff;padding:0;text-decoration:underline">More free lessons</a></p><form id="list"><label for="list-email">Want the next free lesson? I'll email you when it's out. It's free.</label><div><input id="list-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><button>Sign me up</button></div><input name="website" tabindex="-1" autocomplete="off" hidden><p role="status"></p></form></section>
+<dialog id="big" aria-label="Enlarged picture"><button id="shut">Close</button><img alt=""></dialog><script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const was=b.textContent,t=b.closest('.codebox').querySelector('pre').textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Copied':'Select and copy';setTimeout(()=>b.textContent=was,1800)}));
+const list=document.getElementById('list'),says=list.querySelector('p');list.addEventListener('submit',async e=>{e.preventDefault();const b=list.querySelector('button');b.disabled=true;says.textContent='Saving...';let m="That didn't save. Please try again.",ok=false;try{const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:list.email.value,website:list.website.value,source:location.pathname+' (lesson end)'})});ok=r.ok;if(!ok)m=(await r.json()).error||m}catch{}if(ok){(window.track||function(){})('generate_lead',{where:'lesson end'});try{localStorage.setItem('drlee-on-list','1')}catch{}list.querySelector('div').remove();m="You're in. I'll write when the next lesson is ready."}says.textContent=m;b.disabled=false});
+const big=document.getElementById('big');document.querySelectorAll('.zoom').forEach(z=>z.addEventListener('click',()=>{const i=z.querySelector('img'),o=big.querySelector('img');o.src=i.currentSrc;o.alt=i.alt;big.showModal()}));document.getElementById('shut').addEventListener('click',()=>big.close());big.addEventListener('click',e=>{if(e.target!==big.querySelector('img'))big.close()});
+</script><script src="/track.js" defer></script></body></html>

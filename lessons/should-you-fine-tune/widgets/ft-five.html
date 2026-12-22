@@ -1,0 +1,31 @@
+<h3>Answer the five questions for your own project</h3>
+<style>.f5{display:grid;gap:10px;margin-top:14px}.f5 .q{background:#f7f9fc;border-radius:14px;padding:12px 14px}.f5 .q p{margin:0 0 8px;font:700 17px/1.35 Inter,sans-serif;color:#1b57b8}.f5 .q.off{opacity:.45}.f5 .ch{display:flex;flex-wrap:wrap;gap:8px}.f5 .ch button{font:650 16px Inter,sans-serif;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid #14305f;background:#fff;color:#14305f;cursor:pointer}.f5 .ch button[aria-pressed=true]{background:#14305f;color:#fff}.f5v{margin-top:14px;border-radius:14px;padding:14px 16px;font:16px/1.5 Inter,sans-serif;border:3px solid #dfe5ee;background:#fff}.f5v b{display:block;font:800 20px Inter,sans-serif;margin-bottom:4px}.f5v.go{border-color:#17703f;background:#e4f5ea}.f5v.go b{color:#17703f}.f5v.stop{border-color:#f07f1b;background:#fff3e4}.f5v.stop b{color:#b4560a}.f5who{font:650 15px Inter,sans-serif;color:#4d5b70;margin:0}</style>
+<p class="f5who"></p>
+<div class="f5"></div>
+<div class="f5v" role="status"></div>
+<div class="ctl"><button type="button" class="mine">Clear it for my own project</button><button type="button" class="eg">Show the example again</button></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),box=b.querySelector("div.f5"),v=b.querySelector(".f5v"),who=b.querySelector(".f5who"),
+Q=[["1. Have you really tried the prompt, with clear instructions and three or four examples?",["Yes, and it's not enough","Not really"]],
+["2. What is it missing?",["A habit: a way of doing the job","Knowledge: facts it doesn't have"]],
+["3. Do you have good examples, approved by someone who knows the job?",["Yes","Not yet"]],
+["4. Have you set aside test examples it never trains on, and decided how to score them?",["Yes","Not yet"]],
+["5. Does it need to be small, fast, cheap or private?",["Yes","Not really"]]],
+EG=[0,0,0,0,0];let A=EG.slice(),eg=true;
+const verdict=()=>{const stop=(h,t)=>["stop",h,t];
+ if(A[0]==null)return["","Start with question 1","Your answer appears here as soon as you pick."];
+ if(A[0]===1)return stop("Don't fine-tune yet: try the prompt","Write clear instructions and three or four examples of exactly what you want. If that does the job, you're done, and it cost nothing.");
+ if(A[1]==null)return["","So far, so good","Now question 2."];
+ if(A[1]===1)return stop("Fine-tuning is the wrong tool: let it look things up","Facts change, and you'd have to train again every time they did. Fetch them at question time instead. That's what RAG is for.");
+ if(A[2]==null)return["","A habit: that's what fine-tuning teaches","Now question 3."];
+ if(A[2]===1)return stop("Not yet: write the examples first","Gather real inputs and the answers you wanted, and have someone who knows the job approve them. The model will copy every mistake in them.");
+ if(A[3]==null)return["","Good examples, good start","Now question 4."];
+ if(A[3]===1)return stop("Not yet: decide how you'll know it worked","Set aside some examples it never trains on, and decide how you'll score its answers, before you train. Otherwise you'll judge by feel, and one good answer will fool you.");
+ if(A[4]==null)return["","You're a good candidate","One question left."];
+ if(A[4]===1)return["go","You're a good candidate, but check the cheaper road","You can fine-tune, and it may work well. Since size, speed, cost and privacy don't matter here, a big model with a good prompt may do the same job with less work. Compare the two on your test examples."];
+ return["go","It's probably worth the weekend","Yes to all five. A small open model, tuned on your examples, could do this job on your own hardware, quickly, with your data in-house. Prove it with your test examples."]};
+const draw=()=>{box.innerHTML="";const first=A.findIndex((a,i)=>a==null||(i===0&&a===1)||(i===1&&a===1)||(i>1&&i<4&&a===1));
+ who.textContent=eg?"Filled in for the ticket sorter from this lesson, as an example. Change any answer, or clear it for your own project.":"Your own project. Answer from the top; each answer changes the verdict.";
+ Q.forEach(([q,o],i)=>{const c=FT.el("div","q"+(first>=0&&i>first?" off":"")),ch=FT.el("div","ch");c.append(FT.el("p","",q));o.forEach((t,j)=>{const x=FT.el("button","",t);x.type="button";x.setAttribute("aria-pressed",String(A[i]===j));x.onclick=()=>{A[i]=j;draw()};ch.append(x)});c.append(ch);box.append(c)});
+ const [k,h,t]=verdict();v.className="f5v"+(k?" "+k:"");v.innerHTML=`<b>${FT.esc(h)}</b>${FT.esc(t)}`};
+b.querySelector(".mine").onclick=()=>{A=[null,null,null,null,null];eg=false;draw()};b.querySelector(".eg").onclick=()=>{A=EG.slice();eg=true;draw()};draw()}</script>

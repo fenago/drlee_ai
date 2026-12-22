@@ -1,7 +1,7 @@
 ---
-title: "How ChatGPT Works: Build a Word Guesser"
+title: "How Does ChatGPT Work? Build a Word Guesser"
 short_title: "How ChatGPT works"
-description: "Every chatbot plays one game: guess the next word. Build the simplest version that works, train it on your own words, and see where ChatGPT comes from."
+description: "Every chatbot plays one game: guess the next word. Build the simplest version that works, train it on your own words, and see how large language models like ChatGPT come from the same idea."
 promise:
   - "You'll know the one thing every language model does, and be able to explain it to anyone."
   - "You'll build a working language model by counting, by hand and then in Python."
@@ -9,7 +9,7 @@ promise:
   - "You'll see why it talks nonsense, and what the big models do about it."
 ---
 
-# How ChatGPT Works: Build a Word Guesser
+# How Does ChatGPT Work? Build a Word Guesser
 
 :::{epigraph}
 The significant aspect is that the actual message is one selected from a set of possible messages.
