@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The free lesson pages, read by app/learn/[slug]/route.ts.
+  experimental: { outputFileTracingIncludes: { "/learn/[slug]": ["./public/learn-pages/*.html"] } },
   async redirects() {
     // An old copy of the LLM class page. The real one lives under /courses.
     return [
@@ -13,7 +15,7 @@ const nextConfig = {
     ];
   },
   async rewrites() {
-    // Book chapters are plain pages in public/books.
+    // Book chapters are plain pages in public/books. Free lessons are served by app/learn/[slug]/route.ts.
     return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
   },
   images: {

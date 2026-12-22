@@ -1,0 +1,31 @@
+<h3>What happens when you type ollama run gemma4</h3>
+<div class="prn">
+  <div class="prgrid" aria-hidden="true">
+    <div data-k="net"><b>ollama.com</b><small>where models are shared</small></div>
+    <div data-k="disk"><b>Your disk</b><small>where the file is kept</small></div>
+    <div data-k="mem"><b>Your memory</b><small>where the model runs</small></div>
+    <div data-k="you"><b>Your screen</b><small>where you chat</small></div>
+  </div>
+  <p class="prwire" aria-hidden="true"></p>
+  <p class="say" aria-live="polite"></p>
+  <div class="player"></div>
+</div>
+<style>.prgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.prgrid div{border:3px solid #cfd8e6;border-radius:14px;padding:12px 10px;background:#fff;transition:all .3s}.prgrid b{display:block;font:800 17px Inter,sans-serif;color:#14305f}.prgrid small{font:600 14.5px/1.35 Inter,sans-serif;color:#4d5b70}.prgrid div.on{border-color:#6b3fa0;background:#f3edfa}.prgrid div.go{border-color:#17703f;background:#e4f5ea}.prgrid div.off{opacity:.35;border-style:dashed}.prwire{font:700 16px/1.4 Inter,sans-serif;color:#b4560a;background:#fff0de;border-radius:10px;padding:10px 14px;margin:12px 0 0}@media(max-width:600px){.prgrid{grid-template-columns:repeat(2,1fr)}}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), say = b.querySelector(".say"), wire = b.querySelector(".prwire");
+  const box = (k) => b.querySelector(`[data-k="${k}"]`), m = PL.MODELS.find((x) => x.tag === "gemma4:e4b");
+  const S = [
+    [{ you: "on" }, "> ollama run gemma4", "You type one line into your computer's terminal. Ollama looks for the model on your disk."],
+    [{ net: "on", disk: "go" }, `ollama.com → your disk: ${PL.gb(m.file)}`, `The first time only, it downloads the model file, ${PL.gb(m.file)}, from ollama.com. This is the one step that needs the internet.`],
+    [{ disk: "on", mem: "go", net: "off" }, "your disk → your memory", "It loads the file from your disk into your computer's memory. That's why the memory has to be big enough to hold it."],
+    [{ you: "on", mem: "go", net: "off" }, ">>> What does this letter mean?", "You type a question. It goes from your keyboard to the model in your memory, and nowhere else."],
+    [{ mem: "on", you: "go", net: "off" }, "your memory → your screen", "The model writes its answer, one piece at a time, on your own computer. You can unplug the internet and it keeps going."],
+    [{ you: "on", net: "off" }, ">>> /bye", "Type /bye to leave. By default the model stays loaded for 5 minutes, then Ollama frees the memory. Next time there is no download: the file is already on your disk."],
+  ];
+  PL.player(b, S.length, () => 2200, (i) => {
+    const [st, w, t] = S[i];
+    ["net", "disk", "mem", "you"].forEach((k) => { const x = box(k); x.className = st[k] || ""; });
+    wire.textContent = w; say.textContent = t;
+  });
+}</script>

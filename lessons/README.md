@@ -13,4 +13,4 @@ python3 scripts/publish_lesson.py lessons/<slug> /tmp/lesson-build . <slug> <cou
 
 The first command checks the code and writes a chapter page into a scratch folder. The second turns it into a lesson: its own address, byline and ending, and its quiz answers in `lib/quizzes.json`. It never adds a chapter link to a masterclass page.
 
-Also set `interactive: true` on the lesson in `lib/learn.ts`. That is what makes `middleware.ts` serve the page at `/learn/<slug>`, instead of the app's plain text version. The sitemap lists every page in `public/learn-pages`.
+Then add or update its entry in `lib/learn.ts` (title, description, minutes), which lists it on /learn and on its course page. Its page is `public/learn-pages/<slug>.html`, with its files in `public/learn-pages/<slug>/`; `app/learn/[slug]/route.ts` serves it at `/learn/<slug>`, and the sitemap lists it.

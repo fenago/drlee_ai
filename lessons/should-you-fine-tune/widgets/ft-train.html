@@ -1,0 +1,16 @@
+<h3>How the ticket sorter learns from nine examples</h3>
+<div class="strip" aria-label="The nine training examples"></div>
+<div class="step"><b></b><span></span></div>
+<div class="ft2"><div><h4>This example</h4><div class="now"></div></div><div><h4>What it has learned so far</h4><table class="fttbl"><thead><tr><th>Kind</th><th>Words its examples used (and how many times)</th></tr></thead><tbody></tbody></table></div></div>
+<div class="player"></div>
+<script src="/learn-pages/should-you-fine-tune/ft.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),E=FT.EXAMPLES,st=b.querySelector(".strip"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),now=b.querySelector(".now"),tb=b.querySelector("tbody"),NEW="I was charged for a refund I never got";
+E.forEach(([t,k])=>st.append(FT.el("span","",`${t} → ${k}`)));
+const chips=(t)=>FT.all(t).map(w=>`<span class="wd${FT.COMMON.has(w)?" off":""}">${FT.esc(w)}</span>`).join("");
+const draw=(s)=>{const k=Math.min(s,E.length),C=FT.train(E.slice(0,k)),cur=s>=1&&s<=E.length?E[s-1]:null;
+ [...st.children].forEach((c,i)=>{c.className=cur&&i===s-1?"on":i<k&&!(cur&&i===s-1)?"done":""});
+ tb.innerHTML=C.size?[...C].map(([kind,m])=>`<tr class="${cur&&kind===cur[1]?"hot":""}"><td><span class="kd">${FT.esc(kind)}</span></td><td>${[...m].map(([w,c])=>`<span class="nx${cur&&kind===cur[1]&&FT.words(cur[0]).includes(w)?" new":""}">${FT.esc(w)}<b>${c}</b></span>`).join("")}</td></tr>`).join(""):'<tr><td colspan="2" style="color:#4d5b70;font-weight:500">Nothing yet. Press Next step.</td></tr>';
+ if(s===0){hd.textContent="Here is everything it will learn from";tx.textContent="Nine tickets, each sorted by a person who knows the job: billing, login or shipping. It will read them one at a time.";now.innerHTML='<p style="color:#4d5b70;font:16px Inter,sans-serif">The first example appears here when you press Next step.</p>'}
+ else if(cur){const W=FT.words(cur[0]);hd.textContent=`Example ${s} of ${E.length}: a ${cur[1]} ticket`;tx.textContent=`It crosses out the common words, which say nothing about the kind of ticket, and adds one to "${W.join('", "')}" under ${cur[1]}.`+(s===1?" Watch the table on the right.":"");now.innerHTML=`<p><span class="tk">${FT.esc(cur[0])}</span></p><p>${chips(cur[0])}</p><p>→ <span class="kd">${FT.esc(cur[1])}</span></p>`}
+ else{const r=FT.sort(C,NEW);hd.textContent="Done. Now it sorts a ticket it has never seen";tx.textContent=`For each kind, it adds up how often that kind's examples used the ticket's words. "Charged" and "refund" each appeared once in billing examples, so billing scores ${r.scores.get("billing")}. "Never" appeared once in a login example, so login scores ${r.scores.get("login")}. Billing wins.`;now.innerHTML=`<p><span class="tk">${FT.esc(NEW)}</span></p><p>${chips(NEW)}</p>${FT.scores(r)}<p>→ <span class="ans">${FT.esc(r.kind)}</span></p>`}};
+FT.player(b,E.length+2,()=>1300,draw)}</script>

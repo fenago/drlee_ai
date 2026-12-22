@@ -1,0 +1,35 @@
+<h3>Ask the graph, then teach it a fact of your own</h3>
+<div class="g2"><label class="gl">Start from<select class="gsel"></select></label><div><span class="gl">How many steps it may walk</span><div class="ctl hops" style="margin-top:4px"></div></div></div>
+<div class="step"><b></b><span></span></div>
+<div class="paths"></div>
+<h4 style="font:700 16px Inter,sans-serif;color:#4d5b70;margin:16px 0 0">Add a fact: a thing, a link, another thing</h4>
+<div class="gform"><label>Thing<input class="fa" maxlength="40" value="F-220"></label><label>Link<input class="fl" maxlength="40" value="is replaced by"></label><label>Another thing<input class="fb" maxlength="40" value="F-330"></label><button type="button" class="grbtn main add">Add this fact</button></div>
+<div class="ctl ideas"><span class="gl" style="width:100%">Or try one of these:</span></div>
+<details style="margin-top:12px"><summary style="font:650 16px Inter,sans-serif;min-height:44px;display:flex;align-items:center;cursor:pointer">See every fact in the graph</summary><div class="facts"></div></details>
+<div class="ctl"><button type="button" class="reset">Start over</button></div>
+<script src="/learn-pages/what-is-graphrag/gr.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),$=(q)=>b.querySelector(q),sel=$(".gsel"),hd=$(".step b"),tx=$(".step span"),paths=$(".paths"),facts=$(".facts"),fa=$(".fa"),fl=$(".fl"),fb=$(".fb");
+let F,start,hops,fresh;
+const reset=()=>{F=GR.FACTS.map(f=>({a:f[0],l:f[1],b:f[2],src:"from the "+f[3],mine:false}));start="Machine 4";hops=3;fresh=null};
+const walk=()=>{const P=new Map([[start,[]]]);let front=[start];for(let h=0;h<hops;h++){const nx=[];for(const here of front)for(const f of F)if(f.a===here&&!P.has(f.b)){P.set(f.b,[...P.get(here),f]);nx.push(f.b)}front=nx}P.delete(start);return P};
+const chain=(p)=>`<b class="t">${GR.esc(start)}</b>`+p.map(f=>` <i>${GR.esc(f.l)} →</i> <b class="t">${GR.esc(f.b)}</b>`).join("");
+const hb=[1,2,3].map(k=>{const x=GR.el("button","",k===1?"1 step":k+" steps");x.type="button";x.onclick=()=>{hops=k;fresh=null;show()};$(".hops").append(x);return x});
+[["Machine 4","stands next to","the paint oven"],["F-220","is replaced by","F-330"],["July crew","also services","Machine 9"]].forEach(([a,l,c])=>{const x=GR.el("button","",`${a} ${l} ${c}`);x.type="button";x.onclick=()=>{fa.value=a;fl.value=l;fb.value=c;add()};$(".ideas").append(x)});
+function fill(){const T=[...new Set(F.map(f=>f.a))];if(!T.includes(start))T.push(start);sel.innerHTML=T.map(t=>`<option${t===start?" selected":""}>${GR.esc(t)}</option>`).join("")}
+function show(msg){fill();hb.forEach((x,i)=>x.setAttribute("aria-pressed",String(i+1===hops)));const P=walk();
+ paths.innerHTML=P.size?[...P].map(([t,p])=>`<span class="gpath${p.some(f=>f.mine)?" new":""}">${chain(p)}<small>${p.length} step${p.length>1?"s":""} · ${p.map(f=>f.src).join(", ")}</small></span>`).join(""):'<p style="color:#4d5b70">Nothing. No link starts from here.</p>';
+ facts.innerHTML=F.map(f=>`<span class="gf${f.mine?" new":""}"><b class="t">${GR.esc(f.a)}</b> <b class="k">${GR.esc(f.l)}</b> <b class="t">${GR.esc(f.b)}</b><small>${GR.esc(f.src)}</small></span>`).join("");
+ if(msg){hd.textContent=msg[0];tx.textContent=msg[1];return}
+ const far=[...P].filter(([t,p])=>p.length===hops);hd.textContent=`From ${start}, ${hops} step${hops>1?"s":""} reaches ${P.size} thing${P.size===1?"":"s"}`;
+ const deep=Math.max(0,...[...P.values()].map(p=>p.length)),pages=far.length?new Set(far[0][1].map(f=>f.src)).size:0;
+ tx.textContent=!P.size?`No fact starts from ${start}, so there's nowhere to walk. Add a fact that starts with "${start}".`:hops===1?`These are the things linked straight to ${start}. Choose more steps to see further.`:!far.length?`Every path from ${start} ends within ${deep} step${deep>1?"s":""}, so walking further finds nothing new.`:`The farthest: ${far.map(x=>x[0]).join(", ")}. The path there uses ${pages} different source${pages>1?"s":""}.`+(paths.querySelector(".new")?" Orange paths use a fact you added.":"")}
+function add(){const a=fa.value.trim(),l=fl.value.trim(),c=fb.value.trim();
+ if(!a||!l||!c)return show(["Fill in all three boxes","A fact needs a thing, a link and another thing, like: F-220, is replaced by, F-330."]);
+ if(a===c)return show(["A fact joins two different things",`"${a}" is on both ends. Change one of them.`]);
+ if(F.some(f=>f.a===a&&f.l===l&&f.b===c))return show(["That fact is already there","Try a different link, or a new thing."]);
+ const known=F.some(f=>f.a===a||f.b===a);F.push({a,l,b:c,src:"your fact",mine:true});const P=walk(),p=P.get(c);
+ if(p&&p.some(f=>f.mine)){show([`New: ${start} now reaches ${c}`,(p.length>1?`In ${p.length} steps: ${start}, then `+p.map(f=>f.b).join(", then ")+`. No page and no fact links ${start} to ${c} directly. The walk joined them.`:`In one step, straight from your fact.`)+" That's an answer you made possible."]);return}
+ if(p&&(P.has(a)||a===start))return show([`Added: ${a} ${l} ${c}`,`${start} already reached ${c} by a path that's just as short, so the walk keeps that one. Your fact is in the graph: start from "${a}" to see it.`]);
+ show([`Added: ${a} ${l} ${c}`,known?`It joins on to "${a}", but ${start} can't reach it in ${hops} step${hops>1?"s":""}. ${hops<3?"Try more steps, or start":"Start"} from "${a}" to see it.`:`Nothing in the graph is called "${a}" yet, so this fact stands on its own. Start from "${a}" to walk it, or use a name already in the graph, like F-220.`])}
+sel.onchange=()=>{start=sel.value;show()};$(".add").onclick=add;$(".reset").onclick=()=>{reset();fa.value="F-220";fl.value="is replaced by";fb.value="F-330";show()};
+reset();show()}</script>

@@ -1,0 +1,33 @@
+<h3>Squeezing a model: round every number to one of 16 values</h3>
+<div class="sqz">
+  <div class="sqruler" aria-hidden="true"></div>
+  <div class="sqrow" aria-hidden="true"></div>
+  <p class="say" aria-live="polite"></p>
+  <div class="player"></div>
+</div>
+<style>.sqruler{position:relative;height:96px;margin:18px 10px 6px;border-bottom:3px solid #14305f}.sqruler .tk{position:absolute;bottom:-3px;width:3px;height:16px;background:#f07f1b;transform:translateX(-1px)}.sqruler .dot{position:absolute;top:8px;width:22px;height:22px;border-radius:50%;background:#1b57b8;transform:translateX(-11px);transition:left .45s,top .45s,background .3s}.sqruler .dot.done{background:#17703f;top:56px}.sqruler .dot.hot{box-shadow:0 0 0 5px #fff3e4,0 0 0 8px #f07f1b}.sqruler .lab{position:absolute;bottom:-28px;font:650 14px Inter,sans-serif;color:#4d5b70;transform:translateX(-50%)}
+.sqrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:38px 0 10px}.sqrow div{border-radius:10px;border:2px solid #cfd8e6;background:#fff;text-align:center;padding:8px 2px;font:700 16px/1.35 Inter,sans-serif;color:#1b57b8;font-variant-numeric:tabular-nums}.sqrow div b{display:block;color:#9aa7ba;font-weight:700}.sqrow div.done b{color:#17703f}.sqrow div.hot{border-color:#f07f1b;background:#fff3e4}@media(max-width:600px){.sqrow{grid-template-columns:repeat(4,1fr)}}</style>
+<script src="/learn-pages/run-an-llm-locally/pl.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), R = b.querySelector(".sqruler"), row = b.querySelector(".sqrow"), say = b.querySelector(".say");
+  const W = [0.82, -0.41, 0.07, -0.93, 0.55, 0.30, -0.12, 0.66], Q = PL.squeeze(W, 4), lo = Math.min(...W), hi = Math.max(...W);
+  const at = (x) => `${((x - lo) / (hi - lo)) * 100}%`, f = (x) => x.toFixed(2);
+  for (let k = 0; k < 16; k++) { const t = PL.el("span", "tk"); t.style.left = at(lo + (k * (hi - lo)) / 15); R.append(t); }
+  [lo, hi].forEach((x) => { const l = PL.el("span", "lab", f(x)); l.style.left = at(x); R.append(l); });
+  const dots = W.map((x) => { const d = PL.el("span", "dot"); d.style.left = at(x); R.append(d); return d; });
+  const cells = W.map((x) => { const c = PL.el("div", ""); c.append(document.createTextNode(f(x)), PL.el("b", "", "?")); row.append(c); return c; });
+  const worst = Math.max(...W.map((x, i) => Math.abs(x - Q[i])));
+  const draw = (s) => {
+    W.forEach((x, i) => {
+      const done = i < s && s <= 8 || s === 9;
+      dots[i].classList.toggle("done", done); dots[i].classList.toggle("hot", i === s - 1 && s <= 8);
+      dots[i].style.left = at(done ? Q[i] : x);
+      cells[i].classList.toggle("done", done); cells[i].classList.toggle("hot", i === s - 1 && s <= 8);
+      cells[i].querySelector("b").textContent = done ? f(Q[i]) : "?";
+    });
+    if (s === 0) say.textContent = `Eight made-up numbers like the ones inside a model, in blue. The orange marks are the only 16 values a 4-bit number is allowed to be, spread evenly from the smallest number, ${f(lo)}, to the largest, ${f(hi)}. Press Next step to round the first one.`;
+    else if (s <= 8) { const x = W[s - 1], q = Q[s - 1], e = Math.abs(x - q); say.textContent = e < 0.005 ? `${f(x)} sits right on a mark, so it stays ${f(q)}. Nothing lost.` : `${f(x)} moves to the nearest mark, ${f(q)}. It's off by ${e.toFixed(3)}, a small error the model has to live with.`; }
+    else say.textContent = `All eight are rounded. The biggest error is ${worst.toFixed(3)}. Each number now needs only 4 bits, one of 16 choices, instead of 16 bits. The file shrinks to a quarter of its size. The standard gemma4 downloads on Ollama are 4-bit, just like this.`;
+  };
+  PL.player(b, 10, () => 1300, draw);
+}</script>
