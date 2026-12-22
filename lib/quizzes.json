@@ -26,6 +26,23 @@
       "Predict, compare, learn stays the same. The numbers going in are sound, and the answers are words."
     ]
   },
+  "learn-build-an-llm-from-scratch": {
+    "title": "How ChatGPT works, free lesson",
+    "key": [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    "why": [
+      "Everything it writes comes out one word (one token) at a time, from that loop.",
+      "Rug came next 1 time out of the 6 times anything followed \"the\". 1 ÷ 6.",
+      "Like drawing a card, each pick is random. Likely words come up often, but not every time.",
+      "When it reaches \"the\", it can't see that a cat has already sat. Looking further back is what fixes this.",
+      "A model can only sound like what it learned from. With one word of memory, it mixes what it read into new sentences."
+    ]
+  },
   "bring-it-to-life-2": {
     "title": "Bring It to Life, Chapter 2",
     "key": [

@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { Metadata } from "next";
+import HeaderNew from "@/components/landing/HeaderNew";
+import Footer from "@/components/Footer";
+import { lessons } from "@/lib/learn";
+import { getClass } from "@/lib/catalog";
+
+const title = "Free AI lessons from Dr. Ernesto Lee | DrLee.ai";
+const description = "Short, hands-on lessons on how AI really works: build a word guesser, see GraphRAG find hidden answers, write an agent loop, and more. Free, no sign-up.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/learn" },
+  openGraph: { title, description, url: "/learn", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+};
+
+export default function LearnPage() {
+  return (
+    <>
+      <HeaderNew />
+      <main className="bg-paper text-ink">
+        <section className="on-dark bg-[#0B0E17] pb-14 pt-[104px] text-white lg:pt-[112px]">
+          <div className="mx-auto max-w-[900px] px-5">
+            <h1 className="display text-[clamp(2.2rem,1.5rem+2.6vw,3.6rem)]">Free lessons</h1>
+            <p className="mt-5 max-w-[48ch] text-xl text-white/85">The first module of a masterclass, written out for anyone. Read one, run the code, and see how the thing actually works.</p>
+          </div>
+        </section>
+        <ul className="mx-auto grid max-w-[900px] gap-5 px-5 py-12">
+          {lessons.map((l) => (
+            <li key={l.slug} className="rounded-3xl border border-line bg-card p-6">
+              <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
+              <p className="mt-2 text-lg">{l.description}</p>
+              <p className="mt-3 text-mute">{l.interactive ? `Hands-on, about ${l.minutes} minutes` : `${l.minutes} minute read`} · from {getClass(l.course)?.name}</p>
+            </li>
+          ))}
+        </ul>
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -213,7 +213,7 @@ export default function FinancingPage() {
                 <div className="bg-white/50 dark:bg-slate-800/50 rounded-xl p-4 text-center">
                   <p className="text-sm text-slate-600 dark:text-white/60 mb-1">Example:</p>
                   <p className="text-lg font-bold text-slate-900 dark:text-white">
-                    $2,997 course = 3 × $999/mo
+                    $1,997 course ≈ 3 × $666/mo
                   </p>
                 </div>
               </div>
@@ -294,7 +294,7 @@ export default function FinancingPage() {
                 <div className="bg-white dark:bg-slate-800 rounded-xl p-4 text-center">
                   <p className="text-sm text-slate-600 dark:text-white/60 mb-1">Example:</p>
                   <p className="text-lg font-bold text-slate-900 dark:text-white">
-                    $2,997 course = 6 × $525/mo
+                    $1,997 course ≈ 6 × $350/mo
                   </p>
                 </div>
               </div>
@@ -434,7 +434,6 @@ export default function FinancingPage() {
                     ["Accountability", "Self-driven", "Structured deadlines"],
                     ["Project Feedback", "—", "Instructor review"],
                     ["Certificate", "Completion", "Completion + Portfolio"],
-                    ["Completion Rate", "~15%", "~85%"],
                     ["Price", "Lower", "Higher"],
                   ].map(([feature, selfPaced, cohort], i) => (
                     <tr

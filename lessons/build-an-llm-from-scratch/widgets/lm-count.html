@@ -1,0 +1,17 @@
+<h3>How the word guesser learns: it counts which word comes next</h3>
+<div class="chips" aria-label="The training text, one word at a time"></div>
+<div class="step"><b></b><span></span></div>
+<div class="lm2"><div><h4>What it has learned so far</h4><table class="lmtbl"><thead><tr><th>After this word</th><th>came this next (and how many times)</th></tr></thead><tbody></tbody></table></div><div><h4>The same numbers as a picture: after "the"</h4><div class="thebars"></div></div></div>
+<div class="player"></div>
+<script src="/learn-pages/build-an-llm-from-scratch/lm.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),W=LM.split(LM.TEXT),P=W.length-1,ch=b.querySelector(".chips"),hd=b.querySelector(".step b"),tx=b.querySelector(".step span"),tb=b.querySelector("tbody"),tb2=b.querySelector(".thebars");
+W.forEach(w=>ch.append(LM.el("span","",w)));
+const n=P+2;
+const draw=(s)=>{const k=Math.min(s,P),C=LM.count(W.slice(0,k+1)),cur=s>=1&&s<=P?[W[s-1],W[s]]:null;
+ [...ch.children].forEach((c,i)=>{c.className=cur&&i===s-1?"a":cur&&i===s?"b":s>P||i<s-1?"done":""});
+ tb.innerHTML=[...C].map(([a,m])=>`<tr class="${cur&&a===cur[0]?"hot":""}"><td>${LM.esc(a)}</td><td>${[...m].map(([x,c])=>`<span class="nx${cur&&a===cur[0]&&x===cur[1]?" new":""}">${LM.esc(x)}<b>${c}</b></span>`).join("")}</td></tr>`).join("")||'<tr><td colspan="2" style="color:#4d5b70;font-weight:500">Nothing yet. Press Next step.</td></tr>';
+ const m=C.get("the");tb2.innerHTML=m?LM.bars(m):'<p style="color:#4d5b70">"the" has not been followed by anything yet.</p>';
+ if(s===0){hd.textContent="Here is everything it will ever read";tx.textContent=`${W.length} words, counting each full stop as a word. It will walk through them in pairs: each word, and the word right after it.`}
+ else if(s<=P){const [a,c]=cur,m2=C.get(a),q=(w)=>w==="."?"the full stop":`"${w}"`;hd.textContent=`Pair ${s} of ${P}: ${q(a)} is followed by ${q(c)}`;tx.textContent=m2.get(c)>1?`It has seen ${q(c)} after ${q(a)} before, so that count goes up to ${m2.get(c)}.`:`That's new, so it writes down ${q(c)} after ${q(a)}, once.`+(a==="the"?" Watch the bars on the right grow.":"")}
+ else{hd.textContent="Done. That table is the whole model";tx.textContent='After "the" it saw cat twice, dog twice, mat once and rug once: 6 times in all. So when it writes and reaches "the", it picks cat 2 times in 6, and the same for dog.'}};
+LM.player(b,n,()=>900,draw)}</script>

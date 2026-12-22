@@ -1,0 +1,28 @@
+<h3>Teach it your own words and watch it write</h3>
+<label class="lmlab" for="lm-text">The text it learns from. Change it, or paste your own: an email, a recipe, song lyrics, anything.</label>
+<textarea id="lm-text" class="lmta" spellcheck="false" rows="7"></textarea>
+<p class="lmsmall">Your text stays in this page. Nothing is sent anywhere.</p>
+<div class="ctl lmrow"><span class="lmlook" role="group" aria-label="How many words it looks back"><span>It looks back:</span><button type="button" class="lmbtn" data-k="1" aria-pressed="true">1 word</button><button type="button" class="lmbtn" data-k="2" aria-pressed="false">2 words</button></span></div>
+<div class="ctl"><button type="button" class="lmbtn main go">Write a sentence</button><button type="button" class="lmbtn rhyme">Put the rhymes back</button><button type="button" class="lmbtn clear">Clear it for my own text</button></div>
+<div class="lmout"><h4>What it wrote</h4><div class="chips out" aria-live="polite"></div><p class="say"></p></div>
+<div class="lmwhy"><h4 class="whyh"></h4><div class="whyb"></div></div>
+<style>.lmlab{display:block;font:650 16px/1.4 Inter,sans-serif!important;margin:14px 0 6px!important}.lmta{display:block;width:100%;box-sizing:border-box;border:1.5px solid #7d8ba3;border-radius:12px;padding:12px 14px;font:16px/1.55 Inter,sans-serif;color:#16233a;background:#fff;resize:vertical}.lmsmall{font-size:14.5px!important;color:#4d5b70;margin-top:6px!important}.lmlook{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:650 16px Inter,sans-serif;color:#16233a}.lmlook [aria-pressed=true]{background:#14305f;color:#fff}.lmout,.lmwhy{background:#f7f9fc;border-radius:16px;padding:16px;margin-top:16px}.lmout h4,.lmwhy h4{font:700 16px Inter,sans-serif;margin:0;color:#4d5b70}.out span{cursor:pointer}.out span:focus-visible{outline:3px solid #f07f1b}.out .sel{background:#e4f5ea;border-color:#17703f;color:#17703f}.out .ctx{background:#eef3fb;border-color:#1b57b8;color:#1b57b8}</style>
+<script src="/learn-pages/build-an-llm-from-scratch/lm.js"></script>
+<script>{const b=document.currentScript.closest(".teach"),ta=b.querySelector(".lmta"),out=b.querySelector(".out"),say=b.querySelector(".say"),wh=b.querySelector(".whyh"),wb=b.querySelector(".whyb");
+const RHYMES="Mary had a little lamb. Its fleece was white as snow. And everywhere that Mary went, the lamb was sure to go.\nTwinkle, twinkle, little star. How I wonder what you are. Up above the world so high, like a diamond in the sky.\nJack and Jill went up the hill to fetch a pail of water. Jack fell down and broke his crown, and Jill came tumbling after.\nHumpty Dumpty sat on a wall. Humpty Dumpty had a great fall.\nLittle Bo Peep has lost her sheep and does not know where to find them.";
+let look=1,trail=[];ta.value=RHYMES;
+const ends=new Set([".","!","?"]);
+function write(prefer){for(let n=0;n<(prefer?60:1);n++){if(once()||!prefer)break}}
+function once(){const W=LM.split(ta.value);out.replaceChildren();wb.replaceChildren();wh.textContent="";
+ if(W.length<look+2){say.textContent="It needs more words than that to learn from. Type a few sentences, then press Write a sentence.";return true}
+ const C=LM.count(W,look),starts=[];for(let i=0;i<=W.length-look;i++)if((i===0||ends.has(W[i-1]))&&!ends.has(W[i]))starts.push(i);if(!starts.length)starts.push(0);
+ const s0=starts[Math.floor(Math.random()*starts.length)],S=W.slice(s0,s0+look);trail=[];
+ while(S.length<40&&!ends.has(S[S.length-1])){const k=S.slice(-look).join(" "),m=C.get(k);if(!m)break;const w=LM.pick(m);trail[S.length]={k,m,w};S.push(w)}
+ S.forEach((w,i)=>{const c=LM.el("span","",w);if(trail[i]){c.tabIndex=0;c.setAttribute("role","button");c.onclick=c.onkeydown=(e)=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault?.();why(i)}}out.append(c)});
+ const body=S.filter(w=>!ends.has(w)),hay=" "+W.join(" ")+" ",copied=hay.includes(" "+S.join(" ")+" ")||hay.includes(" "+body.join(" ")+" ");
+ const uniq=C.size;say.textContent=(copied?"It copied that sentence straight from your text. ":"Nobody wrote that sentence. It isn't in your text: it came from counting which word follows which. ")+`It read ${W.length} words and learned what can follow ${uniq} different ${look===1?"words":"pairs of words"}. Click any word above to see the guesses it chose from.`;
+ const first=trail.findIndex(Boolean);if(first>0)why(first);return !copied&&S.length>=7}
+function why(i){const t=trail[i];[...out.children].forEach((c,j)=>c.className=j===i?"sel":j>=i-look&&j<i?"ctx":"");wh.textContent=`To pick word ${i+1}, it looked at "${t.k}". Here is everything it saw come after that, and the one it drew: "${t.w}".`;wb.innerHTML=LM.bars(t.m,t.w)}
+b.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{look=+x.dataset.k;b.querySelectorAll("[data-k]").forEach(y=>y.setAttribute("aria-pressed",y===x));write();say.textContent=(look===2?"Now it looks back two words. Its sentences make more sense, and most are copied straight from the text: with this little text, two words in a row have usually only been seen once. ":"Back to one word. More of its sentences are new, and more of them are nonsense. ")+say.textContent});
+b.querySelector(".go").onclick=()=>write();b.querySelector(".rhyme").onclick=()=>{ta.value=RHYMES;write(1)};b.querySelector(".clear").onclick=()=>{ta.value="";ta.focus();out.replaceChildren();wb.replaceChildren();wh.textContent="";say.textContent="Paste or type your own text above, a few sentences at least, then press Write a sentence."};
+write(1)}</script>
