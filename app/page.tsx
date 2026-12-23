@@ -14,7 +14,15 @@ import { classes, getClass, levelLabel, money, priceRange, tracks } from "@/lib/
 import { priced } from "@/lib/prices";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+const title = "AI masterclasses: build real AI projects | DrLee.ai";
+const description = "Hands-on AI masterclasses with Dr. Ernesto Lee. Describe what you want to Claude, build it step by step, and leave with a finished project that's yours.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
+};
 
 // Deal one class from each track at a time, so neighbors never share a color.
 const dealt = (() => {
