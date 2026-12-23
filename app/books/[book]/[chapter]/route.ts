@@ -18,7 +18,8 @@ export async function GET(req: NextRequest, { params }: { params: { book: string
   const token = req.cookies.get(PASS)?.value;
   try {
     const page = token ? await chapterPage(token, b, n) : null;
-    if (page) return new Response(await withLinks(token!, b, page), { headers: { "Content-Type": "text/html; charset=utf-8", ...PRIVATE } });
+    // Its quiz is graded beside it, by app/books/[book]/quiz/route.ts, because the answers are private too.
+    if (page) return new Response((await withLinks(token!, b, page)).replace(/<form class="quiz"/g, `$& data-grade="/books/${b.book}/quiz"`), { headers: { "Content-Type": "text/html; charset=utf-8", ...PRIVATE } });
   } catch (e) {
     await report("book chapter", e);
     return new Response("The chapter didn't load. Please try again in a minute.", { status: 502, headers: PRIVATE });

@@ -17,7 +17,7 @@
       if (!name.value.trim()) { say.textContent = "Your name is required. Type it above, then check your answers."; name.focus(); return; }
       go.disabled = true; say.textContent = "Checking..."; const attempt = (+store.get(tries) || 0) + 1;
       try {
-        const r = await fetch("/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quiz: f.dataset.quiz, name: name.value, answers: a, browser: me, attempt }) }), d = await r.json();
+        const r = await fetch(f.dataset.grade || "/api/quiz", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ quiz: f.dataset.quiz, name: name.value, answers: a, browser: me, attempt }) }), d = await r.json();
         if (!r.ok) throw new Error(d.error);
         store.set(tries, attempt); store.set("drlee-name", name.value.trim());
         Q.forEach((q, i) => { q.disabled = true; q.classList.add(d.right[i] ? "yes" : "no"); q.querySelectorAll("input").forEach((x) => +x.value === d.key[i] && x.closest("label").classList.add("key")); const w = q.querySelector(".qwhy"); w.hidden = false; w.replaceChildren(el("b", "", d.right[i] ? "Right. " : "Not this time. "), d.why[i]); });

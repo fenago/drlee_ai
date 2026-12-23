@@ -3,6 +3,7 @@
 //   node scripts/upload_member_chapter.mjs <members folder> <book slug> <chapter number> "<chapter title>"
 //
 // The folder holds chapter-N.html and the img/, data/ and notebooks/ files it uses, named the way the page names them.
+// A chapter with a quiz also needs quiz/<quiz name>.json, which holds the answers.
 // 1. Without UPLOAD_PASS set, it prints a new pass and the SQL that turns it on for an hour. The project owner runs that SQL.
 // 2. With UPLOAD_PASS set, it uploads the files and prints the SQL that publishes the chapter. Run that too.
 // 3. Add the chapter to lib/memberBooks.json. That puts it on the site and on sale.
@@ -24,6 +25,7 @@ const refs = [...new Set([...html.matchAll(/["'\s(=]((?:img|data|notebooks)\/[\w
 // Scripts load data from beside themselves, so look inside them too.
 for (const f of refs.filter((x) => x.endsWith(".js") && existsSync(path.join(dir, x))))
   for (const m of readFileSync(path.join(dir, f), "utf8").matchAll(/["']([\w-]+\.(?:json|csv))["']/g)) if (!refs.includes(`data/${m[1]}`)) refs.push(`data/${m[1]}`);
+refs.push(...[...html.matchAll(/data-quiz="([\w-]+)"/g)].map((m) => `quiz/${m[1]}.json`));
 const missing = refs.filter((f) => !existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)));
 if (missing.length) throw new Error(`The page uses files that aren't there: ${missing.join(", ")}`);
 // A file the free chapters already have stays where it is.
