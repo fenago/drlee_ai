@@ -22,7 +22,7 @@ import { lessonFor } from "@/lib/learn";
 import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
 import LabCard from "@/components/site/LabCard";
-import { labCourses, labsFor } from "@/lib/courselabs";
+import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
@@ -324,6 +324,11 @@ export default async function ClassPage({ params }: Props) {
                   <LabCard key={l.slug} c={l} from={c.slug} />
                 ))}
               </div>
+              {want.includes("claude-code-from-the-command-line") && (
+                <p className="mt-8 max-w-[60ch] text-lg">
+                  Running out of Claude Code usage? <a href={checkerLink(c.slug)} className="font-semibold text-accent underline underline-offset-4">See what ate your limit</a>. It&apos;s a free tool, and your file stays on your computer.
+                </p>
+              )}
               <Link href="/labs" className="mt-8 inline-block font-semibold text-accent underline underline-offset-4">See all hands-on labs</Link>
             </div>
           </section>
