@@ -60,7 +60,7 @@
       {
         "n": 14,
         "title": "Training on Private Data with Federated Learning",
-        "about": "Train one spam detector on three private sets of email that are never shared."
+        "about": "Train one spam detector across three phones without any phone sharing its text messages."
       },
       {
         "n": 15,
