@@ -7,6 +7,7 @@ import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
+import { forSale, memberBook } from "@/lib/memberBooks";
 import JoinButton from "@/components/site/JoinButton";
 import CouponNote from "@/components/site/CouponNote";
 import SampleLab from "@/components/site/SampleLab";
@@ -51,6 +52,8 @@ export default async function ClassPage({ params }: Props) {
   const want = labsFor[c.slug] ?? [];
   const labs = want.length ? (await labCourses()).filter((l) => want.includes(l.slug)).sort((a, b) => want.indexOf(a.slug) - want.indexOf(b.slug)) : [];
   const open = c.status === "open";
+  const book = memberBook(c.slug);
+  const paid = forSale(book) ? book : null;
   const facts: [string, string][] = [
     ["Modules", String(c.chapters.length)],
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
@@ -113,7 +116,12 @@ export default async function ClassPage({ params }: Props) {
                       Read chapter {x.n} of the book, free
                     </a>
                   ))}
-                  <span className="w-full text-white/75">The first chapter is free. The rest come with the masterclass.</span>
+                  {paid?.chapters.map((x) => (
+                    <Link key={x.n} href={`/read/${c.slug}/${x.n}`} className="font-semibold text-white underline underline-offset-4">
+                      Chapter {x.n}
+                    </Link>
+                  ))}
+                  <span className="w-full text-white/75">{paid ? `These are free. Chapter ${paid.chapters[0].n} on is $${paid.price}, or comes with the masterclass.` : "The rest of the book comes with the masterclass."}</span>
                 </p>
               )}
               {lessonFor(c.slug) && (

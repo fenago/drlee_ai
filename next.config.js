@@ -14,7 +14,8 @@ const nextConfig = {
   },
   async rewrites() {
     // Book chapters are plain pages in public/books. Free lessons are served by app/learn/[slug]/route.ts.
-    return [{ source: "/books/:book/:chapter(chapter-\\d+)", destination: "/books/:book/:chapter.html" }];
+    // Paid chapters aren't in public/ at all: they fall through to app/books/[book]/[chapter]/route.ts.
+    return Object.values(require("./lib/books.json")).flatMap((b) => b.chapters.map((c) => ({ source: `/books/${b.book}/chapter-${c.n}`, destination: `/books/${b.book}/chapter-${c.n}.html` })));
   },
   images: {
     domains: [

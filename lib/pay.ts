@@ -1,5 +1,6 @@
 import Stripe from "stripe";
-import { CatalogClass, formatNames, FormatId, openClasses as startingClasses } from "@/lib/catalog";
+import { CatalogClass, formatNames, FormatId, openClasses as startingClasses, orderName } from "@/lib/catalog";
+import { forSale, memberBook } from "@/lib/memberBooks";
 
 // Server only. The real site takes only a live key, so a test key can never hand out a free class there.
 // Previews and local runs take only a test key, so nobody gets charged by accident.
@@ -16,7 +17,7 @@ const priceOf = (c: CatalogClass, f: FormatId) => (f === "bootcamp" ? c.headline
 export interface Offer {
   id: string;
   slug: string;
-  format: FormatId;
+  format: FormatId | "book";
   name: string;
   about: string;
   price: number;
@@ -34,6 +35,12 @@ export const offers = (slug?: string, format?: FormatId, list: CatalogClass[] = 
         .filter((f) => (!format || f === format) && priceOf(c, f))
         .map((f) => ({ id: `drlee_${c.slug}_${f}`, slug: c.slug, format: f, name: `${c.name}: ${formatNames[f]}`, about: c.promise, price: priceOf(c, f)! }))
     );
+
+/** A masterclass's book on its own, once it has a paid chapter to read. */
+export function bookOffer(c: CatalogClass): Offer | undefined {
+  const b = memberBook(c.slug);
+  return forSale(b) ? { id: `drlee_${c.slug}_book`, slug: c.slug, format: "book", name: `${c.name}: ${orderName("book")}`, about: `Every paid chapter of ${b.title}, including new ones as they come out.`, price: b.price } : undefined;
+}
 
 /** Makes sure Stripe has a product for each of these. Only the missing ones get created. */
 export async function ensureProducts(stripe: Stripe, list: Offer[]) {
