@@ -16,7 +16,8 @@ window.CW ??= (() => {
   }
 
   // one node: a rounded box with a big value and a small label under it
-  function node(n, v, hot) {
+  function node(n, v, hot, lab, kind) {
+    if (lab != null || kind != null) n = Object.assign({}, n, lab != null ? { label: lab } : {}, kind != null ? { kind } : {});
     const [c, tint] = col(n.kind), w = n.w ?? 128, h = n.h ?? 70, x = n.x - w / 2, y = n.y - h / 2;
     const shown = v ?? n.val;
     const big = shown == null ? "?" : shown;
@@ -27,14 +28,17 @@ window.CW ??= (() => {
   }
 
   // one edge from the right side of a to the left side of b, with a weight pill on it
-  function edge(e, N, v, hot, lv) {
+  function edge(e, N, v, hot, lv, ov) {
+    if (ov && (ov.kind != null || ov.dash != null)) e = Object.assign({}, e, ov.kind != null ? { kind: ov.kind } : {}, ov.dash != null ? { dash: ov.dash } : {});
     const a = N[e.a], b = N[e.b];
     const vert = Math.abs(b.x - a.x) < 10;
     const x1 = vert ? a.x : a.x + (a.w ?? 128) / 2, y1 = vert ? a.y + (a.h ?? 70) / 2 : a.y, x2 = vert ? b.x : b.x - (b.w ?? 128) / 2, y2 = vert ? b.y - (b.h ?? 70) / 2 : b.y;
     const c = e.kind === "err" ? C.err[0] : e.kind === "in" ? C.in[0] : "#f07f1b";
     const ang = Math.atan2(y2 - y1, x2 - x1);
     const ex = x2 - Math.cos(ang) * 4, ey = y2 - Math.sin(ang) * 4;
-    let s = `<path d="M${x1} ${y1}L${ex - Math.cos(ang) * 12} ${ey - Math.sin(ang) * 12}" stroke="${c}" stroke-width="${hot ? 7 : 4}"${e.dash ? ' stroke-dasharray="9 7"' : ""}/>` + arrowHead(ex, ey, ang, c);
+    const rev = ov && ov.rev, ra = ang + Math.PI, sx_ = x1 + Math.cos(ang) * 4, sy_ = y1 + Math.sin(ang) * 4;
+    let s = rev ? `<path d="M${x2} ${y2}L${sx_ + Math.cos(ang) * 12} ${sy_ + Math.sin(ang) * 12}" stroke="${c}" stroke-width="${hot ? 7 : 4}"${e.dash ? ' stroke-dasharray="9 7"' : ""}/>` + arrowHead(sx_, sy_, ra, c)
+      : `<path d="M${x1} ${y1}L${ex - Math.cos(ang) * 12} ${ey - Math.sin(ang) * 12}" stroke="${c}" stroke-width="${hot ? 7 : 4}"${e.dash ? ' stroke-dasharray="9 7"' : ""}/>` + arrowHead(ex, ey, ang, c);
     const shown = v ?? e.w;
     if (shown != null) {
       const t = e.t ?? 0.5, px = x1 + (x2 - x1) * t, py = y1 + (y2 - y1) * t, txt = String(shown), w = Math.max(64, txt.length * 13 + 22);
@@ -73,12 +77,12 @@ window.CW ??= (() => {
     const longest = Math.max(...code.map((l) => l.length));
     FS = Math.min(FS, (CW_ - 28) / (longest * 0.61));
     // picture
-    let pic = (net.edges || []).map((e) => edge(e, N, vals[e.id], hot.has(e.id), vals[e.id + ".label"])).join("") + net.nodes.map((n) => node(n, vals[n.id], hot.has(n.id))).join("");
+    let pic = (net.edges || []).map((e) => edge(e, N, vals[e.id], hot.has(e.id), vals[e.id + ".label"], { kind: vals[e.id + ".kind"], dash: vals[e.id + ".dash"], rev: vals[e.id + ".rev"] })).join("") + net.nodes.map((n) => node(n, vals[n.id], hot.has(n.id), vals[n.id + ".label"], vals[n.id + ".kind"])).join("");
     (net.text || []).forEach((t) => (pic += `<text x="${t.x}" y="${t.y}" text-anchor="${t.anchor ?? "middle"}" font-size="${t.fs ?? 15}" font-weight="700" fill="${t.c ?? "#4d5b70"}">${esc(t.s)}</text>`));
     // code panel
     let cp = `<rect x="${cx}" y="${cy}" width="${CW_}" height="${codeH}" rx="14" fill="#f7f9fc" stroke="#cfd8e6" stroke-width="2"/>` +
       `<text x="${cx + 16}" y="${cy + 22}" font-size="13" font-weight="800" fill="#4d5b70" letter-spacing="1">PYTHON</text>`;
-    const hc = step.hot && step.hot.length ? (N[step.hot[0]] ? col(N[step.hot[0]].kind) : C.w) : C.ink;
+    const h0 = step.hot && step.hot[0], hc = h0 ? (N[h0] ? col(vals[h0 + ".kind"] ?? N[h0].kind) : (vals[h0 + ".kind"] === "err" ? C.err : C.w)) : C.ink;
     code.forEach((line, i) => {
       const y = cy + 30 + i * LH + LH / 2 + 5, on = active.has(i + 1);
       if (on) cp += `<rect x="${cx + 6}" y="${y - LH / 2 - 5}" width="${CW_ - 12}" height="${LH}" rx="6" fill="${hc[1]}" stroke="${hc[0]}" stroke-width="2"/>`;

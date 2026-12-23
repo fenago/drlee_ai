@@ -28,7 +28,10 @@ for (const f of refs.filter((x) => x.endsWith(".js") && existsSync(path.join(dir
 refs.push(...[...html.matchAll(/data-quiz="([\w-]+)"/g)].map((m) => `quiz/${m[1]}.json`));
 const missing = refs.filter((f) => !existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)));
 if (missing.length) throw new Error(`The page uses files that aren't there: ${missing.join(", ")}`);
-// A file the free chapters already have stays where it is.
+// A file the free chapters already have stays where it is, and the site serves that public copy. So a changed one
+// has to be updated there, if it can be public, or get a new name.
+const stale = refs.filter((f) => /\.(js|json|csv)$/.test(f) && existsSync(path.join(dir, f)) && existsSync(path.join(root, f)) && !readFileSync(path.join(dir, f)).equals(readFileSync(path.join(root, f))));
+if (stale.length) throw new Error(`These differ from the public copies the page would get: ${stale.join(", ")}`);
 const files = [page, ...refs.filter((f) => existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)))];
 
 const types = { html: "text/html", js: "text/javascript", json: "application/json", csv: "text/csv", png: "image/png", jpg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4", m4a: "audio/mp4", ipynb: "application/json" };

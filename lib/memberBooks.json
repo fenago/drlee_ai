@@ -13,8 +13,8 @@
       },
       {
         "n": 5,
-        "title": "Training Deep Networks with Backpropagation",
-        "about": "Build your first deep network, and follow the error backward through its layers."
+        "title": "Building Your First Deep Network with Backpropagation",
+        "about": "Find out what one layer of weights can't do, then add a hidden layer and teach it with backpropagation."
       },
       {
         "n": 6,
