@@ -66,7 +66,7 @@ with ch as (
 insert into public.content_assets (course_id, chapter_id, kind, title, storage_bucket, storage_path, mime_type, size_bytes, access, status)
 select b.course_id, ch.id, f.kind, f.path, 'content-members', f.path, f.mime, f.size, 'members', 'published'
 from ch join public.books b on b.id = ch.book_id, (values
-${files.map((f) => `  (${q(kinds[ext(f)] ?? "image")}, ${q(`books/${book}/${f}`)}, ${q(types[ext(f)] ?? "application/octet-stream")}, ${statSync(path.join(dir, f)).size}::bigint)`).join(",\n")}
+${files.map((f) => `  (${q(kinds[ext(f)] ?? (types[ext(f)]?.startsWith("image/") ? "image" : "dataset"))}, ${q(`books/${book}/${f}`)}, ${q(types[ext(f)] ?? "application/octet-stream")}, ${statSync(path.join(dir, f)).size}::bigint)`).join(",\n")}
 ) as f(kind, path, mime, size)
 on conflict (storage_bucket, storage_path) do update set chapter_id = coalesce(content_assets.chapter_id, excluded.chapter_id), size_bytes = excluded.size_bytes, status = 'published', updated_at = now();
 delete from private.upload_passes where expires_at < now() or pass_sha256 = '${createHash("sha256").update(pass).digest("hex")}';`);
