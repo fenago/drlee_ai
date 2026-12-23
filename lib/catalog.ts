@@ -18,6 +18,8 @@ export interface CatalogClass {
   track: string;
   /** "open" can be bought today. "soon" takes a spot on the list. If it has a price, that shows too. */
   status: "open" | "soon";
+  /** Open to join while the modules are still being finished. The page and checkout both say so. */
+  early?: boolean;
   level: Level;
   leaveWith: string;
   /** The big reason to take it, in one breath. */
@@ -50,6 +52,8 @@ export const tracks = data.tracks as Track[];
 export const classes = data.classes as CatalogClass[];
 /** The ones Dr. Lee wants out front, in the order to take them. */
 export const flagships = (data.flagships as string[][]).map(([id, line]) => ({ line, c: classes.find((c) => c.id === id)! }));
+/** What someone joining early agrees to. The same words go on the page and at checkout. */
+export const EARLY = "You're joining early. The modules are still being finished, and they open one at a time, in order. We'll email you when Module 1 opens. In self-paced and the live cohort, your 14-day money-back guarantee starts that day.";
 export const isFlagship = (c: CatalogClass) => flagships.some((f) => f.c.id === c.id);
 export const openClasses = classes.filter((c) => c.status === "open");
 export const soonClasses = classes.filter((c) => c.status === "soon");

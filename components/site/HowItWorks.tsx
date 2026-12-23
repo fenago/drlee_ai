@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getClass } from "@/lib/catalog";
 import Chips from "./Chips";
 
-const samples = ["agentic-systems", "the-10x-developer", "private-ai-lab", "vibe-marketing", "graphrag", "large-language-models"].map((s) => getClass(s)!);
+const samples = ["agentic-systems", "the-10x-developer", "get-traffic-to-your-app", "private-ai-lab", "vibe-marketing", "graphrag", "large-language-models"].map((s) => getClass(s)!);
 
 /** The same three steps, shown with the real chapters of whichever class you pick. */
 export default function HowItWorks() {
@@ -17,7 +17,7 @@ export default function HowItWorks() {
         <h2 className="display text-4xl md:text-6xl">
           <span className="inline-block">Understand it.</span> <span className="inline-block">Build it.</span> <span className="inline-block">Make it yours.</span>
         </h2>
-        <p className="mb-7 mt-6 max-w-[56ch] text-lg text-mute md:text-xl">Every module works this way. Here&apos;s a peek inside six of our masterclasses. Pick one to see its first four modules.</p>
+        <p className="mb-7 mt-6 max-w-[56ch] text-lg text-mute md:text-xl">Every module works this way. Here&apos;s a peek inside seven of our masterclasses. Pick one to see its first four modules.</p>
         <Chips items={samples.map((x) => ({ id: x.id, name: x.name }))} active={id} onPick={setId} label="Pick a masterclass" tone="paper" />
         <div key={id} className="scene-in">
           <ol className="mt-10">

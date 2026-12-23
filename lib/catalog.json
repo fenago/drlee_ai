@@ -4659,14 +4659,19 @@
       "subtitle": "Applied vibe marketing with Claude: AI agents set up your site, go after organic and paid visitors, and show you who becomes a customer",
       "formerly": null,
       "track": "software",
-      "status": "soon",
+      "status": "open",
+      "early": true,
       "level": "vibe",
       "leaveWith": "Your own app live, tracked and listed in Google and Bing, with a funnel you can read and a 30-day traffic plan.",
       "own": "the app or site you've already built",
       "need": "An app or site you built, live or ready to go live. If you can vibe code, you're ready.",
       "runsOn": "A paid Claude plan, Google Chrome on a computer, and free accounts for the tools. Ads are optional, and you set the budget",
-      "hours": null,
-      "price": null,
+      "hours": 25,
+      "price": {
+        "selfPaced": 697,
+        "cohort": 2497,
+        "founder": 6997
+      },
       "headline": null,
       "chapters": [
         {

@@ -19,7 +19,7 @@ import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
 import { lessonFor } from "@/lib/learn";
-import { classes, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
 import LabCard from "@/components/site/LabCard";
 import { labCourses, labsFor } from "@/lib/courselabs";
@@ -29,6 +29,9 @@ const books: Record<string, { book: string; title: string; chapters: { n: number
 
 // Well-known products a subtitle compares the masterclass to.
 const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney" };
+
+// Masterclasses with their own picture when someone shares the link.
+const shared: Record<string, string> = { "get-traffic-to-your-app": "/share/get-traffic-to-your-app.png" };
 
 type Props = { params: { slug: string } };
 
@@ -42,7 +45,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const title = `${c.name} | DrLee.ai`;
   const description = `${c.topic}. ${c.promise}`;
   const url = `/courses/${c.slug}`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] } };
+  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [{ url: shared[c.slug] ?? "/opengraph-image", width: 1200, height: 630 }] } };
 }
 
 export default async function ClassPage({ params }: Props) {
@@ -96,7 +99,7 @@ export default async function ClassPage({ params }: Props) {
                 <Link href={`/catalog#${track.id}`} className="hover:text-aqua">{track.name}</Link>
               </nav>
               <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
-                <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? "Open now" : "Coming soon"}</span>
+                <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? (c.early ? "Open for early students" : "Open now") : "Coming soon"}</span>
                 <span className="rounded-full bg-white/10 px-3 py-1">{levelLabel[c.level]}</span>
                 {c.id === "dl" && <span className="lit rounded-2xl bg-aqua px-3 py-1 text-ink">Start here: the foundation for every AI class that follows</span>}
                 {isFlagship(c) && <span className="rounded-full bg-white px-3 py-1 text-[#0B0E17]">Flagship</span>}
@@ -189,6 +192,7 @@ export default async function ClassPage({ params }: Props) {
                   </a>
                 )}
                 {!open && <p className="mt-3 text-center text-sm text-mute">It&apos;s free to be on the list.</p>}
+                {open && c.early && <p className="mt-4 text-sm text-mute">{EARLY}</p>}
                 <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
                   {facts.map(([k, v]) => (
                     <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3">
@@ -267,6 +271,7 @@ export default async function ClassPage({ params }: Props) {
             {open ? (
               <>
                 <h2 className="display mb-10 text-4xl md:text-6xl">Three ways in</h2>
+                {c.early && <p className="-mt-4 mb-10 max-w-[62ch] text-lg text-ink">{EARLY}</p>}
                 {c.headline && (
                   <div className="mb-8 rounded-3xl lit bg-iris p-[2px]">
                     <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-card p-8">

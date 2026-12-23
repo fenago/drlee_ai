@@ -25,7 +25,7 @@ const dealt = (() => {
 })();
 const half = Math.ceil(dealt.length / 2);
 const rows = [dealt.slice(0, half), dealt.slice(half)];
-const starters = ["the-10x-developer", "private-ai-lab", "agentic-systems"];
+const starters = ["the-10x-developer", "get-traffic-to-your-app", "private-ai-lab", "agentic-systems"];
 const ways: [string, string, "selfPaced" | "cohort" | "founder"][] = [
   ["On your own time", "Every module, all the code, yours for good.", "selfPaced"],
   ["With a live group", "Weekly sessions, office hours and feedback on what you're building.", "cohort"],
@@ -80,7 +80,7 @@ export default async function Home() {
           <div className="wrap">
             <h2 className="display max-w-[18ch] text-4xl md:text-6xl">New to all this? Try one of these.</h2>
             <p className="mt-5 text-lg text-mute md:text-xl">All open now, and none of them asks you to train a model.</p>
-            <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {first.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/courses/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-[28px] bg-card">

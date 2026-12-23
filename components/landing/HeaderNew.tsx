@@ -22,11 +22,11 @@ export default function HeaderNew() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper">
-      <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-6">
+      <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-4 min-[1536px]:gap-6">
         <Link href="/" className="shrink-0">
           <Image src="/DrLeeAI_Logo.png" alt={config.appName} width={160} height={53} priority className="logo h-10 w-auto sm:h-12" />
         </Link>
-        <ul className="hidden items-center gap-6 whitespace-nowrap xl:flex">
+        <ul className="hidden items-center gap-3.5 whitespace-nowrap text-[15px] min-[1360px]:flex min-[1536px]:gap-5 min-[1536px]:text-base">
           {nav.map((x) => (
             <li key={x.href}>
               <Link href={x.href} className="font-medium text-ink hover:text-accent">
@@ -36,7 +36,7 @@ export default function HeaderNew() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <div className="mr-2 hidden xl:block">
+          <div className="mr-2 hidden min-[1360px]:block">
             <ThemeToggle />
           </div>
           <StaffLink className="mr-2 whitespace-nowrap font-medium text-mute hover:text-accent" />
@@ -44,13 +44,13 @@ export default function HeaderNew() {
           <Link href="/#build" className="btn-ink !min-h-[44px] whitespace-nowrap !px-4 !py-2 text-[15px] sm:!px-5 sm:text-base">
             Find yours
           </Link>
-          <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-xl xl:hidden">
+          <button type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-xl min-[1360px]:hidden">
             {open ? <X aria-hidden /> : <Menu aria-hidden />}
           </button>
         </div>
       </nav>
       {open && (
-        <ul className="wrap border-t border-line bg-paper py-3 xl:hidden">
+        <ul className="wrap border-t border-line bg-paper py-3 min-[1360px]:hidden">
           {nav.map((x) => (
             <li key={x.href}>
               <Link href={x.href} onClick={() => setOpen(false)} className="block py-3 text-xl font-semibold text-ink">
