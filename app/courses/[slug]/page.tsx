@@ -251,7 +251,14 @@ export default async function ClassPage({ params }: Props) {
           </div>
         </div>
 
-        {c.team && <Team team={c.team} />}
+        {c.team && (
+          <Team
+            team={c.team}
+            {...(c.id === "traffic"
+              ? { goal: "get people to the app you built", tools: "Google Analytics, PostHog or tawk.to" }
+              : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
+          />
+        )}
         <SampleLab slug={c.slug} />
         <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
 

@@ -4653,6 +4653,190 @@
       ]
     },
     {
+      "id": "traffic",
+      "slug": "get-traffic-to-your-app",
+      "name": "Get Traffic to the App You Vibe Coded",
+      "subtitle": "Applied vibe marketing with Claude: AI agents set up your site, go after organic and paid visitors, and show you who becomes a customer",
+      "formerly": null,
+      "track": "software",
+      "status": "soon",
+      "level": "vibe",
+      "leaveWith": "Your own app live, tracked and listed in Google and Bing, with a funnel you can read and a 30-day traffic plan.",
+      "own": "the app or site you've already built",
+      "need": "An app or site you built, live or ready to go live. If you can vibe code, you're ready.",
+      "runsOn": "A paid Claude plan, Google Chrome on a computer, and free accounts for the tools. Ads are optional, and you set the budget",
+      "hours": null,
+      "price": null,
+      "headline": null,
+      "chapters": [
+        {
+          "title": "Send in the agents and get your first Lighthouse score",
+          "theory": "You built it and nobody came. Getting people to show up is its own skill, and it starts with a page that loads.",
+          "build": "Point a team of AI agents at your app, get your Lighthouse score, and have them fix what matters most."
+        },
+        {
+          "title": "Get read by Google and by AI: the SEO and AEO agents",
+          "theory": "People ask Google, and now they ask AI. Both have to be able to read your pages before they can send you anyone.",
+          "build": "Have the agents fix your titles, links, sitemap and structured data, and add clear answers worth quoting."
+        },
+        {
+          "title": "Build your control room: Sentry, security, backups and uptime",
+          "theory": "If checking your app takes eight logins, you'll stop checking.",
+          "build": "Build one private admin page, plug in Sentry, break something on purpose, and watch the alarm go off."
+        },
+        {
+          "title": "Know every visitor: tawk.to, PostHog, Google Analytics and UTM links",
+          "theory": "Traffic you can't trace is traffic you can't repeat.",
+          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins, and then follow one visitor from link to last click."
+        },
+        {
+          "title": "Get on the lists: Google Search Console, Bing and opening day",
+          "theory": "Being online and being findable are two different things.",
+          "build": "Submit your sitemap to Google and Bing, run the full audit, and compare it with day one."
+        },
+        {
+          "title": "Play the numbers game: traffic goals and searches you can win",
+          "theory": "At 100,000 visits a month, a 1% conversion rate is 1,000 customers and 3% is 3,000. Same traffic, three times the business.",
+          "build": "Pick your number, work backward to the visits you need, and send the agents to find the searches you can win."
+        },
+        {
+          "title": "Make pages people look for, and become the answer",
+          "theory": "Anybody can publish what AI already knows. Your pages need the part only you know.",
+          "build": "Publish one new page, rescue one old one, and see whether AI tools are citing you."
+        },
+        {
+          "title": "Get talked about: mentions, social and email",
+          "theory": "Somebody else saying you're good beats you saying it.",
+          "build": "Make one thing worth sharing, load a week of tagged posts, and start an email list that brings people back."
+        },
+        {
+          "title": "Turn visitors into customers: funnel, pipeline and conversion rate",
+          "theory": "A leaky funnel doesn't need more traffic. It needs a patch.",
+          "build": "Draw your real funnel, find the step where most people quit, fix it, and measure again."
+        },
+        {
+          "title": "Buy traffic without burning money: Google, Meta and LinkedIn ads",
+          "theory": "An ad makes a working funnel bigger. It makes a broken one expensive.",
+          "build": "Work out what a click is worth to you, plan one small test with a hard limit, and learn when to scale it and when to stop it."
+        },
+        {
+          "title": "Capstone: Your app, your traffic, your numbers",
+          "theory": "Get it ready, bring in organic traffic, add paid, watch the funnel. It works for the next app too.",
+          "build": "Take your app through all of it, and leave with the before and after, a live dashboard and your next 30 days planned."
+        }
+      ],
+      "promise": "You can vibe code an app. Now learn to get people to it. Your agents do the setup, and you learn to read the numbers and grow them.",
+      "wins": {
+        "own": "A live app with its own dashboard, tracking on every link, a working funnel and a 30-day traffic plan",
+        "able": "Take anything you build from zero visitors to a steady plan for organic and paid traffic, and know which part is working",
+        "use": "The app you just finished, the next one, a client's site, a side business, a shop, a cause"
+      },
+      "gpu": false,
+      "story": {
+        "title": "Building it was the first half",
+        "intro": "Anybody can vibe code an app now. That's the good news and the problem. Yours is live, it works, and nobody knows it's there. So you'll send in agents to do the setup, bring in visitors from search, social and ads, and watch the numbers: how many came, how many stayed, how many bought. Once you know those three, you know what to grow.",
+        "q": "How's the app doing?",
+        "a": [
+          "It's live! My mom loves it.",
+          "212 visitors this week, mostly from one post. Most of them quit on the sign-up page.",
+          "I fixed sign-up, and 3 in 100 visitors join now instead of 1. So this week I'm paying for a few more visitors."
+        ]
+      },
+      "topic": "Website traffic, SEO, paid ads and sales funnels with AI agents",
+      "tech": [
+        "Claude in Chrome",
+        "AI agents",
+        "SEO & AEO",
+        "Lighthouse",
+        "Google Search Console & Bing",
+        "Google Analytics",
+        "PostHog",
+        "Sentry",
+        "Google, Meta & LinkedIn Ads"
+      ],
+      "team": [
+        {
+          "group": "The blue team gets your site ready",
+          "who": [
+            [
+              "Site director",
+              "Runs the audit and hands out the fixes"
+            ],
+            [
+              "Lighthouse agent",
+              "Checks speed, search and ease of use"
+            ],
+            [
+              "SEO and AEO agent",
+              "Makes your pages easy to read and quote"
+            ],
+            [
+              "Sentry agent",
+              "Hears the app break before customers do"
+            ],
+            [
+              "Security and uptime agent",
+              "Locks it, backs it up and watches it"
+            ]
+          ]
+        },
+        {
+          "group": "They track every visitor",
+          "who": [
+            [
+              "Google Analytics agent",
+              "Tells you where people came from"
+            ],
+            [
+              "PostHog agent",
+              "Shows where people quit"
+            ],
+            [
+              "UTM agent",
+              "Proves which link did it"
+            ],
+            [
+              "Google and Bing agent",
+              "Gets your pages on the lists"
+            ],
+            [
+              "tawk.to agent",
+              "Sorts what people ask in chat"
+            ]
+          ]
+        },
+        {
+          "group": "The red team brings people in",
+          "who": [
+            [
+              "Growth director",
+              "Takes one goal and hands out the work"
+            ],
+            [
+              "Keyword agent",
+              "Finds the searches you can win"
+            ],
+            [
+              "Content agent",
+              "Drafts pages worth finding"
+            ],
+            [
+              "Outreach agent",
+              "Finds people who'd gladly mention you"
+            ],
+            [
+              "Funnel agent",
+              "Finds the leak and tests the patch"
+            ],
+            [
+              "Ads agents",
+              "Plan small tests on Google, Meta and LinkedIn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
       "id": "decode",
       "slug": "decode-any-codebase",
       "name": "Read Any Codebase",
