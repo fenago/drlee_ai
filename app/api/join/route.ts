@@ -1,7 +1,7 @@
 import { report } from "@/lib/report";
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
-import { CatalogClass, getClass } from "@/lib/catalog";
+import { CatalogClass, EARLY, getClass } from "@/lib/catalog";
 import { bookOffer, ensureProducts, offers, stripeFor } from "@/lib/pay";
 import { priced } from "@/lib/prices";
 import { memberBook } from "@/lib/memberBooks";
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     phone_number_collection: { enabled: true },
     custom_fields: [{ key: "project", label: { type: "custom", custom: "What do you want to build?" }, type: "text", optional: true, text: { maximum_length: 255 } }],
     metadata,
-    ...(book ? { custom_text: { submit: { message: "The book opens right away, and all book sales are final." } } } : {}),
+    ...(book ? { custom_text: { submit: { message: "The book opens right away, and all book sales are final." } } } : c.early ? { custom_text: { submit: { message: EARLY } } } : {}),
     // Stripe prints the description on the receipt, so book buyers have what they agreed to in writing.
     payment_intent_data: { description: book ? `${offer.name}. You asked us to open it right away, so the sale is final and any 14-day right to cancel has ended.` : offer.name, metadata },
     success_url: `${site}/welcome?session_id={CHECKOUT_SESSION_ID}`,

@@ -39,7 +39,7 @@ const alias: Record<string, string> = {
 // "An app" says what shape it is, not what it does, so it only points at the classes that make apps and sites.
 const generic = new Set(["app", "apps", "website", "site", "web", "page", "tool"]);
 const makers = new Set(["vibe", "app", "cc101"]);
-const starters = ["the-10x-developer", "agentic-systems", "private-ai-lab"].map((s) => classes.find((c) => c.slug === s)!);
+const starters = ["the-10x-developer", "get-traffic-to-your-app", "agentic-systems", "private-ai-lab"].map((s) => classes.find((c) => c.slug === s)!);
 
 const text = new Map(
   classes.map((c) => [

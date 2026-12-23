@@ -30,6 +30,7 @@ export const labsFor: Record<string, string[]> = {
   "ai-for-decision-makers": ["ai-for-decision-makers", "cognition-economy"],
   "worth-building": ["cognition-economy"],
   "vibe-marketing": ["cognition-economy", "claude-cowork-master-class"],
+  "get-traffic-to-your-app": ["claude-skills-plugins-master-class", "claude-master-class"],
   "ai-red-team": ["pentest", "nmap-network-scanning"],
   "large-language-models": ["natural-language-processing"],
   "teach-it-by-example": ["computer-vision", "natural-language-processing"],
