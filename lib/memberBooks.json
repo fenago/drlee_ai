@@ -28,8 +28,8 @@
       },
       {
         "n": 8,
-        "title": "Choosing Activation Functions",
-        "about": "Work with sigmoid, tanh and softmax, and get a probability for every digit."
+        "title": "Activation Functions: From Digit Scores to Probabilities",
+        "about": "Turn the digit reader's scores into probabilities with softmax, work out the derivative of every activation, and test how far its confidence can be trusted."
       },
       {
         "n": 9,
