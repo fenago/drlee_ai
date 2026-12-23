@@ -13,8 +13,9 @@ import { ENROLL_EMAIL, getClass } from "@/lib/catalog";
 import { forSale, memberBooks } from "@/lib/memberBooks";
 
 type Props = { params: { book: string } };
+// Only books sold on their own have a page here. The others are on their masterclass's page.
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.values(memberBooks).map((b) => ({ book: b.book }));
+export const generateStaticParams = () => Object.values(memberBooks).filter((b) => b.price !== null).map((b) => ({ book: b.book }));
 
 const find = (book: string) => Object.entries(memberBooks).find(([, b]) => b.book === book);
 const mail = (subject: string) => `mailto:${ENROLL_EMAIL}?subject=${encodeURIComponent(subject)}`;

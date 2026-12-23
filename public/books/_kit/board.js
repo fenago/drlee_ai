@@ -1,6 +1,6 @@
 // A whiteboard for drawing an idea from memory. Everything stays in this browser until the reader saves a picture.
 (() => {
-  const INK = [["#1b57b8", "what goes in"], ["#d96a0b", "weights"], ["#6b3fa0", "the total"], ["#17703f", "the answer"], ["#16233a", "anything else"]], TOOLS = [["pen", "Pen"], ["arrow", "Arrow"], ["circle", "Circle"], ["box", "Box"], ["text", "Words"], ["erase", "Eraser"]];
+  const INK = window.BOARD_INK || [["#1b57b8", "what goes in"], ["#d96a0b", "weights"], ["#6b3fa0", "the total"], ["#17703f", "the answer"], ["#16233a", "anything else"]], TOOLS = [["pen", "Pen"], ["arrow", "Arrow"], ["circle", "Circle"], ["box", "Box"], ["text", "Words"], ["erase", "Eraser"]];
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, btn = (x, c) => { const b = el("button", c, x); b.type = "button"; return b; };
   const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window, or full */ } } };
   const tip = (g, [x1, y1], [x2, y2]) => { const a = Math.atan2(y2 - y1, x2 - x1); g.beginPath(); g.moveTo(x2, y2); for (const d of [0.45, -0.45]) g.lineTo(x2 - Math.cos(a + d) * 34, y2 - Math.sin(a + d) * 34); g.closePath(); g.fill(); };
