@@ -77,9 +77,10 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
           <div className="mt-14 rounded-3xl border border-line bg-card p-6">
             <h2 className="display text-2xl">Showing up is the start. Visitors come next.</h2>
-            <p className="mt-3 text-lg">The free lesson finds where your app loses people, in about 20 minutes. The masterclass, <i>Get Traffic to the App You Vibe Coded</i>, does the whole job with you on your own app: search, tracking, the funnel, then paid visitors.</p>
+            <p className="mt-3 text-lg">The free lesson finds where your app loses people, in about 20 minutes. Chapter 1 of the book, free to read, walks you through your first speed and search scores. The masterclass, <i>Get Traffic to the App You Vibe Coded</i>, does the whole job with you on your own app: search, tracking, the funnel, then paid visitors.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/learn/vibe-coded-app-no-traffic" data-track="guide_to_lesson" className="btn-iris">Take the free lesson</Link>
+              <Link href="/books/get-traffic-to-your-app/chapter-1" data-track="guide_to_chapter" className="btn-line">Read Chapter 1, free</Link>
               <Link href="/courses/get-traffic-to-your-app" data-track="guide_to_class" className="btn-line">See the masterclass</Link>
             </div>
           </div>

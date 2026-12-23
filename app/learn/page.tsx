@@ -33,6 +33,11 @@ export default function LearnPage() {
             <span className="display mt-2 block text-2xl">Can Google and ChatGPT see your app?</span>
             <span className="mt-2 block text-lg">Type the address of an app you built. See what a crawler sees, and copy one message that tells your AI what to fix.</span>
           </Link>
+          <Link href="/books/get-traffic-to-your-app/chapter-1" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
+            <span className="font-semibold uppercase tracking-wide text-accent">Free chapter</span>
+            <span className="display mt-2 block text-2xl">Send In the Agents and Get Your First Lighthouse Score</span>
+            <span className="mt-2 block text-lg">Chapter 1 of <i>Get Traffic to the App You Vibe Coded</i>. Find out why nobody came, and have AI agents fix what matters most, one thing at a time.</span>
+          </Link>
           <Link href="/tools/ollama-models" className="block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
             <span className="display mt-2 block text-2xl">Which Ollama models will run on your computer?</span>
