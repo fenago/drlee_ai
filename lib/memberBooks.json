@@ -23,8 +23,8 @@
       },
       {
         "n": 7,
-        "title": "Beating Overfitting with Regularization",
-        "about": "Catch a network memorizing, then get it to read digits it has never seen."
+        "title": "Reading Digits It Has Never Seen: Overfitting, Dropout and Batches",
+        "about": "Train a real network on handwritten digits, watch it start to memorize, and fix it with early stopping, dropout and batches, then test it on your own handwriting."
       },
       {
         "n": 8,
