@@ -1,0 +1,24 @@
+<h3>Follow 1,000 visitors through your app</h3>
+<div class="ntl">
+  <label>Visitors who open your link: <output data-o="v"></output><input data-k="v" type="range" min="100" max="10000" step="100" value="1000"></label>
+  <label>Out of 100, how many stay: <output data-o="s"></output><input data-k="s" type="range" min="5" max="90" step="5" value="40"></label>
+  <label>Out of 100 who stay, how many join: <output data-o="j"></output><input data-k="j" type="range" min="1" max="30" step="1" value="5"></label>
+  <div class="alg" aria-hidden="true"><div></div></div>
+  <div class="ntb" aria-hidden="true"><p><span>Open it</span><em data-b="v"></em></p><p><span>Stay</span><em data-b="s"></em></p><p><span>Join</span><em data-b="j"></em></p></div>
+  <p class="say" aria-live="polite"></p>
+</div>
+<style>.ntl label{display:block;margin-top:14px;font:650 17px Inter,sans-serif;color:#16233a}.ntl output{font-weight:800;color:#1b57b8}.ntl .alg{margin-top:18px}.ntb p{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:10px;margin:8px 0;font:650 16px Inter,sans-serif}.ntb em{display:block;height:28px;border-radius:8px;background:#1b57b8;min-width:3px;transition:width .25s}.ntb em[data-b=s]{background:#6b3fa0}.ntb em[data-b=j]{background:#17703f}</style>
+<script src="/learn-pages/vibe-coded-app-no-traffic/nt.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), say = b.querySelector(".say"), row = b.querySelector(".alg div"), st = { v: 1000, s: 40, j: 5 }, f = (x) => x.toLocaleString("en-US");
+  const tok = (c, big, small) => { const s = NT.el("span", c); s.append(NT.el("b", "", big), NT.el("small", "", small)); return s; }, op = (x) => NT.el("i", "", x);
+  const count = () => { const stay = Math.round(st.v * st.s / 100); return [stay, Math.round(st.v * st.s * st.j / 10000)]; };
+  function draw(first) {
+    const [stay, join] = count(), more = Math.round(st.v * Math.min(100, st.s * 2) * st.j / 10000);
+    b.querySelector('[data-o=v]').textContent = f(st.v); b.querySelector('[data-o=s]').textContent = st.s; b.querySelector('[data-o=j]').textContent = st.j;
+    row.replaceChildren(tok("in", f(st.v), "visitors"), op("×"), tok("w", (st.s / 100).toFixed(2), "stay"), op("×"), tok("w", (st.j / 100).toFixed(2), "join"), op("="), tok("out", f(join), "new members"));
+    b.querySelector('[data-b=v]').style.width = "100%"; b.querySelector('[data-b=s]').style.width = `${st.s}%`; b.querySelector('[data-b=j]').style.width = `${st.s * st.j / 100}%`;
+    say.textContent = `${first ? "Made-up numbers to start. " : ""}${f(st.v)} people open it, ${f(stay)} stay and ${f(join)} join.` + (st.s <= 50 ? ` Keep twice as many on the page and ${f(more)} join, without one more visitor.` : " Most people stay, so the next place to look is the step where they join.");
+  }
+  b.querySelectorAll("input").forEach((i) => { i.oninput = () => { st[i.dataset.k] = +i.value; draw(); }; }); draw(true);
+}</script>

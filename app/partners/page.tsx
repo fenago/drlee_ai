@@ -65,7 +65,7 @@ export default function PartnersPage() {
           <p className="mt-3 text-lg">
             Every page carries your link: the <Link href="/catalog" className="text-accent underline underline-offset-4">masterclasses</Link>, the{" "}
             <Link href="/learn" className="text-accent underline underline-offset-4">free interactive lessons</Link> and free tools like{" "}
-            <Link href="/tools/ollama-models" className="text-accent underline underline-offset-4">which Ollama models fit your computer</Link>. Free lessons are the easiest thing to share: your audience gets something useful straight away, and the site remembers you sent them.
+            <Link href="/tools/ollama-models" className="text-accent underline underline-offset-4">which Ollama models fit your computer</Link> and <Link href="/tools/app-check" className="text-accent underline underline-offset-4">whether Google can see your app</Link>. Free lessons are the easiest thing to share: your audience gets something useful straight away, and the site remembers you sent them.
           </p>
         </section>
 

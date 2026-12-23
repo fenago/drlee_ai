@@ -1,0 +1,8 @@
+{
+ "fig": "fig-nt-fixes",
+ "alt": "Four Lighthouse scores for a small example app after five fixes: performance, accessibility, best practices and SEO all at 100",
+ "cta": "Watch five fixes change the scores",
+ "setup": "const n=[...f.querySelectorAll('button')].find(b=>b.textContent.trim()==='Next step');for(let i=0;i<5;i++)n.click();",
+ "select": ".ntfix",
+ "share": ["You built the app. Nobody came.", "What to check first, with free tools"]
+}

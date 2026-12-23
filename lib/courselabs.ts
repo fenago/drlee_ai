@@ -43,6 +43,9 @@ export const labLink = (slug: string, from = "labs") =>
 
 export const catalogLink = (from = "labs") => `${COURSELABS}/catalog?utm_source=drlee.ai&utm_medium=referral&utm_campaign=${encodeURIComponent(from)}`;
 
+/** The free Claude Code usage checker on CourseLabs. No sign-up, nothing to install. */
+export const checkerLink = (from = "labs") => `${COURSELABS}/tools/claude-code-limit/?utm_source=drlee.ai&utm_medium=referral&utm_campaign=${encodeURIComponent(from)}`;
+
 export const hours = (m: number) => (m < 90 ? `${m} minutes` : `${Math.round(m / 60)} hours`);
 export const labPrice = (c: number) => (c ? `$${(c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0 })}` : "Free");
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import LabCard from "@/components/site/LabCard";
-import { catalogLink, labCourses } from "@/lib/courselabs";
+import { catalogLink, checkerLink, labCourses } from "@/lib/courselabs";
 
 export const revalidate = 3600;
 
@@ -62,6 +62,9 @@ export default async function LabsPage() {
             </p>
           )}
           <p className="mt-10 text-lg">
+            Running out of Claude Code usage? <a href={checkerLink("labs")} className="text-accent underline underline-offset-4">See what ate your limit</a>. It&apos;s a free tool, and your file stays on your computer.
+          </p>
+          <p className="mt-4 text-lg">
             Training a team, or running training for clients? <a href="https://courselabs.io/#pricing" className="text-accent underline underline-offset-4">See CourseLabs for organizations</a>, or{" "}
             <Link href="/partners" className="text-accent underline underline-offset-4">partner with DrLee.ai</Link>.
           </p>

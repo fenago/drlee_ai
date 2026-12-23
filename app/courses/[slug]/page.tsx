@@ -22,7 +22,7 @@ import { lessonFor } from "@/lib/learn";
 import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
 import LabCard from "@/components/site/LabCard";
-import { labCourses, labsFor } from "@/lib/courselabs";
+import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
@@ -141,6 +141,11 @@ export default async function ClassPage({ params }: Props) {
               {lessonFor(c.slug) && (
                 <p className="mt-6">
                   <Link href={`/learn/${lessonFor(c.slug)!.slug}`} className="font-semibold text-aqua underline underline-offset-4">Read module 1 free: {lessonFor(c.slug)!.title}</Link>
+                </p>
+              )}
+              {c.id === "traffic" && (
+                <p className="mt-6">
+                  <Link href="/tools/app-check" data-track="class_to_app_check" className="font-semibold text-aqua underline underline-offset-4">Free check: can Google and ChatGPT see your app?</Link>
                 </p>
               )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
@@ -324,6 +329,11 @@ export default async function ClassPage({ params }: Props) {
                   <LabCard key={l.slug} c={l} from={c.slug} />
                 ))}
               </div>
+              {want.includes("claude-code-from-the-command-line") && (
+                <p className="mt-8 max-w-[60ch] text-lg">
+                  Running out of Claude Code usage? <a href={checkerLink(c.slug)} className="font-semibold text-accent underline underline-offset-4">See what ate your limit</a>. It&apos;s a free tool, and your file stays on your computer.
+                </p>
+              )}
               <Link href="/labs" className="mt-8 inline-block font-semibold text-accent underline underline-offset-4">See all hands-on labs</Link>
             </div>
           </section>

@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import { lessons } from "@/lib/learn";
+import { guides } from "@/lib/guides";
 import { getClass } from "@/lib/catalog";
 
 const title = "Free AI lessons from Dr. Ernesto Lee | DrLee.ai";
@@ -27,6 +28,11 @@ export default function LearnPage() {
           </div>
         </section>
         <div className="mx-auto max-w-[900px] px-5 pt-12">
+          <Link href="/tools/app-check" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
+            <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
+            <span className="display mt-2 block text-2xl">Can Google and ChatGPT see your app?</span>
+            <span className="mt-2 block text-lg">Type the address of an app you built. See what a crawler sees, and copy one message that tells your AI what to fix.</span>
+          </Link>
           <Link href="/tools/ollama-models" className="block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
             <span className="display mt-2 block text-2xl">Which Ollama models will run on your computer?</span>
@@ -56,6 +62,12 @@ export default function LearnPage() {
             </li>
           ))}
         </ul>
+        <section className="mx-auto max-w-[900px] px-5 pb-12">
+          <h2 className="display text-3xl">Quick answers</h2>
+          <ul className="mt-5 grid gap-3">
+            {guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">{g.title}</Link></li>)}
+          </ul>
+        </section>
       </main>
       <Footer />
     </>
