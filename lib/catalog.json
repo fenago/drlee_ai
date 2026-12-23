@@ -4738,7 +4738,7 @@
     {
       "id": "ship",
       "slug": "ship-ready-ai-development",
-      "name": "Spec-Driven Development with AI Agents",
+      "name": "Turn a One-Page Spec into Working Software with AI Agents",
       "subtitle": "Write a one-page spec, turn it into tests, and have coding agents build exactly that",
       "formerly": "Say What You Mean, and before that Ship-Ready: Full-Spectrum AI Development",
       "track": "software",
