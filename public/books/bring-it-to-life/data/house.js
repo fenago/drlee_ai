@@ -1,4 +1,4 @@
-// Shared by Chapter 2's live visuals. Blue goes in, orange is a weight, purple is a total, green is a guess.
+// Shared by Chapter 2's live visuals. Blue goes in, orange is a weight, purple is a total, green is a prediction.
 window.HS ??= (() => {
   const IN = "#1b57b8", W = "#b4560a", WL = "#f07f1b", S = "#6b3fa0", Y = "#17703f", INK = "#16233a", N = "#4d5b70", FAINT = "#cfd8e6";
   const tall = matchMedia("(max-width:700px)");
@@ -19,13 +19,13 @@ window.HS ??= (() => {
   const pill = (x, y, v, hot, sm) => { const s = (sm ? "×" : "× ") + (typeof v === "number" ? f(v) : v), w = sm ? Math.max(58, s.length * 13 + 16) : Math.max(86, s.length * 15 + 26); return `<rect x="${x - w / 2}" y="${y - 23}" width="${w}" height="46" rx="23" fill="${hot ? WL : "#fff0de"}" stroke="${WL}" stroke-width="${hot ? 6 : 3}"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-size="${sm ? 21 : 25}" font-weight="800" fill="${hot ? INK : W}">${esc(s)}</text>`; };
 
   const actBox = (x, y, w, h, A) => { const t = A.length > 10 && A.includes(" ") ? [A.slice(0, A.indexOf(" ", A.length / 2 - 3)), A.slice(A.indexOf(" ", A.length / 2 - 3) + 1)] : [A]; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#fff" stroke="${INK}" stroke-width="3.5"/><text text-anchor="middle" font-size="19" font-weight="800" fill="${INK}">${t.map((l, i) => `<tspan x="${x + w / 2}" y="${y + h / 2 + 7 + (i - (t.length - 1) / 2) * 23}">${esc(l)}</tspan>`).join("")}</text>`; };
-  // One neuron that guesses a number. q: ins [{v, name}], ws [numbers or "?"], stage (0 inputs, 1 total, 2 guess),
+  // One neuron that predictions a number. q: ins [{v, name}], ws [numbers or "?"], stage (0 inputs, 1 total, 2 prediction),
   // hot (index of a weight to outline), total (override), answer (text), unit, real (sold price, $k), tags
   function neuron(q) {
     const n = q.ins.length, st = q.stage ?? 2, known = q.ws.every((w) => typeof w === "number");
     const t = q.total ?? (known ? dot(q.ins.map((i) => i.v), q.ws) : "?"), sum = st > 0 ? (typeof t === "number" ? f(t) : t) : "?";
     const ans = st > 1 ? (q.answer ?? (typeof t === "number" ? money(t) : "?")) : "?", ac = st > 1 ? Y : "#9aa7ba";
-    const label = `A neuron. ${q.ins.map((i, k) => `${i.name} ${i.v} times weight ${q.ws[k]}`).join(", plus ")}${st > 0 ? `, makes ${sum}` : ""}. The activation function passes it through. ${st > 1 ? `The guess is ${ans}.` : ""}${q.real != null ? ` It sold for ${money(q.real)}.` : ""}`;
+    const label = `A neuron. ${q.ins.map((i, k) => `${i.name} ${i.v} times weight ${q.ws[k]}`).join(", plus ")}${st > 0 ? `, makes ${sum}` : ""}. The activation function passes it through. ${st > 1 ? `The prediction is ${ans}.` : ""}${q.real != null ? ` It sold for ${money(q.real)}.` : ""}`;
     const T = q.tags, A = q.act ?? "pass it through";
     if (tall.matches) {
       const bw = n === 1 ? 220 : n === 2 ? 180 : 122, gap = n === 1 ? 0 : (388 - n * bw) / (n - 1), xs = q.ins.map((_, k) => n === 1 ? 90 : 6 + k * (bw + gap));
@@ -35,7 +35,7 @@ window.HS ??= (() => {
       s += q.ins.map((_, k) => pill(px(k), 152, q.ws[k], q.hot === k, n > 2)).join("");
       s += `<circle cx="200" cy="330" r="72" fill="#f3edfa" stroke="${S}" stroke-width="4.5"/><text x="200" y="308" text-anchor="middle" font-size="17" font-weight="600" fill="${INK}">add them up</text><text x="200" y="356" text-anchor="middle" font-size="${String(sum).length > 6 ? 30 : 42}" font-weight="800" fill="${S}">${esc(sum)}</text>`;
       s += arrow(200, 402, 200, 440, S) + actBox(96, 442, 208, 64, A) + `<text text-anchor="middle" font-size="16" font-weight="650" fill="${N}"><tspan x="354" y="468">activation</tspan><tspan x="354" y="488">function</tspan></text>`;
-      s += arrow(200, 506, 200, 552, ac) + box(50, 554, 300, 86, ac, ans, "guess", { size: ans.length > 10 ? 24 : 32, fill: st > 1 ? "#e4f5ea" : "#fff" });
+      s += arrow(200, 506, 200, 552, ac) + box(50, 554, 300, 86, ac, ans, "prediction", { size: ans.length > 10 ? 24 : 32, fill: st > 1 ? "#e4f5ea" : "#fff" });
       if (q.real != null) s += `<text x="200" y="676" text-anchor="middle" font-size="19" font-weight="700" fill="${N}">It sold for ${money(q.real)}</text>`;
       if (T) s += tag(xs[0] + 14, 22, 1) + tag(px(0) - 40, 124, 2) + tag(140, 274, 3) + tag(92, 446, 4) + tag(58, 562, 5);
       return `<svg viewBox="0 0 400 ${q.real != null ? 690 : 650}" role="img" aria-label="${esc(label)}">${s}</svg>`;
@@ -47,7 +47,7 @@ window.HS ??= (() => {
     s += `<circle cx="484" cy="${cy}" r="${n === 1 ? 52 : 80}" fill="#f3edfa" stroke="${S}" stroke-width="4.5"/>${n === 1 ? "" : `<text x="484" y="${cy - 24}" text-anchor="middle" font-size="18" font-weight="600" fill="${INK}">add them up</text>`}<text x="484" y="${cy + (n === 1 ? 13 : 30)}" text-anchor="middle" font-size="${String(sum).length > 6 ? 30 : 44}" font-weight="800" fill="${S}">${esc(sum)}</text>`;
     const cr = n === 1 ? 52 : 80;
     s += arrow(484 + cr, cy, 610, cy, S) + actBox(612, cy - 39, 140, 78, A) + `<text x="682" y="${cy + 62}" text-anchor="middle" font-size="15.5" font-weight="650" fill="${N}">activation function</text>`;
-    s += arrow(752, cy, 790, cy, ac) + box(792, cy - 47, 162, 94, ac, ans, "guess", { size: ans.length > 9 ? 22 : 30, fill: st > 1 ? "#e4f5ea" : "#fff" });
+    s += arrow(752, cy, 790, cy, ac) + box(792, cy - 47, 162, 94, ac, ans, "prediction", { size: ans.length > 9 ? 22 : 30, fill: st > 1 ? "#e4f5ea" : "#fff" });
     if (q.real != null) s += `<text x="873" y="${cy + 80}" text-anchor="middle" font-size="18" font-weight="700" fill="${N}">sold for ${money(q.real)}</text>`;
     if (T) s += tag(26, ys[0] + 10, 1) + tag(256, ys[0] + 52 + (cy - ys[0] - 52) * .46 - 30, 2) + tag(n === 1 ? 446 : 420, cy - (n === 1 ? 44 : 60), 3) + tag(620, cy - 34, 4) + tag(800, cy - 42, 5);
     return `<svg viewBox="0 0 960 ${H0 + (q.real != null && n === 1 ? 50 : 10)}" role="img" aria-label="${esc(label)}">${s}</svg>`;
