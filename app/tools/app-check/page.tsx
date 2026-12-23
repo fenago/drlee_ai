@@ -7,7 +7,7 @@ import { guides } from "@/lib/guides";
 
 // A free tool for people whose vibe-coded app isn't showing up in search. It leads to the traffic class.
 const title = "Can Google and ChatGPT see your app? Free check for vibe-coded apps | DrLee.ai";
-const description = "Is your Lovable, Replit or Bolt app not showing up on Google? Type its address, see what a crawler sees, and copy one message that tells your AI what to fix. Free, no sign-up.";
+const description = "Is your Lovable, Replit, Bolt or Base44 app not showing up on Google? Type its address, see what a crawler sees, and copy one message that tells your AI what to fix. Free, no sign-up.";
 const CLASS = "/courses/get-traffic-to-your-app";
 
 export const metadata: Metadata = {
