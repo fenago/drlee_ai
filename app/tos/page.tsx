@@ -72,6 +72,8 @@ Prices may change, but a change will not affect a purchase you have already comp
 
 Purchases made on the Website for Self-Paced and Cohort-Based programs come with a 14-day money-back guarantee: if you are not satisfied, email socrates73@gmail.com within 14 days of purchase for a full refund. If you bought one of these programs before December 23, 2026, your guarantee is still 30 days. Founder's Edition purchases follow the satisfaction guarantee described on the program page at the time of purchase.
 
+Books sold on their own, such as the Bring It to Life book, are digital, and all sales are final. You can read the free chapters before you buy. Before you pay, we ask you to agree that the book opens right away. If you live somewhere that gives you 14 days to cancel an online purchase, such as the EU or the UK, you lose that right once the book opens. Nothing here takes away rights the law gives you that can't be waived, such as when something you bought is faulty or not as described. If a program you bought includes a book, that program's guarantee covers it.
+
 Refunds for purchases made on CourseLabs.io are handled under CourseLabs.io's refund policy. After a refund, access to the refunded program ends.
 
 

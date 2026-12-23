@@ -5,7 +5,7 @@
 export const RATE = 0.4;
 /** What a buyer saves with a partner's link or code. */
 export const BUYER_OFF = 20;
-/** A sale is paid out only once the refund window has passed (see /tos). */
+/** A sale is paid out only once it's this many days old. Longer than the refund window on purpose (see /tos). */
 export const HOLD_DAYS = 30;
 /** How long the site remembers the partner who sent someone. */
 export const REMEMBER_DAYS = 60;

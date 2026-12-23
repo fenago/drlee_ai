@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabaseBrowser";
 import { ENROLL_EMAIL } from "@/lib/catalog";
-import JoinButton from "@/components/site/JoinButton";
+import BuyBook from "@/components/site/BuyBook";
 
 type Props = { course: string; name: string; open: boolean; n: number; book: string; price: number; count: number };
 type State = "checking" | "signed-out" | "no-access" | "failed" | "cookies";
@@ -76,10 +76,8 @@ export default function BookGate({ course, name, open, n, book, price, count }: 
       <p className="mt-3 text-lg">
         Get the book for ${price}, paid once. It opens {count === 1 ? "this chapter" : `all ${count} paid chapters`} now, and new ones as they come out.
       </p>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <JoinButton slug={course} format="book" email={mail} className="btn-ink">
-          Get the book for ${price}
-        </JoinButton>
+      <div className="mt-6 flex flex-wrap items-end gap-3">
+        <BuyBook course={course} price={price} email={mail} className="btn-ink" />
         {open && (
           <Link href={`/courses/${course}#join`} className="btn-line">
             Or join the masterclass
