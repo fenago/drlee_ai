@@ -24,17 +24,52 @@
       {
         "n": 7,
         "title": "Reading Digits It Has Never Seen: Overfitting, Dropout and Batches",
-        "about": "Train a real network on handwritten digits, watch it start to memorize, and fix it with early stopping, dropout and batches, then test it on your own handwriting."
+        "about": "Train a network on handwritten digits, catch it memorizing, and fix that with early stopping, dropout and batches."
       },
       {
         "n": 8,
         "title": "Activation Functions: From Digit Scores to Probabilities",
-        "about": "Turn the digit reader's scores into probabilities with softmax, work out the derivative of every activation, and test how far its confidence can be trusted."
+        "about": "Turn the digit reader's scores into probabilities with softmax, and work out the derivative of every activation."
       },
       {
         "n": 9,
         "title": "Finding Edges and Corners with Convolutional Networks",
         "about": "Build a digit reader that reuses its weights across the whole picture."
+      },
+      {
+        "n": 10,
+        "title": "Teaching a Network Meaning: NLP and Word Embeddings",
+        "about": "Start natural language processing: turn words into numbers, and train a network to learn which words belong together."
+      },
+      {
+        "n": 11,
+        "title": "Remembering What Came Before with Recurrent Neural Networks",
+        "about": "Read sentences of any length, where word order matters, and predict the next word."
+      },
+      {
+        "n": 12,
+        "title": "Creating Your Own Deep Learning Toolkit with Autograd",
+        "about": "Write your own small version of the tools professionals use, then build the same network in PyTorch."
+      },
+      {
+        "n": 13,
+        "title": "Writing One Letter at a Time with LSTMs",
+        "about": "Fix vanishing gradients with LSTM gates, and train a network to write in the style of an author you choose."
+      },
+      {
+        "n": 14,
+        "title": "Training on Private Data with Federated Learning",
+        "about": "Train one spam detector on three private sets of email that are never shared."
+      },
+      {
+        "n": 15,
+        "title": "Choosing What Matters with Attention",
+        "about": "Build queries, keys and values, then a complete transformer block, the part inside ChatGPT and other LLMs."
+      },
+      {
+        "n": 16,
+        "title": "Capstone: Build Your Own Language Model from First Principles",
+        "about": "Put the parts together into a small language model, train it on writing you choose, and have it write back."
       }
     ]
   }

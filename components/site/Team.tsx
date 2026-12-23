@@ -1,14 +1,14 @@
 import { CatalogClass } from "@/lib/catalog";
 
 /** Every agent on the team, grouped by what they do for you. */
-export default function Team({ team }: { team: NonNullable<CatalogClass["team"]> }) {
+export default function Team({ team, goal, tools }: { team: NonNullable<CatalogClass["team"]>; goal: string; tools: string }) {
   const total = team.reduce((n, g) => n + g.who.length, 0);
   return (
     <section id="team" className="scroll-mt-[72px] bg-card py-20 md:py-28">
       <div className="wrap">
         <h2 className="display max-w-[16ch] text-4xl md:text-6xl">Meet the team you&apos;re about to hire</h2>
         <p className="mt-6 max-w-[60ch] text-lg text-mute md:text-xl">
-          {total} experts, one goal: get more people to your site and your socials. We build the core team together. The rest are job descriptions you can hire from
+          {total} experts, one goal: {goal}. We build the core team together. The rest are job descriptions you can hire from
           any time, and you can write your own.
         </p>
         <div className="mt-12 border-b-2 border-ink">
@@ -27,7 +27,7 @@ export default function Team({ team }: { team: NonNullable<CatalogClass["team"]>
           ))}
         </div>
         <p className="mt-6 max-w-[70ch] text-mute">
-          Every tool can be swapped. If you use something other than GoHighLevel, GA4 or tawk.to, you build the same agent for what you have. Nothing gets posted, sent or
+          Every tool can be swapped. If you use something other than {tools}, you build the same agent for what you have. Nothing gets posted, sent or
           paid for until you say yes.
         </p>
       </div>
