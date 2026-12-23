@@ -11,7 +11,7 @@ export default function ClassCard({ c }: { c: CatalogClass }) {
         <Tech c={c} className="mb-4" topic="text-accent" chip="bg-line" />
         <span className="text-xl font-bold leading-snug group-hover:text-accent">{c.name}</span>
         <span className="mt-2.5 text-mute">
-          {c.promise}
+          {c.subtitle}
         </span>
         <span className="mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 pt-6 text-[15px] font-semibold">
           <span>{levelLabel[c.level]}</span>

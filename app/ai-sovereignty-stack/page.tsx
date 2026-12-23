@@ -202,7 +202,7 @@ function StackMatrix() {
         },
         {
           number: 5,
-          title: "Ask the Graph",
+          title: "Build a GraphRAG System on Your Own Documents",
           from: "Limited Context",
           to: "Unlimited Knowledge",
           description: "Knowledge Graphs That Outperform Vector Search—Build, Don't Rent",

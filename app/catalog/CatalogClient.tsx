@@ -25,7 +25,7 @@ function Feature({ c }: { c: CatalogClass }) {
       <div className="p-7 md:p-10">
         <Tech c={c} className="mb-5" topic="text-lg text-accent" chip="bg-line" />
         <h3 className="text-3xl font-bold">{c.name}</h3>
-        <p className="mt-3 text-lg text-mute">{c.promise}</p>
+        <p className="mt-3 text-lg text-mute">{c.subtitle}</p>
         <p className="mt-4 font-semibold">Coming soon</p>
         <Link href={`/courses/${c.slug}`} className="btn-ink mt-6">
           See all {c.chapters.length} modules

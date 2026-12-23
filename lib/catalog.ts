@@ -60,7 +60,9 @@ export const levelLabel: Record<Level, string> = {
   deep: "Goes deeper",
 };
 
-export const getClass = (slug: string) => classes.find((c) => c.slug === slug);
+/** Masterclasses folded into another one. Their pages redirect (next.config.js), and orders already on their way still find a class. */
+const mergedInto: Record<string, string> = { "the-art-of-adaptation": "make-the-model-yours" };
+export const getClass = (slug: string) => classes.find((c) => c.slug === (mergedInto[slug] ?? slug));
 export const classesIn = (trackId: string) => classes.filter((c) => c.track === trackId);
 export const money = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const leadPrice = (c: CatalogClass) => c.headline?.price ?? c.price?.selfPaced ?? null;

@@ -87,7 +87,7 @@ export default async function Home() {
                     <Cover c={c} className="block aspect-[16/10] w-full" />
                     <span className="flex flex-1 flex-col p-7">
                       <span className="text-2xl font-bold group-hover:text-accent">{c.name}</span>
-                      <span className="mt-3 text-lg text-mute">{c.promise}</span>
+                      <span className="mt-3 text-lg text-mute">{c.subtitle}</span>
                       <span className="mt-auto flex justify-between gap-4 pt-7 font-semibold">
                         <span>{levelLabel[c.level]}</span>
                         <span>From {money(c.price!.selfPaced)}</span>

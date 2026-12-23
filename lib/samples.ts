@@ -9,7 +9,6 @@ const labs: Record<string, string> = {
   "frontier-model-architecture": "Give a model one small memory and clock how much faster it answers.",
   "diffusion-models": "Draw a picture, bury it in static, and watch the machine pull it back out.",
   "build-your-own-music-ai": "Build a tiny composer that studies a few tunes, writes its own song and plays it for you.",
-  "the-art-of-adaptation": "Teach an old model your business with 24 short examples.",
   "make-the-model-yours": "Measure how little a stock model sounds like you, then fix it.",
   "small-language-models": "Pit a tiny specialist against a bigger know-it-all, and keep score.",
   "model-surgery": "Take layers out of a model one at a time and see which ones nobody misses.",

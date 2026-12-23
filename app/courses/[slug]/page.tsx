@@ -26,6 +26,9 @@ import { labCourses, labsFor } from "@/lib/courselabs";
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
+// Well-known products a subtitle compares the masterclass to.
+const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney" };
+
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
@@ -98,7 +101,8 @@ export default async function ClassPage({ params }: Props) {
               </div>
               <Tech c={c} className="mb-7" topic="text-xl text-aqua md:text-2xl" chip="bg-white/15 text-white" />
               <h1 className="display text-[clamp(2.4rem,1.5rem+2.9vw,4rem)]">{c.name.replace(/(\w)-(\w)/g, "$1\u2011$2")}</h1>
-              <p className="mt-6 max-w-[36ch] text-xl font-semibold leading-snug md:text-[27px]">{c.promise}</p>
+              <p className="mt-6 max-w-[40ch] text-xl font-semibold leading-snug md:text-[27px]">{c.subtitle}</p>
+              <p className="mt-4 max-w-[52ch] text-lg text-white/75">{c.promise}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href={open ? "#join" : listLink(c.name)} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
                   {open ? "Join this masterclass" : "Save me a spot"}
@@ -190,10 +194,15 @@ export default async function ClassPage({ params }: Props) {
                 ? c.story.intro
                 : "That's what you're learning to build, and it works for anything that should know people better over time: a coach, a tutor, a sales tool, a restaurant, or whatever you've got in mind."}
             </p>
-            <p className="mb-12 mt-5 max-w-[62ch] text-mute">
-              {c.subtitle}.{c.formerly && ` Formerly ${c.formerly}.`}
-              {c.id === "music" && " An independent masterclass, not affiliated with or endorsed by Suno."}
-              {c.id === "deepseek" && " Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek."}
+            <p className="mb-12 mt-5 max-w-[62ch] text-mute empty:mt-0">
+              {[
+                c.formerly && `Formerly ${c.formerly}.`,
+                alike[c.id] && `An independent masterclass, not affiliated with or endorsed by ${alike[c.id]}.`,
+                c.id === "music" && "An independent masterclass, not affiliated with or endorsed by Suno.",
+                c.id === "deepseek" && "Based on the papers DeepSeek published. Not affiliated with or endorsed by DeepSeek.",
+              ]
+                .filter(Boolean)
+                .join(" ")}
             </p>
             <section aria-labelledby="value" className="on-dark mb-16 rounded-[28px] lit bg-iris p-7 text-white md:p-10">
               <h2 id="value" className="display text-3xl md:text-[44px]">What you walk out with</h2>
