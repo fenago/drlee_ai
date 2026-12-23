@@ -73,6 +73,8 @@ export function priceRange(tier: "selfPaced" | "cohort" | "founder", list: Catal
 /** The ways to take a class, as they read at checkout. */
 export const formatNames = { selfPaced: "Self-Paced", cohort: "Live Cohort", founder: "Founder's Edition", bootcamp: "Bootcamp" };
 export type FormatId = keyof typeof formatNames;
+/** What an order was for, in words. "book" is a masterclass's book bought on its own. */
+export const orderName = (format?: string) => (format === "book" ? "The Book" : formatNames[format as FormatId] ?? "");
 
 // Open classes check out through Stripe (components/site/JoinButton.tsx). Everything else,
 // and any checkout that can't open, is an email that reaches a person.

@@ -6,14 +6,17 @@ import { Provider, User } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase";
 import { supabase } from "@/lib/supabaseBrowser";
 import { rememberStaff } from "./StaffLink";
+import { NEXT } from "./BookGate";
 
 // Each button shows up by itself once that provider is switched on in Supabase.
 const names: [Provider, string][] = [["google", "Google"], ["apple", "Apple"], ["azure", "Microsoft"], ["linkedin_oidc", "LinkedIn"], ["github", "GitHub"]];
 
 // Signing in isn't measured on this page. The next page counts it, without saying who it was. See public/track.js.
 const TRYING = "drlee-signing";
+const TRYING_NEXT = "drlee-signing-next";
 const trying = () => {
   try {
+    sessionStorage.setItem(TRYING_NEXT, "1");
     sessionStorage.setItem(TRYING, "1");
   } catch {
     // storage is blocked, so it just isn't counted
@@ -27,6 +30,20 @@ function countSignIn(u: User) {
     localStorage.setItem("drlee-signed", JSON.stringify({ name: isNew ? "sign_up" : "login", method: u.app_metadata?.provider ?? "email" }));
   } catch {
     // same as above
+  }
+}
+
+// A paid chapter sends people here to sign in, then they go back to it (see BookGate.tsx).
+// Someone switching accounts is still signed in when they arrive, so they aren't sent back until they sign in again.
+function nextStop() {
+  try {
+    if (!sessionStorage.getItem(TRYING_NEXT)) return null;
+    const next = sessionStorage.getItem(NEXT);
+    sessionStorage.removeItem(TRYING_NEXT);
+    sessionStorage.removeItem(NEXT);
+    return next && /^\/read\/[a-z0-9-]+\/\d+$/.test(next) ? next : null;
+  } catch {
+    return null;
   }
 }
 
@@ -54,7 +71,12 @@ export default function SignIn() {
     }
     const { data } = supabase().auth.onAuthStateChange((_, session): void => {
       setUser(session?.user ?? null);
-      if (session?.user) countSignIn(session.user);
+      if (session?.user) {
+        countSignIn(session.user);
+        const next = nextStop();
+        // The library saves the session just after this runs, so leave a moment later.
+        if (next) setTimeout(() => window.location.replace(next), 100);
+      }
       // The library saves the session just after this runs, so tell the header a moment later.
       setTimeout(() => window.dispatchEvent(new Event("sessionchange")), 50);
     });
@@ -153,7 +175,7 @@ export default function SignIn() {
           <Link href="/catalog" className="btn-ink">
             See the masterclasses
           </Link>
-          <button type="button" onClick={() => void supabase().auth.signOut({ scope: "local" }).then(() => setSent(false))} className="btn-line">
+          <button type="button" onClick={() => void fetch("/api/books/pass", { method: "DELETE" }).catch((): void => undefined).then(() => supabase().auth.signOut({ scope: "local" })).then(() => setSent(false))} className="btn-line">
             Sign out
           </button>
         </div>

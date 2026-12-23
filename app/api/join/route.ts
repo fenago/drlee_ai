@@ -1,9 +1,10 @@
 import { report } from "@/lib/report";
 import { NextResponse, NextRequest } from "next/server";
 import Stripe from "stripe";
-import { getClass } from "@/lib/catalog";
-import { ensureProducts, offers, stripeFor } from "@/lib/pay";
+import { CatalogClass, getClass } from "@/lib/catalog";
+import { bookOffer, ensureProducts, offers, stripeFor } from "@/lib/pay";
 import { priced } from "@/lib/prices";
+import { memberBook } from "@/lib/memberBooks";
 import { isPartner } from "@/lib/partnersServer";
 
 export const dynamic = "force-dynamic";
@@ -15,9 +16,10 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch((): null => null);
   const c = typeof body?.slug === "string" ? getClass(body.slug) : undefined;
   if (!c || typeof body?.format !== "string") return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
-  const list = await priced(true).catch(async (e): Promise<null> => (await report("checkout prices", e), null));
+  const book = body.format === "book" ? bookOffer(c) : undefined;
+  const list = book ? { classes: [] as CatalogClass[] } : await priced(true).catch(async (e): Promise<null> => (await report("checkout prices", e), null));
   if (!list) return NextResponse.json({ error: "Checkout didn't open." }, { status: 502 }); // better to stop than to charge an old price
-  const offer = offers(c.slug, undefined, list.classes).find((o) => o.format === body.format);
+  const offer = book ?? offers(c.slug, undefined, list.classes).find((o) => o.format === body.format);
   if (!offer) return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
 
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
@@ -47,7 +49,7 @@ export async function POST(req: NextRequest) {
     metadata,
     payment_intent_data: { description: offer.name, metadata },
     success_url: `${site}/welcome?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${site}/courses/${c.slug}?left=checkout#join`,
+    cancel_url: book ? `${site}/read/${c.slug}/${memberBook(c.slug)!.chapters[0].n}` : `${site}/courses/${c.slug}?left=checkout#join`,
   };
   const price = { currency: "usd", unit_amount: offer.price * 100 };
   // The fixed product is what lets a coupon work on one masterclass only.

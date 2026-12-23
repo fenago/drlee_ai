@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
-import { formatNames, FormatId } from "@/lib/catalog";
+import { orderName } from "@/lib/catalog";
 import type { Sale } from "@/lib/admin";
 import { withStripe } from "@/lib/adminAuth";
 
@@ -25,7 +25,7 @@ export const GET = (req: NextRequest) =>
           name: s.customer_details?.name ?? "",
           email: (s.customer_details?.email ?? "").toLowerCase(),
           what: s.metadata.name ?? s.metadata.masterclass,
-          format: formatNames[s.metadata.format as FormatId] ?? "",
+          format: orderName(s.metadata.format),
           cents: s.amount_total ?? 0,
           offCents: s.total_details?.amount_discount ?? 0,
           status: s.status === "complete" ? (s.payment_status === "unpaid" ? "clearing" : "paid") : s.status === "open" ? "open" : "unfinished",

@@ -5,7 +5,7 @@ import type { FormatId } from "@/lib/catalog";
 import { track } from "@/lib/track";
 import { rememberedPartner } from "@/components/site/RememberPartner";
 
-type Props = { slug: string; format: FormatId; email: string; className: string; children: React.ReactNode };
+type Props = { slug: string; format: FormatId | "book"; email: string; className: string; children: React.ReactNode };
 
 /** Opens Stripe checkout. If checkout can't open for any reason, it opens an email to a person instead. */
 export default function JoinButton({ slug, format, email, className, children }: Props) {
