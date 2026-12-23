@@ -35,7 +35,7 @@ if (stale.length) throw new Error(`These differ from the public copies the page 
 const files = [page, ...refs.filter((f) => existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)))];
 
 const types = { html: "text/html", js: "text/javascript", json: "application/json", csv: "text/csv", png: "image/png", jpg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4", m4a: "audio/mp4", ipynb: "application/json", zip: "application/zip" };
-const kinds = { html: "ebook", mp4: "film", m4a: "audio", ipynb: "notebook", csv: "dataset", npz: "dataset", npy: "dataset", json: "dataset", js: "code", zip: "other" };
+const kinds = { html: "ebook", mp4: "film", m4a: "audio", ipynb: "notebook", csv: "dataset", npz: "dataset", npy: "dataset", json: "dataset", js: "code", py: "code", zip: "other" };
 const ext = (f) => f.split(".").pop().toLowerCase();
 
 const pass = process.env.UPLOAD_PASS;
