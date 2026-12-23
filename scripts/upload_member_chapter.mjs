@@ -3,6 +3,7 @@
 //   node scripts/upload_member_chapter.mjs <members folder> <book slug> <chapter number> "<chapter title>"
 //
 // The folder holds chapter-N.html and the img/, data/ and notebooks/ files it uses, named the way the page names them.
+// A chapter with a quiz also needs quiz/<quiz name>.json, which holds the answers.
 // 1. Without UPLOAD_PASS set, it prints a new pass and the SQL that turns it on for an hour. The project owner runs that SQL.
 // 2. With UPLOAD_PASS set, it uploads the files and prints the SQL that publishes the chapter. Run that too.
 // 3. Add the chapter to lib/memberBooks.json. That puts it on the site and on sale.
@@ -24,9 +25,13 @@ const refs = [...new Set([...html.matchAll(/["'\s(=]((?:img|data|notebooks)\/[\w
 // Scripts load data from beside themselves, so look inside them too.
 for (const f of refs.filter((x) => x.endsWith(".js") && existsSync(path.join(dir, x))))
   for (const m of readFileSync(path.join(dir, f), "utf8").matchAll(/["']([\w-]+\.(?:json|csv))["']/g)) if (!refs.includes(`data/${m[1]}`)) refs.push(`data/${m[1]}`);
+refs.push(...[...html.matchAll(/data-quiz="([\w-]+)"/g)].map((m) => `quiz/${m[1]}.json`));
 const missing = refs.filter((f) => !existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)));
 if (missing.length) throw new Error(`The page uses files that aren't there: ${missing.join(", ")}`);
-// A file the free chapters already have stays where it is.
+// A file the free chapters already have stays where it is, and the site serves that public copy. So a changed one
+// has to be updated there, if it can be public, or get a new name.
+const stale = refs.filter((f) => /\.(js|json|csv)$/.test(f) && existsSync(path.join(dir, f)) && existsSync(path.join(root, f)) && !readFileSync(path.join(dir, f)).equals(readFileSync(path.join(root, f))));
+if (stale.length) throw new Error(`These differ from the public copies the page would get: ${stale.join(", ")}`);
 const files = [page, ...refs.filter((f) => existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)))];
 
 const types = { html: "text/html", js: "text/javascript", json: "application/json", csv: "text/csv", png: "image/png", jpg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4", m4a: "audio/mp4", ipynb: "application/json" };

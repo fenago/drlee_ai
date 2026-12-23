@@ -122,6 +122,11 @@ export default async function ClassPage({ params }: Props) {
                     </Link>
                   ))}
                   <span className="w-full text-white/75">{paid ? `These are free. Chapter ${paid.chapters[0].n} on is $${paid.price}, or comes with the masterclass.` : "The rest of the book comes with the masterclass."}</span>
+                  {book && (
+                    <Link href={`/books/${book.book}`} className="font-semibold text-aqua underline underline-offset-4">
+                      About the book
+                    </Link>
+                  )}
                 </p>
               )}
               {lessonFor(c.slug) && (
