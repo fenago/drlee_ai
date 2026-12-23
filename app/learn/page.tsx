@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import { lessons } from "@/lib/learn";
+import { guides } from "@/lib/guides";
 import { getClass } from "@/lib/catalog";
 
 const title = "Free AI lessons from Dr. Ernesto Lee | DrLee.ai";
@@ -61,6 +62,12 @@ export default function LearnPage() {
             </li>
           ))}
         </ul>
+        <section className="mx-auto max-w-[900px] px-5 pb-12">
+          <h2 className="display text-3xl">Quick answers</h2>
+          <ul className="mt-5 grid gap-3">
+            {guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">{g.title}</Link></li>)}
+          </ul>
+        </section>
       </main>
       <Footer />
     </>

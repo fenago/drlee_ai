@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import AppChecker from "@/components/tools/AppChecker";
+import { guides } from "@/lib/guides";
 
 // A free tool for people whose vibe-coded app isn't showing up in search. It leads to the traffic class.
 const title = "Can Google and ChatGPT see your app? Free check for vibe-coded apps | DrLee.ai";
@@ -58,6 +59,13 @@ export default function AppCheckPage() {
             <p className="mt-3 text-lg">In <i>Get Traffic to the App You Vibe Coded</i>, AI agents do the setup with you: speed, search, tracking, then organic and paid visitors, and a funnel that shows who becomes a customer. You work on your own app the whole way.</p>
             <Link href={CLASS} data-track="app_check_to_class" className="btn-iris mt-5">See the masterclass</Link>
           </div>
+        </section>
+
+        <section className="mx-auto max-w-[900px] px-5 pb-12">
+          <h2 className="display text-3xl">Find your builder</h2>
+          <ul className="mt-5 grid gap-3">
+            {guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">{g.title}</Link></li>)}
+          </ul>
         </section>
 
         <section className="mx-auto max-w-[900px] px-5 pb-16">
