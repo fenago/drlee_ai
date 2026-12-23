@@ -7,7 +7,7 @@ import { rememberedPartner } from "@/components/site/RememberPartner";
 
 type Props = { slug: string; format: FormatId | "book"; email: string; className: string; children: React.ReactNode };
 
-/** Opens Stripe checkout. If checkout can't open for any reason, it opens an email to a person instead. */
+/** Opens Stripe checkout. For a book, only show it once the buyer has agreed that the sale is final (see BuyBook). If checkout can't open for any reason, it opens an email to a person instead. */
 export default function JoinButton({ slug, format, email, className, children }: Props) {
   const [busy, setBusy] = useState(false);
 
@@ -26,7 +26,7 @@ export default function JoinButton({ slug, format, email, className, children }:
       // A coupon link looks like /courses/some-class?code=FRIEND50, and the code goes along to checkout.
       // Otherwise, the code of a partner who sent them here (see RememberPartner).
       const code = new URLSearchParams(window.location.search).get("code") ?? rememberedPartner();
-      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code }) });
+      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code, ...(format === "book" ? { agreed: true } : {}) }) });
       const { url, name, price }: { url?: string; name?: string; price?: number } = await r.json();
       if (r.ok && url) {
         track("begin_checkout", { currency: "USD", value: price, items: [{ item_id: `${slug}_${format}`, item_name: name, price, quantity: 1 }] });
