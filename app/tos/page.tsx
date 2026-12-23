@@ -34,7 +34,7 @@ const TOS = () => {
           className="leading-relaxed whitespace-pre-wrap"
           style={{ fontFamily: "sans-serif" }}
         >
-          {`Last updated: October 9, 2026
+          {`Last updated: December 23, 2026
 
 These Terms of Service ("Terms") are an agreement between you and Learning Science Inc. ("DrLee.ai", "we", "us" or "our"). They govern your use of the website at https://drlee.ai (the "Website") and the DrLee.ai mobile app for iOS and Android (the "App"), together the "Service".
 
@@ -70,7 +70,7 @@ Prices may change, but a change will not affect a purchase you have already comp
 
 4. Refunds
 
-Purchases made on the Website for Self-Paced and Cohort-Based programs come with a 30-day money-back guarantee: if you are not satisfied, email socrates73@gmail.com within 30 days of purchase for a full refund. Founder's Edition purchases follow the satisfaction guarantee described on the program page at the time of purchase.
+Purchases made on the Website for Self-Paced and Cohort-Based programs come with a 14-day money-back guarantee: if you are not satisfied, email socrates73@gmail.com within 14 days of purchase for a full refund. If you bought one of these programs before December 23, 2026, your guarantee is still 30 days. Founder's Edition purchases follow the satisfaction guarantee described on the program page at the time of purchase.
 
 Refunds for purchases made on CourseLabs.io are handled under CourseLabs.io's refund policy. After a refund, access to the refunded program ends.
 
