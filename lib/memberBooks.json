@@ -29,14 +29,14 @@
         "n": 8,
         "title": "Activation Functions: From Digit Scores to Probabilities",
         "about": "Turn the digit reader's scores into probabilities with softmax, and work out the derivative of every activation."
-      }
-    ],
-    "next": [
+      },
       {
         "n": 9,
         "title": "Reading Pictures with Convolutional Neural Networks",
-        "about": "Build a digit reader that reuses its weights across the whole picture."
-      },
+        "about": "Build a digit reader that reuses the same small kernels across the whole picture, and see how it copes when digits move."
+      }
+    ],
+    "next": [
       {
         "n": 10,
         "title": "Teaching a Network Meaning: NLP and Word Embeddings",
