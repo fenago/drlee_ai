@@ -56,6 +56,7 @@ export const groups: { name: string; sections: Section[] }[] = [
       { id: "", name: "Overview", about: "How things are going, at a glance." },
       { id: "sales", name: "Sales", about: "Who bought what, and who started to buy but stopped." },
       { id: "coupons", name: "Coupons", about: "Give a masterclass away or take some off the price." },
+      { id: "partners", name: "Partners", about: "People who share the masterclasses for a share of each sale, and what you owe them." },
       { id: "prices", name: "Prices", about: "Change what a masterclass or a bundle costs. It goes live right away." },
       {
         id: "reports",
@@ -72,6 +73,7 @@ export const groups: { name: string; sections: Section[] }[] = [
     name: "Your website",
     sections: [
       { id: "traffic", name: "Traffic", about: "How many people visit and where they come from. From Google Analytics." },
+      { id: "search", name: "Search", about: "How people find you in Google and Bing. From Search Console and Bing Webmaster Tools." },
       { id: "behavior", name: "Behavior", about: "What people do once they're here, and where they stop. From PostHog." },
       { id: "events", name: "Events", about: "Every kind of thing people do on the site, and how often." },
       { id: "errors", name: "Errors", about: "What broke for visitors, and how many people it hit. From Sentry." },
@@ -155,7 +157,7 @@ export const groups: { name: string; sections: Section[] }[] = [
     name: "System",
     sections: [
       { id: "activity", name: "Activity", about: "Who on your team did what, and when." },
-      { id: "connections", name: "Connections", about: "Set up Google Analytics, PostHog, Sentry and Lighthouse, one step at a time." },
+      { id: "connections", name: "Connections", about: "Set up Google Analytics, Google Search Console, Bing, PostHog, Sentry and Lighthouse, one step at a time." },
       { id: "settings", name: "Settings", about: "What's connected, and quick links to everything behind the site." },
     ],
   },
@@ -205,6 +207,28 @@ export type Errors =
       issues: { id: string; title: string; where: string; times: number; people: number; last: string; fresh: boolean; url: string }[];
       browsers: [string, number][];
     };
+/** One search engine's side of the Search page. When it isn't ready, state says what's missing. */
+export type SearchSide =
+  | { state: "key" | "off" }
+  | { state: "access"; email: string }
+  | { state: "error"; text: string }
+  | {
+      state: "ready";
+      clicks: number;
+      /** How many times the site showed up in results. */
+      shown: number;
+      /** Average place in the results. 1 is the top. */
+      place: number | null;
+      /** Day, clicks, times shown. */
+      daily: [string, number, number][];
+      queries: [string, number, number][];
+      pages: [string, number, number][];
+      sitemaps: { url: string; status: string; read: string | null; pages: number }[];
+    };
+export interface Search {
+  google: SearchSide;
+  bing: SearchSide;
+}
 export type Behavior =
   | { ready: false }
   | { ready: true; visitors: number; looked: number; checkout: number; bought: number; signedUp: number; rage: number; clicks: [string, number][]; ragePages: [string, number][];

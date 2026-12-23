@@ -1,0 +1,11 @@
+{
+ "fig": "fig-ft-test",
+ "alt": "The six test tickets, all six sorted right after adding one example of your own",
+ "cta": "Try it live",
+ "setup": "const i=f.querySelector('.add input'),o=f.querySelector('.add select');i.value='Where is my order';i.dispatchEvent(new Event('input',{bubbles:true}));o.value='shipping';o.dispatchEvent(new Event('change',{bubbles:true}));[...f.querySelectorAll('button')].find(b=>b.textContent.trim()==='Add it').click();",
+ "select": ".ftx > div:nth-child(2) > h4,.big,.tests",
+ "share": [
+  "Fine-tuning vs RAG vs prompting",
+  "Which does your project need?"
+ ]
+}

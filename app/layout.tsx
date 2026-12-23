@@ -8,6 +8,7 @@ import { getSEOTags } from "@/libs/seo";
 import ClientLayout from "@/components/LayoutClient";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import LeavingNote from "@/components/site/LeavingNote";
+import RememberPartner from "@/components/site/RememberPartner";
 import config from "@/config";
 import "./globals.css";
 
@@ -30,7 +31,10 @@ export const viewport: Viewport = {
 
 // This adds default SEO tags to all pages in our app.
 // You can override them in each page passing params to getSOTags() function.
-export const metadata = getSEOTags();
+export const metadata = getSEOTags({
+	// Proves to Google Search Console and Bing Webmaster Tools that this site is ours. Both re-check, so these have to stay.
+	extraTags: { verification: { google: "s_YqbwQM7QxpDQelGGng5LUA9OwrVhcKszdE7x_1L-Q", other: { "msvalidate.01": "73A710CB8C4C023F6B4D309170B73281" } } },
+});
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
@@ -46,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 			<body className="bg-paper text-ink">
 				<ThemeProvider>
 					{/* ClientLayout contains all the client wrappers (Crisp chat support, toast messages, tooltips, etc.) */}
+					<RememberPartner />
 					<ClientLayout>{children}</ClientLayout>
 					<LeavingNote />
 				</ThemeProvider>

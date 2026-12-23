@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Role, roles, Sale, StaffRole, staffRoles } from "@/lib/admin";
+import { bingTools, searchConsole } from "@/lib/searchLinks";
 import { Card, Columns, Gauge, Lines, RankBars, scoreZones, Split } from "@/components/charts/charts";
 import { api, day, Empty, everyone, field, getAccounts, getSales, Person, Problem, rpc, saveCsv, small, Table, Tag, useLoad, useMe, usd, Wait, when } from "./shared";
 
@@ -403,6 +404,8 @@ const links: [string, string, string][] = [
   ["Stripe", "Payments, refunds and payouts", "https://dashboard.stripe.com/"],
   ["Supabase", "Accounts and the database", "https://supabase.com/dashboard/project/hplmrlvzbqeiimzgzmbw"],
   ["Google Analytics", "The full traffic reports", "https://analytics.google.com/"],
+  ["Google Search Console", "How Google sees the site, and its sitemap", searchConsole],
+  ["Bing Webmaster Tools", "How Bing sees the site, and its sitemap", bingTools],
   ["PostHog", "Recordings, heatmaps and funnels", "https://us.posthog.com/"],
   ["Sentry", "What broke, with the details", "https://sentry.io/"],
   ["Netlify", "Hosting and secret keys", "https://app.netlify.com/"],

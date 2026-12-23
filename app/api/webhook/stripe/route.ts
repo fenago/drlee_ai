@@ -59,6 +59,7 @@ export async function POST(req: NextRequest) {
         `Email: ${buyer?.email ?? "not given"}`,
         `Phone: ${buyer?.phone ?? "not given"}`,
         `What they want to build: ${project || "not given"}`,
+        ...(s.metadata?.partner ? [`Came through partner: ${s.metadata.partner} (their share shows on the admin's Partners page)`] : []),
         "",
         "Next: send them their access. Replying to this email writes to them.",
       ].join("\n")

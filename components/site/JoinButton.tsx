@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { FormatId } from "@/lib/catalog";
 import { track } from "@/lib/track";
+import { rememberedPartner } from "@/components/site/RememberPartner";
 
 type Props = { slug: string; format: FormatId; email: string; className: string; children: React.ReactNode };
 
@@ -23,7 +24,8 @@ export default function JoinButton({ slug, format, email, className, children }:
     setBusy(true);
     try {
       // A coupon link looks like /courses/some-class?code=FRIEND50, and the code goes along to checkout.
-      const code = new URLSearchParams(window.location.search).get("code") ?? undefined;
+      // Otherwise, the code of a partner who sent them here (see RememberPartner).
+      const code = new URLSearchParams(window.location.search).get("code") ?? rememberedPartner();
       const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code }) });
       const { url, name, price }: { url?: string; name?: string; price?: number } = await r.json();
       if (r.ok && url) {

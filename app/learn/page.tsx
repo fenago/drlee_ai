@@ -26,12 +26,33 @@ export default function LearnPage() {
             <p className="mt-5 max-w-[48ch] text-xl text-white/85">The first module of a masterclass, written out for anyone. Read one, run the code, and see how the thing actually works.</p>
           </div>
         </section>
-        <ul className="mx-auto grid max-w-[900px] gap-5 px-5 py-12">
+        <div className="mx-auto max-w-[900px] px-5 pt-12">
+          <Link href="/tools/ollama-models" className="block rounded-3xl border border-line bg-card p-6 hover:border-ink">
+            <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
+            <span className="display mt-2 block text-2xl">Which Ollama models will run on your computer?</span>
+            <span className="mt-2 block text-lg">Pick your Mac or PC and see which local models fit, with the command to start each one.</span>
+          </Link>
+          <Link href="/labs" className="mt-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
+            <span className="font-semibold uppercase tracking-wide text-accent">Hands-on labs · CourseLabs</span>
+            <span className="display mt-2 block text-2xl">Want to practise it yourself?</span>
+            <span className="mt-2 block text-lg">Open a real environment in your browser, with a guide beside it. Some lab courses are free.</span>
+          </Link>
+        </div>
+        <ul className="mx-auto grid max-w-[900px] gap-5 px-5 pb-12 pt-5">
           {lessons.map((l) => (
-            <li key={l.slug} className="rounded-3xl border border-line bg-card p-6">
-              <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
-              <p className="mt-2 text-lg">{l.description}</p>
-              <p className="mt-3 text-mute">Hands-on, about {l.minutes} minutes · from {getClass(l.course)?.name}</p>
+            <li key={l.slug} className="grid items-center gap-6 rounded-3xl border border-line bg-card p-6 sm:grid-cols-[260px_1fr]">
+              {/* The lesson's own visual, captured from the page in each theme (public/learn-pages/<slug>/hero-*.webp). */}
+              <Link href={`/learn/${l.slug}`} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-2xl border border-line">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/learn-pages/${l.slug}/hero-light.webp`} alt="" loading="lazy" className="block w-full dark:hidden" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/learn-pages/${l.slug}/hero-dark.webp`} alt="" loading="lazy" className="hidden w-full dark:block" />
+              </Link>
+              <div>
+                <Link href={`/learn/${l.slug}`} className="display text-2xl hover:text-accent">{l.title}</Link>
+                <p className="mt-2 text-lg">{l.description}</p>
+                <p className="mt-3 text-mute">Hands-on, about {l.minutes} minutes · from {getClass(l.course)?.name}</p>
+              </div>
             </li>
           ))}
         </ul>
