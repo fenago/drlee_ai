@@ -78,7 +78,7 @@ export default async function Home() {
 
         <section className="py-20 md:py-28">
           <div className="wrap">
-            <h2 className="display max-w-[18ch] text-4xl md:text-6xl">New to all this? Start here.</h2>
+            <h2 className="display max-w-[18ch] text-4xl md:text-6xl">New to all this? Try one of these.</h2>
             <p className="mt-5 text-lg text-mute md:text-xl">All open now, and none of them asks you to train a model.</p>
             <ul className="mt-12 grid gap-6 lg:grid-cols-3">
               {first.map((c) => (

@@ -8,6 +8,7 @@ import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
 import { forSale, memberBook } from "@/lib/memberBooks";
+import Journey from "@/components/site/Journey";
 import JoinButton from "@/components/site/JoinButton";
 import CouponNote from "@/components/site/CouponNote";
 import SampleLab from "@/components/site/SampleLab";
@@ -97,6 +98,7 @@ export default async function ClassPage({ params }: Props) {
               <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
                 <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? "Open now" : "Coming soon"}</span>
                 <span className="rounded-full bg-white/10 px-3 py-1">{levelLabel[c.level]}</span>
+                {c.id === "dl" && <span className="lit rounded-2xl bg-aqua px-3 py-1 text-ink">Start here: the foundation for every AI class that follows</span>}
                 {isFlagship(c) && <span className="rounded-full bg-white px-3 py-1 text-[#0B0E17]">Flagship</span>}
               </div>
               <Tech c={c} className="mb-7" topic="text-xl text-aqua md:text-2xl" chip="bg-white/15 text-white" />
@@ -143,6 +145,18 @@ export default async function ClassPage({ params }: Props) {
             {c.story ? <StoryDemo c={{ id: c.id, track: c.track, slug: c.slug, story: c.story }} /> : <MindDemo top />}
           </div>
         </section>
+
+        {c.id === "dl" && (
+          <section aria-labelledby="path" className="bg-card py-16 md:py-20">
+            <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
+              <h2 id="path" className="display max-w-[20ch] text-3xl md:text-[44px]">From one neuron to your own language model</h2>
+              <p className="mb-10 mt-5 max-w-[62ch] text-lg leading-relaxed text-mute md:text-xl">
+                Modules match the chapters of the book. The math is arithmetic and basic algebra. Where others reach for calculus, we show you the same idea with numbers. The language model you finish with is small, and it works on the same ideas as the big ones.
+              </p>
+              <Journey />
+            </div>
+          </section>
+        )}
 
         <div className="mx-auto grid max-w-[1240px] gap-12 px-5 lg:grid-cols-[1fr_380px] lg:px-10">
           <aside className="relative z-10 pt-10 lg:order-2 lg:pb-16 lg:pt-16">

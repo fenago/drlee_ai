@@ -189,6 +189,135 @@
       ]
     },
     {
+      "id": "dl",
+      "slug": "bring-it-to-life",
+      "name": "Bring It to Life",
+      "subtitle": "Deep learning from first principles. Start with one neuron and finish with your own small language model, using arithmetic and basic algebra",
+      "formerly": null,
+      "track": "models",
+      "status": "soon",
+      "level": "vibe",
+      "leaveWith": "A small language model you built from first principles and trained on writing you chose.",
+      "own": "writing you'd like your language model to learn from: your journal, your recipes, a book you love that's in the public domain",
+      "need": "If you can vibe code, you're ready. The math is arithmetic and basic algebra.",
+      "runsOn": "",
+      "hours": null,
+      "price": null,
+      "headline": null,
+      "chapters": [
+        {
+          "title": "You Know More Than You Can Say",
+          "theory": "What a neuron is, and why learning from examples can do what written rules can't. You can read anyone's handwriting, and you can't explain how.",
+          "build": "Watch a network learn to read, then have it read your handwriting."
+        },
+        {
+          "title": "Making Predictions with Forward Propagation",
+          "theory": "How inputs, weights and weighted sums turn into a prediction, for one neuron and then for whole layers.",
+          "build": "Your own network in Python, NumPy and pandas, used to price 2,002 real homes."
+        },
+        {
+          "title": "Learning with Gradient Descent",
+          "theory": "How to measure the error, what a derivative tells you, and how alpha keeps each step small. All of it worked out with real numbers.",
+          "build": "A network that corrects its own weights until its predictions are right."
+        },
+        {
+          "title": "Learning Many Weights with Gradient Descent",
+          "theory": "How one error becomes a change for every weight, and what the weights look like after they've learned.",
+          "build": "One network that learns price, rent and days on market together."
+        },
+        {
+          "title": "Building Your First Deep Network with Backpropagation",
+          "theory": "What one layer of weights can't do, and how backpropagation sends the error back through a hidden layer.",
+          "build": "A deep network, tested on homes it has never seen."
+        },
+        {
+          "title": "Seeing the Whole Network: From a Picture to Code",
+          "theory": "How to read any network as layers and weight matrices, and how their shapes catch mistakes early.",
+          "build": "Draw a network of your own, then write its code straight from the drawing."
+        },
+        {
+          "title": "Reading Digits It Has Never Seen: Overfitting, Dropout and Batches",
+          "theory": "The difference between memorizing and generalizing, and how early stopping, dropout and batches help.",
+          "build": "A digit reader tested on 10,000 digits it never saw, and then on your own handwriting."
+        },
+        {
+          "title": "Activation Functions: From Digit Scores to Probabilities",
+          "theory": "What ReLU, sigmoid, tanh and softmax each do, and how to work out the derivative of every one.",
+          "build": "A digit reader that tells you how sure it is, and a test of how far to trust it."
+        },
+        {
+          "title": "Finding Edges and Corners with Convolutional Networks",
+          "theory": "How a small set of weights can slide across a picture and find the same shape anywhere in it.",
+          "build": "A digit reader that reuses its weights across the whole picture."
+        },
+        {
+          "title": "Teaching a Network Meaning: NLP and Word Embeddings",
+          "theory": "What natural language processing (NLP) is, and how words become numbers a network can learn from.",
+          "build": "A network that learns which words belong together, from plain text."
+        },
+        {
+          "title": "Remembering What Came Before with Recurrent Neural Networks",
+          "theory": "Why word order matters, and how a network carries what it has read from one word to the next.",
+          "build": "A network that predicts the next word."
+        },
+        {
+          "title": "Creating Your Own Deep Learning Toolkit with Autograd",
+          "theory": "How tensors, automatic gradients, optimizers, layers and loss functions fit together.",
+          "build": "Your own small version of the tools professionals use, then the same network in PyTorch."
+        },
+        {
+          "title": "Writing One Letter at a Time with LSTMs",
+          "theory": "Why gradients vanish or explode over long text, and how LSTM gates decide what to keep.",
+          "build": "A network that writes in the style of an author you choose."
+        },
+        {
+          "title": "Training on Private Data with Federated Learning",
+          "theory": "How a model can learn without collecting people's data, how it can still leak, and how to protect it.",
+          "build": "One spam detector trained on three private sets of email that are never shared."
+        },
+        {
+          "title": "Choosing What Matters with Attention",
+          "theory": "How queries, keys and values let every word look at the others, and how that leads to the transformers behind ChatGPT.",
+          "build": "A complete transformer block, and a view of which words it pays attention to."
+        },
+        {
+          "title": "Capstone: Build Your Own Language Model from First Principles",
+          "theory": "How embeddings, backpropagation, dropout, softmax and attention come together in one model. It's a small one, and it works on the same ideas as the big ones.",
+          "build": "Train your language model on writing you choose, and have it write back. Then take it to full scale in Build Your Own LLM from an Empty File."
+        }
+      ],
+      "promise": "This is the class that makes all the others make sense. You build every part of a neural network yourself, so you know what's happening inside the AI you use.",
+      "wins": {
+        "own": "A small language model, built from parts you made yourself and trained on writing you chose",
+        "able": "Follow what's going on inside an LLM, from a single weight up to attention. Every other class here that builds or trains a model gets easier after this one",
+        "use": "Prices, handwriting, photos, spam, text, and any pattern that's too messy to write rules for"
+      },
+      "gpu": true,
+      "story": {
+        "title": "Watch noise turn into knowing",
+        "intro": "It starts with one neuron and one weight. You add a piece at a time, and by the end you've built a network that reads handwriting, one that knows which words belong together, and a small language model of your own. After that, the big AI models are made of parts you've already built.",
+        "q": "Finish this story. Once upon a time...",
+        "a": [
+          "I can't read yet. I'm one neuron, and I predict one number.",
+          "I can read your handwriting now. Writing comes later.",
+          "\"...there was a dog who loved the rain.\" I learned that from the stories you gave me."
+        ]
+      },
+      "topic": "Neural networks and deep learning, from one neuron to a small LLM",
+      "tech": [
+        "Neural networks",
+        "Gradient descent",
+        "Backpropagation",
+        "CNNs",
+        "NLP",
+        "Word embeddings",
+        "RNNs & LSTMs",
+        "PyTorch",
+        "Attention",
+        "Transformers"
+      ]
+    },
+    {
       "id": "ml",
       "slug": "teach-it-by-example",
       "name": "Teach It by Example",
@@ -302,128 +431,6 @@
         "Support vector machines",
         "Clustering",
         "Neural networks"
-      ]
-    },
-    {
-      "id": "dl",
-      "slug": "bring-it-to-life",
-      "name": "Bring It to Life",
-      "subtitle": "Deep learning from the ground up: build a neural network by hand, one dial at a time, until it sees, reads and writes",
-      "formerly": null,
-      "track": "models",
-      "status": "soon",
-      "level": "vibe",
-      "leaveWith": "A neural network you built from nothing, with no magic left in it, trained on something you care about.",
-      "own": "something you want a computer to recognize: your plants, your handwriting, your kind of music",
-      "need": "If you can vibe code, you're ready. Teach It by Example first makes it easier.",
-      "runsOn": "",
-      "hours": null,
-      "price": null,
-      "headline": null,
-      "chapters": [
-        {
-          "title": "You know more than you can say: what a neuron is, and how it learns",
-          "theory": "You can read anyone's handwriting, and you can't explain how. That used to be a wall for computers. It isn't anymore.",
-          "build": "Watch a network learn to read, teach the page something in your room, and write a program that reads digits."
-        },
-        {
-          "title": "One dial that turns itself: guess, check, nudge",
-          "theory": "You already know how machines learn. You do it every morning with the shower handle.",
-          "build": "Build the smallest network there is in three lines, then let go of the dial and watch it turn itself to the right answer."
-        },
-        {
-          "title": "Many dials at once",
-          "theory": "When the cake comes out wrong, which ingredient did it? That question runs the whole field.",
-          "build": "Give it ten clues and watch it quietly decide which ones to trust and which to ignore."
-        },
-        {
-          "title": "Stack them up: where \"deep\" comes from",
-          "theory": "One layer sees an edge. The next sees an eye. The last one sees your mother.",
-          "build": "Hand one layer a puzzle it can never solve, add a second, and watch the impossible crack open."
-        },
-        {
-          "title": "Who gets the blame? How a mistake finds its maker",
-          "theory": "The idea that made modern AI possible is how you'd trace a wrong order back to the kitchen.",
-          "build": "Pass the blame backward with a pencil and five numbers, and understand what most people only pretend to."
-        },
-        {
-          "title": "The first spark: it learns something you never told it",
-          "theory": "Nobody writes the rule for a 7. It grows out of random noise, and you get to be there when it does.",
-          "build": "Train a network from nothing, scribble a number on paper, and watch it read your handwriting."
-        },
-        {
-          "title": "Keep it honest: stop it from memorizing",
-          "theory": "Teams get stronger when no one person can carry them. Brains do too.",
-          "build": "Catch your network faking it, switch off half of it at random, and watch it get smarter."
-        },
-        {
-          "title": "The bend: one tiny curve that makes it all work",
-          "theory": "Take out one little bend and a hundred layers turn into a straight line.",
-          "build": "Swap the bends in your own network and see what breaks, what flies, and what gets cocky."
-        },
-        {
-          "title": "Give it sight: teach it to see",
-          "theory": "Your eye slides across a scene looking for one thing at a time, and you can build that eye.",
-          "build": "Train it on your own photos, then light up the exact spot it was looking at."
-        },
-        {
-          "title": "Give it meaning: teach it what words are near",
-          "theory": "You know a word by the company it keeps, and math can feel that.",
-          "build": "Train it on plain text, then ask: king is to queen as uncle is to what? Nobody told it the answer."
-        },
-        {
-          "title": "Give it a memory: what came before matters",
-          "theory": "You understand the end of this sentence because you remember how it started.",
-          "build": "Build a network that writes one letter at a time until it starts to sound like somebody you know."
-        },
-        {
-          "title": "Build your own toolkit, so nothing is magic",
-          "theory": "Once you've made it by hand, the famous tools stop being magic and start being yours.",
-          "build": "Write your own tiny version of the software the pros use, then step into the real one and know where everything is."
-        },
-        {
-          "title": "Learn without seeing secrets",
-          "theory": "A million phones can teach one model without any of them giving up a secret.",
-          "build": "Train one brain from three private piles of data that never leave home."
-        },
-        {
-          "title": "Pay attention: the idea that started all of this",
-          "theory": "At a loud party, you still hear your own name. That one trick runs every chatbot on earth.",
-          "build": "Add attention to your network and watch it decide, word by word, what matters."
-        },
-        {
-          "title": "Capstone: Something that learned from you",
-          "theory": "The proof isn't the score. It's the look on somebody's face.",
-          "build": "Teach a network something only you care about, put it online, and dare a friend to fool it. Then choose where you go next."
-        }
-      ],
-      "promise": "Understand what's really happening inside every AI you use, because you built one from nothing.",
-      "wins": {
-        "own": "A neural network you made from the first dial up, trained on something you care about",
-        "able": "Open any AI paper, product or pitch and know what's real. Every other masterclass here gets easier after this one",
-        "use": "Recognizing images, sound, handwriting, defects, patterns no rule could describe"
-      },
-      "gpu": true,
-      "story": {
-        "title": "Watch noise turn into knowing",
-        "intro": "People talk about neural networks like weather, something that happens to them. You'll build one by hand, from a single dial, and the mystery will be gone for good. After that, every other AI in the world is a variation on something you've made.",
-        "q": "What's written on this note?",
-        "a": [
-          "A blur. 10% chance it's a 7.",
-          "Looks like a 7. Could be a 1. I'm 71% sure.",
-          "\"7 eggs, 2 lemons.\" That's your handwriting, and I learned it from you."
-        ]
-      },
-      "topic": "Neural networks and deep learning from scratch",
-      "tech": [
-        "Neural networks",
-        "Backpropagation",
-        "Gradient descent",
-        "CNNs",
-        "Word embeddings",
-        "RNNs & LSTMs",
-        "Attention",
-        "PyTorch"
       ]
     },
     {
@@ -6108,7 +6115,7 @@
   "flagships": [
     [
       "dl",
-      "Deep learning, from the first spark"
+      "Start here: the foundation for every AI class that follows"
     ],
     [
       "llm",

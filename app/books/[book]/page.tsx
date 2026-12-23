@@ -6,6 +6,7 @@ import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import CouponNote from "@/components/site/CouponNote";
 import BuyBook from "@/components/site/BuyBook";
+import Journey from "@/components/site/Journey";
 import WeightDial from "@/components/site/WeightDial";
 import bookList from "@/lib/books.json";
 import { ENROLL_EMAIL, getClass } from "@/lib/catalog";
@@ -22,7 +23,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const b = find(params.book)?.[1];
   if (!b) return {};
   const title = `${b.title}: the deep learning book by Dr. Ernesto Lee | DrLee.ai`;
-  const description = "Build a neural network by hand, one weight at a time, with only Python, NumPy and pandas. The first three chapters are free.";
+  const description = "Deep learning from first principles. Start with one neuron and finish with your own small language model, using arithmetic and basic algebra. The first three chapters are free.";
   const url = `/books/${b.book}`;
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [{ url: "/opengraph-image", width: 1200, height: 630 }] } };
 }
@@ -61,10 +62,12 @@ export default function BookPage({ params }: Props) {
   const button = "lit inline-flex min-h-[54px] items-center justify-center rounded-[14px] bg-white px-7 text-center font-semibold text-ink hover:bg-aqua";
 
   const questions: [string, string][] = [
-    ["Do I need to know how to code or do math?", "If you can vibe code, you're ready. The code is short, and the math is worked out one step at a time with real numbers, derivatives included."],
+    ["Do I need to know how to code or do math?", "If you can vibe code, you're ready. The code is short. The math is arithmetic and basic algebra, worked out one step at a time with real numbers. Where others reach for calculus, we show you the same idea with numbers."],
+    ["Will I really build a language model?", "Yes, a small one. In the last chapter you put together the parts you built along the way and train the model on writing you choose. It won't replace ChatGPT, but you'll know how every part of it works."],
+    ["What should I take after this?", "Build Your Own LLM from an Empty File. You build a language model there again, at a much bigger scale, on a rented GPU."],
     ["Which chapters do I get?", `Chapters 1 to ${freeChapters.length} are free for everyone. The book opens every chapter after that as soon as it's ready. You pay once, and new chapters show up in the same place.`],
     ["How do I read it?", "On this site, in your browser, on a phone or a computer. Sign in with the same email you paid with and the chapters open."],
-    ["What do I need to run the code?", "Just your browser. The Python runs right on the page, so there's nothing to set up. You write the network yourself with NumPy and pandas, and no deep learning framework does it for you."],
+    ["What do I need to run the code?", "Just your browser. The Python runs right on the page, so there's nothing to set up. You write the network yourself with NumPy and pandas, and no deep learning framework does it for you. Later on you write your own small framework, and then you meet PyTorch."],
     ["Can I get a refund?", `Book sales are final. That's why the first ${freeChapters.length} chapters are free: read them all before you buy. The masterclasses have a 14-day money-back guarantee.`],
     ["Should I get the book or the masterclass?", `The ${c.name} masterclass includes the book, so you never need to buy both.${open ? "" : " The masterclass isn't open yet. If you want to start now, start with the book."}`],
   ];
@@ -76,11 +79,11 @@ export default function BookPage({ params }: Props) {
         <section className="on-dark overflow-hidden bg-[#0B0E17] pb-16 pt-[104px] text-white lg:pb-24 lg:pt-[128px]">
           <div className="wrap grid items-center gap-12 lg:grid-cols-[7fr_5fr]">
             <div>
-              <p className="text-lg font-semibold text-aqua">A book by Dr. Ernesto Lee</p>
+              <p className="text-lg font-semibold text-aqua">Start here: the foundation for every AI class that follows</p>
               <h1 className="display mt-4 text-[clamp(3rem,1.6rem+5vw,5.6rem)]">{b.title}</h1>
-              <p className="mt-6 max-w-[30ch] text-xl font-semibold leading-snug md:text-[27px]">Build a neural network by hand, one dial at a time, until it sees, reads and writes.</p>
+              <p className="mt-6 max-w-[34ch] text-xl font-semibold leading-snug md:text-[27px]">Deep learning from first principles. Start with one neuron and finish with your own small language model, using arithmetic and basic algebra.</p>
               <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-white/75">
-                This is deep learning from the ground up, with only Python, NumPy and pandas. You make every part yourself, so you know what&apos;s going on inside the AI you use.
+                A book by Dr. Ernesto Lee. You make every part yourself in Python, so you know what&apos;s going on inside the AI you use.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a href={selling ? "#get" : tell} className={button}>
@@ -98,14 +101,24 @@ export default function BookPage({ params }: Props) {
               src={`/books/${b.book}/img/cover-cut.webp`}
               alt={`The cover of ${b.title}: a blue book with rows of dials, one of them lit up`}
               width={684}
-              height={1151}
+              height={1153}
               priority
               className="mx-auto w-[min(62vw,250px)] drop-shadow-[0_30px_60px_rgba(84,74,233,.55)] lg:w-[340px]"
             />
           </div>
         </section>
 
-        <section className="py-20 md:py-28">
+        <section aria-labelledby="path" className="py-20 md:py-28">
+          <div className="wrap">
+            <h2 id="path" className="display max-w-[20ch] text-4xl md:text-6xl">From one neuron to your own language model</h2>
+            <p className="mb-12 mt-6 max-w-[60ch] text-lg leading-relaxed text-mute md:text-xl">
+              Each stage is built from the one before it. By the last chapter you have a language model you made yourself. It&apos;s a small one, and it works on the same ideas as the big ones.
+            </p>
+            <Journey />
+          </div>
+        </section>
+
+        <section className="bg-card py-20 md:py-28">
           <div className="wrap grid items-center gap-12 lg:grid-cols-2">
             <div>
               <h2 className="display text-4xl md:text-6xl">Try it. Train a neuron.</h2>
@@ -120,9 +133,11 @@ export default function BookPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="bg-card py-20 md:py-28">
+        <section className="py-20 md:py-28">
           <div className="wrap">
-            <h2 className="display max-w-[16ch] text-4xl md:text-6xl">How the book teaches</h2>
+            <h2 className="display max-w-[24ch] text-4xl md:text-6xl">The math is arithmetic and basic algebra</h2>
+            <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-mute md:text-xl">Where others reach for calculus, we show you the same idea with numbers. You still learn the real terms, like derivative and gradient descent, and you see where each one comes from.</p>
+            <h2 className="display mt-20 max-w-[16ch] text-4xl md:text-6xl">How the book teaches</h2>
             <dl className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
               {inside.map(([t, d]) => (
                 <div key={t} className="border-t-2 border-ink pt-5">
@@ -134,7 +149,7 @@ export default function BookPage({ params }: Props) {
           </div>
         </section>
 
-        <section id="chapters" className="scroll-mt-[72px] py-20 md:py-28">
+        <section id="chapters" className="scroll-mt-[72px] bg-card py-20 md:py-28">
           <div className="wrap">
             <h2 className="display text-4xl md:text-6xl">The chapters</h2>
             <p className="mt-6 max-w-[56ch] text-lg text-mute md:text-xl">Each one builds on the last. Start with the free ones and see if it clicks.</p>
@@ -161,7 +176,7 @@ export default function BookPage({ params }: Props) {
           </div>
         </section>
 
-        <section id="get" className="scroll-mt-[72px] pb-20 md:pb-28">
+        <section id="get" className="scroll-mt-[72px] py-20 md:py-28">
           <div className="wrap">
             <div className="on-dark grid items-center gap-10 rounded-[28px] bg-iris p-7 text-white md:p-12 lg:grid-cols-[7fr_5fr]">
               <div>
