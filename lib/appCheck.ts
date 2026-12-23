@@ -129,11 +129,12 @@ export function checkApp(page: Page, robots: Page | null, sitemap: Page | null):
     "robots.txt is the note on the door that crawlers read first.",
     googleOut || bingOut ? "Change robots.txt so Googlebot and bingbot may crawl the public pages." : `If you want AI assistants to be able to read the site, change robots.txt to allow ${aiOut.join(", ")}. If blocking them was a choice, leave it.`);
 
-  const thin = words < 40;
+  // Few words plus scripts means the page is probably built in the browser. Few words and no scripts is just a short page.
+  const thin = words < 40, scripted = /<script\b/i.test(html);
   add("words", "Words before the app loads", !thin ? "good" : lovable ? "look" : "fix",
-    thin ? `The first HTML your server sends has ${words ? `only ${words} word${words === 1 ? "" : "s"}` : "no words"} to read. Everything else arrives later, by JavaScript.${lovable ? " This looks like a Lovable app. Lovable says it sends finished pages to verified search and AI crawlers, so they may see more than we do." : ""}` : `${words.toLocaleString("en-US")} words are in the first HTML your server sends.`,
+    thin ? `The first HTML your server sends has ${words ? `only ${words} word${words === 1 ? "" : "s"}` : "no words"} to read.${scripted ? " If you see more when you open it, the rest is added later by JavaScript." : " It's a very short page."}${lovable ? " This looks like a Lovable app. Lovable says it sends finished pages to verified search and AI crawlers, so they may see more than we do." : ""}` : `${words.toLocaleString("en-US")} words are in the first HTML your server sends.`,
     "Google can run JavaScript, though it may take longer. Many AI crawlers don't run it at all, so to them the page is close to blank.",
-    lovable ? "Ask Lovable whether this project uses server-side rendering, and to upgrade it if it doesn't. Then use Google Search Console's URL Inspection to see the page as Google does." : "Make the public pages (home, pricing, about, help) arrive as finished HTML, with server-side rendering or static generation, so the main text is in the page source before any JavaScript runs. Leave the signed-in app as it is.");
+    !scripted ? "Add words that say what the app does, who it's for and how it works, in the page itself." : lovable ? "Ask Lovable whether this project uses server-side rendering, and to upgrade it if it doesn't. Then use Google Search Console's URL Inspection to see the page as Google does." : "Make the public pages (home, pricing, about, help) arrive as finished HTML, with server-side rendering or static generation, so the main text is in the page source before any JavaScript runs. Leave the signed-in app as it is.");
 
   const generic = DEFAULT_TITLE.test(title);
   add("title", "Page title", !title || generic ? "fix" : title.length < 15 || title.length > 70 ? "look" : "good",
@@ -146,8 +147,8 @@ export function checkApp(page: Page, robots: Page | null, sitemap: Page | null):
     "Search engines often show it under your title. Without one, they pick a piece of the page themselves.",
     "Add a meta description of about 70 to 155 characters that says what the visitor gets, in plain words, to every public page.");
 
-  add("heading", "Main heading", h1 ? "good" : thin ? "look" : "fix",
-    h1 ? `"${cut(h1, 120)}"` : thin ? "No main heading in the first HTML. It may appear once the app loads." : "There's no main heading (h1).",
+  add("heading", "Main heading", h1 ? "good" : thin && scripted ? "look" : "fix",
+    h1 ? `"${cut(h1, 120)}"` : thin && scripted ? "No main heading in the first HTML. It may appear once the app loads." : "There's no main heading (h1).",
     "A visitor decides in seconds. The main heading tells people and crawlers what this page is.",
     "Give each public page one h1 heading that says what the app does for the visitor, and make sure it's in the HTML the server sends.");
 

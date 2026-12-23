@@ -15,6 +15,14 @@ export interface Lesson {
 
 export const lessons: Lesson[] = [
   {
+    slug: "vibe-coded-app-no-traffic",
+    course: "get-traffic-to-your-app",
+    title: "You built the app. Nobody came. Check this first",
+    searchTitle: "Vibe-coded app, no traffic? What to check first",
+    description: "Your vibe-coded app works and nobody visits. Find out which of four gates is shut, get your first Lighthouse score, and hand your AI the fixes that matter most.",
+    minutes: 20,
+  },
+  {
     slug: "build-an-llm-from-scratch",
     course: "large-language-models",
     title: "How does ChatGPT work? Build a word guesser and train it on your own words",
