@@ -127,14 +127,14 @@
     ],
     "why": [
       "2 × 100 is 200, 4 × 10 is 40, and 20 × −1 is −20. Together that's 220.",
-      "A weight is a sensitivity. It says how much the guess moves when that input moves by one.",
-      "A negative weight subtracts. The more of that input, the lower the guess. A weight of 0 is the one that ignores an input.",
+      "A weight is a sensitivity. It says how much the prediction moves when that input moves by one.",
+      "A negative weight subtracts. The more of that input, the lower the prediction. A weight of 0 is the one that ignores an input.",
       "Multiply first with first, second with second, and so on, then add. That's the weighted sum.",
-      "Each of the 4 guesses is a neuron with one weight for each of the 3 inputs. That's a table of 4 rows and 3 columns.",
-      "A row belongs to one guess, so it holds that neuron's weights. A column shows one input's influence on every guess.",
+      "Each of the 4 predictions is a neuron with one weight for each of the 3 inputs. That's a table of 4 rows and 3 columns.",
+      "A row belongs to one prediction, so it holds that neuron's weights. A column shows one input's influence on every prediction.",
       "We never see those numbers in the table, and they aren't what the network reports. They're its own in-between judgments.",
       "For @, the columns on the left must match the rows on the right. (50, 3) @ (3, 2) works and gives (50, 2).",
-      "The shape is fine, so nothing complains. The network doesn't know what the numbers mean, so the guess is a thousand times too big.",
+      "The shape is fine, so nothing complains. The network doesn't know what the numbers mean, so the prediction is a thousand times too big.",
       "Multiplying two weight tables gives one table that does the same job. Something has to bend in between for depth to help."
     ]
   },
@@ -153,14 +153,14 @@
       2
     ],
     "why": [
-      "The miss is the guess minus the real price: 150 − 170 = −20. Squared, (−20) × (−20) is 400, which is positive.",
-      "Squaring makes every miss positive, so +20 and −20 don't average to a perfect 0. And a miss ten times bigger counts a hundred times more.",
+      "The delta is the prediction minus the true price: 150 − 170 = −20. Squared, (−20) × (−20) is 400, which is positive.",
+      "Squaring makes every error positive, so +20 and −20 don't average to a perfect 0. And an error ten times bigger counts a hundred times more.",
       "It tries up and down each time, which gets expensive with many weights, and steps of a fixed size hop around the best weight without reaching it.",
       "The weight delta is the delta times the input: −9 × 1.6 = −14.4.",
-      "New weight = old weight − weight delta = 100 − (−14.4) = 114.4. Taking away a negative raises the weight, which is right, because the guess was too low.",
-      "With an input of 0, the guess is 0 whatever the weight is, so the weight isn't to blame. Delta × 0 is 0, and the weight doesn't move. This is stopping.",
-      "Misses that flip sign and grow mean each step jumps past the bottom of the bowl and lands higher. A smaller alpha takes smaller steps.",
-      "A slope that goes down to the right is negative, so the weight delta is negative, and subtracting it moves the weight to the right, downhill.",
+      "New weight = old weight − weight delta = 100 − (−14.4) = 114.4. Taking away a negative raises the weight, which is right, because the prediction was too low.",
+      "With an input of 0, the prediction is 0 whatever the weight is, so the weight isn't to blame. Delta × 0 is 0, and the weight doesn't move. This is stopping.",
+      "Deltas that flip sign and grow mean each step jumps past the bottom of the bowl and lands higher. A smaller alpha takes smaller steps.",
+      "A negative derivative means the error goes down as the weight goes up: downhill is to the right. Gradient descent subtracts the derivative, and taking away a negative raises the weight. At the bottom of the bowl the derivative would be 0.",
       "A weight that fits one example exactly can be far off for others, like the 55-year-old house of the same size. Learning from every house finds the weight that's best for all of them.",
       "Each house gives its own weight delta. Their average is the direction that's best for the whole table, and the weight moves by alpha times that."
     ]

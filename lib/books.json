@@ -9,11 +9,11 @@
       },
       {
         "n": 2,
-        "title": "Weigh It, Add It, Pass It On"
+        "title": "Making Predictions with Forward Propagation"
       },
       {
         "n": 3,
-        "title": "Guess, Check, Nudge"
+        "title": "Learning with Gradient Descent"
       }
     ]
   }
