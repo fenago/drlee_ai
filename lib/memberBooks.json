@@ -4,6 +4,38 @@
     "title": "Bring It to Life",
     "price": 49,
     "product": "bring-it-to-life-book",
-    "chapters": []
+    "chapters": [],
+    "next": [
+      {
+        "n": 4,
+        "title": "Learning Many Weights with Gradient Descent",
+        "about": "Train every weight at once, on a network that learns price, rent and days on market together."
+      },
+      {
+        "n": 5,
+        "title": "Training Deep Networks with Backpropagation",
+        "about": "Build your first deep network, and follow the error backward through its layers."
+      },
+      {
+        "n": 6,
+        "title": "Seeing the Whole Network",
+        "about": "Draw a network the simple way, then write its code straight from the drawing."
+      },
+      {
+        "n": 7,
+        "title": "Beating Overfitting with Regularization",
+        "about": "Catch a network memorizing, then get it to read digits it has never seen."
+      },
+      {
+        "n": 8,
+        "title": "Choosing Activation Functions",
+        "about": "Work with sigmoid, tanh and softmax, and get a probability for every digit."
+      },
+      {
+        "n": 9,
+        "title": "Finding Edges and Corners with Convolutional Networks",
+        "about": "Build a digit reader that reuses its weights across the whole picture."
+      }
+    ]
   }
 }

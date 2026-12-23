@@ -10,6 +10,8 @@ export interface MemberBook {
   product: string;
   /** Paid chapters that are uploaded and ready. The book isn't sold on its own until there's at least one. */
   chapters: { n: number; title: string; about: string }[];
+  /** Chapters still being written. The book's own page lists them; nothing sells or opens them. */
+  next: { n: number; title: string; about: string }[];
 }
 
 /** Paid books by masterclass slug. */

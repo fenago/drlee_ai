@@ -414,8 +414,15 @@ const links: [string, string, string][] = [
   ["GitHub", "The site's code", "https://github.com/fenago/drlee_ai"],
 ];
 
+const booksSay = {
+  on: "On",
+  missing: "Off: the shared password isn't set in both places",
+  mismatch: "Off: the passwords in Netlify and Supabase don't match",
+  unknown: "Couldn't check. Reload to try again",
+};
+
 export function Settings() {
-  const { data, error, load } = useLoad(() => api<{ checkout: boolean; alerts: boolean }>("status"));
+  const { data, error, load } = useLoad(() => api<{ checkout: boolean; alerts: boolean; books: keyof typeof booksSay }>("status"));
   return (
     <div className="space-y-12">
       <section>
@@ -430,6 +437,7 @@ export function Settings() {
             rows={[
               { key: "a", cells: ["Taking payments", <Tag key="t" on={data.checkout}>{data.checkout ? "On" : "Off"}</Tag>] },
               { key: "b", cells: ["Email to you when someone buys", <Tag key="t" on={data.alerts}>{data.alerts ? "On" : "Off"}</Tag>] },
+              { key: "d", cells: ["Opening the book for people who bought it", <Tag key="t" on={data.books === "on"}>{booksSay[data.books]}</Tag>] },
               { key: "c", cells: ["Welcome email to the buyer", <Tag key="t">Off until you approve the wording</Tag>] },
             ]}
           />
