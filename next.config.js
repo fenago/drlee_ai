@@ -7,6 +7,8 @@ const nextConfig = {
     // An old copy of the LLM class page. The real one lives under /courses.
     return [
       { source: "/large-language-models2", destination: "/courses/large-language-models", permanent: true },
+      // Merged into Make the Model Yours.
+      { source: "/courses/the-art-of-adaptation", destination: "/courses/make-the-model-yours", permanent: true },
       // One audience, one front page. Temporary until the new site is final.
       { source: "/founders", destination: "/", permanent: false },
       { source: "/career-advancers", destination: "/", permanent: false },

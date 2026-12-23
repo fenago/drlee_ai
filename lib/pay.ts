@@ -42,14 +42,16 @@ export function bookOffer(c: CatalogClass): Offer | undefined {
   return forSale(b) ? { id: `drlee_${c.slug}_book`, slug: c.slug, format: "book", name: `${c.name}: ${orderName("book")}`, about: `Every paid chapter of ${b.title}, including new ones as they come out.`, price: b.price } : undefined;
 }
 
-/** Makes sure Stripe has a product for each of these. Only the missing ones get created. */
+/** Makes sure Stripe has a product for each of these, under its current name. A renamed masterclass gets its new name here. */
 export async function ensureProducts(stripe: Stripe, list: Offer[]) {
-  const have = new Set<string>();
+  const have = new Map<string, string>();
   for (let i = 0; i < list.length; i += 100) {
     const page = await stripe.products.list({ ids: list.slice(i, i + 100).map((o) => o.id), limit: 100 });
-    page.data.forEach((p) => have.add(p.id));
+    page.data.forEach((p) => have.set(p.id, p.name));
   }
   const missing = list.filter((o) => !have.has(o.id));
   for (let i = 0; i < missing.length; i += 20)
     await Promise.all(missing.slice(i, i + 20).map((o) => stripe.products.create({ id: o.id, name: o.name, description: o.about, metadata: { site: "drlee.ai", masterclass: o.slug, format: o.format } })));
+  const renamed = list.filter((o) => have.has(o.id) && have.get(o.id) !== o.name);
+  for (let i = 0; i < renamed.length; i += 20) await Promise.all(renamed.slice(i, i + 20).map((o) => stripe.products.update(o.id, { name: o.name })));
 }

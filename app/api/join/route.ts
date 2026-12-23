@@ -63,6 +63,9 @@ export async function POST(req: NextRequest) {
   const open = (item: Stripe.Checkout.SessionCreateParams.LineItem, promo?: string) =>
     stripe.checkout.sessions.create({ ...params, line_items: [item], ...(promo ? { discounts: [{ promotion_code: promo }] } : { allow_promotion_codes: true }) });
 
+  // Stripe shows the product's own name at checkout, so a renamed masterclass needs its new name there first. Never hold up a sale over it.
+  await Promise.race([ensureProducts(stripe, [offer]).catch((e) => console.warn("Product name not checked:", e)), new Promise((done) => setTimeout(done, 2500))]);
+
   const tries: (() => Promise<Stripe.Checkout.Session>)[] = [
     ...(promo ? [() => open(tied, promo)] : []),
     () => open(tied),

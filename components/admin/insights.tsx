@@ -689,7 +689,7 @@ const meaning: Record<Kind, string> = {
 const healthPages: [string, string][] = [
   ["/", "Front page"],
   ["/catalog", "All masterclasses"],
-  ["/courses/the-10x-developer", "A masterclass page (Say It, Ship It)"],
+  ["/courses/the-10x-developer", "A masterclass page (Build Professional Software with Claude Code)"],
   ["/books/bring-it-to-life/chapter-1", "Free chapter 1"],
 ];
 const nameOf = (p: string) => healthPages.find((x) => x[0] === p)?.[1] ?? p;

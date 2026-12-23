@@ -40,7 +40,7 @@ export const lessons: Lesson[] = [
   },
   {
     slug: "should-you-fine-tune",
-    course: "the-art-of-adaptation",
+    course: "make-the-model-yours",
     title: "Fine-tuning vs RAG vs prompting: which does your project need?",
     searchTitle: "Fine-tuning vs RAG vs prompting: which to use",
     description: "Prompt, RAG or fine-tune? Train a tiny model in the page, break it, fix it, then answer five questions to choose for your own project.",

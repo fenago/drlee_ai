@@ -30,7 +30,7 @@ export const bundles = [
     tagline: "Everything that's open today",
     featured: false,
     classes: openClasses,
-    includes: ["Everything in AI Engineer Complete", "AI for Decision Makers", "Vibe marketing and image classes", "Your own private AI lab", "The token economy"],
+    includes: ["Everything in AI Engineer Complete", "AI for Decision Makers", "Vibe marketing and image classes", "Your own private AI lab", "Crypto token design"],
     price: { selfPaced: 11997, cohort: 49997, founder: 119997 },
   },
 ];

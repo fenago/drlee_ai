@@ -63,7 +63,7 @@
       "level": "deep",
       "leaveWith": "An app in your own field with a mind that keeps learning.",
       "own": "any app idea that should get smarter with use: a coach, a tutor, a sales tool, a care app, a game",
-      "need": "You can vibe code. Think in Graphs and AI in Your Pocket first make it easier. Bring It to Life explains the part that learns.",
+      "need": "You can vibe code. Two classes make it easier: Predict Hidden Connections with Graph Neural Networks, and Build a Private AI Assistant That Runs on Your Phone. Bring It to Life explains the part that learns.",
       "runsOn": "A phone to test on",
       "hours": null,
       "price": null,
@@ -630,7 +630,7 @@
       "id": "frontier",
       "slug": "frontier-model-architecture",
       "name": "Frontier AI, Built Small",
-      "subtitle": "Build a mini version of the tricks behind today's big open models, and measure what each one saves",
+      "subtitle": "Build mixture of experts, caching and efficient attention into a mini LLM, and measure what each one saves",
       "formerly": "Build Your Own Frontier AI",
       "track": "models",
       "status": "open",
@@ -735,9 +735,9 @@
     {
       "id": "deepseek",
       "slug": "build-your-own-deepseek",
-      "name": "Build Your Own DeepSeek",
-      "subtitle": "Rebuild the ideas inside DeepSeek V4.1 at a size you can train yourself, from sparse attention to a room full of experts",
-      "formerly": null,
+      "name": "Build an Efficient LLM with Sparse Attention",
+      "subtitle": "Rebuild the ideas inside DeepSeek V4.1 at a size you can train yourself, from sparse attention to mixture of experts, and watch the cost fall",
+      "formerly": "Build Your Own DeepSeek",
       "track": "models",
       "status": "soon",
       "level": "deep",
@@ -856,7 +856,7 @@
       "id": "image",
       "slug": "diffusion-models",
       "name": "Build the Machine That Paints",
-      "subtitle": "Train your own text-to-image model and follow every step from static to picture",
+      "subtitle": "Train your own text-to-image model, like a small Midjourney, and follow every step from static to picture",
       "formerly": "Build Your Own Image Generator",
       "track": "models",
       "status": "open",
@@ -956,9 +956,9 @@
     {
       "id": "music",
       "slug": "build-your-own-music-ai",
-      "name": "Build Your Own Suno-Style Music AI",
-      "subtitle": "Build a small music model from scratch, then train a free, open full-song model on your own sound. Both are yours to keep, with no subscription and no fee per song",
-      "formerly": null,
+      "name": "Train Your Own AI Music Generator",
+      "subtitle": "Build a small text-to-music model from scratch, then fine-tune an open one on your own sound to make full songs like Suno, with no subscription",
+      "formerly": "Build Your Own Suno-Style Music AI",
       "track": "models",
       "status": "soon",
       "level": "deep",
@@ -1183,9 +1183,9 @@
     {
       "id": "gpu",
       "slug": "gpu-kernels",
-      "name": "Own the GPU",
+      "name": "Speed Up AI with Custom GPU Kernels",
       "subtitle": "Write your own attention kernel in Python and prove how much faster it runs",
-      "formerly": "Make AI Run 10x Faster",
+      "formerly": "Own the GPU, and before that Make AI Run 10x Faster",
       "track": "models",
       "status": "open",
       "level": "deep",
@@ -1281,7 +1281,7 @@
       "slug": "make-the-model-yours",
       "name": "Make the Model Yours",
       "subtitle": "Turn a generic open model into one that knows your business, and prove it on your own test",
-      "formerly": null,
+      "formerly": "two classes: this one and One GPU, One Weekend, One Expert Model",
       "track": "own",
       "status": "open",
       "level": "vibe",
@@ -1314,8 +1314,13 @@
         },
         {
           "title": "Your data, your voice: examples you're allowed to use",
-          "theory": "A model becomes what you feed it, and you're the cook.",
-          "build": "Build a training set so clean you'd be proud to show it, and know you have the right to use it."
+          "theory": "A model becomes what you feed it, and two hundred great examples beat two thousand sloppy ones.",
+          "build": "Write examples so good a stranger could do the job from reading them, and know you have the right to use every one."
+        },
+        {
+          "title": "The small layer: how it learns without starting over",
+          "theory": "You can change how a giant behaves with an add-on small enough to email.",
+          "build": "Set it up and know what every single knob does, in plain English."
         },
         {
           "title": "The big run: one rented GPU, one afternoon",
@@ -1333,9 +1338,19 @@
           "build": "Train on a giant's answers, then on your own thumbs up and down, until it has your taste."
         },
         {
+          "title": "The blind test: did it really get better?",
+          "theory": "Nobody should grade their own homework, least of all you.",
+          "build": "Put both answers in front of three people with no labels and hold your breath."
+        },
+        {
           "title": "The move: take it out without losing what it learned",
           "theory": "You can shrink a model and erase everything you taught it, without a single error message.",
           "build": "Save it three ways and catch the one that quietly forgot."
+        },
+        {
+          "title": "Bring it home: your model, on your machine",
+          "theory": "No subscription, no internet, nobody watching. It just runs.",
+          "build": "Bring your model home and talk to it on your own computer."
         },
         {
           "title": "Live: ship it, watch it, take it back",
@@ -1372,92 +1387,8 @@
         "Dataset building",
         "Distillation",
         "Preference tuning",
-        "Evaluation",
-        "Model export & serving"
-      ]
-    },
-    {
-      "id": "finetune",
-      "slug": "the-art-of-adaptation",
-      "name": "One GPU, One Weekend, One Expert Model",
-      "subtitle": "Fine-tune your first open model on your own examples with LoRA",
-      "formerly": "Fine-Tune Your Own Models",
-      "track": "more",
-      "status": "open",
-      "level": "vibe",
-      "leaveWith": "A LoRA adapter trained on one GPU.",
-      "own": "a job you want a model to be great at",
-      "need": "If you can vibe code, you're ready.",
-      "runsOn": "",
-      "hours": 25,
-      "price": {
-        "selfPaced": 1997,
-        "cohort": 6997,
-        "founder": 19997
-      },
-      "headline": null,
-      "chapters": [
-        {
-          "title": "Should you even do this?",
-          "theory": "Half the people training models needed a better sentence, not a better model.",
-          "build": "Answer five quick questions and know whether this weekend is worth it."
-        },
-        {
-          "title": "Two hundred good examples beat two thousand bad ones",
-          "theory": "Two hundred great examples will beat two thousand sloppy ones. Every time you think otherwise, it costs you.",
-          "build": "Write two hundred so good a stranger could do the job from reading them."
-        },
-        {
-          "title": "The small layer: how it learns without starting over",
-          "theory": "You can change how a giant behaves with an add-on small enough to email.",
-          "build": "Set it up and know what every single knob does, in plain English."
-        },
-        {
-          "title": "The big run: train it, save it, shut it off",
-          "theory": "Those scrolling numbers are the model telling you how it feels, and you'll learn to read them.",
-          "build": "Light up a rented GPU, train your expert, and shut it off before the meter hurts."
-        },
-        {
-          "title": "The blind test: did it really get better?",
-          "theory": "Nobody should grade their own homework, least of all you, on a Sunday night.",
-          "build": "Put both answers in front of three people with no labels and hold your breath."
-        },
-        {
-          "title": "Bring it home: your expert, on your machine",
-          "theory": "No subscription, no internet, nobody watching. It just runs.",
-          "build": "Bring your expert home and talk to it on your own computer."
-        },
-        {
-          "title": "Capstone: Your expert, hired by Sunday night",
-          "theory": "An expert that never learns anything new isn't an expert for long.",
-          "build": "Show one question, before and after, and let the gap do the talking."
-        }
-      ],
-      "promise": "Turn a general model into an expert in one weekend.",
-      "wins": {
-        "own": "A tuned expert model running on your own machine",
-        "able": "Build the examples, train for a few dollars of GPU time, and prove it worked",
-        "use": "Sorting, tagging, rewriting, answering in one narrow area you know well"
-      },
-      "gpu": true,
-      "story": {
-        "title": "One weekend, before and after",
-        "intro": "Hiring an expert takes months. You can train one by Sunday night. Learn the method once, with a couple hundred good examples and one rented GPU, and you can turn out a new specialist whenever you need one.",
-        "q": "Where does this ticket go? \"It charged me twice and I can't log in.\"",
-        "a": [
-          "General support.",
-          "Billing.",
-          "Billing first, because it's a double charge. I've flagged the login for Dana's team, with both screenshots."
-        ]
-      },
-      "topic": "LLM fine-tuning with LoRA",
-      "tech": [
-        "Fine-tuning",
-        "LoRA",
-        "Training data",
-        "Open-weight models",
-        "GPU training",
         "Blind evaluation",
+        "Model export & serving",
         "Running models locally"
       ]
     },
@@ -1465,7 +1396,7 @@
       "id": "surgery",
       "slug": "model-surgery",
       "name": "Model Surgery",
-      "subtitle": "Cut, shrink and rewire open models, and measure what you kept and what you lost",
+      "subtitle": "Cut, compress and edit open LLMs, and measure what you kept and what you lost",
       "formerly": null,
       "track": "own",
       "status": "open",
@@ -1669,9 +1600,9 @@
     {
       "id": "rlhf",
       "slug": "ai-alignment",
-      "name": "Good Behavior",
-      "subtitle": "A short course on AI alignment for engineers who need the ideas before the code",
-      "formerly": "AI Alignment and RLHF",
+      "name": "AI Alignment for Engineers",
+      "subtitle": "See how RLHF and constitutional AI shape a model, then write and test your own rules",
+      "formerly": "Good Behavior, and before that AI Alignment and RLHF",
       "track": "more",
       "status": "open",
       "level": "start",
@@ -1754,9 +1685,9 @@
     {
       "id": "rl",
       "slug": "the-machine-that-learns-by-trying",
-      "name": "The Machine That Learns by Trying",
-      "subtitle": "Build an agent that takes on the pricing, routing or scheduling rule you use today",
-      "formerly": null,
+      "name": "Optimize Business Decisions with Reinforcement Learning",
+      "subtitle": "Train an agent to price, route or schedule, then race it against the rule you use today",
+      "formerly": "The Machine That Learns by Trying",
       "track": "own",
       "status": "soon",
       "level": "vibe",
@@ -1961,9 +1892,9 @@
     {
       "id": "gemma",
       "slug": "ai-in-your-pocket",
-      "name": "AI in Your Pocket",
-      "subtitle": "Put a private assistant inside your own phone app: no internet, no monthly bill, no data leaving",
-      "formerly": null,
+      "name": "Build a Private AI Assistant That Runs on Your Phone",
+      "subtitle": "A ChatGPT-style assistant powered by Gemma, with its own memory, no internet and no monthly bill",
+      "formerly": "AI in Your Pocket",
       "track": "pocket",
       "status": "soon",
       "level": "vibe",
@@ -2863,7 +2794,7 @@
       "id": "playbook",
       "slug": "agent-playbook",
       "name": "The Agent Playbook",
-      "subtitle": "Choose the right design before you build, and fix the agent that keeps failing",
+      "subtitle": "AI agent design patterns: match the design to the job, the risk and the budget before you build",
       "formerly": null,
       "track": "agents",
       "status": "open",
@@ -3041,9 +2972,9 @@
     {
       "id": "context",
       "slug": "context-engine",
-      "name": "What Your AI Needs to Know",
-      "subtitle": "Context engineering that cuts wrong answers by fixing what you feed the model",
-      "formerly": "Master Context Engineering",
+      "name": "Cut Your AI's Wrong Answers with Context Engineering",
+      "subtitle": "Control what an LLM sees through instructions, skills, search and memory, and measure the difference",
+      "formerly": "What Your AI Needs to Know, and before that Master Context Engineering",
       "track": "agents",
       "status": "open",
       "level": "vibe",
@@ -3313,9 +3244,9 @@
     {
       "id": "graphrag",
       "slug": "graphrag",
-      "name": "Ask the Graph",
-      "subtitle": "GraphRAG for the questions plain search gets wrong, built from your own documents",
-      "formerly": "Build Your Own GraphRAG System",
+      "name": "Build a GraphRAG System on Your Own Documents",
+      "subtitle": "Turn documents into a knowledge graph that answers questions ordinary search misses",
+      "formerly": "Ask the Graph, and before that Build Your Own GraphRAG System",
       "track": "data",
       "status": "open",
       "level": "vibe",
@@ -3414,9 +3345,9 @@
     {
       "id": "gnn",
       "slug": "think-in-graphs",
-      "name": "Think in Graphs",
-      "subtitle": "Graph neural networks from zero, trained on a cheap rented GPU and small enough to run on a phone",
-      "formerly": null,
+      "name": "Predict Hidden Connections with Graph Neural Networks",
+      "subtitle": "Train a GNN on a rented GPU, then make it small enough for a phone",
+      "formerly": "Think in Graphs",
       "track": "data",
       "status": "soon",
       "level": "vibe",
@@ -3515,9 +3446,9 @@
     {
       "id": "rag",
       "slug": "answers-with-receipts",
-      "name": "Answers with Receipts",
-      "subtitle": "Build a document assistant that finds the right page, shows its source, and says when it doesn't know",
-      "formerly": null,
+      "name": "Build a RAG System That Cites Its Sources",
+      "subtitle": "Build your own assistant like NotebookLM that answers from your documents and shows the page number",
+      "formerly": "Answers with Receipts",
       "track": "data",
       "status": "soon",
       "level": "vibe",
@@ -3862,9 +3793,9 @@
     {
       "id": "recs",
       "slug": "the-engine-that-knows-whats-next",
-      "name": "The Engine That Knows What's Next",
-      "subtitle": "Build your own recommendation engine, and the rules that keep it honest",
-      "formerly": null,
+      "name": "Build Your Own Recommendation Engine",
+      "subtitle": "Build the kind of system behind Netflix and Amazon suggestions, using machine learning, graphs and LLMs",
+      "formerly": "The Engine That Knows What's Next",
       "track": "data",
       "status": "soon",
       "level": "vibe",
@@ -4048,9 +3979,9 @@
     {
       "id": "proto",
       "slug": "bulletproof-ai",
-      "name": "The Demo Was the Easy Part",
-      "subtitle": "Take one AI app from weekend prototype to something customers can count on",
-      "formerly": "From Prototype to Production",
+      "name": "Make Your LLM App Reliable",
+      "subtitle": "Guardrails, fallbacks, monitoring and cost control for the AI app you've already built",
+      "formerly": "The Demo Was the Easy Part, and before that From Prototype to Production",
       "track": "trust",
       "status": "open",
       "level": "vibe",
@@ -4622,9 +4553,9 @@
     {
       "id": "vibe",
       "slug": "the-10x-developer",
-      "name": "Say It, Ship It",
-      "subtitle": "Professional vibe coding with Claude Code, for people who want real software and not just a demo",
-      "formerly": "Professional Vibe Coding with Claude Code",
+      "name": "Build Professional Software with Claude Code",
+      "subtitle": "Go from first sentence to live app with skills, connected tools, helper agents and automated testing",
+      "formerly": "Say It, Ship It, and before that Professional Vibe Coding with Claude Code",
       "track": "software",
       "status": "open",
       "level": "vibe",
@@ -4807,9 +4738,9 @@
     {
       "id": "ship",
       "slug": "ship-ready-ai-development",
-      "name": "Say What You Mean",
-      "subtitle": "Write the spec once, let the agents build it, and know it matches",
-      "formerly": "Ship-Ready: Full-Spectrum AI Development",
+      "name": "Spec-Driven Development with AI Agents",
+      "subtitle": "Write a one-page spec, turn it into tests, and have coding agents build exactly that",
+      "formerly": "Say What You Mean, and before that Ship-Ready: Full-Spectrum AI Development",
       "track": "software",
       "status": "open",
       "level": "vibe",
@@ -5296,9 +5227,9 @@
     {
       "id": "product",
       "slug": "worth-building",
-      "name": "Worth Building",
-      "subtitle": "Take an AI idea from hunch to tested prototype before you spend the real money",
-      "formerly": null,
+      "name": "Validate Your AI Product Before You Fund It",
+      "subtitle": "AI product management: prototype it, test it with real users, know the cost per user, then build, buy or stop",
+      "formerly": "Worth Building",
       "track": "leaders",
       "status": "soon",
       "level": "start",
@@ -6081,9 +6012,9 @@
     {
       "id": "token",
       "slug": "the-token-economy",
-      "name": "The Token Economy",
-      "subtitle": "Design a token people have a reason to hold, or find out early that you shouldn't launch one",
-      "formerly": null,
+      "name": "Design a Crypto Token with a Reason to Exist",
+      "subtitle": "Tokenomics, incentives and voting, tested before real money is involved",
+      "formerly": "The Token Economy",
       "track": "more",
       "status": "open",
       "level": "start",
@@ -6204,12 +6135,8 @@
       "Build your own AI songwriter"
     ],
     [
-      "finetune",
-      "Fine-tune your own models"
-    ],
-    [
       "custom",
-      "Make an open model yours"
+      "Fine-tune your own model"
     ],
     [
       "slm",
@@ -6221,7 +6148,7 @@
     ],
     [
       "gpu",
-      "Make AI run 10x faster"
+      "Make AI run faster"
     ],
     [
       "mind",
