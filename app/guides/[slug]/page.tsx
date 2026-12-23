@@ -84,7 +84,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             </div>
           </div>
 
-          <p className="mt-10 text-mute">Facts checked {day(g.checked)}. DrLee.ai isn&apos;t connected to {g.product}. Sources: {g.sources.map(([n, u], i) => <span key={u}>{i > 0 && " · "}<a className="underline underline-offset-4" href={u}>{n}</a></span>)}</p>
+          <p className="mt-10 text-mute">Facts checked {day(g.checked)}. DrLee.ai isn&apos;t connected to {g.maker ?? g.product}. Sources: {g.sources.map(([n, u], i) => <span key={u}>{i > 0 && " · "}<a className="underline underline-offset-4" href={u}>{n}</a></span>)}</p>
           <p className="mt-3 text-mute">More guides: {guides.filter((x) => x.slug !== g.slug).map((x, i) => <span key={x.slug}>{i > 0 && " · "}<Link className="underline underline-offset-4" href={`/guides/${x.slug}`}>{x.title}</Link></span>)}</p>
         </article>
       </main>
