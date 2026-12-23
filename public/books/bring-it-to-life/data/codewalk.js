@@ -27,7 +27,7 @@ window.CW ??= (() => {
   }
 
   // one edge from the right side of a to the left side of b, with a weight pill on it
-  function edge(e, N, v, hot) {
+  function edge(e, N, v, hot, lv) {
     const a = N[e.a], b = N[e.b];
     const vert = Math.abs(b.x - a.x) < 10;
     const x1 = vert ? a.x : a.x + (a.w ?? 128) / 2, y1 = vert ? a.y + (a.h ?? 70) / 2 : a.y, x2 = vert ? b.x : b.x - (b.w ?? 128) / 2, y2 = vert ? b.y - (b.h ?? 70) / 2 : b.y;
@@ -40,6 +40,8 @@ window.CW ??= (() => {
       const t = e.t ?? 0.5, px = x1 + (x2 - x1) * t, py = y1 + (y2 - y1) * t, txt = String(shown), w = Math.max(64, txt.length * 13 + 22);
       s += `<rect x="${px - w / 2}" y="${py - 19}" width="${w}" height="38" rx="19" fill="${hot ? "#f07f1b" : "#fff0de"}" stroke="#f07f1b" stroke-width="${hot ? 5 : 2.5}"/>` +
         `<text x="${px}" y="${py + 7}" text-anchor="middle" font-size="19" font-weight="800" fill="${hot ? INK : C.w[0]}">${esc(txt)}</text>`;
+      const lab = lv ?? e.label;
+      if (lab) s += vert ? `<text x="${px + w / 2 + 8}" y="${py + 6}" font-size="15" font-weight="800" fill="${C.w[0]}">${esc(lab)}</text>` : `<text x="${px}" y="${py + (e.below === false ? -27 : 38)}" text-anchor="middle" font-size="15" font-weight="800" fill="${C.w[0]}">${esc(lab)}</text>`;
     }
     return s;
   }
@@ -49,7 +51,7 @@ window.CW ??= (() => {
     if (N[id]) { const n = N[id]; return side === "down" ? [n.x, n.y + (n.h ?? 70) / 2 + 8, "down"] : [n.x + (n.w ?? 128) / 2 + 8, n.y, "right"]; }
     const e = E[id]; if (!e) return null;
     const a = N[e.a], b = N[e.b], t = e.t ?? 0.5;
-    if (Math.abs(b.x - a.x) < 10) { const py = a.y + (a.h ?? 70) / 2 + ((b.y - (b.h ?? 70) / 2) - (a.y + (a.h ?? 70) / 2)) * t, pw = Math.max(64, String(e.w).length * 13 + 22); return [a.x + pw / 2 + 4, py, "right"]; }
+    if (Math.abs(b.x - a.x) < 10) { const py = a.y + (a.h ?? 70) / 2 + ((b.y - (b.h ?? 70) / 2) - (a.y + (a.h ?? 70) / 2)) * t, pw = Math.max(64, String(e.w).length * 13 + 22); return [a.x + pw / 2 + 8 + (e.label ? e.label.length * 8.6 + 6 : 0), py, "right"]; }
     const x1 = a.x + (a.w ?? 128) / 2, x2 = b.x - (b.w ?? 128) / 2, px = x1 + (x2 - x1) * t, py = a.y + (b.y - a.y) * t;
     return side === "down" ? [px, py + 22, "down"] : [px, py - 21, "top"];
   }
@@ -71,7 +73,7 @@ window.CW ??= (() => {
     const longest = Math.max(...code.map((l) => l.length));
     FS = Math.min(FS, (CW_ - 28) / (longest * 0.61));
     // picture
-    let pic = (net.edges || []).map((e) => edge(e, N, vals[e.id], hot.has(e.id))).join("") + net.nodes.map((n) => node(n, vals[n.id], hot.has(n.id))).join("");
+    let pic = (net.edges || []).map((e) => edge(e, N, vals[e.id], hot.has(e.id), vals[e.id + ".label"])).join("") + net.nodes.map((n) => node(n, vals[n.id], hot.has(n.id))).join("");
     (net.text || []).forEach((t) => (pic += `<text x="${t.x}" y="${t.y}" text-anchor="${t.anchor ?? "middle"}" font-size="${t.fs ?? 15}" font-weight="700" fill="${t.c ?? "#4d5b70"}">${esc(t.s)}</text>`));
     // code panel
     let cp = `<rect x="${cx}" y="${cy}" width="${CW_}" height="${codeH}" rx="14" fill="#f7f9fc" stroke="#cfd8e6" stroke-width="2"/>` +
