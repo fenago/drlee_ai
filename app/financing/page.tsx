@@ -108,7 +108,7 @@ export default function FinancingPage() {
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
-                    30-day money-back guarantee
+                    14-day money-back guarantee
                   </li>
                 </ul>
                 <div className="text-sm text-slate-500 dark:text-white/40">
@@ -207,7 +207,7 @@ export default function FinancingPage() {
                         d="M5 13l4 4L19 7"
                       />
                     </svg>
-                    30-day money-back guarantee
+                    14-day money-back guarantee
                   </li>
                 </ul>
                 <div className="bg-white/50 dark:bg-slate-800/50 rounded-xl p-4 text-center">
@@ -515,7 +515,7 @@ export default function FinancingPage() {
                 },
                 {
                   q: "Is there a money-back guarantee?",
-                  a: "Yes! All courses come with a 30-day money-back guarantee. If you're not satisfied with the course content, contact us within 30 days for a full refund—no questions asked.",
+                  a: "Yes! All courses come with a 14-day money-back guarantee. If you're not satisfied with the course content, contact us within 14 days for a full refund—no questions asked.",
                 },
                 {
                   q: "Can I upgrade from Self-Paced to Cohort?",

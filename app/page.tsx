@@ -162,7 +162,7 @@ export default async function Home() {
               ))}
             </ul>
             <p className="mt-6 text-lg text-mute">
-              Prices are per masterclass. Self-paced and live groups have a 30-day money-back guarantee.{" "}
+              Prices are per masterclass. Self-paced and live groups have a 14-day money-back guarantee.{" "}
               <Link href="/catalog#bundles" className="font-semibold text-accent underline underline-offset-4">
                 Take a few and pay less
               </Link>

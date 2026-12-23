@@ -38,7 +38,7 @@ const modalities = [
       "Downloadable resources and code repositories",
       "Community forum access for questions",
       "Certificate of completion",
-      "30-day money-back guarantee",
+      "14-day money-back guarantee",
     ],
     notIncluded: [
       "Live sessions with instructor",
