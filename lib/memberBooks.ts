@@ -4,10 +4,10 @@ import list from "@/lib/memberBooks.json";
 export interface MemberBook {
   book: string;
   title: string;
-  /** Whole US dollars for the book on its own. The masterclass includes it. */
-  price: number;
-  /** The course slug an account gets when it buys the book on its own. */
-  product: string;
+  /** Whole US dollars for the book on its own, or null when it only comes with the masterclass. */
+  price: number | null;
+  /** The course slug an account gets when it buys the book on its own, or null when nobody can. */
+  product: string | null;
   /** Paid chapters that are uploaded and ready. The book isn't sold on its own until there's at least one. */
   chapters: { n: number; title: string; about: string }[];
   /** Chapters still being written. The book's own page lists them; nothing sells or opens them. */
@@ -17,7 +17,10 @@ export interface MemberBook {
 /** Paid books by masterclass slug. */
 export const memberBooks: Record<string, MemberBook> = list;
 export const memberBook = (course: string) => (Object.prototype.hasOwnProperty.call(memberBooks, course) ? memberBooks[course] : undefined);
-export const forSale = (b?: MemberBook) => !!b && b.chapters.length > 0;
+/** Has paid chapters that are ready to read. */
+export const readable = (b?: MemberBook) => !!b && b.chapters.length > 0;
+/** Can be bought on its own, without the masterclass. */
+export const forSale = (b?: MemberBook) => !!b && b.price !== null && readable(b);
 
 /** The course an order unlocks, or null when nothing on the site opens by itself for it. */
 export const unlocks = (course: string, format?: string) => {

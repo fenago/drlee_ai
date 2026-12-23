@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabaseBrowser";
 import { ENROLL_EMAIL } from "@/lib/catalog";
 import BuyBook from "@/components/site/BuyBook";
 
-type Props = { course: string; name: string; open: boolean; n: number; book: string; price: number; count: number };
+type Props = { course: string; name: string; open: boolean; n: number; book: string; price: number | null; count: number };
 type State = "checking" | "signed-out" | "no-access" | "failed" | "cookies";
 
 /** Where the sign-in page sends people back to. See SignIn.tsx. */
@@ -73,18 +73,31 @@ export default function BookGate({ course, name, open, n, book, price, count }: 
   return (
     <div className="mt-10 max-w-[640px] rounded-3xl border border-line bg-card p-6 md:p-8">
       <h2 className="display text-2xl md:text-3xl">Keep reading</h2>
-      <p className="mt-3 text-lg">
-        Get the book for ${price}, paid once. It opens {count === 1 ? "this chapter" : `all ${count} paid chapters`} now, and new ones as they come out.
-      </p>
-      <div className="mt-6 flex flex-wrap items-end gap-3">
-        <BuyBook course={course} price={price} email={mail} className="btn-ink" />
-        {open && (
-          <Link href={`/courses/${course}#join`} className="btn-line">
-            Or join the masterclass
+      {price === null ? (
+        <>
+          <p className="mt-3 text-lg">
+            This chapter comes with the {name} masterclass. Join, and you can read {count === 1 ? "it" : count === 2 ? "both paid chapters" : `all ${count} paid chapters`} right away, and new ones as they come out.
+          </p>
+          <Link href={`/courses/${course}${open ? "#join" : ""}`} className="btn-ink mt-6">
+            See the masterclass
           </Link>
-        )}
-      </div>
-      <p className="mt-5 text-mute">The {name} masterclass includes the book{open ? "." : ". It opens soon."}</p>
+        </>
+      ) : (
+        <>
+          <p className="mt-3 text-lg">
+            Get the book for ${price}, paid once. It opens {count === 1 ? "this chapter" : `all ${count} paid chapters`} now, and new ones as they come out.
+          </p>
+          <div className="mt-6 flex flex-wrap items-end gap-3">
+            <BuyBook course={course} price={price} email={mail} className="btn-ink" />
+            {open && (
+              <Link href={`/courses/${course}#join`} className="btn-line">
+                Or join the masterclass
+              </Link>
+            )}
+          </div>
+          <p className="mt-5 text-mute">The {name} masterclass includes the book{open ? "." : ". It opens soon."}</p>
+        </>
+      )}
       <div className="mt-6 border-t border-line pt-6">
         {state === "signed-out" ? (
           <p>
@@ -96,7 +109,7 @@ export default function BookGate({ course, name, open, n, book, price, count }: 
           </p>
         ) : (
           <p>
-            You&apos;re signed in as <strong className="break-all">{email}</strong>, and that account doesn&apos;t have the book yet. Paid with another email?{" "}
+            You&apos;re signed in as <strong className="break-all">{email}</strong>, and that account doesn&apos;t have {price === null ? "the masterclass" : "the book"} yet. Paid with another email?{" "}
             <Link href="/login" onClick={() => void store(NEXT, `/read/${course}/${n}`)} className="font-semibold text-accent underline underline-offset-4">
               Switch accounts
             </Link>

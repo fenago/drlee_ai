@@ -16,5 +16,15 @@
         "title": "Learning with Gradient Descent"
       }
     ]
+  },
+  "get-traffic-to-your-app": {
+    "book": "get-traffic-to-your-app",
+    "title": "Get Traffic to the App You Vibe Coded",
+    "chapters": [
+      {
+        "n": 1,
+        "title": "Send In the Agents and Get Your First Lighthouse Score"
+      }
+    ]
   }
 }

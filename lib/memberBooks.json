@@ -73,5 +73,24 @@
         "about": "Put the parts together into a small language model, train it on writing you choose, and have it write back."
       }
     ]
+  },
+  "get-traffic-to-your-app": {
+    "book": "get-traffic-to-your-app",
+    "title": "Get Traffic to the App You Vibe Coded",
+    "price": null,
+    "product": null,
+    "chapters": [
+      {
+        "n": 2,
+        "title": "Get Read by Google and by AI: The SEO and AEO Agents",
+        "about": "See your page the way a crawler does, then fix what stops Google and AI tools from reading it."
+      },
+      {
+        "n": 3,
+        "title": "Build Your Control Room: Sentry, Security, Backups and Uptime",
+        "about": "Build one private page that tells you if your app is up, then break it on purpose and watch the alarm go off."
+      }
+    ],
+    "next": []
   }
 }

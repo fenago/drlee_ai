@@ -181,5 +181,32 @@
       "Conditions change from one run to the next. Look for changes bigger than the usual wobble.",
       "Lighthouse checks the page, not whether anybody is looking for it. That part is traffic, and it comes next."
     ]
+  },
+  "get-traffic-to-your-app-1": {
+    "title": "Get Traffic to the App You Vibe Coded, Chapter 1",
+    "key": [
+      1,
+      2,
+      3,
+      1,
+      3,
+      2,
+      0,
+      1,
+      2,
+      3
+    ],
+    "why": [
+      "TBT has a bigger share, but it's already earning nearly all its points. LCP is earning almost none.",
+      "Our unchanged page moved between 68 and 71. Test three times before and after, then compare the middle scores.",
+      "The 61 was probably a busy moment on the computer. The middle ignores it. The average doesn't.",
+      "Speed keeps visitors. Bringing them is the job of the later chapters.",
+      "Field data comes from real visits over 28 days. A new app doesn't have enough. The lab scores still work.",
+      "One change, a stop before it happens, and a test after. The others give the agent room to break things.",
+      "Sign-ins stay with you. The agent can wait while you type it into the real page.",
+      "Add the points: 0 + 30 + 25 + 10 + 10 = 75. One bad measurement kept it out of green.",
+      "Cumulative Layout Shift counts things that move after they've been drawn. Save space for the message and nothing jumps.",
+      "You can always test today's page. You can't test last week's page once it's gone."
+    ]
   }
 }

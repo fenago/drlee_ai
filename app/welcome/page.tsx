@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import { ENROLL_EMAIL, getClass, orderName } from "@/lib/catalog";
-import { forSale, memberBook } from "@/lib/memberBooks";
+import { memberBook, readable } from "@/lib/memberBooks";
 import { stripeFor } from "@/lib/pay";
 import TrackPurchase from "@/components/site/TrackPurchase";
 
@@ -32,7 +32,7 @@ export default async function Welcome({ searchParams }: { searchParams: { sessio
 
   // Orders that come with a book open it by themselves.
   const b = c && memberBook(c.slug);
-  const read = paid && forSale(b) ? `/read/${c.slug}/${b.chapters[0].n}?bought=1` : null;
+  const read = paid && readable(b) ? `/read/${c.slug}/${b.chapters[0].n}?bought=1` : null;
 
   return (
     <>
