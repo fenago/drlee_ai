@@ -20,7 +20,7 @@ const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const DARK = ":root[data-theme=dark]{color-scheme:light!important}:root[data-theme=dark] :is(main,dialog){background:#fff;filter:invert(.94) hue-rotate(180deg)}:root[data-theme=dark] :is(main,dialog) :is(img,video,picture,iframe,.keep){filter:invert(1) hue-rotate(180deg)}";
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "lesson-visuals-"));
 
-const B = await puppeteer.launch({ executablePath: chrome, headless: "new" });
+const B = await puppeteer.launch({ executablePath: chrome, headless: "new", args: process.env.CHROME_ARGS?.split(" ") ?? [] });
 for (const slug of slugs) {
   const h = JSON.parse(fs.readFileSync(`lessons/${slug}/hero.json`, "utf8"));
   const page = base.includes("localhost") ? `${base}/learn-pages/${slug}.html` : `${base}/learn/${slug}`;

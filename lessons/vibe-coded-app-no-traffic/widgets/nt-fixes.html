@@ -1,0 +1,17 @@
+<h3>Five fixes, one at a time, and what each one changed</h3>
+<div class="ntfix"><p class="nth"></p><div class="ntds"></div><p class="ntp">Biggest thing on the page shows up after <b></b> seconds</p></div>
+<p class="say" aria-live="polite"></p>
+<div class="player"></div>
+<style>.nth{font:800 20px/1.3 Inter,sans-serif!important;color:#b4560a;margin-top:12px!important}.ntfix{margin-bottom:14px}.ntp{margin-top:14px!important;background:#f3edfa;border-radius:12px;padding:12px 14px;font-weight:650!important;color:#16233a}.ntp b{color:#6b3fa0;font-weight:800;font-size:20px}</style>
+<script src="/learn-pages/vibe-coded-app-no-traffic/nt.js"></script>
+<script>{
+  const b = document.currentScript.closest(".teach"), S = [
+    ["Before: the app as it was built", "It looked fine on a fast computer. Lighthouse pretends to be a mid-range phone on slow mobile data, and there the photo took about 36 seconds."],
+    ["Fix 1: shrink the photo", "The photo went from 7.2 MB to about 10 KB: smaller, saved as WebP, with its size written in. Performance jumped from 70 to 94. This one fix did most of the work."],
+    ["Fix 2: remove a script nobody needed", "The page had to wait for a heavy script before it could draw anything. It wasn't used, so it went. The photo now shows in under a second."],
+    ["Fix 3: stop the page from jumping", "A banner used to drop in late and push everything down, just as you reached for a button. Now its space is there from the start."],
+    ["Fix 4: make it usable for everyone", "Words for the photo, a label on each box, darker text, and the page's language. Accessibility went from 63 to 92, and SEO rose too."],
+    ["Fix 5: say what it is", "A title and a description. They took a minute to write, and they're what people read in search results. SEO went from 82 to 100."],
+  ];
+  NT.player(b, S.length, 3200, (i) => { b.querySelector(".nth").textContent = S[i][0]; b.querySelector(".say").textContent = S[i][1]; b.querySelector(".ntp b").textContent = NT.RUNS[i].lcp.toFixed(1); NT.dials(b.querySelector(".ntds"), NT.RUNS[i], i ? NT.RUNS[i - 1] : null); });
+}</script>

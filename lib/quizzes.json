@@ -164,5 +164,22 @@
       "A weight that fits one example exactly can be far off for others, like the 55-year-old house of the same size. Learning from every house finds the weight that's best for all of them.",
       "Each house gives its own weight delta. Their average is the direction that's best for the whole table, and the weight moves by alpha times that."
     ]
+  },
+  "learn-vibe-coded-app-no-traffic": {
+    "title": "Vibe-coded app, no traffic, free lesson",
+    "key": [
+      1,
+      1,
+      2,
+      2,
+      3
+    ],
+    "why": [
+      "People are getting there, so the link is being found. More visitors would meet the same shut gate.",
+      "2,000 × 0.50 is 1,000 who stay. 1,000 × 0.04 is 40.",
+      "The photo was the biggest thing on the page. Largest Contentful Paint is 25% of the score, and it went from 0 to 0.93.",
+      "Conditions change from one run to the next. Look for changes bigger than the usual wobble.",
+      "Lighthouse checks the page, not whether anybody is looking for it. That part is traffic, and it comes next."
+    ]
   }
 }
