@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import CouponNote from "@/components/site/CouponNote";
-import JoinButton from "@/components/site/JoinButton";
+import BuyBook from "@/components/site/BuyBook";
 import WeightDial from "@/components/site/WeightDial";
 import bookList from "@/lib/books.json";
 import { ENROLL_EMAIL, getClass } from "@/lib/catalog";
@@ -58,22 +58,14 @@ export default function BookPage({ params }: Props) {
   const firstPaid = chapters.find((x) => x.kind !== "Free")?.n;
   const tell = mail(`Tell me when Chapter ${firstPaid} of ${b.title} is ready`);
 
-  const buy = (className: string) =>
-    selling ? (
-      <JoinButton slug={course} format="book" email={mail(`I'd like the ${b.title} book`)} className={className}>
-        Get the book for ${b.price}
-      </JoinButton>
-    ) : (
-      <a href={tell} className={className}>
-        Tell me when Chapter {firstPaid} is ready
-      </a>
-    );
+  const button = "lit inline-flex min-h-[54px] items-center justify-center rounded-[14px] bg-white px-7 text-center font-semibold text-ink hover:bg-aqua";
 
   const questions: [string, string][] = [
     ["Do I need to know how to code or do math?", "If you can vibe code, you're ready. The code is short, and the math is worked out one step at a time with real numbers, derivatives included."],
     ["Which chapters do I get?", `Chapters 1 to ${freeChapters.length} are free for everyone. The book opens every chapter after that as soon as it's ready. You pay once, and new chapters show up in the same place.`],
     ["How do I read it?", "On this site, in your browser, on a phone or a computer. Sign in with the same email you paid with and the chapters open."],
     ["What do I need to run the code?", "Just your browser. The Python runs right on the page, so there's nothing to set up. You write the network yourself with NumPy and pandas, and no deep learning framework does it for you."],
+    ["Can I get a refund?", `Book sales are final. That's why the first ${freeChapters.length} chapters are free: read them all before you buy. The masterclasses have a 14-day money-back guarantee.`],
     ["Should I get the book or the masterclass?", `The ${c.name} masterclass includes the book, so you never need to buy both.${open ? "" : " The masterclass isn't open yet. If you want to start now, start with the book."}`],
   ];
 
@@ -91,7 +83,9 @@ export default function BookPage({ params }: Props) {
                 This is deep learning from the ground up, with only Python, NumPy and pandas. You make every part yourself, so you know what&apos;s going on inside the AI you use.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                {buy("lit inline-flex min-h-[54px] items-center justify-center rounded-[14px] bg-white px-7 text-center font-semibold text-ink hover:bg-aqua")}
+                <a href={selling ? "#get" : tell} className={button}>
+                  {selling ? `Get the book for $${b.price}` : `Tell me when Chapter ${firstPaid} is ready`}
+                </a>
                 <a href={`/books/${b.book}/chapter-1`} className="inline-flex min-h-[54px] items-center rounded-[14px] px-6 font-semibold ring-1 ring-inset ring-white/40 hover:text-aqua hover:ring-aqua">
                   Read Chapter 1 free
                 </a>
@@ -178,10 +172,16 @@ export default function BookPage({ params }: Props) {
                     : `Read the first ${freeChapters.length} chapters free while Chapter ${firstPaid} is being finished. Send us an email and we'll write to you when it's ready.`}
                 </p>
               </div>
-              <div className="lg:text-right">
+              <div>
                 <p className="text-7xl font-extrabold tracking-tight">${b.price}</p>
                 <p className="mb-6 mt-1 text-white/85">Paid once</p>
-                {buy("lit inline-flex min-h-[54px] items-center justify-center rounded-[14px] bg-white px-7 text-center font-semibold text-ink hover:bg-aqua")}
+                {selling ? (
+                  <BuyBook course={course} price={b.price} email={mail(`I'd like the ${b.title} book`)} className={button} />
+                ) : (
+                  <a href={tell} className={button}>
+                    Tell me when Chapter {firstPaid} is ready
+                  </a>
+                )}
               </div>
             </div>
             {selling && <CouponNote />}

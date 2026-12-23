@@ -14,7 +14,7 @@ const steps: [string, string][] = [
   ["Apply", "Tell us who you are and where your audience is. We read every application."],
   ["Get your code and link", `Once you're approved you get your own code and a link. Anyone who uses either gets ${BUYER_OFF}% off any masterclass.`],
   ["Share it", "Link to a masterclass, a free lesson or a free tool. Every page works."],
-  ["Get paid monthly", `You earn ${pct(RATE)} of what each buyer pays. It's paid each month, once the ${HOLD_DAYS}-day refund window has passed.`],
+  ["Get paid monthly", `You earn ${pct(RATE)} of what each buyer pays. It's paid each month, once a sale is ${HOLD_DAYS} days old, so any refund is settled first.`],
 ];
 
 const terms = [

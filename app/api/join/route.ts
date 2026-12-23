@@ -22,12 +22,15 @@ export async function POST(req: NextRequest) {
   const offer = book ?? offers(c.slug, undefined, list.classes).find((o) => o.format === body.format);
   if (!offer) return NextResponse.json({ error: "That masterclass isn't open for checkout." }, { status: 400 });
 
+  // Book sales are final. The buyer has to have agreed to that first, and the order keeps a note that they did.
+  if (book && body.agreed !== true) return NextResponse.json({ error: "Please agree that the sale is final first." }, { status: 400 });
+
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "";
   const stripe = stripeFor(host);
   if (!stripe) return NextResponse.json({ error: "Checkout isn't on yet." }, { status: 503 });
 
   const site = `${/^localhost/.test(host) ? "http" : "https"}://${host}`;
-  const metadata: Record<string, string> = { masterclass: c.slug, name: c.name, format: offer.format };
+  const metadata: Record<string, string> = { masterclass: c.slug, name: c.name, format: offer.format, ...(book ? { agreed_final_sale: new Date().toISOString() } : {}) };
 
   // A coupon that came in the link, or a partner's code the site remembered. If anything is wrong with it, checkout still opens with the usual code box.
   let promo: string | undefined;
@@ -47,7 +50,9 @@ export async function POST(req: NextRequest) {
     phone_number_collection: { enabled: true },
     custom_fields: [{ key: "project", label: { type: "custom", custom: "What do you want to build?" }, type: "text", optional: true, text: { maximum_length: 255 } }],
     metadata,
-    payment_intent_data: { description: offer.name, metadata },
+    ...(book ? { custom_text: { submit: { message: "The book opens right away, and all book sales are final." } } } : {}),
+    // Stripe prints the description on the receipt, so book buyers have what they agreed to in writing.
+    payment_intent_data: { description: book ? `${offer.name}. You asked us to open it right away, so the sale is final and any 14-day right to cancel has ended.` : offer.name, metadata },
     success_url: `${site}/welcome?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: book ? `${site}/read/${c.slug}/${memberBook(c.slug)!.chapters[0].n}` : `${site}/courses/${c.slug}?left=checkout#join`,
   };
