@@ -4,8 +4,7 @@
     "title": "Bring It to Life",
     "price": 49,
     "product": "bring-it-to-life-book",
-    "chapters": [],
-    "next": [
+    "chapters": [
       {
         "n": 4,
         "title": "Learning Many Weights with Gradient Descent",
@@ -30,10 +29,12 @@
         "n": 8,
         "title": "Activation Functions: From Digit Scores to Probabilities",
         "about": "Turn the digit reader's scores into probabilities with softmax, and work out the derivative of every activation."
-      },
+      }
+    ],
+    "next": [
       {
         "n": 9,
-        "title": "Finding Edges and Corners with Convolutional Networks",
+        "title": "Reading Pictures with Convolutional Neural Networks",
         "about": "Build a digit reader that reuses its weights across the whole picture."
       },
       {
