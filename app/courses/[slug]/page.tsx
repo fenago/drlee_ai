@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import AdminPage from "@/components/site/AdminPage";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
@@ -255,16 +256,22 @@ export default async function ClassPage({ params }: Props) {
               ))}
             </div>
             <section id="chapters" className="scroll-mt-28">
-              <Chapters chapters={c.chapters} />
+              <Chapters chapters={c.chapters} parts={c.parts} />
             </section>
           </div>
         </div>
 
+        {c.id === "traffic" && <AdminPage />}
         {c.team && (
           <Team
             team={c.team}
             {...(c.id === "traffic"
-              ? { goal: "get people to the app you built", tools: "Google Analytics, PostHog or tawk.to" }
+              ? {
+                  goal: "get people to the app you built",
+                  tools: "Google Analytics, PostHog or tawk.to",
+                  title: "Meet your new marketing department",
+                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts.",
+                }
               : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
           />
         )}

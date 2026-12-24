@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { BookOpen, ChevronDown, Hammer } from "lucide-react";
 import { CatalogClass } from "@/lib/catalog";
 
 /** Module list you can open one at a time or all at once. Each module is a theory half and a build half. */
-export default function Chapters({ chapters }: { chapters: CatalogClass["chapters"] }) {
+export default function Chapters({ chapters, parts }: { chapters: CatalogClass["chapters"]; parts?: CatalogClass["parts"] }) {
   const [open, setOpen] = useState<number[]>([0]);
   const all = open.length === chapters.length;
   return (
@@ -22,40 +22,54 @@ export default function Chapters({ chapters }: { chapters: CatalogClass["chapter
       <ol className="space-y-3">
         {chapters.map((h, i) => {
           const on = open.includes(i);
+          const part = parts?.find((x) => x.from === i + 1);
+          const Title = parts ? "h4" : "h3";
           return (
-            <li key={h.title} className={`rounded-2xl border bg-card transition-colors ${on ? "border-accent" : "border-line hover:border-accent"}`}>
-              <h3>
-                <button
-                  type="button"
-                  aria-expanded={on}
-                  aria-controls={`ch-${i}`}
-                  data-track={on ? undefined : "open_module"}
-                  data-what={h.title}
-                  onClick={() => setOpen(on ? open.filter((x) => x !== i) : [...open, i])}
-                  className="flex min-h-[64px] w-full items-center gap-4 px-5 py-4 text-left md:px-6"
-                >
-                  <span className="w-7 shrink-0 text-lg font-bold tabular-nums text-accent">{i + 1}</span>
-                  <span className="flex-1 text-lg font-semibold text-ink">{h.title}</span>
-                  <ChevronDown className={`h-5 w-5 shrink-0 text-mute transition-transform ${on ? "rotate-180" : ""}`} aria-hidden />
-                </button>
-              </h3>
-              <div id={`ch-${i}`} hidden={!on} className="px-5 pb-5 md:px-6 md:pb-6">
-                <div className="grid gap-3 md:ml-11 md:grid-cols-2">
-                  <div className="rounded-xl bg-lilac/50 dark:bg-lilac/15 p-4">
-                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-accent">
-                      <BookOpen className="h-4 w-4" aria-hidden /> You learn
-                    </p>
-                    <p className="text-ink">{h.theory}</p>
-                  </div>
-                  <div className="rounded-xl bg-aqua/35 dark:bg-aqua/15 p-4">
-                    <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
-                      <Hammer className="h-4 w-4" aria-hidden /> You build
-                    </p>
-                    <p className="text-ink">{h.build}</p>
+            <Fragment key={h.title}>
+              {part && (
+                <li className="list-none pb-1 pt-8 first:pt-0">
+                  <h3 className="text-2xl font-bold leading-tight text-ink">{part.name}</h3>
+                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="font-semibold text-accent">{part.team}</span>
+                    {part.command && <code className="rounded-md bg-ink px-2 py-0.5 text-[15px] text-paper">{part.command}</code>}
+                  </p>
+                  <p className="mt-1.5 max-w-[62ch] text-mute">{part.does}</p>
+                </li>
+              )}
+              <li className={`rounded-2xl border bg-card transition-colors ${on ? "border-accent" : "border-line hover:border-accent"}`}>
+                <Title>
+                  <button
+                    type="button"
+                    aria-expanded={on}
+                    aria-controls={`ch-${i}`}
+                    data-track={on ? undefined : "open_module"}
+                    data-what={h.title}
+                    onClick={() => setOpen(on ? open.filter((x) => x !== i) : [...open, i])}
+                    className="flex min-h-[64px] w-full items-center gap-4 px-5 py-4 text-left md:px-6"
+                  >
+                    <span className="w-7 shrink-0 text-lg font-bold tabular-nums text-accent">{i + 1}</span>
+                    <span className="flex-1 text-lg font-semibold text-ink">{h.title}</span>
+                    <ChevronDown className={`h-5 w-5 shrink-0 text-mute transition-transform ${on ? "rotate-180" : ""}`} aria-hidden />
+                  </button>
+                </Title>
+                <div id={`ch-${i}`} hidden={!on} className="px-5 pb-5 md:px-6 md:pb-6">
+                  <div className="grid gap-3 md:ml-11 md:grid-cols-2">
+                    <div className="rounded-xl bg-lilac/50 dark:bg-lilac/15 p-4">
+                      <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-accent">
+                        <BookOpen className="h-4 w-4" aria-hidden /> You learn
+                      </p>
+                      <p className="text-ink">{h.theory}</p>
+                    </div>
+                    <div className="rounded-xl bg-aqua/35 dark:bg-aqua/15 p-4">
+                      <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
+                        <Hammer className="h-4 w-4" aria-hidden /> You build
+                      </p>
+                      <p className="text-ink">{h.build}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </li>
+              </li>
+            </Fragment>
           );
         })}
       </ol>

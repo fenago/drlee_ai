@@ -24,7 +24,7 @@ const alias: Record<string, string> = {
   music: "suno udio song songs music singing vocals lyrics beats audio sound melody musician band",
   image: "diffusion midjourney pictures art paint",
   studio: "logo images photos brand pictures design art poster",
-  traffic: "vibe marketing vibe coded visitors eyeballs users launch promote seo aeo ads funnel pipeline conversion utm lighthouse sentry posthog google analytics search console bing tawk tawk.to",
+  traffic: "vibe marketing vibe coded visitors eyeballs users launch promote seo aeo ads funnel pipeline conversion utm lighthouse sentry posthog google analytics search console bing tawk tawk.to marketing department synthetic employees admin page dashboard press podcast podcasts newsletter social influencer creators partners tiktok reddit retargeting sponsorship pink team red team blue team gold team",
   subs: "cancel subscription subscriptions saas monthly bill replace self host self-host selfhost server hosting coolify docker supabase mongodb mongo database passkey passkeys login auth template boilerplate open source superset dashboard session replay stirling pdf stripe codex booking invoice crm",
   market: "vibe marketing seo traffic utm ga4 google analytics posthog lighthouse sentry tawk tawk.to gohighlevel ghl crm research agents team employees marketing social posts newsletter content ads leads sales campaign instagram tiktok",
   voice: "phone call calls receptionist answer voice",
