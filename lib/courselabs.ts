@@ -25,6 +25,7 @@ export const labsFor: Record<string, string[]> = {
   "put-claude-on-the-payroll": ["cognition-economy", "claude-cowork-master-class", "claude-master-class"],
   "make-copilot-earn-its-seat": ["copilot-chat-master-class"],
   "agentic-sdk": ["cognition-economy", "claude-skills-plugins-master-class"],
+  "ai-projects-for-small-businesses": ["cognition-economy", "claude-cowork-master-class", "claude-master-class"],
   "agent-playbook": ["claude-skills-plugins-master-class", "claude-code-from-the-command-line"],
   "context-engine": ["claude-skills-plugins-master-class"],
   "ai-for-decision-makers": ["ai-for-decision-makers", "cognition-economy"],

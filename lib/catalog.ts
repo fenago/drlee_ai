@@ -20,6 +20,8 @@ export interface CatalogClass {
   status: "open" | "soon";
   /** Open to join while the modules are still being finished. The page and checkout both say so. */
   early?: boolean;
+  /** A "soon" class with its own sign-up form on the page. Without it, "Save me a spot" opens an email. */
+  waitlist?: boolean;
   level: Level;
   leaveWith: string;
   /** The big reason to take it, in one breath. */

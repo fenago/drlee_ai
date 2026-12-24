@@ -16,6 +16,7 @@ import SampleLab from "@/components/site/SampleLab";
 import Tech from "@/components/site/Tech";
 import Team from "@/components/site/Team";
 import Setup from "@/components/site/Setup";
+import Waitlist from "@/components/site/Waitlist";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
@@ -28,8 +29,8 @@ import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
-// Well-known products a subtitle compares the masterclass to.
-const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney", subs: "Anthropic, OpenAI or the open source projects it uses" };
+// Well-known products a title or subtitle names or compares the masterclass to.
+const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney", subs: "Anthropic, OpenAI or the open source projects it uses", consult: "Anthropic or OpenAI" };
 
 // Masterclasses with their own picture when someone shares the link.
 const shared: Record<string, string> = { "get-traffic-to-your-app": "/share/get-traffic-to-your-app.png" };
@@ -60,6 +61,7 @@ export default async function ClassPage({ params }: Props) {
   const want = labsFor[c.slug] ?? [];
   const labs = want.length ? (await labCourses()).filter((l) => want.includes(l.slug)).sort((a, b) => want.indexOf(a.slug) - want.indexOf(b.slug)) : [];
   const open = c.status === "open";
+  const spot = open || c.waitlist ? "#join" : listLink(c.name);
   const book = memberBook(c.slug);
   const paid = readable(book) ? book : null;
   const facts: [string, string][] = [
@@ -67,7 +69,7 @@ export default async function ClassPage({ params }: Props) {
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
     ["Hands-on labs", "CourseLabs.io, in your browser"],
-    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
+    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : c.id === "consult" ? "Claude Code and Codex, together" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
     ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
     ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
   ];
@@ -110,7 +112,7 @@ export default async function ClassPage({ params }: Props) {
               <p className="mt-6 max-w-[40ch] text-xl font-semibold leading-snug md:text-[27px]">{c.subtitle}</p>
               <p className="mt-4 max-w-[52ch] text-lg text-white/75">{c.promise}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={open ? "#join" : listLink(c.name)} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
+                <a href={spot} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
                   {open ? "Join this masterclass" : "Save me a spot"}
                 </a>
                 {sampleLab(c.slug) && (
@@ -187,7 +189,7 @@ export default async function ClassPage({ params }: Props) {
                   </dl>
                 )}
                 <a
-                  href={open ? "#join" : listLink(c.name)}
+                  href={spot}
                   className="block rounded-xl lit bg-iris py-4 text-center font-semibold text-white transition-transform hover:scale-[1.02]"
                 >
                   {open ? "Join this masterclass" : "Save me a spot"}
@@ -276,7 +278,7 @@ export default async function ClassPage({ params }: Props) {
           />
         )}
         <SampleLab slug={c.slug} />
-        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "subs"} />
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "consult" ? "both" : c.id === "subs"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
@@ -308,6 +310,14 @@ export default async function ClassPage({ params }: Props) {
                   .
                 </p>
               </>
+            ) : c.waitlist ? (
+              <div>
+                <h2 className="display text-4xl md:text-6xl">Be first in</h2>
+                <p className="mb-8 mt-5 max-w-[56ch] text-lg text-mute">
+                  The outline is done and the masterclass is being built. Leave your email and we&apos;ll write to you when it opens. It&apos;s free, and there&apos;s nothing to pay now.
+                </p>
+                <Waitlist slug={c.slug} name={c.name} />
+              </div>
             ) : (
               <div>
                 <h2 className="display text-4xl md:text-6xl">Be first in</h2>
