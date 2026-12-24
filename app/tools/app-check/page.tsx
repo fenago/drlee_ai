@@ -57,7 +57,10 @@ export default function AppCheckPage() {
           <div className="rounded-3xl border border-line bg-card p-6">
             <h2 className="display text-2xl">Being visible is step one. Then you need visitors.</h2>
             <p className="mt-3 text-lg">In <i>Get Traffic to the App You Vibe Coded</i>, AI agents do the setup with you: speed, search, tracking, then organic and paid visitors, and a funnel that shows who becomes a customer. You work on your own app the whole way.</p>
-            <Link href={CLASS} data-track="app_check_to_class" className="btn-iris mt-5">See the masterclass</Link>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href={CLASS} data-track="app_check_to_class" className="btn-iris">See the masterclass</Link>
+              <Link href="/books/get-traffic-to-your-app/chapter-1" data-track="app_check_to_chapter" className="btn-line">Read Chapter 1, free</Link>
+            </div>
           </div>
         </section>
 
