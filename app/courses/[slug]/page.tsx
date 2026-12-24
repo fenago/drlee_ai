@@ -28,7 +28,7 @@ import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
 // Well-known products a subtitle compares the masterclass to.
-const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney" };
+const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney", subs: "Anthropic, OpenAI or the open source projects it uses" };
 
 // Masterclasses with their own picture when someone shares the link.
 const shared: Record<string, string> = { "get-traffic-to-your-app": "/share/get-traffic-to-your-app.png" };
@@ -66,7 +66,7 @@ export default async function ClassPage({ params }: Props) {
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
     ["Hands-on labs", "CourseLabs.io, in your browser"],
-    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
+    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
     ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
     ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
   ];
@@ -269,7 +269,7 @@ export default async function ClassPage({ params }: Props) {
           />
         )}
         <SampleLab slug={c.slug} />
-        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "subs"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
