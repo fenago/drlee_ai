@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import BookGate from "@/components/site/BookGate";
 import bookList from "@/lib/books.json";
 import { getClass } from "@/lib/catalog";
-import { memberBook, memberBooks } from "@/lib/memberBooks";
+import { chapterLabel, memberBook, memberBooks } from "@/lib/memberBooks";
 
 type Params = { params: { course: string; n: string } };
 export const dynamicParams = false;
@@ -20,7 +20,7 @@ const find = ({ params }: Params) => {
 export function generateMetadata(p: Params): Metadata {
   const x = find(p);
   if (!x) return {};
-  const title = `${x.chapter.title}: Chapter ${x.chapter.n} of ${x.b.title} | DrLee.ai`;
+  const title = `${x.chapter.title}: ${chapterLabel(x.chapter)} of ${x.b.title} | DrLee.ai`;
   return { title, description: x.chapter.about, alternates: { canonical: `/read/${p.params.course}/${x.chapter.n}` } };
 }
 
@@ -37,7 +37,7 @@ export default function Read(p: Params) {
       <main className="bg-paper text-ink">
         <section className="wrap min-h-[75vh] pb-24 pt-[130px] md:pt-[160px]">
           <p className="font-semibold text-accent">
-            Chapter {chapter.n} of {b.title}
+            {chapterLabel(chapter)} of {b.title}
           </p>
           <h1 className="display mt-3 max-w-[18ch] text-4xl md:text-6xl">{chapter.title}</h1>
           <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-mute">{chapter.about}</p>

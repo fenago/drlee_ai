@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import AdminPage from "@/components/site/AdminPage";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
-import { forSale, memberBook, readable } from "@/lib/memberBooks";
+import { chapterLabel, forSale, memberBook, readable } from "@/lib/memberBooks";
 import Journey from "@/components/site/Journey";
 import JoinButton from "@/components/site/JoinButton";
 import CouponNote from "@/components/site/CouponNote";
@@ -28,7 +29,7 @@ import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
 // Well-known products a subtitle compares the masterclass to.
-const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney" };
+const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney", subs: "Anthropic, OpenAI or the open source projects it uses" };
 
 // Masterclasses with their own picture when someone shares the link.
 const shared: Record<string, string> = { "get-traffic-to-your-app": "/share/get-traffic-to-your-app.png" };
@@ -66,7 +67,7 @@ export default async function ClassPage({ params }: Props) {
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
     ["Hands-on labs", "CourseLabs.io, in your browser"],
-    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
+    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
     ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
     ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
   ];
@@ -127,7 +128,7 @@ export default async function ClassPage({ params }: Props) {
                   ))}
                   {paid?.chapters.map((x) => (
                     <Link key={x.n} href={`/read/${c.slug}/${x.n}`} className="font-semibold text-white underline underline-offset-4">
-                      Chapter {x.n}
+                      {chapterLabel(x)}
                     </Link>
                   ))}
                   <span className="w-full text-white/75">{!paid ? "The rest of the book comes with the masterclass." : forSale(paid) ? `These are free. Chapter ${paid.chapters[0].n} on is $${paid.price}, or comes with the masterclass.` : "The other chapters come with the masterclass. Join, and you can read the ones above right away."}</span>
@@ -255,21 +256,27 @@ export default async function ClassPage({ params }: Props) {
               ))}
             </div>
             <section id="chapters" className="scroll-mt-28">
-              <Chapters chapters={c.chapters} />
+              <Chapters chapters={c.chapters} parts={c.parts} />
             </section>
           </div>
         </div>
 
+        {c.id === "traffic" && <AdminPage />}
         {c.team && (
           <Team
             team={c.team}
             {...(c.id === "traffic"
-              ? { goal: "get people to the app you built", tools: "Google Analytics, PostHog or tawk.to" }
+              ? {
+                  goal: "get people to the app you built",
+                  tools: "Google Analytics, PostHog or tawk.to",
+                  title: "Meet your new marketing department",
+                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts. A fifth, for phone calls, is optional.",
+                }
               : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
           />
         )}
         <SampleLab slug={c.slug} />
-        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "subs"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">

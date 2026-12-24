@@ -81,6 +81,12 @@
     "product": null,
     "chapters": [
       {
+        "n": 0,
+        "label": "Install guide",
+        "title": "Hire the Whole Team: Install Every Agent, Skill and Plugin",
+        "about": "Go step by step, with a screenshot at each one, from an empty computer to four agent teams that are ready to work."
+      },
+      {
         "n": 2,
         "title": "Get Read by Google and by AI: The SEO and AEO Agents",
         "about": "See your page the way a crawler does, then fix what stops Google and AI tools from reading it."
