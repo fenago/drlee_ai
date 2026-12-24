@@ -4656,13 +4656,13 @@
       "id": "traffic",
       "slug": "get-traffic-to-your-app",
       "name": "Get Traffic to the App You Vibe Coded",
-      "subtitle": "Applied vibe marketing with Claude: AI agents set up your site, go after organic and paid visitors, and show you who becomes a customer",
+      "subtitle": "Build a marketing department of synthetic employees with Claude. They set up your site, bring in organic and paid visitors, and show you who becomes a customer",
       "formerly": null,
       "track": "software",
       "status": "open",
       "early": true,
       "level": "vibe",
-      "leaveWith": "Your own app live, tracked and listed in Google and Bing, with a funnel you can read and a 30-day traffic plan.",
+      "leaveWith": "Your own app live, tracked and listed in Google and Bing, a marketing team of AI agents, one admin page with your numbers, and a 30-day traffic plan.",
       "own": "the app or site you've already built",
       "need": "An app or site you built, live or ready to go live. If you can vibe code, you're ready.",
       "runsOn": "A paid Claude plan, Google Chrome on a computer, and free accounts for the tools. Ads are optional, and you set the budget",
@@ -4676,8 +4676,8 @@
       "chapters": [
         {
           "title": "Send in the agents and get your first Lighthouse score",
-          "theory": "You built it and nobody came. Getting people to show up is its own skill, and it starts with a page that loads.",
-          "build": "Point a team of AI agents at your app, get your Lighthouse score, and have them fix what matters most."
+          "theory": "You built it and nobody came. Getting people to show up is a job, and you're about to hire for it. It starts with a page that loads.",
+          "build": "Bring in your first synthetic employees, point them at your app, get your Lighthouse score, and have them fix what matters most."
         },
         {
           "title": "Get read by Google and by AI: the SEO and AEO agents",
@@ -4686,60 +4686,65 @@
         },
         {
           "title": "Build your control room: Sentry, security, backups and uptime",
-          "theory": "If checking your app takes eight logins, you'll stop checking.",
-          "build": "Build one private admin page, plug in Sentry, break something on purpose, and watch the alarm go off."
+          "theory": "If checking your app takes eight logins, you'll stop checking. A boss needs one page.",
+          "build": "Build your private admin page, the one you'll add to for the rest of the class. Plug in Sentry, break something on purpose, and watch the alarm go off."
         },
         {
           "title": "Know every visitor: tawk.to, PostHog, Google Analytics and UTM links",
           "theory": "Traffic you can't trace is traffic you can't repeat.",
-          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins, and then follow one visitor from link to last click."
+          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins. Follow one visitor from link to last click, and put your visitors on the admin page."
         },
         {
           "title": "Get on the lists: Google Search Console, Bing and opening day",
           "theory": "Being online and being findable are two different things.",
-          "build": "Submit your sitemap to Google and Bing, run the full audit, and compare it with day one."
+          "build": "Submit your sitemap to Google and Bing, add your search numbers to the admin page, run the full audit again, and compare it with day one."
         },
         {
-          "title": "Play the numbers game: traffic goals and searches you can win",
-          "theory": "At 100,000 visits a month, a 1% conversion rate is 1,000 customers and 3% is 3,000. Same traffic, three times the business.",
-          "build": "Pick your number, work backward to the visits you need, and send the agents to find the searches you can win."
+          "title": "Write your one-page plan: what your million counts, and the math to get there",
+          "theory": "A million what? Visits, page views, sign-ups and sales are different goals. At 100,000 visits a month, a 1% conversion rate is 1,000 customers and 3% is 3,000. The million is a target, not a guarantee.",
+          "build": "Choose what your million counts, see the math month by month, and get a one-page plan. You approve it before anyone chases traffic, and it goes on the admin page so you can see how far along you are."
         },
         {
           "title": "Make pages people look for, and become the answer",
           "theory": "Anybody can publish what AI already knows. Your pages need the part only you know.",
-          "build": "Publish one new page, rescue one old one, and see whether AI tools are citing you."
+          "build": "Send the team to find the searches you can win, publish one new page, rescue one old one, and see whether AI tools are citing you."
         },
         {
-          "title": "Get talked about: mentions, social and email",
+          "title": "Show up on your own channels: social, video and newsletter",
+          "theory": "Search brings people once. Your own channels bring them back.",
+          "build": "Make one thing worth sharing, load a week of tagged posts and one short video, and start a newsletter people can sign up for."
+        },
+        {
+          "title": "Get featured by other people: press, podcasts, creators and partners",
           "theory": "Somebody else saying you're good beats you saying it.",
-          "build": "Make one thing worth sharing, load a week of tagged posts, and start an email list that brings people back."
+          "build": "Build a short list of reporters, TV and radio shows, podcasts, creators and partners who'd care. Your outreach team drafts a personal note to each one, every day, and nothing goes out until you say yes."
         },
         {
           "title": "Turn visitors into customers: funnel, pipeline and conversion rate",
           "theory": "A leaky funnel doesn't need more traffic. It needs a patch.",
-          "build": "Draw your real funnel, find the step where most people quit, fix it, and measure again."
+          "build": "Draw your real funnel on the admin page, find the step where most people quit, fix it, and measure again."
         },
         {
-          "title": "Buy traffic without burning money: Google, Meta and LinkedIn ads",
-          "theory": "An ad makes a working funnel bigger. It makes a broken one expensive.",
-          "build": "Work out what a click is worth to you, plan one small test with a hard limit, and learn when to scale it and when to stop it."
+          "title": "Buy traffic without burning money: pick the audience, bring people back, choose the right ads",
+          "theory": "An ad makes a working funnel bigger. It makes a broken one expensive. Google, Meta and LinkedIn each suit a different buyer, and sometimes TikTok, Reddit or a newsletter sponsorship suits yours better.",
+          "build": "Work out what a click is worth to you, choose who should see your ad, and set up a way to bring past visitors back. Plan one small test with a hard limit, add an ads section to your admin page, and learn when to keep it and when to stop it."
         },
         {
-          "title": "Capstone: Your app, your traffic, your numbers",
-          "theory": "Get it ready, bring in organic traffic, add paid, watch the funnel. It works for the next app too.",
-          "build": "Take your app through all of it, and leave with the before and after, a live dashboard and your next 30 days planned."
+          "title": "Capstone: Your app, your marketing department, your numbers",
+          "theory": "Check it, set it up, plan it, grow it, then pay for more. The same department works for your next app.",
+          "build": "Run the whole department on your app. Leave with the before and after, a live admin page and your next 30 days planned."
         }
       ],
-      "promise": "You can vibe code an app. Now learn to get people to it. Your agents do the setup, and you learn to read the numbers and grow them.",
+      "promise": "You can vibe code an app. Now build the marketing department that gets people to it: synthetic employees that work as a team, with you as the boss.",
       "wins": {
-        "own": "A live app with its own dashboard, tracking on every link, a working funnel and a 30-day traffic plan",
+        "own": "A marketing department of synthetic employees, one admin page that shows how your app is doing, a working funnel and a 30-day traffic plan",
         "able": "Take anything you build from zero visitors to a steady plan for organic and paid traffic, and know which part is working",
         "use": "The app you just finished, the next one, a client's site, a side business, a shop, a cause"
       },
       "gpu": false,
       "story": {
         "title": "Building it was the first half",
-        "intro": "Anybody can vibe code an app now. That's the good news and the problem. Yours is live, it works, and nobody knows it's there. So you'll send in agents to do the setup, bring in visitors from search, social and ads, and watch the numbers: how many came, how many stayed, how many bought. Once you know those three, you know what to grow.",
+        "intro": "Anybody can vibe code an app now. That's the good news and the problem. Yours is live, it works, and nobody knows it's there. A company would hand that to its marketing department. You'll build your own out of synthetic employees: AI agents with job titles, working as a team. They do the setup, the research and the drafts. You make the calls, and you watch the numbers on one admin page: how many came, how many stayed, how many bought. Once you know those three, you know what to grow.",
         "q": "How's the app doing?",
         "a": [
           "It's live! My mom loves it.",
@@ -4747,21 +4752,21 @@
           "I fixed sign-up, and 3 in 100 visitors join now instead of 1. So this week I'm paying for a few more visitors."
         ]
       },
-      "topic": "Website traffic, SEO, paid ads and sales funnels with AI agents",
+      "topic": "Website traffic, SEO, paid ads and sales funnels with a team of AI agents",
       "tech": [
         "Claude in Chrome",
-        "AI agents",
+        "AI agent teams",
         "SEO & AEO",
         "Lighthouse",
         "Google Search Console & Bing",
         "Google Analytics",
         "PostHog",
         "Sentry",
-        "Google, Meta & LinkedIn Ads"
+        "Google, Meta, LinkedIn, TikTok & Reddit Ads"
       ],
       "team": [
         {
-          "group": "The blue team gets your site ready",
+          "group": "Blue Team: gets the site ready",
           "who": [
             [
               "Site director",
@@ -4782,11 +4787,15 @@
             [
               "Security and uptime agent",
               "Locks it, backs it up and watches it"
+            ],
+            [
+              "Admin page agent",
+              "Puts your numbers on one private page"
             ]
           ]
         },
         {
-          "group": "They track every visitor",
+          "group": "Blue Team: tracks every visitor",
           "who": [
             [
               "Google Analytics agent",
@@ -4811,11 +4820,11 @@
           ]
         },
         {
-          "group": "The red team brings people in",
+          "group": "Red Team: brings people in",
           "who": [
             [
               "Growth director",
-              "Takes one goal and hands out the work"
+              "Takes your plan and hands out the work"
             ],
             [
               "Keyword agent",
@@ -4826,18 +4835,132 @@
               "Drafts pages worth finding"
             ],
             [
-              "Outreach agent",
-              "Finds people who'd gladly mention you"
+              "Social agent",
+              "Turns one idea into a week of posts"
             ],
             [
-              "Funnel agent",
-              "Finds the leak and tests the patch"
+              "Video agent",
+              "Plans short videos people finish"
             ],
             [
-              "Ads agents",
-              "Plan small tests on Google, Meta and LinkedIn"
+              "Newsletter agent",
+              "Gives people a reason to come back"
             ]
           ]
+        },
+        {
+          "group": "Red Team: gets you featured",
+          "who": [
+            [
+              "Press agent",
+              "Finds reporters who cover what you do"
+            ],
+            [
+              "TV and radio agent",
+              "Pitches you as a guest"
+            ],
+            [
+              "Podcast agent",
+              "Finds shows your customers hear"
+            ],
+            [
+              "Creator agent",
+              "Finds creators who'd use your app"
+            ],
+            [
+              "Partner agent",
+              "Finds businesses to trade visitors with"
+            ]
+          ]
+        },
+        {
+          "group": "Gold Team: wins the customer",
+          "who": [
+            [
+              "Funnel agent",
+              "Finds the step where people quit"
+            ],
+            [
+              "Testing agent",
+              "Tries the fix and checks it worked"
+            ]
+          ]
+        },
+        {
+          "group": "Pink Team: runs the paid ads",
+          "who": [
+            [
+              "Ads director",
+              "Tells you if ads can pay for themselves"
+            ],
+            [
+              "Audience agent",
+              "Decides who should see the ad"
+            ],
+            [
+              "Search and social ads agents",
+              "Plan small tests on Google, Meta, LinkedIn, TikTok and Reddit"
+            ],
+            [
+              "Return visitor agent",
+              "Brings back people who already came"
+            ],
+            [
+              "Sponsorship agent",
+              "Checks whether a newsletter or podcast spot is worth it"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "from": 1,
+          "name": "Step 1. Check the site",
+          "team": "Blue Team",
+          "command": "/site-audit",
+          "does": "They score your live site on 23 things, so you know what to fix first."
+        },
+        {
+          "from": 2,
+          "name": "Step 2. Set up the tools",
+          "team": "Blue Team",
+          "command": "/site-setup",
+          "does": "They set up search, tracking, alerts and chat with you, then test them."
+        },
+        {
+          "from": 6,
+          "name": "Step 3. Make the plan",
+          "team": "Red Team",
+          "command": "/plan-million",
+          "does": "They do the math and write one page. You approve it."
+        },
+        {
+          "from": 7,
+          "name": "Step 4. Grow without buying ads",
+          "team": "Red Team",
+          "command": "/grow",
+          "does": "They work on search, AI answers, your own channels and getting you featured. In Module 9 you add /daily-outreach."
+        },
+        {
+          "from": 10,
+          "name": "Before you pay for ads: win more of the visitors you have",
+          "team": "Gold Team",
+          "command": "/convert",
+          "does": "They find where people quit and help you fix it."
+        },
+        {
+          "from": 11,
+          "name": "Step 5. Pay for more",
+          "team": "Pink Team",
+          "command": "/run-ads",
+          "does": "They check that ads can pay for themselves, then pick the audience and build the ads. No money is spent without your yes."
+        },
+        {
+          "from": 12,
+          "name": "Run the whole department",
+          "team": "All four teams",
+          "command": null,
+          "does": "Everybody works from the same plan, and you're the boss."
         }
       ]
     },
