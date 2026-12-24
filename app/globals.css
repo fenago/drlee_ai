@@ -309,6 +309,10 @@ section {
 .scene-in { animation: scene .45s cubic-bezier(.16,1,.3,1); }
 @keyframes scene { from { opacity: 0; transform: translateY(14px); } }
 
+/* Status colors on the traffic class's sample admin page */
+.adm { --adm-good: #1b7f4b; --adm-watch: #d98200; --adm-fix: #c92a2a; }
+.dark .adm { --adm-good: #35b877; --adm-watch: #f0a832; --adm-fix: #f0605f; }
+
 main { overflow-x: clip; }
 a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 3px; }
 .on-dark a:focus-visible, .on-dark button:focus-visible { outline-color: #61D8FE; }
