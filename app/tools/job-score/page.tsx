@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
 import JobScorer from "@/components/tools/JobScorer";
-import { PIECES, exposure, jobBySlug, jobs, tier } from "@/lib/jobScore";
+import { PIECES, exposure, showScore, jobBySlug, jobs, tier } from "@/lib/jobScore";
 
 // A free tool built on Dr. Lee's paper, "Itemizing the Knowledge Tax": type a job, see its AI exposure score.
 const title = "How much of your job can AI do? Free AI exposure score | DrLee.ai";
@@ -63,7 +63,7 @@ export default function JobScorePage() {
           <ol className="mt-5 grid list-decimal gap-2 pl-6 text-lg">
             <li>Split the extra pay into seven pieces that add up to 100.</li>
             <li>Multiply each piece by how much of it AI can do.</li>
-            <li>Add it up. The family doctor comes to {exposure(jobBySlug("family-doctor")!.w).toFixed(2)}.</li>
+            <li>Add it up. The family doctor comes to {showScore(exposure(jobBySlug("family-doctor")!.w))}.</li>
           </ol>
           <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-card">
             <table className="w-full text-left text-lg">
@@ -79,11 +79,12 @@ export default function JobScorePage() {
           <ul className="mt-6 grid gap-3">
             {COMPARE.map((j) => { const s = exposure(j.w); return (
               <li key={j.slug}><a href={`/tools/job-score?job=${j.slug}`} className="block rounded-2xl border border-line bg-card p-4 hover:border-ink">
-                <span className="flex items-baseline justify-between gap-4 text-lg"><b>{j.title}</b><span className="shrink-0"><span className="text-mute">{tier(s)}</span> <b className="ml-2 tabular-nums">{s.toFixed(2)}</b></span></span>
+                <span className="flex items-baseline justify-between gap-4 text-lg"><b>{j.title}</b><span className="shrink-0"><span className="text-mute">{tier(s)}</span> <b className="ml-2 tabular-nums">{showScore(s)}</b></span></span>
                 <span aria-hidden className="mt-3 block h-2 overflow-hidden rounded-full bg-line"><span className="block h-2 rounded-full bg-iris" style={{ width: `${s * 100}%` }} /></span>
               </a></li>
             ); })}
           </ul>
+          <p className="mt-5 text-lg"><Link href="/will-ai-replace" data-track="job_score_to_answers" className="font-semibold text-accent underline underline-offset-4">Will AI replace my job? Read the answer for all 15 jobs in the paper</Link></p>
         </section>
 
         <section className="mx-auto max-w-[900px] px-5 pb-12">

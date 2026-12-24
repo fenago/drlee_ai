@@ -3,7 +3,7 @@
 // Type a job, see how much of what it's paid extra for AI could do, then move the sliders until it's your own job.
 // Everything runs in the browser. What people type is never sent anywhere: ph-no-capture keeps it out of PostHog's recordings and click tracking.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { PIECES, exposure, findJobs, jobBySlug, setPiece, tier, whole, type Job } from "@/lib/jobScore";
+import { PIECES, exposure, showScore, findJobs, jobBySlug, setPiece, tier, whole, type Job } from "@/lib/jobScore";
 import { track } from "@/lib/track";
 
 const PATH = "/tools/job-score";
@@ -75,7 +75,7 @@ export default function JobScorer() {
     if (pick?.job) q.set("job", pick.job.slug);
     if (moved) q.set("w", points.join("-"));
     const url = `https://drlee.ai${PATH}?${q}`;
-    const text = `${pick?.job?.title ?? "My job"}: ${score.toFixed(2)} out of 1 on the knowledge tax score. That's the most of its extra pay that AI could do the work for. Try yours:`;
+    const text = `${pick?.job?.title ?? "My job"}: ${showScore(score)} out of 1 on the knowledge tax score. That's the most of its extra pay that AI could do the work for. Try yours:`;
     track("job_score_shared", {});
     if (navigator.share && matchMedia("(pointer: coarse)").matches) navigator.share({ text, url }).catch(() => {});
     else navigator.clipboard?.writeText(`${text} ${url}`).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); });
@@ -117,7 +117,7 @@ export default function JobScorer() {
             {ready ? (
               <>
                 <div className="mt-5 flex flex-wrap items-end gap-x-6 gap-y-2">
-                  <p className="display text-[clamp(4.5rem,18vw,7rem)] tabular-nums text-accent">{score.toFixed(2)}</p>
+                  <p className="display text-[clamp(4.5rem,18vw,7rem)] tabular-nums text-accent">{showScore(score)}</p>
                   <p className="pb-2 text-lg"><span className="block text-mute">out of 1. The paper calls this tier</span><b className="text-2xl">{tier(score)}</b></p>
                 </div>
                 <p className="mt-4 max-w-[60ch] text-lg">{MEANS[tier(score)]} At most, that&apos;s about {Math.round(score * 100)} of every 100 points. <b>It&apos;s a ceiling, not a forecast</b>: it doesn&apos;t say you&apos;ll lose your job or that much pay.</p>

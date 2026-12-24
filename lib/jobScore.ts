@@ -17,6 +17,9 @@ export const exposure = (w: number[]) => {
   return total ? Math.round((PIECES.reduce((sum, p, i) => sum + p.ai * w[i], 0) / total) * 1e4) / 1e4 : 0;
 };
 
+/** Two decimals, halves rounded up. toFixed alone turns 0.735 into 0.73, and the paper prints 0.74. */
+export const showScore = (score: number) => (Math.round(score * 100 + 1e-6) / 100).toFixed(2);
+
 /** The paper's four tiers, section 6.1. */
 export const tier = (score: number) => (score >= 0.7 ? "High-Risk" : score >= 0.5 ? "Exposed" : score >= 0.3 ? "Adapting" : "Resilient");
 

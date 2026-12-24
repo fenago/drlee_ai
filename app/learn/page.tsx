@@ -75,6 +75,7 @@ export default function LearnPage() {
         <section className="mx-auto max-w-[900px] px-5 pb-12">
           <h2 className="display text-3xl">Quick answers</h2>
           <ul className="mt-5 grid gap-3">
+            <li><Link href="/will-ai-replace" className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">Will AI replace my job? 15 jobs, scored</Link></li>
             {guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">{g.title}</Link></li>)}
           </ul>
         </section>
