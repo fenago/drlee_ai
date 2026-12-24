@@ -40,7 +40,7 @@ export default function WillAiReplacePage({ params }: { params: { job: string } 
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Article", headline: question, description: a.description, url, mainEntityOfPage: url, image: "https://drlee.ai/share/job-score.png", datePublished: a.published, dateModified: a.checked, author: { "@type": "Person", name: "Dr. Ernesto Lee", url: "https://drlee.ai" }, publisher: { "@type": "Organization", name: "DrLee.ai", url: "https://drlee.ai" } },
+      { "@type": "Article", headline: question, description: a.description, url, mainEntityOfPage: url, image: "https://drlee.ai/share/job-score.png", datePublished: a.published, dateModified: a.checked, author: { "@type": "Organization", name: "DrLee.ai", url: "https://drlee.ai" }, publisher: { "@type": "Organization", name: "DrLee.ai", url: "https://drlee.ai" } },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Will AI replace my job?", item: "https://drlee.ai/will-ai-replace" }, { "@type": "ListItem", position: 2, name: question, item: url }] },
       { "@type": "FAQPage", mainEntity: [[question, a.answer], ...a.questions].map(([q, text]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text } })) },
     ],
@@ -96,7 +96,7 @@ export default function WillAiReplacePage({ params }: { params: { job: string } 
           <h2 className="display mt-14 text-3xl">{a.evidence.title}</h2>
           <div className="mt-4 grid gap-4 text-lg">{a.evidence.text.map((t) => <p key={t}>{t}</p>)}</div>
 
-          <h2 className="display mt-14 text-3xl">What I&apos;d do next</h2>
+          <h2 className="display mt-14 text-3xl">What to do next</h2>
           <ol className="mt-5 grid gap-5">
             {a.moves.map(([title, text], i) => (
               <li key={title}><h3 className="text-xl font-semibold"><span className="text-accent">{i + 1}.</span> {title}</h3><p className="mt-2 text-lg">{text}</p></li>
@@ -131,7 +131,7 @@ export default function WillAiReplacePage({ params }: { params: { job: string } 
             ); })}
           </ul>
 
-          <p className="mt-10 text-mute">By Dr. Ernesto Lee. The score and the simulations come from my working paper, <a className="underline underline-offset-4" href={PAPER} data-track="job_answer_to_paper"><i>Itemizing the Knowledge Tax</i></a>, which hasn&apos;t been through peer review. Other facts checked {day(a.checked)}. Sources: {a.sources.map(([n, u], i) => <span key={u}>{i > 0 && " · "}<a className="underline underline-offset-4" href={u}>{n}</a></span>)}</p>
+          <p className="mt-10 text-mute">Based on Dr. Ernesto Lee&apos;s research. The score and the simulations come from the working paper, <a className="underline underline-offset-4" href={PAPER} data-track="job_answer_to_paper"><i>Itemizing the Knowledge Tax</i></a>, which hasn&apos;t been through peer review. Other facts checked {day(a.checked)}. Sources: {a.sources.map(([n, u], i) => <span key={u}>{i > 0 && " · "}<a className="underline underline-offset-4" href={u}>{n}</a></span>)}</p>
         </article>
       </main>
       <Footer />
