@@ -23,6 +23,7 @@ import { sampleLab } from "@/lib/samples";
 import { lessonFor } from "@/lib/learn";
 import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
+import { DONE_FOR_YOU } from "@/lib/doneForYou";
 import LabCard from "@/components/site/LabCard";
 import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 
@@ -302,6 +303,18 @@ export default async function ClassPage({ params }: Props) {
                 )}
                 <Formats course={c} />
                 <CouponNote />
+                {c.slug === DONE_FOR_YOU.slug && (
+                  <div className="mb-6 mt-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-card p-8">
+                    <div>
+                      <h3 className="text-2xl font-bold text-ink">Rather have it done for you?</h3>
+                      <p className="mt-1 max-w-[52ch] text-mute">Dr. Lee and his team of AI agents set it all up on your app, run it for 30 days, then hand it over. Only {DONE_FOR_YOU.seats} seats, by application.</p>
+                    </div>
+                    <p className="text-4xl font-extrabold tracking-tight text-ink">{money(DONE_FOR_YOU.price)}</p>
+                    <Link href={DONE_FOR_YOU.path} data-track="class_to_done_for_you" className="rounded-xl bg-ink px-8 py-4 font-semibold text-paper">
+                      See what you get
+                    </Link>
+                  </div>
+                )}
                 <p className="mt-3 text-mute">
                   {c.headline ? "Bringing your whole team?" : "Want it as a bootcamp, or for your whole team?"}{" "}
                   <a className="font-medium text-accent hover:underline" href={joinLink(c.name, "team or bootcamp")}>
