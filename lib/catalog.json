@@ -4677,7 +4677,7 @@
         {
           "title": "Send in the agents and get your first Lighthouse score",
           "theory": "You built it and nobody came. Getting people to show up is a job, and you're about to hire for it. It starts with a page that loads.",
-          "build": "Bring in your first synthetic employees, point them at your app, get your Lighthouse score, and have them fix what matters most."
+          "build": "Bring in your first synthetic employees and point them at your app. They check 35 things, from speed and security to your forms, checkout, accessibility and privacy page. Get your Lighthouse score, and have them fix what matters most."
         },
         {
           "title": "Get read by Google and by AI: the SEO and AEO agents",
@@ -4687,22 +4687,22 @@
         {
           "title": "Build your control room: Sentry, security, backups and uptime",
           "theory": "If checking your app takes eight logins, you'll stop checking. A boss needs one page.",
-          "build": "Build your private admin page, the one you'll add to for the rest of the class. Plug in Sentry, break something on purpose, and watch the alarm go off."
+          "build": "Build your private admin page, the one you'll add to for the rest of the class. Plug in Sentry, break something on purpose, and watch the alarm go off. Then keep spam out of your forms and set up your email records, so your messages are less likely to land in junk."
         },
         {
           "title": "Know every visitor: tawk.to, PostHog, Google Analytics and UTM links",
           "theory": "Traffic you can't trace is traffic you can't repeat.",
-          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins. Follow one visitor from link to last click, and put your visitors on the admin page."
+          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins. Add a cookie banner that asks first, and Microsoft Clarity to see where people get stuck. Follow one visitor from link to last click, and put your visitors on the admin page."
         },
         {
           "title": "Get on the lists: Google Search Console, Bing and opening day",
           "theory": "Being online and being findable are two different things.",
-          "build": "Submit your sitemap to Google and Bing, add your search numbers to the admin page, run the full audit again, and compare it with day one."
+          "build": "Submit your sitemap to Google and Bing. If you serve a local area, set up a Google Business Profile. If you sell products, list them in Google Merchant Center. Then add your search numbers to the admin page, run the full audit again, and compare it with day one."
         },
         {
           "title": "Write your one-page plan: what your million counts, and the math to get there",
-          "theory": "A million what? Visits, page views, sign-ups and sales are different goals. At 100,000 visits a month, a 1% conversion rate is 1,000 customers and 3% is 3,000. The million is a target, not a guarantee.",
-          "build": "Choose what your million counts, see the math month by month, and get a one-page plan. You approve it before anyone chases traffic, and it goes on the admin page so you can see how far along you are."
+          "theory": "A million what? There are eight goals to pick from: visits, page views, sign-ups, sales, leads and calls, profit, repeat customers, or a smaller first goal. At 100,000 visits a month, a 1% conversion rate is 1,000 customers and 3% is 3,000. The million is a target, not a guarantee.",
+          "build": "Choose your goal and see three forecasts, low, likely and high, with the cost and the hours each month. Get it all in a one-page plan. You approve it before anyone chases traffic, and it goes on the admin page so you can see how far along you are."
         },
         {
           "title": "Make pages people look for, and become the answer",
@@ -4712,22 +4712,22 @@
         {
           "title": "Show up on your own channels: social, video and newsletter",
           "theory": "Search brings people once. Your own channels bring them back.",
-          "build": "Make one thing worth sharing, load a week of tagged posts and one short video, and start a newsletter people can sign up for."
+          "build": "Make one thing worth sharing, load a week of tagged posts and one short video, and start a newsletter people can sign up for. If you like to teach, plan a webinar too."
         },
         {
           "title": "Get featured by other people: press, podcasts, creators and partners",
           "theory": "Somebody else saying you're good beats you saying it.",
-          "build": "Build a short list of reporters, TV and radio shows, podcasts, creators and partners who'd care. Your outreach team drafts a personal note to each one, every day, and nothing goes out until you say yes."
+          "build": "Build a short list of reporters, TV and radio shows, podcasts, creators and partners who'd care, plus talks, awards and guest articles worth going after. Your outreach team drafts a personal note to each one, every day, and nothing goes out until you say yes."
         },
         {
           "title": "Turn visitors into customers: funnel, pipeline and conversion rate",
           "theory": "A leaky funnel doesn't need more traffic. It needs a patch.",
-          "build": "Draw your real funnel on the admin page, find the step where most people quit, fix it, and measure again."
+          "build": "Draw your real funnel on the admin page, find the step where most people quit, fix it, and measure again. Optional: follow up by phone, with a person making every call, and see what each list earns."
         },
         {
           "title": "Buy traffic without burning money: pick the audience, bring people back, choose the right ads",
-          "theory": "An ad makes a working funnel bigger. It makes a broken one expensive. Google, Meta and LinkedIn each suit a different buyer, and sometimes TikTok, Reddit or a newsletter sponsorship suits yours better.",
-          "build": "Work out what a click is worth to you, choose who should see your ad, and set up a way to bring past visitors back. Plan one small test with a hard limit, add an ads section to your admin page, and learn when to keep it and when to stop it."
+          "theory": "An ad makes a working funnel bigger. It makes a broken one expensive. Google, Meta and LinkedIn each suit a different buyer, and sometimes TikTok, Reddit, Microsoft or a newsletter sponsorship suits yours better.",
+          "build": "Work out what a click is worth to you, test your tracking before you spend, choose who should see your ad, and set up a way to bring past visitors back. Plan one small test with a hard limit and learn when cold email makes sense and what rules it follows. Add an ads section to your admin page, and learn when to keep it and when to stop it."
         },
         {
           "title": "Capstone: Your app, your marketing department, your numbers",
@@ -4761,8 +4761,9 @@
         "Google Search Console & Bing",
         "Google Analytics",
         "PostHog",
+        "Microsoft Clarity",
         "Sentry",
-        "Google, Meta, LinkedIn, TikTok & Reddit Ads"
+        "Google, Meta, LinkedIn, TikTok, Reddit & Microsoft Ads"
       ],
       "team": [
         {
@@ -4887,6 +4888,23 @@
           ]
         },
         {
+          "group": "Teal Team: follows up by phone (optional)",
+          "who": [
+            [
+              "Hiring agent",
+              "Helps you find and train callers"
+            ],
+            [
+              "Lead list agent",
+              "Builds and cleans your list of people to call"
+            ],
+            [
+              "Calling rules agent",
+              "Checks the calling rules with you. It isn't legal advice"
+            ]
+          ]
+        },
+        {
           "group": "Pink Team: runs the paid ads",
           "who": [
             [
@@ -4899,7 +4917,7 @@
             ],
             [
               "Search and social ads agents",
-              "Plan small tests on Google, Meta, LinkedIn, TikTok and Reddit"
+              "Plan small tests on Google, Meta, LinkedIn, TikTok, Reddit and Microsoft"
             ],
             [
               "Return visitor agent",
@@ -4918,21 +4936,21 @@
           "name": "Step 1. Check the site",
           "team": "Blue Team",
           "command": "/site-audit",
-          "does": "They score your live site on 23 things, so you know what to fix first."
+          "does": "They check 35 things on your live site and ask you about the few they can't see. You get a score and a fix list."
         },
         {
           "from": 2,
           "name": "Step 2. Set up the tools",
           "team": "Blue Team",
           "command": "/site-setup",
-          "does": "They set up search, tracking, alerts and chat with you, then test them."
+          "does": "You pick from 22 tools: visitor tracking, search, alerts, protection, chat and more. They set them up with you, then test them."
         },
         {
           "from": 6,
           "name": "Step 3. Make the plan",
           "team": "Red Team",
           "command": "/plan-million",
-          "does": "They do the math and write one page. You approve it."
+          "does": "You choose the goal. They show you what could happen, what it costs and how many hours it takes, on one page you approve."
         },
         {
           "from": 7,
@@ -4946,14 +4964,14 @@
           "name": "Before you pay for ads: win more of the visitors you have",
           "team": "Gold Team",
           "command": "/convert",
-          "does": "They find where people quit and help you fix it."
+          "does": "They find where people quit and help you fix it. If a phone call would help your sales, you can add the Teal Team here with /call-center. It never dials. A trained person makes every call."
         },
         {
           "from": 11,
           "name": "Step 5. Pay for more",
           "team": "Pink Team",
           "command": "/run-ads",
-          "does": "They check that ads can pay for themselves, then pick the audience and build the ads. No money is spent without your yes."
+          "does": "They check that ads can pay for themselves and that your tracking works. Then they pick the audience and build the ads and the follow-up emails. No money is spent without your yes."
         },
         {
           "from": 12,
