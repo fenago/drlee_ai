@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
           className="leading-relaxed whitespace-pre-wrap"
           style={{ fontFamily: "sans-serif" }}
         >
-          {`Last updated: December 19, 2026
+          {`Last updated: December 24, 2026
 
 This Privacy Policy explains how Learning Science Inc. ("DrLee.ai", "we", "us" or "our") collects, uses, shares and protects personal information when you use:
 
@@ -56,6 +56,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - Reports and blocks: if you report content or block another user, we keep a record of the report or block.
 - Newsletter: if you sign up for our newsletter on the Website, we keep your email address and the page you signed up on, so we can send you news about our masterclasses. You can ask to be taken off at any time.
 - Class waitlists: if you ask to be told when a masterclass opens, we keep your email address and the name of that masterclass, so we can write to you about it. You can ask to be taken off at any time.
+- Done-for-you applications: if you ask us to do your marketing for you, your name, email address, app link and answers are emailed to us so we can reply.
 - Support messages: anything you send us by email or in the chat window on the Website.
 - Purchases: when you buy a program on the Website, our payment processor Stripe collects your payment details. We receive your name, email address, what you bought and the status of the payment. We do not receive or store your full card number.
 
