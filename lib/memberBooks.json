@@ -34,9 +34,7 @@
         "n": 9,
         "title": "Reading Pictures with Convolutional Neural Networks",
         "about": "Build a digit reader that reuses the same small kernels across the whole picture, and see how it copes when digits move."
-      }
-    ],
-    "next": [
+      },
       {
         "n": 10,
         "title": "Teaching a Network Meaning: NLP and Word Embeddings",
@@ -72,7 +70,8 @@
         "title": "Capstone: Build Your Own Language Model from First Principles",
         "about": "Put the parts together into a small language model, train it on writing you choose, and have it write back."
       }
-    ]
+    ],
+    "next": []
   },
   "get-traffic-to-your-app": {
     "book": "get-traffic-to-your-app",

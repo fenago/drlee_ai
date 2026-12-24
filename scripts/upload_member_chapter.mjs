@@ -35,7 +35,7 @@ if (stale.length) throw new Error(`These differ from the public copies the page 
 const files = [page, ...refs.filter((f) => existsSync(path.join(dir, f)) && !existsSync(path.join(root, f)))];
 
 const types = { html: "text/html", js: "text/javascript", json: "application/json", csv: "text/csv", png: "image/png", jpg: "image/jpeg", gif: "image/gif", webp: "image/webp", svg: "image/svg+xml", mp4: "video/mp4", m4a: "audio/mp4", ipynb: "application/json", zip: "application/zip" };
-const kinds = { html: "ebook", mp4: "film", m4a: "audio", ipynb: "notebook", csv: "dataset", npz: "dataset", npy: "dataset", json: "dataset", js: "code", zip: "other" };
+const kinds = { html: "ebook", mp4: "film", m4a: "audio", ipynb: "notebook", csv: "dataset", npz: "dataset", npy: "dataset", json: "dataset", js: "code", py: "code", zip: "other" };
 const ext = (f) => f.split(".").pop().toLowerCase();
 
 const pass = process.env.UPLOAD_PASS;
@@ -66,7 +66,7 @@ with ch as (
 insert into public.content_assets (course_id, chapter_id, kind, title, storage_bucket, storage_path, mime_type, size_bytes, access, status)
 select b.course_id, ch.id, f.kind, f.path, 'content-members', f.path, f.mime, f.size, 'members', 'published'
 from ch join public.books b on b.id = ch.book_id, (values
-${files.map((f) => `  (${q(kinds[ext(f)] ?? "image")}, ${q(`books/${book}/${f}`)}, ${q(types[ext(f)] ?? "application/octet-stream")}, ${statSync(path.join(dir, f)).size}::bigint)`).join(",\n")}
+${files.map((f) => `  (${q(kinds[ext(f)] ?? (types[ext(f)]?.startsWith("image/") ? "image" : "dataset"))}, ${q(`books/${book}/${f}`)}, ${q(types[ext(f)] ?? "application/octet-stream")}, ${statSync(path.join(dir, f)).size}::bigint)`).join(",\n")}
 ) as f(kind, path, mime, size)
 on conflict (storage_bucket, storage_path) do update set chapter_id = coalesce(content_assets.chapter_id, excluded.chapter_id), size_bytes = excluded.size_bytes, status = 'published', updated_at = now();
 delete from private.upload_passes where expires_at < now() or pass_sha256 = '${createHash("sha256").update(pass).digest("hex")}';`);

@@ -41,7 +41,7 @@ export default function Read(p: Params) {
           </p>
           <h1 className="display mt-3 max-w-[18ch] text-4xl md:text-6xl">{chapter.title}</h1>
           <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-mute">{chapter.about}</p>
-          <BookGate course={c.slug} name={c.name} open={c.status === "open"} n={chapter.n} book={b.book} price={b.price} count={b.chapters.length} />
+          <BookGate course={c.slug} name={c.name} open={c.status === "open"} n={chapter.n} book={b.book} price={b.price} count={b.chapters.length} more={b.next.length > 0} />
           {free.length > 0 && (
             <div className="mt-14">
               <h2 className="text-xl font-bold">Read these free</h2>
