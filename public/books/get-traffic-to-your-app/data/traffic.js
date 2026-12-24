@@ -29,9 +29,12 @@ window.TK ??= (() => {
 .teach textarea,.teach input[type=text]{font:16px/1.5 ui-monospace,Menlo,Consolas,monospace!important;width:100%;border:1.5px solid #7d8ba3;border-radius:12px;padding:12px;background:#fff;color:#16233a;height:auto;cursor:text;box-sizing:border-box}
 .pill{display:inline-block;font:750 15px/1.2 Inter,sans-serif;border-radius:20px;padding:6px 12px}.pill.g{background:#e4f5ea;color:#116b3a}.pill.o{background:#fff0de;color:#8f4300}.pill.r{background:#fdecea;color:#a32a20}
 .browser{border:2px solid #9aa7ba;border-radius:14px;overflow:hidden;background:#fff;margin-top:14px}.browser>div:first-child{background:#e6ebf3;padding:9px 14px;font:600 15px Inter,sans-serif;color:#33415a}.browser>div:last-child{padding:16px 18px;min-height:210px;font:16px/1.5 Inter,sans-serif}.browser pre{background:none;padding:0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.qm{filter:invert(.7)}
 .teach .say:empty{display:none}
 .teach{container-type:inline-size}
 @container (max-width:700px){.fl{flex-direction:column}.fl>.c{flex:none;display:grid;grid-template-columns:54px 1fr;column-gap:14px}.fl>.c>svg{grid-row:1/9}.fl>.c>*:not(svg){grid-column:2}.fl>.a{transform:rotate(90deg);align-self:center}}
 @media(max-width:700px){.fl{flex-direction:column}.fl>.a{transform:rotate(90deg);align-self:center}.gr{grid-template-columns:1fr}.tb.st,.tb.st tbody,.tb.st tr,.tb.st td{display:block;width:auto}.tb.st thead{display:none}.tb.st tr{border:1.5px solid #cfd8e6;border-radius:14px;margin:10px 0;padding:6px 4px}.tb.st td{border:0;padding:5px 12px}.tb.st td[data-l]::before{content:attr(data-l)": ";font-weight:700;color:#4d5b70}}` }));
   return { el, player, score };
 })();
+// The white question mark disappears on a light page, so darken it there
+if (!window.TKQ) window.TKQ = 1, addEventListener("DOMContentLoaded", () => { const w = document.createTreeWalker(document.querySelector("main,article,body"), NodeFilter.SHOW_TEXT, (n) => n.data.includes("❔") && !n.parentElement.closest("script,style,.lq,.qm,button,.de") ? 1 : 3), L = []; while (w.nextNode()) L.push(w.currentNode); for (const n of L) { const f = document.createDocumentFragment(); n.data.split("❔").forEach((t, i) => { if (i) f.append(TK.el("span", "qm", "❔")); f.append(t); }); n.replaceWith(f); } });
