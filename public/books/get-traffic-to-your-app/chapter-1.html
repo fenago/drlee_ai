@@ -100,6 +100,7 @@ main .algebra{background:#fff;color-scheme:light;border:1px solid #cfd8e6;border
 </ol>
 <div class="codebox"><div class="bar"><span>Terminal</span><button class="copy">Copy</button></div><pre tabindex="0">curl -fsSL https://agentroster.net/orgchart.mjs -o orgchart.mjs
 node orgchart.mjs install site-ops-team</pre></div>
+<p>On Windows, type <code>curl.exe</code> instead of <code>curl</code> in the first line. The rest stays the same.</p>
 <ol start="3">
 <li>It prints two commands that start with <code>/plugin</code>. Open Claude Code, paste them in one at a time, and restart Claude Code when it’s done.</li>
 <li>Check that the team arrived. Type this in your terminal:</li>
@@ -112,9 +113,10 @@ node orgchart.mjs install site-ops-team</pre></div>
 <h3>Two commands to know</h3>
 <p>A <strong>command</strong> is a short word with a slash in front that starts a whole job. The Blue Team has two main ones, and you use them in this order.</p>
 <ul>
-<li><strong><code>/site-audit</code></strong> looks and reports. It checks 35 things on your live site, asks you about the few it can’t see, and gives you a score and a list of what to fix.</li>
-<li><strong><code>/site-setup</code></strong> does the setting up. It shows you a menu of 22 tools. You pick, and it sets up the accounts with you, installs the tools and tests them.</li>
+<li><strong><code>/site-ops-team:site-audit</code></strong> looks and reports. It checks 35 things on your live site, asks you about the few it can’t see, and gives you a score and a list of what to fix.</li>
+<li><strong><code>/site-ops-team:site-setup</code></strong> does the setting up. It shows you a menu of 22 tools. You pick, and it sets up the accounts with you, installs the tools and tests them.</li>
 </ul>
+<p>The part before the colon is the team, and the part after it is the job. The team’s page shows only the second part, like <code>/site-audit</code>. Type the full name, so Claude Code knows whose command you mean.</p>
 <p>The 35 checks come in five groups, and each one answers a question about your site:</p>
 <table>
 <thead>
@@ -153,8 +155,8 @@ node orgchart.mjs install site-ops-team</pre></div>
 </tbody>
 </table>
 <p>If your app is live, run the first one now. Type this in Claude Code, with your own address:</p>
-<div class="codebox"><div class="bar"><span>Tell Claude</span><button class="copy">Copy</button></div><pre tabindex="0">/site-audit https://my-app.com</pre></div>
-<p>Save the score and the list. Don’t try to fix it all today. This chapter takes one item, speed, and does it properly, so you can see how a team like this works and how to check it. The next four chapters take the rest, and <code>/site-setup</code> is there when you want a tool put in.</p>
+<div class="codebox"><div class="bar"><span>Tell Claude</span><button class="copy">Copy</button></div><pre tabindex="0">/site-ops-team:site-audit https://my-app.com</pre></div>
+<p>Save the score and the list. Don’t try to fix it all today. This chapter takes one item, speed, and does it properly, so you can see how a team like this works and how to check it. The next four chapters take the rest, and <code>/site-ops-team:site-setup</code> is there when you want a tool put in.</p>
 <p>If your app isn’t live yet, skip this for now. You can still do everything else in this chapter.</p>
 <details><summary>It won't install, or you'd rather not</summary><p>You can do this whole chapter without the team. Open Claude Code in your app’s folder and paste this. It asks for the same work from one agent.</p>
 <div class="codebox"><div class="bar"><span>Tell Claude</span><button class="copy">Copy</button></div><pre tabindex="0">Act as a web performance specialist. Test my page with Lighthouse, using npx lighthouse with its phone settings. Run it three times and keep the middle performance score. Then tell me, in plain words, the four scores, the slowest measurement, and the one fix that would help most. Don't change anything yet.</pre></div>
@@ -313,7 +315,7 @@ $("dl").innerHTML=[["First thing showed",s(f)],["Main thing showed",s(lcp)],["Fi
 <ul>
 <li>Getting people to an app is its own skill, and it starts with a page that loads.</li>
 <li>An agent is Claude with one job and the tools for it: a synthetic employee. A director hands out the work. You run the department, and you keep the passwords and the final yes.</li>
-<li><code>/site-audit</code> scores your live site and lists what to fix. <code>/site-setup</code> puts in the tools you pick.</li>
+<li><code>/site-ops-team:site-audit</code> scores your live site and lists what to fix. <code>/site-ops-team:site-setup</code> puts in the tools you pick.</li>
 <li>Lighthouse opens your page on a slow pretend phone and scores it. 90 and up is green.</li>
 <li>The performance score is five measurements. LCP, TBT and CLS decide 80% of it. Fix the worst one first.</li>
 <li>Scores move by themselves. Test three times and keep the middle.</li>
