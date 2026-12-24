@@ -270,7 +270,7 @@ export default async function ClassPage({ params }: Props) {
                   goal: "get people to the app you built",
                   tools: "Google Analytics, PostHog or tawk.to",
                   title: "Meet your new marketing department",
-                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts.",
+                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts. A fifth, for phone calls, is optional.",
                 }
               : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
           />
