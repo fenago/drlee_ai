@@ -8,7 +8,7 @@ import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
-import { forSale, memberBook, readable } from "@/lib/memberBooks";
+import { chapterLabel, forSale, memberBook, readable } from "@/lib/memberBooks";
 import Journey from "@/components/site/Journey";
 import JoinButton from "@/components/site/JoinButton";
 import CouponNote from "@/components/site/CouponNote";
@@ -128,7 +128,7 @@ export default async function ClassPage({ params }: Props) {
                   ))}
                   {paid?.chapters.map((x) => (
                     <Link key={x.n} href={`/read/${c.slug}/${x.n}`} className="font-semibold text-white underline underline-offset-4">
-                      Chapter {x.n}
+                      {chapterLabel(x)}
                     </Link>
                   ))}
                   <span className="w-full text-white/75">{!paid ? "The rest of the book comes with the masterclass." : forSale(paid) ? `These are free. Chapter ${paid.chapters[0].n} on is $${paid.price}, or comes with the masterclass.` : "The other chapters come with the masterclass. Join, and you can read the ones above right away."}</span>
