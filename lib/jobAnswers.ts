@@ -171,9 +171,9 @@ export const jobAnswers: JobAnswer[] = [
     reach: ["Writing the first version of a well-described feature", "Tests, boilerplate, and moving code from one framework to another", "Explaining code nobody remembers writing"],
     person: ["Finding out what the customer actually needs", "Choosing between two designs that will both hurt later", "Being on call"],
     evidence: {
-      title: "This is the one job the paper measured, not just estimated",
+      title: "This score was measured, not only estimated",
       text: [
-        "My paper took 78 tasks from the U.S. Department of Labor's job database and split each one across the seven pieces. That gave 0.61. Expert judgment had said 0.62. The total held up. The mix didn't: experts guessed too high on interpretation and too low on process.",
+        "My paper took 78 tasks from the U.S. Department of Labor's job database and had an AI model split each one across the seven pieces. That gave 0.61. Expert judgment had said 0.62. The total held up. The mix didn't: experts guessed too high on interpretation and too low on process.",
         "The research on speed is mixed. In a 2023 experiment, developers with GitHub Copilot finished a set task 55.8% faster. In early 2025, 16 experienced developers working on their own projects took 19% longer with AI. The same group, METR, said in 2026 that developers are probably faster with today's tools, but that its newer data was too weak to say by how much.",
         "Meanwhile the Bureau of Labor Statistics expects about 174,700 more developer jobs by 2035.",
       ],
@@ -359,7 +359,7 @@ export const jobAnswers: JobAnswer[] = [
     evidence: {
       title: "Two estimates, and one uncomfortable simulation",
       text: [
-        "The paper scores this job twice. Expert judgment gave 0.69. Measuring 25 tasks for construction managers in federal data gave 0.64. Either way it came out the most exposed of the three building jobs it studied.",
+        "The paper scores this job twice. Expert judgment gave 0.69. Having an AI model sort 25 federal task descriptions for construction managers gave 0.64. Either way it came out the most exposed of the three building jobs it studied.",
         "The paper also ran a computer simulation. With everyone using AI, the average contractor's margin fell from 13.3% to 4.0%, and 73% of the simulated contractors dropped below the margin they needed to stay in business. It's a model with built-in assumptions, not a forecast of your company. The reason is worth knowing, though: in the model, contractors had no paid-for trust to fall back on.",
         "Demand is a separate question, and it looks good. The Bureau of Labor Statistics expects 9% more construction managers by 2035, and says general contractors should see work from energy retrofits.",
       ],
@@ -397,7 +397,7 @@ export const jobAnswers: JobAnswer[] = [
     evidence: {
       title: "The one job where the guess and the measurement matched",
       text: [
-        "Experts put architects at 0.63. Measuring 24 tasks from federal data gave 0.62. The paper reads that as a sign that estimates work well when a job's value is spread out and not piled into one thing.",
+        "Experts put architects at 0.63. Having an AI model sort 24 federal task descriptions gave 0.62. The paper reads that as a sign that estimates work well when a job's value is spread out and not piled into one thing.",
         "In the paper's simulation, designers kept more of their margin than owner's representatives or contractors did, going from 17.1% to 10.1% with AI everywhere. That's a model, not a forecast, and it's still a real cut.",
         "The Bureau of Labor Statistics expects 4% more architects by 2035. It says AI and better modeling software are making design work faster, and that this also lets architects take on more of the building process.",
       ],
@@ -435,7 +435,7 @@ export const jobAnswers: JobAnswer[] = [
     evidence: {
       title: "Why the score moved from 0.67 to 0.56",
       text: [
-        "Expert judgment put half the job in interpretation. When the paper measured 20 tasks for project management specialists, the nearest match in federal data, interpretation fell to 27% and running the process rose to 31%. AI reaches less than half of process, so the score dropped to 0.56. The match isn't perfect: that federal group covers far more than construction.",
+        "Expert judgment put half the job in interpretation. When I had an AI model sort 20 task descriptions for project management specialists, the nearest match in federal data, interpretation fell to 27% and running the process rose to 31%. AI reaches less than half of process, so the score dropped to 0.56. The match isn't perfect: that federal group covers far more than construction.",
         "The simulation told a similar story. With AI everywhere, owner's reps saw margins fall from 30.4% to 14.3%. But almost none went under, never more than 5%, while 73% of contractors did. The difference in the model was that owner's reps were paid to carry responsibility.",
         "The Bureau of Labor Statistics expects 7% more project management specialists by 2035.",
       ],
