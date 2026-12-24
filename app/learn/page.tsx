@@ -31,7 +31,7 @@ export default function LearnPage() {
           <Link href="/tools/job-score" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
             <span className="display mt-2 block text-2xl">How much of your job can AI do?</span>
-            <span className="mt-2 block text-lg">Type a job and get one number, the parts AI reaches, and the parts that still need a person.</span>
+            <span className="mt-2 block text-lg">Type a job and see what AI could take on, and what still needs a person.</span>
           </Link>
           <Link href="/tools/app-check" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
@@ -75,7 +75,7 @@ export default function LearnPage() {
         <section className="mx-auto max-w-[900px] px-5 pb-12">
           <h2 className="display text-3xl">Quick answers</h2>
           <ul className="mt-5 grid gap-3">
-            <li><Link href="/will-ai-replace" className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">Will AI replace my job? 15 jobs, scored</Link></li>
+            <li><Link href="/will-ai-replace" className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">Will AI replace my job? Answers for 15 jobs</Link></li>
             {guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="block rounded-2xl border border-line bg-card p-5 text-lg font-semibold hover:border-ink">{g.title}</Link></li>)}
           </ul>
         </section>

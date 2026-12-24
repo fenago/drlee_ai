@@ -1,15 +1,16 @@
 // The scoring method from Dr. Lee's paper, "Itemizing the Knowledge Tax" (v4, 2026), and the starting split for each job.
 // Paper and data: https://github.com/fenago/rent-composition-framework
 
-/** The seven things a job is paid extra for. `ai` is the paper's section 2.3 number: how much of each AI can do, 0 to 1. */
+/** The seven things a job is paid extra for. `ai` is the paper's section 2.3 number: how much of each AI can do, 0 to 1.
+ *  `plain` is what visitors see. `name` is the paper's own word for it. */
 export const PIECES = [
-  { id: "K", name: "Knowledge", group: "Head", ai: 0.85, ask: "Knowing facts other people don't" },
-  { id: "I", name: "Interpretation", group: "Head", ai: 0.95, ask: "Working out what it all means and what to do" },
-  { id: "P", name: "Process", group: "Gates", ai: 0.45, ask: "Running the steps, orders and approvals" },
-  { id: "A", name: "Access", group: "Gates", ai: 0.4, ask: "Being the way in to people, deals or information" },
-  { id: "C", name: "Credential", group: "Gates", ai: 0.5, ask: "Holding a license, degree or certificate" },
-  { id: "T", name: "Technical", group: "Human", ai: 0.25, ask: "Skilled work done by hand or in person" },
-  { id: "R", name: "Relational", group: "Human", ai: 0.1, ask: "Being trusted, and answering for the result" },
+  { id: "K", plain: "What you know", name: "Knowledge", group: "Head", ai: 0.85, ask: "Facts and know-how other people don't have" },
+  { id: "I", plain: "Working things out", name: "Interpretation", group: "Head", ai: 0.95, ask: "Making sense of it all and deciding what to do" },
+  { id: "P", plain: "Running the steps", name: "Process", group: "Gates", ai: 0.45, ask: "Forms, orders, schedules and approvals" },
+  { id: "A", plain: "Knowing the right people", name: "Access", group: "Gates", ai: 0.4, ask: "Getting people to the right person, deal or information" },
+  { id: "C", plain: "Your license or degree", name: "Credential", group: "Gates", ai: 0.5, ask: "The paper that lets you do the job" },
+  { id: "T", plain: "Hands-on skill", name: "Technical", group: "Human", ai: 0.25, ask: "Work done by hand or in person" },
+  { id: "R", plain: "Being trusted", name: "Relational", group: "Human", ai: 0.1, ask: "People rely on you, and you answer for the result" },
 ] as const;
 
 export const exposure = (w: number[]) => {
@@ -17,8 +18,14 @@ export const exposure = (w: number[]) => {
   return total ? Math.round((PIECES.reduce((sum, p, i) => sum + p.ai * w[i], 0) / total) * 1e4) / 1e4 : 0;
 };
 
-/** Two decimals, halves rounded up. toFixed alone turns 0.735 into 0.73, and the paper prints 0.74. */
-export const showScore = (score: number) => (Math.round(score * 100 + 1e-6) / 100).toFixed(2);
+/** The score as whole dollars out of every $100 of extra pay. Halves round up: 0.735 is 74, as the paper prints it. */
+export const outOf100 = (score: number) => Math.round(score * 100 + 1e-6);
+
+/** The headline, in words anyone gets. Follows the paper's tier cutoffs. */
+export const amount = (score: number) => (score >= 0.7 ? "most" : score >= 0.5 ? "more than half" : score >= 0.3 ? "less than half" : "a small part");
+
+/** How much of one piece AI could do, in words. */
+export const reachWord = (ai: number) => (ai >= 0.9 ? "almost all" : ai >= 0.8 ? "most" : ai >= 0.5 ? "about half" : ai >= 0.35 ? "less than half" : ai >= 0.2 ? "about a quarter" : "very little");
 
 /** The paper's four tiers, section 6.1. */
 export const tier = (score: number) => (score >= 0.7 ? "High-Risk" : score >= 0.5 ? "Exposed" : score >= 0.3 ? "Adapting" : "Resilient");
