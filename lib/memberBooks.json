@@ -34,9 +34,7 @@
         "n": 9,
         "title": "Reading Pictures with Convolutional Neural Networks",
         "about": "Build a digit reader that reuses the same small kernels across the whole picture, and see how it copes when digits move."
-      }
-    ],
-    "next": [
+      },
       {
         "n": 10,
         "title": "Teaching a Network Meaning: NLP and Word Embeddings",
@@ -55,12 +53,12 @@
       {
         "n": 13,
         "title": "Writing One Letter at a Time with LSTMs",
-        "about": "Fix vanishing gradients with LSTM gates, and train a network to write new sentences one letter at a time."
+        "about": "Fix vanishing gradients with LSTM gates, and train a network to write in the style of an author you choose."
       },
       {
         "n": 14,
         "title": "Training on Private Data with Federated Learning",
-        "about": "Train one spam detector across three phones without any phone sharing its text messages."
+        "about": "Train one spam detector on three private sets of email that are never shared."
       },
       {
         "n": 15,
@@ -72,7 +70,8 @@
         "title": "Capstone: Build Your Own Language Model from First Principles",
         "about": "Put the parts together into a small language model, train it on writing you choose, and have it write back."
       }
-    ]
+    ],
+    "next": []
   },
   "get-traffic-to-your-app": {
     "book": "get-traffic-to-your-app",

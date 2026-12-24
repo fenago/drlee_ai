@@ -6,7 +6,7 @@ import { supabase } from "@/lib/supabaseBrowser";
 import { ENROLL_EMAIL } from "@/lib/catalog";
 import BuyBook from "@/components/site/BuyBook";
 
-type Props = { course: string; name: string; open: boolean; n: number; book: string; price: number | null; count: number };
+type Props = { course: string; name: string; open: boolean; n: number; book: string; price: number | null; count: number; more: boolean };
 type State = "checking" | "signed-out" | "no-access" | "failed" | "cookies";
 
 /** Where the sign-in page sends people back to. See SignIn.tsx. */
@@ -22,7 +22,7 @@ const store = (k: string, v?: string) => {
 };
 
 /** Lets owners straight into a paid chapter, and offers everyone else the ways in. */
-export default function BookGate({ course, name, open, n, book, price, count }: Props) {
+export default function BookGate({ course, name, open, n, book, price, count, more }: Props) {
   const [state, setState] = useState<State>("checking");
   const [email, setEmail] = useState("");
 
@@ -85,7 +85,7 @@ export default function BookGate({ course, name, open, n, book, price, count }: 
       ) : (
         <>
           <p className="mt-3 text-lg">
-            Get the book for ${price}, paid once. It opens {count === 1 ? "this chapter" : `all ${count} paid chapters`} now, and new ones as they come out.
+            Get the book for ${price}, paid once. It opens {count === 1 ? "this chapter" : `all ${count} paid chapters`} now{more ? ", and new ones as they come out" : ""}.
           </p>
           <div className="mt-6 flex flex-wrap items-end gap-3">
             <BuyBook course={course} price={price} email={mail} className="btn-ink" />
