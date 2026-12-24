@@ -82,7 +82,7 @@ main .algebra{background:#fff;color-scheme:light;border:1px solid #cfd8e6;border
 <style>.tm{margin-top:16px}.tm>.c{max-width:520px;margin:auto}.ln{text-align:center;font:700 16px Inter,sans-serif;color:#b4560a;padding:8px}</style>
 <div class="tm"><div class="c you"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="8"/><path d="M8 43c1-12 8-16 16-16s15 4 16 16"/></svg><small>You</small><b>You run the department</b>You set the goal, sign in to things, and say yes or no.</div><div class="ln" aria-hidden="true">↓ goal &nbsp; ↑ report</div><div class="c sum"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="6"/><circle cx="33" cy="17" r="6"/><path d="M4 41c0-10 5-14 12-14s11 3 12 9M27 28c9-3 17 2 17 13"/></svg><small>The director</small><b>Hands out the work</b>Reads your goal, gives each specialist one job, and puts their answers in one report.</div><div class="ln" aria-hidden="true">↓ one job each &nbsp; ↑ what they found</div><div class="gr" style="--n:4"><div class="c in"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34a18 18 0 1 1 36 0"/><path d="M24 34l9-12"/><circle cx="24" cy="34" r="2.500"/></svg><small>Lighthouse agent</small><b>Speed</b><span>This chapter</span></div><div class="c in"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg><small>SEO agent</small><b>Can it be read?</b><span>Chapter 2</span></div><div class="c in"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="28" rx="10" ry="13"/><path d="M18 14a6 6 0 0 1 12 0M14 24L6 19M14 31H5M15 37l-7 5M34 24l8-5M34 31h9M33 37l7 5M24 16v24"/></svg><small>Sentry agent</small><b>What broke?</b><span>Chapter 3</span></div><div class="c in"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#14305f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l17 6v13c0 11-7 18-17 21C14 41 7 34 7 23V10z"/><path d="M16 24l6 6 11-12"/></svg><small>Security and uptime agent</small><b>Is it locked? Is it up?</b><span>Chapter 3</span></div></div></div>
 <script src="data/traffic.js"></script>
-<p class="so"><b>What this shows:</b> You talk to one agent, the director. It decides who does what and brings you one answer.</p><figcaption><b>Figure 3.</b> The full Blue Team has 17 agents. These are the ones for Chapters 1 to 3.</figcaption></section>
+<p class="so"><b>What this shows:</b> You talk to one agent, the director. It decides who does what and brings you one answer.</p><figcaption><b>Figure 3.</b> The full Blue Team has 18 agents. These are the ones for Chapters 1 to 3.</figcaption></section>
 <p>Why not have one agent do everything? You could, and for a small page it’s fine. Separate agents help when there are several different jobs, because each one reads only what it needs, follows instructions written for that one job, and can work at the same time as the others.</p>
 <p>They still make mistakes. An agent can fix the score and spoil the page. That’s why this chapter gives you a loop with a check in it, and why some decisions stay with you.</p>
 <aside class="box"><h4>What stays with you</h4><p>Signing in, passwords, creating accounts, agreeing to terms, and the final yes before anything changes on your live site. A good agent stops and asks. If one asks you to paste a password into the chat, don’t.</p>
@@ -112,9 +112,46 @@ node orgchart.mjs install site-ops-team</pre></div>
 <h3>Two commands to know</h3>
 <p>A <strong>command</strong> is a short word with a slash in front that starts a whole job. The Blue Team has two main ones, and you use them in this order.</p>
 <ul>
-<li><strong><code>/site-audit</code></strong> looks and reports. It scores your live site on 23 things, from analytics to security, and gives you a list of what to fix.</li>
-<li><strong><code>/site-setup</code></strong> does the setting up. It shows you a menu of tools. You pick, and it sets up the accounts with you, installs the tools and tests them.</li>
+<li><strong><code>/site-audit</code></strong> looks and reports. It checks 35 things on your live site, asks you about the few it can’t see, and gives you a score and a list of what to fix.</li>
+<li><strong><code>/site-setup</code></strong> does the setting up. It shows you a menu of 22 tools. You pick, and it sets up the accounts with you, installs the tools and tests them.</li>
 </ul>
+<p>The 35 checks come in five groups, and each one answers a question about your site:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>The question</th>
+<th>Some of what it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Protected</td>
+<td>Is it safe?</td>
+<td>HTTPS, security headers, backups, spam protection</td>
+</tr>
+<tr>
+<td>Measured</td>
+<td>Can I count visitors?</td>
+<td>Analytics, cookie consent, campaign links</td>
+</tr>
+<tr>
+<td>Watched</td>
+<td>Would I know if it broke?</td>
+<td>Errors, uptime, speed, broken links</td>
+</tr>
+<tr>
+<td>Found</td>
+<td>Can Google and AI read it?</td>
+<td>Sitemap, page titles, robots.txt, structured data</td>
+</tr>
+<tr>
+<td>Works for customers</td>
+<td>Can people use it and buy?</td>
+<td>Forms and checkout, accessibility, privacy and terms</td>
+</tr>
+</tbody>
+</table>
 <p>If your app is live, run the first one now. Type this in Claude Code, with your own address:</p>
 <div class="codebox"><div class="bar"><span>Tell Claude</span><button class="copy">Copy</button></div><pre tabindex="0">/site-audit https://my-app.com</pre></div>
 <p>Save the score and the list. Don’t try to fix it all today. This chapter takes one item, speed, and does it properly, so you can see how a team like this works and how to check it. The next four chapters take the rest, and <code>/site-setup</code> is there when you want a tool put in.</p>
@@ -268,7 +305,7 @@ $("dl").innerHTML=[["First thing showed",s(f)],["Main thing showed",s(lcp)],["Fi
 <style>.rd{list-style:none;margin:8px 0 0;padding:0}.rd li{display:flex;gap:9px;margin:0;padding:7px 0;font:600 16px/1.3 Inter,sans-serif}.rd i{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #14305f;font:800 15px/24px Inter,sans-serif;text-align:center}.rd .now i{background:#f07f1b;border-color:#f07f1b}.rd em{display:block;font:750 15px Inter,sans-serif;color:#8f4300}</style>
 <div class="gr" style="--n:4"><div class="c in"><b>Get it ready</b><ul class="rd"><li class=now><i>1</i><span>Agents and Lighthouse<em>You are here</em></span></li><li><i>2</i><span>Read by Google and AI</span></li><li><i>3</i><span>Your control room</span></li></ul></div><div class="c w"><b>Get it counted</b><ul class="rd"><li><i>4</i><span>Know every visitor</span></li><li><i>5</i><span>Google, Bing, opening day</span></li></ul></div><div class="c sum"><b>Bring people in</b><ul class="rd"><li><i>6</i><span>Traffic goals and searches</span></li><li><i>7</i><span>Pages people look for</span></li><li><i>8</i><span>Your own channels</span></li><li><i>9</i><span>Getting featured by others</span></li></ul></div><div class="c out"><b>Make it pay</b><ul class="rd"><li><i>10</i><span>Visitors into customers</span></li><li><i>11</i><span>Paid ads, carefully</span></li><li><i>12</i><span>Your app, your numbers</span></li></ul></div></div>
 <script src="data/traffic.js"></script>
-<p class="so"><b>What this shows:</b> First you get the app ready, then you make sure it’s counted, then you bring people in, and then you turn them into customers. Doing it in the other order means paying for visitors you can’t keep.</p><figcaption><b>Figure 21.</b> Twelve chapters. Each one ends with something working on your own app. The Blue Team works with you in Chapters 1 to 5, the Red Team in 6 to 9, the Gold Team in 10 and the Pink Team in 11.</figcaption></section>
+<p class="so"><b>What this shows:</b> First you get the app ready, then you make sure it’s counted, then you bring people in, and then you turn them into customers. Doing it in the other order means paying for visitors you can’t keep.</p><figcaption><b>Figure 21.</b> Twelve chapters. Each one ends with something working on your own app. The Blue Team works with you in Chapters 1 to 5, the Red Team in 6 to 9, the Gold Team in 10 and the Pink Team in 11. Chapter 10 also has an optional part on following up by phone, with the Teal Team.</figcaption></section>
 <p>SplitIt opens quickly now. But if you searched Google for “split a dinner bill”, you wouldn’t find it. When we checked, a single line in one small file was telling every search engine to stay away. Is there one in yours?</p>
 <h2 id="s-the-chapter-in-90-seconds">The chapter in 90 seconds</h2>
 <figure class="wide" id="fig-ch01-film"><video controls playsinline preload="metadata" poster="img/ch01-film.jpg" width="1920" height="1080" aria-label="A 90-second film, narrated by Dr. Lee, with captions. A page called SplitIt opens at once on a computer and takes 36 seconds on a stranger&#x27;s slow phone. You talk to a director agent, which hands work to four others, while you keep the passwords and the final say. Lighthouse opens the page like a slow phone and gives four scores: 68, 63, 100 and 73. Three things decide 80 percent of the speed score: how soon the main part shows, whether a tap gets an answer, and whether the page jumps. Scores wobble, so three tests are run and the middle one kept. One photo shrinks from 7,000 to 11 kilobytes, drawn to scale. A dot goes around the loop: measure, choose, change, measure again. Five fixes take the score from 68 to 100, and the wait from 36.2 to 0.8 seconds. Real visitors then show if it helped."><source src="img/ch01-film.mp4" type="video/mp4"></video><figcaption><b>Figure 22.</b> The whole chapter again, in Dr. Lee’s voice. The scores and counts in it are the ones we measured on SplitIt.</figcaption></figure>
