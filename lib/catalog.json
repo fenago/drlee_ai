@@ -5567,6 +5567,105 @@
       ]
     },
     {
+      "id": "consult",
+      "slug": "ai-projects-for-small-businesses",
+      "name": "Find, Price and Deliver AI Projects for Small Businesses with Claude and Codex",
+      "subtitle": "Study how a real company works, show the owner where AI would help, then build the first fix, have a second AI check it, and hand it over",
+      "formerly": null,
+      "track": "leaders",
+      "status": "soon",
+      "waitlist": true,
+      "level": "vibe",
+      "leaveWith": "One real business with a working fix, the before and after numbers, and the offer, report, proposal and handover guide to do it again.",
+      "own": "a small business you know, or one you'd like to help",
+      "need": "If you can vibe code, you're ready.",
+      "runsOn": "A computer, a paid Claude plan and a ChatGPT account, which includes Codex with limits that depend on the plan. You find the business in Module 2",
+      "hours": null,
+      "price": {
+        "selfPaced": 997,
+        "cohort": 3997,
+        "founder": 9997
+      },
+      "headline": null,
+      "chapters": [
+        {
+          "title": "Choose who you help and what you fix",
+          "theory": "A narrow offer is easier to explain, easier to price and easier to do well. Why the best place to start is a kind of business you already understand",
+          "build": "Pick one kind of small business, list the jobs that eat its week, and write a one-page offer an owner can read in a minute"
+        },
+        {
+          "title": "Get the first conversation",
+          "theory": "How to ask for 30 minutes without a hard sell. What to listen for, and when to tell someone they don't need AI",
+          "build": "Find ten local businesses with Claude, write each one a short note in your own words, and practice the call before you make it"
+        },
+        {
+          "title": "Study how the business really runs",
+          "theory": "Watch the work before you suggest a tool. How to get permission before you record anyone, and how to keep a client's customer data private",
+          "build": "Sit in on a real process, turn your notes into a picture of every step with Claude, and mark where the time goes"
+        },
+        {
+          "title": "Put honest numbers on the problem",
+          "theory": "Hours, mistakes and missed calls, measured before you change anything. The difference between a measurement and a guess, and why you label both",
+          "build": "Time one job for a week, build a cost sheet the owner can check line by line, and show the low number next to the high one. Have Codex check the math"
+        },
+        {
+          "title": "Present what you found",
+          "theory": "Owners buy a decision, and a long report rarely gives them one. How to rank fixes by what they're worth and how hard they are, and when to say leave it alone",
+          "build": "Make a short report and slides with Claude: three things to fix, one to leave alone, and the one to start with"
+        },
+        {
+          "title": "Scope it, price it and put it in writing",
+          "theory": "What's in, what's out, who owns what, and what happens when the job grows. Ways to price, and what a lawyer should look at before anyone signs",
+          "build": "Write a one-page proposal with a fixed scope, a price you can defend, a way to test that it's done, and a first draft of the agreement for a lawyer to review"
+        },
+        {
+          "title": "Build the fix with Claude and Codex",
+          "theory": "Start with the smallest version that helps on Monday morning. Why the AI that built something shouldn't be the only one that checks it, and why a person still approves anything a customer will see",
+          "build": "Build one working fix, like same-day quotes, call follow-ups or an answer desk for the staff. Build it with Claude Code, have Codex review the changes, then swap: Codex builds the next piece and Claude reviews it. Test it on old cases before it touches a new one"
+        },
+        {
+          "title": "Hand it over, measure it and look after it",
+          "theory": "The work isn't done when it runs. It's done when the staff uses it without you. What support covers, and what it costs you to give it",
+          "build": "Train the staff, write a one-page guide, set up an alert for when it breaks, have Claude and Codex each try to break it, then measure the same job again and compare"
+        },
+        {
+          "title": "Capstone: One real business, one working fix",
+          "theory": "How to tell the story of a project with real numbers, including the parts that didn't work, and how to ask before you use a client's name",
+          "build": "Take one small business from first conversation to a fix its people use, built with Claude and Codex. Leave with the before and after, and a case study the owner has approved"
+        }
+      ],
+      "promise": "Learn the whole job, from the first conversation with an owner to a fix their people use every day.",
+      "wins": {
+        "own": "A working fix inside a real small business, with honest before and after numbers",
+        "able": "Study a business, find what's worth fixing, price the work, build it with Claude and Codex and support it",
+        "use": "Consulting, freelance work, an agency, or the company you already work for"
+      },
+      "gpu": false,
+      "story": {
+        "title": "Owners don't need another tool. They need someone who'll look.",
+        "intro": "Most small business owners have heard plenty about AI and have no time to sort through it. They need somebody to sit down, watch how the work really gets done, and tell them the truth about what's worth fixing. Then they need it built. You'll learn both halves here: the consulting and the building. You'll also learn the parts people skip, like asking before you record, keeping customer data private, and measuring before you promise. We don't promise you clients or income. We teach you to do the work well.",
+        "q": "Where could AI help a landscaping company?",
+        "a": [
+          "AI can help with marketing, scheduling and customer service!",
+          "Quotes take four days to go out. You timed ten of them. Start there.",
+          "Quotes go out the same day now, and the owner still reads each one first. You have both numbers to show for it."
+        ]
+      },
+      "topic": "AI consulting and delivery for small businesses",
+      "tech": [
+        "Claude",
+        "Claude Code",
+        "Codex",
+        "AI consulting",
+        "Process mapping",
+        "Workflow automation",
+        "ROI measurement",
+        "Proposals & pricing",
+        "Data privacy",
+        "Client handover"
+      ]
+    },
+    {
       "id": "leaders",
       "slug": "ai-for-decision-makers",
       "name": "AI for Decision Makers",
