@@ -7,7 +7,7 @@ const clouds: [string, string, string, string][] = [
 ];
 
 /** How you'll work: the lab, the AI partner, the rented GPU and the computer at home. */
-export default function Setup({ gpu = true, home = false, copilot = false }: { gpu?: boolean; home?: boolean; copilot?: boolean }) {
+export default function Setup({ gpu = true, home = false, copilot = false, codex = false }: { gpu?: boolean; home?: boolean; copilot?: boolean; codex?: boolean }) {
   const parts: [string, string, string][] = [
     [
       "The lab",
@@ -16,9 +16,11 @@ export default function Setup({ gpu = true, home = false, copilot = false }: { g
     ],
     [
       "Your partner",
-      copilot ? "Microsoft Copilot" : "Claude Code, mostly",
+      copilot ? "Microsoft Copilot" : codex ? "Claude Code or Codex" : "Claude Code, mostly",
       copilot
         ? "Every masterclass is AI-assisted, and this one is about Copilot itself, so that's the one you'll use all the way through."
+        : codex
+        ? "Every masterclass is AI-assisted. In this one, pick Claude Code or Codex, whichever you already use. Every build works with either."
         : "Every masterclass is AI-assisted. We use Claude Code for most of it, and Claude in Chrome and computer use when something needs clicking. Like a different AI? Bring it.",
     ],
     ...(gpu
