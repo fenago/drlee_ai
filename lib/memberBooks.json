@@ -55,7 +55,7 @@
       {
         "n": 13,
         "title": "Writing One Letter at a Time with LSTMs",
-        "about": "Fix vanishing gradients with LSTM gates, and train a network to write in the style of an author you choose."
+        "about": "Fix vanishing gradients with LSTM gates, and train a network to write new sentences one letter at a time."
       },
       {
         "n": 14,
