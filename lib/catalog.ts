@@ -42,6 +42,8 @@ export interface CatalogClass {
   /** A format that leads the page instead of self-paced, like a bootcamp. */
   headline: { label: string; price: number } | null;
   chapters: { title: string; theory: string; build: string }[];
+  /** A setup session before Module 1. It has no number, so the module numbers stay the same. */
+  start?: { title: string; theory: string; build: string };
   /** Groups the modules under headings. Each part starts at module `from` and runs until the next one. */
   parts?: { from: number; name: string; team: string; command: string | null; does: string }[];
 }

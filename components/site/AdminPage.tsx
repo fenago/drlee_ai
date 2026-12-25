@@ -91,7 +91,7 @@ export default function AdminPage() {
       <div className="wrap">
         <h2 id="admin-title" className="display max-w-[18ch] text-4xl md:text-6xl">One admin page to see it all</h2>
         <p className="mt-6 max-w-[62ch] text-lg text-mute md:text-xl">
-          A department needs a boss who can see what&apos;s going on. You build this private page inside your own app in Module 3, and later modules add to it.
+          A department needs a boss who can see what&apos;s going on. You turn on this private page inside your own app before Module 1, learn to read it in Module 3, and later modules add to it.
           Every number is a chart, with why it matters and what to do about it.
         </p>
 

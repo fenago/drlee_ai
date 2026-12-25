@@ -81,9 +81,9 @@
     "chapters": [
       {
         "n": 0,
-        "label": "Install guide",
-        "title": "Hire the Whole Team: Install Every Agent, Skill and Plugin",
-        "about": "Go step by step, with a screenshot at each one, from an empty computer to four agent teams that are ready to work."
+        "label": "Start Here",
+        "title": "Start Here: Install Everything Once",
+        "about": "Install your agent teams and your monitoring once, with a screenshot at each step. Then watch yourself arrive on your own admin page."
       },
       {
         "n": 2,
