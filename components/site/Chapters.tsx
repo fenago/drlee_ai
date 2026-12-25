@@ -4,8 +4,27 @@ import { Fragment, useState } from "react";
 import { BookOpen, ChevronDown, Hammer } from "lucide-react";
 import { CatalogClass } from "@/lib/catalog";
 
+function Halves({ h, className = "" }: { h: CatalogClass["chapters"][number]; className?: string }) {
+  return (
+    <div className={`grid gap-3 md:grid-cols-2 ${className}`}>
+      <div className="rounded-xl bg-lilac/50 dark:bg-lilac/15 p-4">
+        <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-accent">
+          <BookOpen className="h-4 w-4" aria-hidden /> You learn
+        </p>
+        <p className="text-ink">{h.theory}</p>
+      </div>
+      <div className="rounded-xl bg-aqua/35 dark:bg-aqua/15 p-4">
+        <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
+          <Hammer className="h-4 w-4" aria-hidden /> You build
+        </p>
+        <p className="text-ink">{h.build}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Module list you can open one at a time or all at once. Each module is a theory half and a build half. */
-export default function Chapters({ chapters, parts }: { chapters: CatalogClass["chapters"]; parts?: CatalogClass["parts"] }) {
+export default function Chapters({ chapters, parts, start }: { chapters: CatalogClass["chapters"]; parts?: CatalogClass["parts"]; start?: CatalogClass["start"] }) {
   const [open, setOpen] = useState<number[]>([0]);
   const all = open.length === chapters.length;
   return (
@@ -19,6 +38,15 @@ export default function Chapters({ chapters, parts }: { chapters: CatalogClass["
           {all ? "Close all" : "Open all"}
         </button>
       </div>
+      {start && (
+        <div className="mb-10 rounded-2xl border-2 border-accent bg-card p-5 md:p-6">
+          <p className="font-semibold text-accent">Before Module 1</p>
+          <h3 className="mt-1 text-2xl font-bold leading-tight text-ink">{start.title}</h3>
+          <div className="mt-4">
+            <Halves h={start} />
+          </div>
+        </div>
+      )}
       <ol className="space-y-3">
         {chapters.map((h, i) => {
           const on = open.includes(i);
@@ -53,20 +81,7 @@ export default function Chapters({ chapters, parts }: { chapters: CatalogClass["
                   </button>
                 </Title>
                 <div id={`ch-${i}`} hidden={!on} className="px-5 pb-5 md:px-6 md:pb-6">
-                  <div className="grid gap-3 md:ml-11 md:grid-cols-2">
-                    <div className="rounded-xl bg-lilac/50 dark:bg-lilac/15 p-4">
-                      <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-accent">
-                        <BookOpen className="h-4 w-4" aria-hidden /> You learn
-                      </p>
-                      <p className="text-ink">{h.theory}</p>
-                    </div>
-                    <div className="rounded-xl bg-aqua/35 dark:bg-aqua/15 p-4">
-                      <p className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-ink">
-                        <Hammer className="h-4 w-4" aria-hidden /> You build
-                      </p>
-                      <p className="text-ink">{h.build}</p>
-                    </div>
-                  </div>
+                  <Halves h={h} className="md:ml-11" />
                 </div>
               </li>
             </Fragment>

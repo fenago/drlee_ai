@@ -259,7 +259,7 @@ export default async function ClassPage({ params }: Props) {
               ))}
             </div>
             <section id="chapters" className="scroll-mt-28">
-              <Chapters chapters={c.chapters} parts={c.parts} />
+              <Chapters chapters={c.chapters} parts={c.parts} start={c.start} />
             </section>
           </div>
         </div>

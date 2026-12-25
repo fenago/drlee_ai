@@ -4673,6 +4673,11 @@
         "founder": 6997
       },
       "headline": null,
+      "start": {
+        "title": "Start here: install everything once",
+        "theory": "Why you want each tool, in one line: what people search for, who comes, where they stop, what breaks, and if your site is up.",
+        "build": "Install your four agent teams, then Google Analytics, PostHog, Clarity, Sentry, UptimeRobot, Search Console and Bing, with a screenshot at each step. Turn on your admin page. Then open your site on your phone, and watch yourself show up on it."
+      },
       "chapters": [
         {
           "title": "Send in the agents and get your first Lighthouse score",
@@ -4687,17 +4692,17 @@
         {
           "title": "Build your control room: Sentry, security, backups and uptime",
           "theory": "If checking your app takes eight logins, you'll stop checking. A boss needs one page.",
-          "build": "Build your private admin page, the one you'll add to for the rest of the class. Plug in Sentry, break something on purpose, and watch the alarm go off. Then keep spam out of your forms and set up your email records, so your messages are less likely to land in junk."
+          "build": "Learn to read your private admin page, the one you'll add to for the rest of the class. Break something on purpose, watch Sentry's alarm go off, and find the exact line. Then keep spam out of your forms and set up your email records, so your messages are less likely to land in junk."
         },
         {
           "title": "Know every visitor: tawk.to, PostHog, Google Analytics and UTM links",
           "theory": "Traffic you can't trace is traffic you can't repeat.",
-          "build": "Let the agents work through the setup in Chrome side by side while you handle the sign-ins. Add a cookie banner that asks first, and Microsoft Clarity to see where people get stuck. Follow one visitor from link to last click, and put your visitors on the admin page."
+          "build": "Your tools have been counting since Start Here, so now you read them. Choose the few events that matter, prove that nothing counts before a visitor says yes, and watch in Microsoft Clarity where people get stuck. Follow one visitor from link to last click, and put your visitors on the admin page."
         },
         {
           "title": "Get on the lists: Google Search Console, Bing and opening day",
           "theory": "Being online and being findable are two different things.",
-          "build": "Submit your sitemap to Google and Bing. If you serve a local area, set up a Google Business Profile. If you sell products, list them in Google Merchant Center. Then add your search numbers to the admin page, run the full audit again, and compare it with day one."
+          "build": "See which of your pages Google and Bing have, which are missing and why, and the exact words people typed. If you serve a local area, set up a Google Business Profile. If you sell products, list them in Google Merchant Center. Then add your search numbers to the admin page, run the full audit again, and compare it with day one."
         },
         {
           "title": "Write your one-page plan: what your million counts, and the math to get there",
@@ -4953,10 +4958,10 @@
         },
         {
           "from": 2,
-          "name": "Step 2. Set up the tools",
+          "name": "Step 2. Get found, and read your numbers",
           "team": "Blue Team",
           "command": "/site-setup",
-          "does": "You pick from 22 tools: visitor tracking, search, alerts, protection, chat and more. They set them up with you, then test them."
+          "does": "The tools are in since Start Here. Now you learn what they tell you, and the team closes the gaps, from spam protection and backups to chat."
         },
         {
           "from": 6,
