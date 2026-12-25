@@ -4730,6 +4730,11 @@
           "build": "Work out what a click is worth to you, test your tracking before you spend, choose who should see your ad, and set up a way to bring past visitors back. Plan one small test with a hard limit, check whether ads in ChatGPT are open to you and worth testing, and learn when cold email makes sense and what rules it follows. Add an ads section to your admin page, and learn when to keep it and when to stop it."
         },
         {
+          "title": "Get on TV, and into the shows people trust",
+          "theory": "Streaming TV sells ad time by the town now, so a small app can test a commercial. Almost nobody clicks on a TV, so you need another way to see if it worked.",
+          "build": "Work out whether TV fits your app before you spend anything. Write a 15-second commercial that passes every check, plan a small test in a few towns, and compare them with towns that never saw it. Then learn what a newsletter or podcast spot is worth to you before they name a price."
+        },
+        {
           "title": "Capstone: Your app, your marketing department, your numbers",
           "theory": "Check it, set it up, plan it, grow it, then pay for more. The same department works for your next app.",
           "build": "Run the whole department on your app. Leave with the before and after, a live admin page and your next 30 days planned."
@@ -4763,7 +4768,7 @@
         "PostHog",
         "Microsoft Clarity",
         "Sentry",
-        "Google, Meta, LinkedIn, TikTok, Reddit, Microsoft & ChatGPT Ads"
+        "Google, Meta, LinkedIn, TikTok, Reddit, Microsoft, ChatGPT & TV Ads"
       ],
       "team": [
         {
@@ -4924,6 +4929,10 @@
               "Tests whether ads in ChatGPT work for you"
             ],
             [
+              "TV ads agent",
+              "Tells you if a commercial makes sense, and plans the test"
+            ],
+            [
               "Return visitor agent",
               "Brings back people who already came"
             ],
@@ -4975,10 +4984,10 @@
           "name": "Step 5. Pay for more",
           "team": "Pink Team",
           "command": "/run-ads",
-          "does": "They check that ads can pay for themselves and that your tracking works. Then they pick the audience and build the ads and the follow-up emails. No money is spent without your yes."
+          "does": "They check that ads can pay for themselves and that your tracking works. Then they pick the audience and build the ads and the follow-up emails. In Module 12 they look at TV and sponsorships. No money is spent without your yes."
         },
         {
-          "from": 12,
+          "from": 13,
           "name": "Run the whole department",
           "team": "All four teams",
           "command": null,
