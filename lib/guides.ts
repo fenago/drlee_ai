@@ -20,6 +20,8 @@ export type Guide = {
   sources: [string, string][];
   published: string;
   checked: string;
+  /** Set on guides that aren't about one builder and Google. It swaps the words around the checks. */
+  topic?: { startTitle: string; start: string; stepsTitle: string; promptIntro: string; cta: [label: string, href: string] };
 };
 
 const recrawl: [string, string] = ["Google Search Central: ask Google to recrawl", "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"];
@@ -344,5 +346,82 @@ Work one step at a time. After each step, tell me in one plain sentence what cha
     sources: [["Claude Help Center: share artifacts", "https://support.claude.com/en/articles/9547008-share-artifacts"], ["Claude Code Docs: artifacts", "https://code.claude.com/docs/en/artifacts"], ["Search Console Help: verify your site ownership", "https://support.google.com/webmasters/answer/9008080"], recrawl, js],
     published: "2026-12-23",
     checked: "2026-12-23",
+  },
+  {
+    slug: "first-users-for-your-vibe-coded-app",
+    product: "your AI",
+    maker: "Reddit, Hacker News, Product Hunt or Y Combinator",
+    title: "How to get the first users for your vibe-coded app: 6 steps",
+    heading: "You built the app. Here's how to get the first people to use it.",
+    description: "Six steps to the first users for an app you made with AI: who to ask, where to post without being called a spammer, and what to count. With a message to paste into your AI.",
+    answer: "Ask people yourself, one at a time. Pick one kind of person who has the problem your app solves, get about ten of them to try it, and watch what they do. Posting it everywhere comes later, and ads come after that. It feels slow. Y Combinator, which funds new companies, tells founders to start this way.",
+    topic: {
+      startTitle: "Start with where you are",
+      start: "“No users” can mean three different things, and each one has its own fix. Find yours first, so you don't work on the wrong one.",
+      stepsTitle: "The six steps",
+      promptIntro: "It finds the people and drafts the words. You check them and send them yourself.",
+      cta: ["Find where you lose people, free", "/learn/vibe-coded-app-no-traffic"],
+    },
+    table: [
+      ["Nobody has opened it", "Nobody knows it's there", "Steps 1, 3 and 4"],
+      ["People open it and leave", "They don't get it, or it doesn't work for them", "Step 2"],
+      ["People try it once and don't come back", "It didn't help enough, or they forgot", "Step 6"],
+    ],
+    steps: [
+      {
+        title: "Who is it for, and when do they need it?",
+        look: "“Anyone who wants to be organized” is nobody in particular, so you can't go and find them. “A parent running the snack schedule for a kids' soccer team” is somebody. You know where that person is, and what kind of day they're having.",
+        fix: "Finish this sentence: “It's for a ___ who is trying to ___ and is tired of ___.” If you can't name three real people who fit, make it narrower. Y Combinator tells founders that ten customers with a burning problem beat a thousand who are only a little annoyed.",
+      },
+      {
+        title: "Can a stranger use it without you?",
+        look: "Open the app in a private browser window, on your phone, where you aren't signed in. Can you tell what it does in five seconds? Can you sign up, do the main thing and see it work? Your own computer hides problems, because you're already signed in and your data is already there.",
+        fix: "Ask one person to try it while you watch. Say nothing and don't help. Write down each place they stop. Fix the first one, then ask somebody else.",
+      },
+      {
+        title: "Have you asked ten people yourself?",
+        look: "Look at your sent messages. If the only thing you've done is one post saying “I made an app!”, nobody has been asked yet. Paul Graham, who helped start Y Combinator, says nearly all startups have to recruit their first users by hand.",
+        fix: "Message people one at a time, starting with people you know who fit your sentence, then the people they suggest. Say why you thought of them, and offer to set it up with them. He tells how the founders of Stripe didn't send a link when somebody said yes. They set the person up on the spot. Ten is our number. It's enough to see the same problem twice.",
+      },
+      {
+        title: "Do you know where they already ask for help?",
+        look: "Search for the problem, not your app: “how do I keep track of snack duty”. See which groups, forums and subreddits come up. Read a week of posts, and read the rules, because every community has its own.",
+        fix: "Answer questions first, with or without your app. When the app truly answers one, share it and say you made it. Reddit asks people whose posts are mostly links to their own business to be thoughtful about how often they post, and it counts mass posting and unasked-for bulk messages as spam.",
+      },
+      {
+        title: "Is it ready for a launch site?",
+        look: "Two well-known ones are Show HN on Hacker News and Product Hunt. Show HN is for things people can try, ideally without signing up. Landing pages aren't allowed, and its rules ask people not to post quickly generated one-offs. It wants something you worked on and care about.",
+        fix: "Go after steps 1 to 4, when strangers can already use it. Tell the story of why you made it, in your own words, and stay around to answer. Hacker News asks you to write the post yourself, not with AI. Ask for feedback and never for votes. Asking for upvotes breaks the rules on Product Hunt, and Hacker News says not to ask friends to upvote or comment.",
+      },
+      {
+        title: "Are you counting the people who come back?",
+        look: "A hundred visits from one post feels great for a day. The number that matters is how many used the app again the next week. If nobody returns, more visitors will only bring more people who leave.",
+        fix: "Keep a list of your first users with three columns: how they found you, what they did, and whether they came back. Put a tagged link in each place you post, so your analytics can tell you which one worked. Then ask the ones who stopped what they used instead.",
+      },
+    ],
+    prompt: `Help me find the first ten users for my app. Work one step at a time, and wait for my answer before you go on.
+
+1. Ask me what the app does and who it's for. If my answer is vague, push me until it names one kind of person and the moment they need it.
+2. Look at my home page and sign-up as if you'd never seen them. List the three places a stranger is most likely to stop, worst first. Don't change anything yet.
+3. List places where that kind of person already asks for help with this problem. For each one, give me the link and what its rules say about sharing your own work. If you can't open the rules, tell me. Don't guess.
+4. Write one short message I could send to somebody I know who fits. Make it sound like me, say plainly that I made the app, and ask for their honest opinion. Leave a blank for the reason I thought of them.
+5. Make me a small table to track my first ten people: name, how they found me, what they did, whether they came back, what they said.
+
+Don't send or post anything for me. Don't invent reviews, numbers of users or results.`,
+    wont: [
+      "Posting the same link in twenty groups on one day. It can get you reported as a spammer, and you learn very little from it.",
+      "Buying followers, votes or fake reviews. Product Hunt says bought votes can get your launch removed and your account banned.",
+      "Paying for ads this week. Ads send more people to the same page. Find out first whether strangers stay.",
+      "Adding another feature while you wait. If nobody has tried the app, nobody has asked for it.",
+    ],
+    questions: [
+      ["How long does it take to get the first users?", "Nobody can promise you a date. The first few can come quickly, because you're asking people you can already reach. Strangers from search usually take longer, so start both now."],
+      ["Does the app have to be finished?", "It has to do one useful thing from start to finish. Y Combinator tells founders to launch right away, because talking to people who use it is how you find out what to build next."],
+      ["Can AI do this for me?", "It can find places, draft messages, spot problems on your page and keep the list tidy. Send the messages yourself. Ten honest ones work better than a thousand automatic ones, and bulk messages are what Reddit and Product Hunt call spam."],
+      ["Should I charge from the start?", "If you plan to charge later, ask early. “Would you pay for this?” gets you a polite yes. A price on the page gets you the truth."],
+    ],
+    sources: [["Paul Graham: Do Things that Don't Scale", "https://paulgraham.com/ds.html"], ["Y Combinator: essential startup advice", "https://www.ycombinator.com/library/4D-yc-s-essential-startup-advice"], ["Hacker News: Show HN guidelines", "https://news.ycombinator.com/showhn.html"], ["Hacker News: guidelines", "https://news.ycombinator.com/newsguidelines.html"], ["Product Hunt: how to promote your launch", "https://help.producthunt.com/en/articles/17734384-5-how-to-promote-your-launch-and-what-to-avoid"], ["Reddit Help: spam", "https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam"]],
+    published: "2026-12-29",
+    checked: "2026-12-29",
   },
 ];
