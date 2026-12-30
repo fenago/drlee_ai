@@ -11,13 +11,13 @@ const questions: [string, string][] = [
   ["What does \"coming soon\" mean?", "The outline is done and the masterclass is being built. Save a spot for free and you'll hear from us when it opens."],
 ];
 
-export default function FAQ() {
+export default function FAQ({ items = questions }: { items?: [string, string][] }) {
   return (
     <section id="faq" className="scroll-mt-[72px] py-20 md:py-28">
       <div className="wrap grid gap-10 lg:grid-cols-[5fr_7fr]">
         <h2 className="display text-4xl md:text-6xl">Before you ask</h2>
         <div className="border-b-2 border-ink">
-          {questions.map(([q, a]) => (
+          {items.map(([q, a]) => (
             <details key={q} className="group border-t-2 border-ink">
               <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-6 py-4 text-xl font-bold [&::-webkit-details-marker]:hidden">
                 {q}
