@@ -6,6 +6,7 @@ import { bookOffer, ensureProducts, offers, stripeFor } from "@/lib/pay";
 import { priced } from "@/lib/prices";
 import { memberBook } from "@/lib/memberBooks";
 import { isPartner } from "@/lib/partnersServer";
+import { cleanAd } from "@/lib/ads";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
   if (!stripe) return NextResponse.json({ error: "Checkout isn't on yet." }, { status: 503 });
 
   const site = `${/^localhost/.test(host) ? "http" : "https"}://${host}`;
-  const metadata: Record<string, string> = { masterclass: c.slug, name: c.name, format: offer.format, ...(book ? { agreed_final_sale: new Date().toISOString() } : {}) };
+  const metadata: Record<string, string> = { masterclass: c.slug, name: c.name, format: offer.format, ...(book ? { agreed_final_sale: new Date().toISOString() } : {}), ...cleanAd(body.ad) };
 
   // A coupon that came in the link, or a partner's code the site remembered. If anything is wrong with it, checkout still opens with the usual code box.
   let promo: string | undefined;

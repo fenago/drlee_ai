@@ -14,9 +14,8 @@ const nav = [
   { href: "/consulting", label: "Consulting" },
   { href: "/#flagships", label: "Flagships" },
   { href: "/courses/the-making-of-a-mind", label: "The Making of a Mind" },
-  { href: "/labs", label: "Labs" },
+  { href: "/labs", label: "Hands-on labs" },
   { href: "/#prices", label: "Prices" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function HeaderNew() {

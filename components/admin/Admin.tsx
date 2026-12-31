@@ -9,7 +9,9 @@ import { rememberStaff } from "@/components/site/StaffLink";
 import { supabase } from "@/lib/supabaseBrowser";
 import { groups, roles, Section, sections, StaffRole } from "@/lib/admin";
 import { ClassRow, field, Me, Problem, rpc, Wait } from "./shared";
+import Ads from "./Ads";
 import Coupons from "./Coupons";
+import Keywords from "./Keywords";
 import Partners from "./Partners";
 import Prices from "./Prices";
 import Search from "./Search";
@@ -22,6 +24,8 @@ const built: Record<string, React.ComponentType> = {
   coupons: Coupons,
   partners: Partners,
   prices: Prices,
+  keywords: Keywords,
+  ads: Ads,
   traffic: Traffic,
   search: Search,
   behavior: Behavior,

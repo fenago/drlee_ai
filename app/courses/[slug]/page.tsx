@@ -152,6 +152,11 @@ export default async function ClassPage({ params }: Props) {
                   <Link href="/tools/app-check" data-track="class_to_app_check" className="font-semibold text-aqua underline underline-offset-4">Free check: can Google and ChatGPT see your app?</Link>
                 </p>
               )}
+              {c.id === "consult" && (
+                <p className="mt-6">
+                  <Link href="/tools/business-audit" data-track="class_to_business_audit" className="font-semibold text-aqua underline underline-offset-4">Free tool: audit a small business in 30 minutes</Link>
+                </p>
+              )}
               {c.price && <p className="mt-5 text-white/75">From {money(c.price.selfPaced)}</p>}
             </div>
             {c.story ? <StoryDemo c={{ id: c.id, track: c.track, slug: c.slug, story: c.story }} /> : <MindDemo top />}

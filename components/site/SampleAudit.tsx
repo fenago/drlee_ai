@@ -31,12 +31,12 @@ export default function SampleAudit() {
               <li key={f.what} className="border-t-2 border-ink py-4 last:pb-0">
                 <h3 className="text-lg font-bold leading-snug">
                   {i + 1}. {f.what}
-                  {i === 0 && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-aqua px-2.5 py-0.5 align-middle text-xs font-bold">Fix first</span>}
+                  {i === 0 && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-aqua px-2.5 py-0.5 align-middle text-xs font-bold">Start here</span>}
                 </h3>
                 <p className="mt-1">
                   {f.proof} <span className="whitespace-nowrap font-semibold text-accent">{f.source}.</span>
                 </p>
-                <p className="mt-1.5 text-mute"><b className="font-semibold text-ink">The fix:</b> {f.fix}</p>
+                <p className="mt-1.5 text-mute"><b className="font-semibold text-ink">What we&apos;d do:</b> {f.help}</p>
               </li>
             ))}
           </ol>

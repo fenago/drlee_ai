@@ -34,7 +34,7 @@ const PrivacyPolicy = () => {
           className="leading-relaxed whitespace-pre-wrap"
           style={{ fontFamily: "sans-serif" }}
         >
-          {`Last updated: December 30, 2026
+          {`Last updated: December 31, 2026
 
 This Privacy Policy explains how Learning Science Inc. ("DrLee.ai", "we", "us" or "our") collects, uses, shares and protects personal information when you use:
 
@@ -70,7 +70,7 @@ Hands-on courses hosted on CourseLabs.io are run on that platform and are covere
 - AI usage: we record how many AI requests you make, and related technical data such as the number of tokens used, to run the service and enforce daily usage limits.
 - Website technical data: like most websites, our servers and hosting provider receive standard log information such as IP address, browser type and the pages requested. If you sign in on the Website, we use cookies to keep you signed in.
 
-We do not collect your precise location, contacts, health information or device advertising ID. We do not use third-party advertising or cross-app tracking.
+We do not collect your precise location, contacts, health information or device advertising ID. We do not show third-party ads or track you across other apps.
 
 1.3 Information from other sources
 
@@ -139,7 +139,7 @@ Other users can see your name, profile photo and comments when you post in a les
 
 The Website uses cookies that are needed to keep you signed in and to complete checkout. The Website and App also store settings (such as your theme preference) on your device. We do not use advertising cookies.
 
-Measuring: we use Google Analytics and PostHog to learn how people use the Website, such as which pages they visit, what they click, what kind of device they have, their approximate location and how they found us. These services set cookies or similar storage to do this. PostHog may also record how a visit looked on screen, such as scrolling and clicks. What you type into forms is hidden in those recordings. We do not measure the sign-in page, and we do not use this information for ads. If you are in the European Economic Area, the United Kingdom or Switzerland, we ask first and measure nothing unless you agree. Everywhere else you can turn measuring off at any time with "Privacy choices" at the bottom of every page. If your browser sends a Global Privacy Control signal, measuring stays off.
+Measuring: we use Google Analytics and PostHog to learn how people use the Website, such as which pages they visit, what they click, what kind of device they have, their approximate location and how they found us. These services set cookies or similar storage to do this. PostHog may also record how a visit looked on screen, such as scrolling and clicks. What you type into forms is hidden in those recordings. We do not measure the sign-in page, and we do not use this information to follow you with ads. If you reach the Website by clicking one of our own ads on Google, we remember in your browser for 30 days which ad and which keyword it was, and add that to your order if you buy, so we know which ads work. We do not send your order, name or email to Google Ads. If you are in the European Economic Area, the United Kingdom or Switzerland, we ask first and measure nothing unless you agree. Everywhere else you can turn measuring off at any time with "Privacy choices" at the bottom of every page. If your browser sends a Global Privacy Control signal, measuring stays off.
 
 
 6. How long we keep information

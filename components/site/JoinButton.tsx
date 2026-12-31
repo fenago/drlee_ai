@@ -2,8 +2,19 @@
 
 import { useEffect, useState } from "react";
 import type { FormatId } from "@/lib/catalog";
+import { AD_KEY } from "@/lib/ads";
 import { track } from "@/lib/track";
 import { rememberedPartner } from "@/components/site/RememberPartner";
+
+/** The Google ad that brought them here, if there was one. public/track.js remembers it for 30 days, and only when measuring is allowed. */
+function rememberedAd(): object | undefined {
+  try {
+    const v = JSON.parse(localStorage.getItem(AD_KEY) ?? "null");
+    return v && v.until > Date.now() ? { campaign: v.campaign, term: v.term } : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 type Props = { slug: string; format: FormatId | "book"; email: string; className: string; children: React.ReactNode };
 
@@ -26,7 +37,7 @@ export default function JoinButton({ slug, format, email, className, children }:
       // A coupon link looks like /courses/some-class?code=FRIEND50, and the code goes along to checkout.
       // Otherwise, the code of a partner who sent them here (see RememberPartner).
       const code = new URLSearchParams(window.location.search).get("code") ?? rememberedPartner();
-      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code, ...(format === "book" ? { agreed: true } : {}) }) });
+      const r = await fetch("/api/join", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, format, code, ad: rememberedAd(), ...(format === "book" ? { agreed: true } : {}) }) });
       const { url, name, price }: { url?: string; name?: string; price?: number } = await r.json();
       if (r.ok && url) {
         track("begin_checkout", { currency: "USD", value: price, items: [{ item_id: `${slug}_${format}`, item_name: name, price, quantity: 1 }] });
