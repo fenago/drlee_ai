@@ -30,10 +30,10 @@ function Page({ x }: { x: Audit }) {
           <li key={a.id} className="border-t-2 border-ink py-4">
             <h3 className="text-xl font-bold [overflow-wrap:anywhere]">
               {i + 1}. {labelOf(a)}
-              {i === 0 && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-aqua px-2.5 py-0.5 align-middle text-xs font-bold text-[#04121B]">Fix first</span>}
+              {i === 0 && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-aqua px-2.5 py-0.5 align-middle text-xs font-bold text-[#04121B]">Start here</span>}
             </h3>
             <p className="mt-1">{proof(a)} <b className="whitespace-nowrap font-semibold text-accent">{SOURCES[a.source]}.</b></p>
-            <p className="mt-1.5"><b className="font-semibold">The fix:</b> {fixFor(a)}</p>
+            <p className="mt-1.5"><b className="font-semibold">What could help:</b> {fixFor(a)}</p>
             <p className="mt-1.5 text-mute"><b className="font-semibold text-ink">{a.source === "counted" ? "Measure it again after:" : "Check before you spend money:"}</b> {checkFor(a)}</p>
           </li>
         ))}

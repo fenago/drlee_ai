@@ -36,7 +36,7 @@ export default function LearnPage() {
           <Link href="/tools/business-audit" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>
             <span className="display mt-2 block text-2xl">Audit a small business in 30 minutes</span>
-            <span className="mt-2 block text-lg">Pick what eats up the week, add rough numbers, and get one page with what to fix first.</span>
+            <span className="mt-2 block text-lg">Pick what eats up the week, add rough numbers, and get one page that says where to start.</span>
           </Link>
           <Link href="/tools/app-check" className="mb-5 block rounded-3xl border border-line bg-card p-6 hover:border-ink">
             <span className="font-semibold uppercase tracking-wide text-accent">Free tool</span>

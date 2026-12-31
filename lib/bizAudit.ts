@@ -41,7 +41,7 @@ export const yearly = (h: number, rate: number) => {
 };
 export const labelOf = (a: Answer) => a.label?.trim() || taskById(a.id)?.label || "Something else";
 
-/** Rank by how much it hurts, then how clear the steps are, then hours. Work that takes judgment is never on the list to fix. */
+/** Rank by how much it hurts, then how clear the steps are, then hours. Work that takes judgment is never on the main list. */
 export function rank(answers: Answer[]) {
   const ease: Record<Rules, number> = { same: 3, mostly: 2, judgment: 0 };
   const full = answers.filter((a) => a.count > 0 && a.minutes > 0);
@@ -70,10 +70,10 @@ export const SAMPLE: Audit = {
 export function asText(x: Audit) {
   const { fix, later, people } = rank(x.answers);
   const one = (a: Answer, i: number) => [
-    `${i + 1}. ${labelOf(a)}${i === 0 ? " (fix this first)" : ""}`,
+    `${i + 1}. ${labelOf(a)}${i === 0 ? " (start here)" : ""}`,
     `   ${proof(a)} [${SOURCES[a.source]}]`,
     ...(x.rate ? [`   About $${yearly(hours(a), x.rate).toLocaleString("en-US")} a year in time, at $${x.rate} an hour.`] : []),
-    `   The fix: ${fixFor(a)}`,
+    `   What could help: ${fixFor(a)}`,
     `   Check first: ${checkFor(a)}`,
   ].join("\n");
   return [
