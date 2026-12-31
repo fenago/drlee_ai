@@ -81,6 +81,7 @@ export default function Search() {
               <section key={e.id}>
                 <h2 className="mb-4 text-2xl font-bold">{e.name}</h2>
                 {x.state === "ready" ? <Side e={e} x={x} /> : <NotYet e={e} x={x} retry={() => void get()} />}
+                {e.id === "bing" && x.state === "ready" && !sample && <AskBing />}
               </section>
             );
           })}
@@ -140,6 +141,41 @@ function Side({ e, x }: { e: Engine; x: Ready }) {
         )}
       </div>
     </div>
+  );
+}
+
+/** Asks Bing to read new or changed pages now, instead of waiting for it to come by. */
+function AskBing() {
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [said, setSaid] = useState("");
+  const send = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    setBusy(true);
+    setSaid("");
+    try {
+      const { sent } = await api<{ sent: number }>("search", { method: "POST", body: { pages: text.split("\n").filter((l) => l.trim()) } });
+      setSaid(`Bing took ${sent} ${sent === 1 ? "page" : "pages"}. It decides when to read them.`);
+      setText("");
+    } catch (e) {
+      setSaid(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+    }
+    setBusy(false);
+  };
+  return (
+    <form onSubmit={send} className="mt-6 max-w-[640px]">
+      <label htmlFor="ask-bing" className="mb-3 block text-xl font-bold">
+        Ask Bing to read pages
+      </label>
+      <textarea id="ask-bing" rows={5} value={text} onChange={(ev) => setText(ev.target.value)} placeholder={"/courses/vibe-marketing\n/catalog"} className="block w-full rounded-xl border border-line bg-card p-3 text-ink placeholder:text-mute" />
+      <p className="mt-2 text-mute">One page on each line.</p>
+      <button type="submit" disabled={busy || !text.trim()} className="btn-iris mt-4 text-base disabled:opacity-50">
+        {busy ? "Sending" : "Send to Bing"}
+      </button>
+      <p role="status" className="mt-3 font-semibold">
+        {said}
+      </p>
+    </form>
   );
 }
 
