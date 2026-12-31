@@ -158,3 +158,49 @@ export async function GET(req: NextRequest) {
   const out: Search = { google: g, bing: b };
   return NextResponse.json(out);
 }
+
+/** Turns what someone typed into full addresses on this site, or null if one isn't ours. */
+const ours = (list: string[]) => {
+  const urls = list.map((x) => {
+    try {
+      const u = new URL(x.trim(), SITE);
+      return u.origin === new URL(SITE).origin && !/^\/(admin|api)(\/|$)/.test(u.pathname) ? u.origin + u.pathname : null;
+    } catch {
+      return null;
+    }
+  });
+  return urls.includes(null) ? null : Array.from(new Set(urls as string[]));
+};
+
+// Asks Bing to come and read some pages. Google has no way to do this from here, only by hand in Search Console.
+export async function POST(req: NextRequest) {
+  const me = await staffOnly(req);
+  if (me instanceof NextResponse) return me;
+  if (me.role === "manager") return fail(403, "Only an admin can send pages to Bing.");
+  const b = await req.json().catch((): null => null);
+  const typed: string[] = (Array.isArray(b?.pages) ? b.pages : []).filter((x: unknown) => typeof x === "string" && x.trim());
+  if (!typed.length || typed.length > 100) return fail(400, "Add between 1 and 100 pages, one on each line.");
+  const urls = ours(typed);
+  if (!urls) return fail(400, "Every page has to be a public page on drlee.ai.");
+  const key = process.env.BING_WEBMASTER_KEY?.trim();
+  if (!key) return fail(503, "Bing isn't connected here.");
+  try {
+    const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/SubmitUrlbatch?${new URLSearchParams({ apikey: key })}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ siteUrl: SITE, urlList: urls }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(TIMEOUT),
+    });
+    const out = await r.json().catch((): null => null);
+    if (!r.ok || out?.ErrorCode) {
+      console.error("bing submit:", r.status, String(out?.Message ?? "").slice(0, 200));
+      return fail(502, /quota/i.test(out?.Message ?? "") ? "Bing's limit for today is used up. Try again tomorrow." : "Bing didn't take the pages. Please try again.");
+    }
+  } catch (e) {
+    console.error("bing submit:", e instanceof Error ? e.name : "failed");
+    return fail(502, "Bing didn't answer. Please try again.");
+  }
+  await me.log("Sent pages to Bing", urls.map(short).join(", ").slice(0, 500));
+  return NextResponse.json({ sent: urls.length });
+}
