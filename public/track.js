@@ -22,9 +22,19 @@
     } catch (e) { return ""; }
   }
 
+  // Came from one of our Google ads? Remember which one for 30 days, so a sale can be matched to the ad that brought it.
+  // Read once, on arrival, because the address changes as they move around.
+  var landed = new URLSearchParams(location.search);
+  function ad() {
+    var c = landed.get("utm_campaign") || "";
+    if (landed.get("utm_source") !== "google" || landed.get("utm_medium") !== "cpc" || !/^[a-z0-9-]{1,80}_\d{1,20}$/.test(c)) return;
+    set("drlee-ad", JSON.stringify({ campaign: c, term: tidy(landed.get("utm_term")), until: Date.now() + 30 * 864e5 }));
+  }
+
   function start() {
     if (on || !cfg) return;
     on = true;
+    ad();
     if (cfg.ga) {
       w.dataLayer = w.dataLayer || [];
       w.gtag = function () { w.dataLayer.push(arguments); };
@@ -88,6 +98,7 @@
     if (b) b.remove();
     if (yes) { paused = false; watch(); if (cfg && cfg.ga) w["ga-disable-" + cfg.ga] = false; blocked() || hidden() || start(); return; }
     w.trackQ = [];
+    try { localStorage.removeItem("drlee-ad"); } catch (e) {}
     moved();
     d.cookie.split(";").forEach(function (c) {
       var n = c.split("=")[0].trim();
@@ -147,7 +158,7 @@
     b.id = "measuring";
     b.setAttribute("aria-label", "Privacy choices");
     b.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;z-index:70;background:#161B22;color:#fff;border:1px solid #ffffff40;border-radius:16px;padding:20px;font:16px/1.5 inherit;box-shadow:0 20px 50px #0008";
-    b.innerHTML = '<p style="margin:0">Can we measure how you use this site? It helps us make it better. We use Google Analytics, PostHog and Sentry, and never for ads. <a href="/privacy-policy" style="color:#61D8FE;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;margin-top:14px"><button type="button">Yes, that\'s fine</button><button type="button">No thanks</button></div>';
+    b.innerHTML = '<p style="margin:0">Can we measure how you use this site? It helps us make it better. We use Google Analytics, PostHog and Sentry, never to follow you with ads. <a href="/privacy-policy" style="color:#61D8FE;text-decoration:underline">Privacy policy</a></p><div style="display:flex;gap:10px;margin-top:14px"><button type="button">Yes, that\'s fine</button><button type="button">No thanks</button></div>';
     var bs = b.querySelectorAll("button");
     [0, 1].forEach(function (i) {
       bs[i].style.cssText = "flex:1;min-height:46px;border-radius:12px;border:1px solid #fff;background:#fff;color:#0D1117;font:inherit;font-weight:600;cursor:pointer";
