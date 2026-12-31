@@ -29,6 +29,7 @@ export const GET = (req: NextRequest) =>
           cents: s.amount_total ?? 0,
           offCents: s.total_details?.amount_discount ?? 0,
           status: s.status === "complete" ? (s.payment_status === "unpaid" ? "clearing" : "paid") : s.status === "open" ? "open" : "unfinished",
+          ...(s.metadata.ad_campaign ? { ad: { campaign: s.metadata.ad_campaign, term: s.metadata.ad_term ?? "" } } : {}),
         });
       }
       more = page.has_more;

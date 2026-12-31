@@ -29,7 +29,7 @@ export const roles: Record<Role, { name: string; who: string; how: string; can: 
     name: "Admin",
     who: "Someone you trust with money and content.",
     how: "A super admin picks them.",
-    can: ["Everything a manager can do", "Make any coupon, including free ones", "Change prices and connections", "Turn any coupon off or on", "Edit content, once that page is built"],
+    can: ["Everything a manager can do", "Make any coupon, including free ones", "Change prices and connections", "Make Google ads and switch them on", "Turn any coupon off or on", "Edit content, once that page is built"],
   },
   super_admin: {
     name: "Super admin",
@@ -67,6 +67,13 @@ export const groups: { name: string; sections: Section[] }[] = [
           first: "A few weeks of real sales, so there's something to compare.",
         },
       },
+    ],
+  },
+  {
+    name: "Advertising",
+    sections: [
+      { id: "keywords", name: "Keywords", about: "What people type into Google for each masterclass, and what a click would cost you." },
+      { id: "ads", name: "Google Ads", about: "Make an ad, switch it on, and see what it brought in." },
     ],
   },
   {
@@ -189,6 +196,8 @@ export interface Sale {
   cents: number;
   offCents: number;
   status: "paid" | "clearing" | "unfinished" | "open";
+  /** The Google ad it came from: which campaign, and the keyword. */
+  ad?: { campaign: string; term: string };
 }
 export interface PriceRow {
   item: string;
