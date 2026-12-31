@@ -3,11 +3,12 @@ import Link from "next/link";
 import { Metadata } from "next";
 import HeaderNew from "@/components/landing/HeaderNew";
 import Footer from "@/components/Footer";
+import AdminPage from "@/components/site/AdminPage";
 import Chapters from "@/components/site/Chapters";
 import ClassCard from "@/components/site/ClassCard";
 import Formats from "@/components/site/Formats";
 import bookList from "@/lib/books.json";
-import { forSale, memberBook, readable } from "@/lib/memberBooks";
+import { chapterLabel, forSale, memberBook, readable } from "@/lib/memberBooks";
 import Journey from "@/components/site/Journey";
 import JoinButton from "@/components/site/JoinButton";
 import CouponNote from "@/components/site/CouponNote";
@@ -15,20 +16,22 @@ import SampleLab from "@/components/site/SampleLab";
 import Tech from "@/components/site/Tech";
 import Team from "@/components/site/Team";
 import Setup from "@/components/site/Setup";
+import Waitlist from "@/components/site/Waitlist";
 import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
 import { lessonFor } from "@/lib/learn";
 import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
+import { DONE_FOR_YOU } from "@/lib/doneForYou";
 import LabCard from "@/components/site/LabCard";
 import { checkerLink, labCourses, labsFor } from "@/lib/courselabs";
 
 // Free book chapters, by masterclass slug. The chapter builder writes lib/books.json.
 const books: Record<string, { book: string; title: string; chapters: { n: number; title: string }[] }> = bookList;
 
-// Well-known products a subtitle compares the masterclass to.
-const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney" };
+// Well-known products a title or subtitle names or compares the masterclass to.
+const alike: Record<string, string> = { rag: "Google, which makes NotebookLM", recs: "Netflix or Amazon", gemma: "OpenAI or Google", image: "Midjourney", subs: "Anthropic, OpenAI or the open source projects it uses", consult: "Anthropic or OpenAI" };
 
 // Masterclasses with their own picture when someone shares the link.
 const shared: Record<string, string> = { "get-traffic-to-your-app": "/share/get-traffic-to-your-app.png" };
@@ -59,6 +62,7 @@ export default async function ClassPage({ params }: Props) {
   const want = labsFor[c.slug] ?? [];
   const labs = want.length ? (await labCourses()).filter((l) => want.includes(l.slug)).sort((a, b) => want.indexOf(a.slug) - want.indexOf(b.slug)) : [];
   const open = c.status === "open";
+  const spot = open || c.waitlist ? "#join" : listLink(c.name);
   const book = memberBook(c.slug);
   const paid = readable(book) ? book : null;
   const facts: [string, string][] = [
@@ -66,7 +70,7 @@ export default async function ClassPage({ params }: Props) {
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
     ["Hands-on labs", "CourseLabs.io, in your browser"],
-    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
+    ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : c.id === "consult" ? "Claude Code and Codex, together" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
     ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
     ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
   ];
@@ -109,7 +113,7 @@ export default async function ClassPage({ params }: Props) {
               <p className="mt-6 max-w-[40ch] text-xl font-semibold leading-snug md:text-[27px]">{c.subtitle}</p>
               <p className="mt-4 max-w-[52ch] text-lg text-white/75">{c.promise}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a href={open ? "#join" : listLink(c.name)} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
+                <a href={spot} className="lit inline-flex min-h-[54px] items-center rounded-[14px] bg-white px-7 font-semibold text-ink hover:bg-aqua">
                   {open ? "Join this masterclass" : "Save me a spot"}
                 </a>
                 {sampleLab(c.slug) && (
@@ -127,7 +131,7 @@ export default async function ClassPage({ params }: Props) {
                   ))}
                   {paid?.chapters.map((x) => (
                     <Link key={x.n} href={`/read/${c.slug}/${x.n}`} className="font-semibold text-white underline underline-offset-4">
-                      Chapter {x.n}
+                      {chapterLabel(x)}
                     </Link>
                   ))}
                   <span className="w-full text-white/75">{!paid ? "The rest of the book comes with the masterclass." : forSale(paid) ? `These are free. Chapter ${paid.chapters[0].n} on is $${paid.price}, or comes with the masterclass.` : "The other chapters come with the masterclass. Join, and you can read the ones above right away."}</span>
@@ -186,7 +190,7 @@ export default async function ClassPage({ params }: Props) {
                   </dl>
                 )}
                 <a
-                  href={open ? "#join" : listLink(c.name)}
+                  href={spot}
                   className="block rounded-xl lit bg-iris py-4 text-center font-semibold text-white transition-transform hover:scale-[1.02]"
                 >
                   {open ? "Join this masterclass" : "Save me a spot"}
@@ -255,21 +259,27 @@ export default async function ClassPage({ params }: Props) {
               ))}
             </div>
             <section id="chapters" className="scroll-mt-28">
-              <Chapters chapters={c.chapters} />
+              <Chapters chapters={c.chapters} parts={c.parts} start={c.start} />
             </section>
           </div>
         </div>
 
+        {c.id === "traffic" && <AdminPage />}
         {c.team && (
           <Team
             team={c.team}
             {...(c.id === "traffic"
-              ? { goal: "get people to the app you built", tools: "Google Analytics, PostHog or tawk.to" }
+              ? {
+                  goal: "get people to the app you built",
+                  tools: "Google Analytics, PostHog or tawk.to",
+                  title: "Meet your new marketing department",
+                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts. A fifth, for phone calls, is optional.",
+                }
               : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
           />
         )}
         <SampleLab slug={c.slug} />
-        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} />
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "consult" ? "both" : c.id === "subs"} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
@@ -293,6 +303,18 @@ export default async function ClassPage({ params }: Props) {
                 )}
                 <Formats course={c} />
                 <CouponNote />
+                {c.slug === DONE_FOR_YOU.slug && (
+                  <div className="mb-6 mt-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-card p-8">
+                    <div>
+                      <h3 className="text-2xl font-bold text-ink">Rather have it done for you?</h3>
+                      <p className="mt-1 max-w-[52ch] text-mute">Dr. Lee and his team of AI agents set it all up on your app, run it for 30 days, then hand it over. Only {DONE_FOR_YOU.seats} seats, by application.</p>
+                    </div>
+                    <p className="text-4xl font-extrabold tracking-tight text-ink">{money(DONE_FOR_YOU.price)}</p>
+                    <Link href={DONE_FOR_YOU.path} data-track="class_to_done_for_you" className="rounded-xl bg-ink px-8 py-4 font-semibold text-paper">
+                      See what you get
+                    </Link>
+                  </div>
+                )}
                 <p className="mt-3 text-mute">
                   {c.headline ? "Bringing your whole team?" : "Want it as a bootcamp, or for your whole team?"}{" "}
                   <a className="font-medium text-accent hover:underline" href={joinLink(c.name, "team or bootcamp")}>
@@ -301,6 +323,14 @@ export default async function ClassPage({ params }: Props) {
                   .
                 </p>
               </>
+            ) : c.waitlist ? (
+              <div>
+                <h2 className="display text-4xl md:text-6xl">Be first in</h2>
+                <p className="mb-8 mt-5 max-w-[56ch] text-lg text-mute">
+                  The outline is done and the masterclass is being built. Leave your email and we&apos;ll write to you when it opens. It&apos;s free, and there&apos;s nothing to pay now.
+                </p>
+                <Waitlist slug={c.slug} name={c.name} />
+              </div>
             ) : (
               <div>
                 <h2 className="display text-4xl md:text-6xl">Be first in</h2>

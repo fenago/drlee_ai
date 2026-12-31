@@ -34,9 +34,7 @@
         "n": 9,
         "title": "Reading Pictures with Convolutional Neural Networks",
         "about": "Build a digit reader that reuses the same small kernels across the whole picture, and see how it copes when digits move."
-      }
-    ],
-    "next": [
+      },
       {
         "n": 10,
         "title": "Teaching a Network Meaning: NLP and Word Embeddings",
@@ -55,12 +53,12 @@
       {
         "n": 13,
         "title": "Writing One Letter at a Time with LSTMs",
-        "about": "Fix vanishing gradients with LSTM gates, and train a network to write in the style of an author you choose."
+        "about": "Fix vanishing gradients with LSTM gates, and train a network to write new sentences one letter at a time."
       },
       {
         "n": 14,
         "title": "Training on Private Data with Federated Learning",
-        "about": "Train one spam detector on three private sets of email that are never shared."
+        "about": "Train one spam detector across three phones without any phone sharing its text messages."
       },
       {
         "n": 15,
@@ -72,7 +70,8 @@
         "title": "Capstone: Build Your Own Language Model from First Principles",
         "about": "Put the parts together into a small language model, train it on writing you choose, and have it write back."
       }
-    ]
+    ],
+    "next": []
   },
   "get-traffic-to-your-app": {
     "book": "get-traffic-to-your-app",
@@ -80,6 +79,12 @@
     "price": null,
     "product": null,
     "chapters": [
+      {
+        "n": 0,
+        "label": "Start Here",
+        "title": "Start Here: Install Everything Once",
+        "about": "Install your agent teams and your monitoring once, with a screenshot at each step. Then watch yourself arrive on your own admin page."
+      },
       {
         "n": 2,
         "title": "Get Read by Google and by AI: The SEO and AEO Agents",
@@ -89,6 +94,56 @@
         "n": 3,
         "title": "Build Your Control Room: Sentry, Security, Backups and Uptime",
         "about": "Build one private page that tells you if your app is up, then break it on purpose and watch the alarm go off."
+      },
+      {
+        "n": 4,
+        "title": "Know Every Visitor: tawk.to, PostHog, Google Analytics and UTM Links",
+        "about": "Label every link you share, count visits only after people agree, and follow one visitor from the link to the last click, on your own admin page and inside the tools."
+      },
+      {
+        "n": 5,
+        "title": "Get on the Lists: Google Search Console, Bing and Opening Day",
+        "about": "Prove that your site is yours, hand Google and Bing your pages, read the exact words people typed, and run one last check before you open."
+      },
+      {
+        "n": 6,
+        "title": "Write Your One-Page Plan: What Your Million Counts, and the Math to Get There",
+        "about": "Choose the one number that matters, turn it into visits a day, pick two channels you can keep up, and see on your admin page if you're on the way."
+      },
+      {
+        "n": 7,
+        "title": "Make Pages People Look For, and Become the Answer",
+        "about": "Find the searches that belong to you, repair one page, publish one new page and one free tool, and find out if AI assistants name you."
+      },
+      {
+        "n": 8,
+        "title": "Show Up on Your Own Channels: Social, Video and Newsletter",
+        "about": "Choose two channels, turn one good page into a week of posts and a short video, start a newsletter the right way, and see what each piece brought."
+      },
+      {
+        "n": 9,
+        "title": "Get Featured by Other People: Press, Podcasts, Creators and Partners",
+        "about": "Find something worth telling, choose who should hear it, send one good message at a time, and see which places bring people who use your app."
+      },
+      {
+        "n": 10,
+        "title": "Turn Visitors into Customers: Funnel, Pipeline and Conversion Rate",
+        "about": "See where people stop, repair the page, the form and the payment, follow up like a decent person, and prove that it helped."
+      },
+      {
+        "n": 11,
+        "title": "Buy Traffic Without Burning Money: Pick the Audience, Bring People Back, Choose the Right Ads",
+        "about": "Work out what a customer may cost, run one small test that stops by itself, read what came, and decide on purpose."
+      },
+      {
+        "n": 12,
+        "title": "Get on TV, and Into the Shows People Trust",
+        "about": "Find out if a TV commercial or a sponsored newsletter makes sense for your app, make one that passes the checks, and measure what it brought when almost nobody clicks."
+      },
+      {
+        "n": 13,
+        "title": "Capstone: Your App, Your Marketing Department, Your Numbers",
+        "about": "Run one campaign from the goal to the result, with your teams of agents, and show an honest before and after on your own admin page."
       }
     ],
     "next": []

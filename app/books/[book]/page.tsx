@@ -57,6 +57,8 @@ export default function BookPage({ params }: Props) {
     ...b.chapters.map((x) => ({ ...x, kind: "In the book" as const, href: `/read/${course}/${x.n}` })),
     ...b.next.filter((x) => !ready.has(x.n)).map((x) => ({ ...x, kind: "Being written" as const, href: "" })),
   ].sort((x, y) => x.n - y.n);
+  // Nothing left to write: the page stops promising new chapters.
+  const complete = chapters.length > 0 && !chapters.some((x) => x.kind === "Being written");
   const firstPaid = chapters.find((x) => x.kind !== "Free")?.n;
   const tell = mail(`Tell me when Chapter ${firstPaid} of ${b.title} is ready`);
 
@@ -66,7 +68,7 @@ export default function BookPage({ params }: Props) {
     ["Do I need to know how to code or do math?", "If you can vibe code, you're ready. The code is short. The math is arithmetic and basic algebra, worked out one step at a time with real numbers. Where others reach for calculus, we show you the same idea with numbers."],
     ["Will I really build a language model?", "Yes, a small one. In the last chapter you put together the parts you built along the way and train the model on writing you choose. It won't replace ChatGPT, but you'll know how every part of it works."],
     ["What should I take after this?", "Build Your Own LLM from an Empty File. You build a language model there again, at a much bigger scale, on a rented GPU."],
-    ["Which chapters do I get?", `Chapters 1 to ${freeChapters.length} are free for everyone. The book opens every chapter after that as soon as it's ready. You pay once, and new chapters show up in the same place.`],
+    ["Which chapters do I get?", `Chapters 1 to ${freeChapters.length} are free for everyone. ${complete ? `The book opens the other ${b.chapters.length}, up to Chapter ${chapters[chapters.length - 1].n}, and you pay once.` : "The book opens every chapter after that as soon as it's ready. You pay once, and new chapters show up in the same place."}`],
     ["How do I read it?", "On this site, in your browser, on a phone or a computer. Sign in with the same email you paid with and the chapters open."],
     ["What do I need to run the code?", "Just your browser. The Python runs right on the page, so there's nothing to set up. You write the network yourself with NumPy and pandas, and no deep learning framework does it for you. Later on you write your own small framework, and then you meet PyTorch."],
     ["Can I get a refund?", `Book sales are final. That's why the first ${freeChapters.length} chapters are free: read them all before you buy. The masterclasses have a 14-day money-back guarantee.`],
@@ -95,7 +97,7 @@ export default function BookPage({ params }: Props) {
                 </a>
               </div>
               <p className="mt-5 text-white/75">
-                {selling ? "Pay once. New chapters open as they come out." : `The book will be $${b.price}, paid once. The first ${freeChapters.length} chapters are free now.`}
+                {selling ? (complete ? `All ${chapters.length} chapters are ready. Pay once.` : "Pay once. New chapters open as they come out.") : `The book will be $${b.price}, paid once. The first ${freeChapters.length} chapters are free now.`}
               </p>
             </div>
             <Image
@@ -184,7 +186,9 @@ export default function BookPage({ params }: Props) {
                 <h2 className="display text-4xl md:text-6xl">{selling ? "Get the book" : "Be there when it opens"}</h2>
                 <p className="mt-5 max-w-[46ch] text-lg leading-relaxed md:text-xl">
                   {selling
-                    ? "You get every chapter that's ready now, and each new one the day it comes out. It's one payment, not a subscription."
+                    ? complete
+                      ? `You get all ${b.chapters.length} paid chapters right away. It's one payment, not a subscription.`
+                      : "You get every chapter that's ready now, and each new one the day it comes out. It's one payment, not a subscription."
                     : `Read the first ${freeChapters.length} chapters free while Chapter ${firstPaid} is being finished. Send us an email and we'll write to you when it's ready.`}
                 </p>
               </div>

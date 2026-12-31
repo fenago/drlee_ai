@@ -1,15 +1,14 @@
 import { CatalogClass } from "@/lib/catalog";
 
 /** Every agent on the team, grouped by what they do for you. */
-export default function Team({ team, goal, tools }: { team: NonNullable<CatalogClass["team"]>; goal: string; tools: string }) {
+export default function Team({ team, goal, tools, title, intro }: { team: NonNullable<CatalogClass["team"]>; goal: string; tools: string; title?: string; intro?: string }) {
   const total = team.reduce((n, g) => n + g.who.length, 0);
   return (
     <section id="team" className="scroll-mt-[72px] bg-card py-20 md:py-28">
       <div className="wrap">
-        <h2 className="display max-w-[16ch] text-4xl md:text-6xl">Meet the team you&apos;re about to hire</h2>
+        <h2 className="display max-w-[16ch] text-4xl md:text-6xl">{title ?? "Meet the team you're about to hire"}</h2>
         <p className="mt-6 max-w-[60ch] text-lg text-mute md:text-xl">
-          {total} experts, one goal: {goal}. We build the core team together. The rest are job descriptions you can hire from
-          any time, and you can write your own.
+          {intro ?? `${total} experts, one goal: ${goal}. We build the core team together. The rest are job descriptions you can hire from any time, and you can write your own.`}
         </p>
         <div className="mt-12 border-b-2 border-ink">
           {team.map((g) => (

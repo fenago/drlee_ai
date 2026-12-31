@@ -39,13 +39,15 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           <div className="mx-auto max-w-[820px] px-5">
             <h1 className="display text-[clamp(2rem,1.4rem+2.2vw,3.1rem)]">{g.heading}</h1>
             <p className="mt-5 text-xl text-white/85">{g.answer}</p>
-            <Link href="/tools/app-check" data-track="guide_to_app_check" className="btn-iris mt-7">Check my app, free</Link>
+            {g.topic
+              ? <Link href={g.topic.cta[1]} data-track="guide_to_lesson" className="btn-iris mt-7">{g.topic.cta[0]}</Link>
+              : <Link href="/tools/app-check" data-track="guide_to_app_check" className="btn-iris mt-7">Check my app, free</Link>}
           </div>
         </section>
 
         <article className="mx-auto max-w-[820px] px-5 py-12">
-          <h2 className="display text-3xl">Start with one search</h2>
-          <p className="mt-4 text-lg">In Google, type <b className="font-mono text-base">site:</b> followed by your app&apos;s address, with no space: <span className="font-mono text-base">site:yourapp.com</span>. This asks Google which of your pages it has.</p>
+          <h2 className="display text-3xl">{g.topic?.startTitle ?? "Start with one search"}</h2>
+          {g.topic ? <p className="mt-4 text-lg">{g.topic.start}</p> : <p className="mt-4 text-lg">In Google, type <b className="font-mono text-base">site:</b> followed by your app&apos;s address, with no space: <span className="font-mono text-base">site:yourapp.com</span>. This asks Google which of your pages it has.</p>}
           <div className="mt-6 grid gap-3">
             {g.table.map(([see, means, go]) => (
               <div key={see} className="grid gap-1 rounded-2xl border border-line bg-card p-5 sm:grid-cols-[1.3fr_1.2fr_auto] sm:gap-6">
@@ -54,7 +56,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             ))}
           </div>
 
-          <h2 className="display mt-14 text-3xl">The six checks</h2>
+          <h2 className="display mt-14 text-3xl">{g.topic?.stepsTitle ?? "The six checks"}</h2>
           <ol className="mt-6 grid gap-5">
             {g.steps.map((s, i) => (
               <li key={s.title} className="rounded-3xl border border-line bg-card p-6">
@@ -66,7 +68,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           </ol>
 
           <h2 className="display mt-14 text-3xl">Paste this into {g.product}</h2>
-          <p className="mb-5 mt-4 text-lg">It asks for a diagnosis before any changes, so you can see what was wrong.</p>
+          <p className="mb-5 mt-4 text-lg">{g.topic?.promptIntro ?? "It asks for a diagnosis before any changes, so you can see what was wrong."}</p>
           <CopyMessage text={g.prompt} event="guide_prompt_copied" />
 
           <h2 className="display mt-14 text-3xl">What won&apos;t help</h2>
@@ -76,7 +78,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           <div className="mt-5 grid gap-6">{g.questions.map(([q, a]) => <div key={q}><h3 className="text-xl font-semibold">{q}</h3><p className="mt-2 text-lg">{a}</p></div>)}</div>
 
           <div className="mt-14 rounded-3xl border border-line bg-card p-6">
-            <h2 className="display text-2xl">Showing up is the start. Visitors come next.</h2>
+            <h2 className="display text-2xl">{g.topic ? "Ten people is the start. The rest is a system." : "Showing up is the start. Visitors come next."}</h2>
             <p className="mt-3 text-lg">The free lesson finds where your app loses people, in about 20 minutes. Chapter 1 of the book, free to read, walks you through your first speed and search scores. The masterclass, <i>Get Traffic to the App You Vibe Coded</i>, does the whole job with you on your own app: search, tracking, the funnel, then paid visitors.</p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link href="/learn/vibe-coded-app-no-traffic" data-track="guide_to_lesson" className="btn-iris">Take the free lesson</Link>

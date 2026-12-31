@@ -1,5 +1,14 @@
 import list from "@/lib/memberBooks.json";
 
+/** `label` replaces "Chapter N" for a part that isn't a numbered chapter, such as an install guide filed as 0. */
+export interface MemberChapter {
+  n: number;
+  title: string;
+  about: string;
+  label?: string;
+}
+export const chapterLabel = (c: MemberChapter) => c.label ?? `Chapter ${c.n}`;
+
 /** A book whose later chapters are paid. The chapters themselves are never in this repo, which is public: they're in Supabase's private storage. */
 export interface MemberBook {
   book: string;
@@ -9,7 +18,7 @@ export interface MemberBook {
   /** The course slug an account gets when it buys the book on its own, or null when nobody can. */
   product: string | null;
   /** Paid chapters that are uploaded and ready. The book isn't sold on its own until there's at least one. */
-  chapters: { n: number; title: string; about: string }[];
+  chapters: MemberChapter[];
   /** Chapters still being written. The book's own page lists them; nothing sells or opens them. */
   next: { n: number; title: string; about: string }[];
 }
