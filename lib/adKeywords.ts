@@ -78,7 +78,7 @@ export function summary(rows: Ranked[], slug: string, at: string): KeywordSummar
 // Searches a buyer would type that the class page's own words miss.
 const asks: Record<string, string[]> = {
   "vibe-marketing": ["vibe marketing", "vibe marketing course", "ai marketing course", "ai marketing agents", "ai marketing automation", "ai for marketing", "learn ai marketing", "ai marketing team", "ai digital marketing course", "ai agents for marketing"],
-  "get-traffic-to-your-app": ["how to get traffic to my website", "get users for my app", "app marketing", "seo course", "seo for vibe coded app", "how to promote my app", "website traffic course", "ai seo agents"],
+  "get-traffic-to-your-app": ["lovable seo", "vibe coding seo", "claude seo", "claude code seo", "claude marketing skills", "claude marketing agent", "how to market my app", "how to promote my app", "how to get users for my app", "app marketing course", "lovable marketing", "replit seo", "base44 seo", "claude code marketing"],
 };
 /** What to ask Google about: the class's own technical words, on their own and as a course. Google takes 20 at most. */
 export function seeds(c: CatalogClass, extra: string[] = []): string[] {
@@ -97,8 +97,8 @@ const drafts: Record<string, AdDraft> = {
     descriptions: ["Build AI agents that research, write, post and measure, all to bring people to your site.", "No coding. Bring a website or a social account and leave with a working marketing team.", "Agents in your voice, connected to your real numbers. Taught by Dr. Ernesto Lee."],
   },
   "get-traffic-to-your-app": {
-    headlines: ["Get Traffic to Your App", "You Built It. Now Get Visitors", "Traffic for Vibe-Coded Apps", "AI Agents Bring the Visitors", "Learn SEO, Ads and Funnels", "Taught by Dr. Ernesto Lee", "Hands-On, With Your Own App", "Read the First Chapter Free"],
-    descriptions: ["You vibe coded an app. Now build the AI marketing team that brings people to it.", "Search, paid ads and funnels, step by step, on your own app. Taught by Dr. Ernesto Lee."],
+    headlines: ["Get Traffic to Your App", "You Built It. Now Get Visitors", "Traffic for Vibe-Coded Apps", "Your Own AI Marketing Team", "AI Agents for SEO and Ads", "Run a Real Campaign", "Set Up, Track and Grow", "Use It on Your Own App", "Taught by Dr. Ernesto Lee", "14-Day Money-Back Guarantee", "Read the First Chapter Free"],
+    descriptions: ["You vibe coded an app. Now build the AI marketing team that brings people to it.", "AI agents do the SEO, ads and tracking work. You run a real campaign, start to finish.", "Find what people search for, get found, get featured, test an ad, and see what worked."],
   },
 };
 /** A first draft of the ad. Lines that would be too long for Google are left out, never cut. */
