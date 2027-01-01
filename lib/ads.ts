@@ -114,7 +114,18 @@ export interface Campaign {
   spent: number;
   clicks: number;
   shown: number;
+  /** What Google's ad check says. null if Google didn't answer. */
+  review: Review | null;
+  /** Out of 100 searches your ad could have shown for: how many it did, and why it missed the rest. */
+  reach: { shown: number | null; budget: number | null; rank: number | null } | null;
 }
+export interface Review {
+  is: "approved" | "limited" | "checking" | "refused" | "none";
+  /** Google's own words for the rule, when there's a problem. */
+  why: string[];
+}
+/** Name, times shown, clicks, spent. */
+export type Slice = [string, number, number, number];
 export type AdsData =
   | Missing
   | {
@@ -123,9 +134,49 @@ export type AdsData =
       campaigns: Campaign[];
       /** Day, spent, clicks. */
       daily: [string, number, number][];
-      keywords: { campaign: string; text: string; spent: number; clicks: number; shown: number; share: number | null; top: number | null }[];
+      keywords: { campaign: string; text: string; spent: number; clicks: number; shown: number; share: number | null; top: number | null; note: string }[];
       searches: { campaign: string; text: string; spent: number; clicks: number; shown: number; state: string }[];
+      /** Each is null if Google didn't answer that one question. */
+      devices: Slice[] | null;
+      /** Always 24, from midnight, in the account's own time. */
+      hours: Slice[] | null;
+      places: Slice[] | null;
     };
+
+/** Google's status words, in plain English. Keys are the words as report() sends them. */
+const STATUS: Record<string, string> = {
+  Eligible: "Your ad is on and can show whenever someone searches your keywords.",
+  Learning: 'Your ad is on. "Learning" means Google is trying out bids to see what works. That\'s normal for a new ad. It can still show, but the first days are often slow.',
+  Pending: "It's switched on, but it isn't showing yet.",
+  Limited: "Your ad is on, but something is holding it back.",
+  Ended: "Its dates are over, so it doesn't show anymore.",
+  Paused: "It's switched off, so it costs nothing.",
+  Misconfigured: "Something is set up wrong, so it can't show.",
+  "Not eligible": "It can't show right now.",
+};
+const REASON: Record<string, string> = {
+  "Budget constrained": "There are more searches than the budget can pay for.",
+  "Search volume limited": "Not many people search for these keywords.",
+  "Bidding strategy limited": "The most you'll pay for a click is low for these keywords.",
+  "Bidding strategy constrained": "The most you'll pay for a click is low for these keywords.",
+  "No keywords": "It has no keywords.",
+  "Keywords paused": "Its keywords are switched off.",
+};
+export function plainStatus(c: Pick<Campaign, "on" | "status" | "why">): string {
+  if (!c.on) return STATUS.Paused;
+  return [STATUS[c.status] ?? `Google says: ${c.status}.`, ...c.why.map((w) => REASON[w]).filter(Boolean)].join(" ");
+}
+export function plainReview(r: Review | null): string {
+  const why = r?.why.length ? ` Google's reason: ${r.why.join(", ")}.` : "";
+  if (!r) return "Google didn't say this time. Try again in a few minutes.";
+  if (r.is === "approved") return "Google checked your ad and approved it.";
+  if (r.is === "limited") return `Google approved it, but it won't show everywhere.${why}`;
+  if (r.is === "refused") return `Google turned this ad down, so it can't show.${why}`;
+  if (r.is === "checking") return "Google is still checking your ad. This usually takes a day or less.";
+  return "There's no ad in this campaign for Google to check.";
+}
+/** Google won't give exact shares at the ends: it sends 9.99 for "under 10" and 90.01 for "over 90". */
+export const sharePct = (n: number | null) => (n === null ? "-" : n === 9.99 ? "Under 10%" : n === 90.01 ? "Over 90%" : `${Math.round(n)}%`);
 
 export const LIMITS = { headline: 30, description: 90, headlines: [3, 15], descriptions: [2, 4], keywords: 30, blocked: 50, places: 20, total: [5, 500], days: [3, 90], maxClick: [0.1, 50] } as const;
 /** People typing these rarely buy a class. */

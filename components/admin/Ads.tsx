@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { AdDraft, AdPlan, AdsData, BLOCKED, Campaign, CAMPUSES, EVERYWHERE, KeywordSet, LIMITS, Place, placeKey, planProblem, TAG, typicalBid } from "@/lib/ads";
+import { AdDraft, AdPlan, AdsData, BLOCKED, Campaign, CAMPUSES, EVERYWHERE, KeywordSet, LIMITS, Place, placeKey, plainReview, plainStatus, planProblem, sharePct, Slice, TAG, typicalBid } from "@/lib/ads";
 import type { Sale } from "@/lib/admin";
-import { Card, Columns, Funnel, Stat } from "@/components/charts/charts";
+import { Card, Columns, Funnel, RankBars, Split, Stat } from "@/components/charts/charts";
 import { AdsSetup, adsUrl } from "./AdsSetup";
 import { google, useGoogle } from "./google";
 import { Days, link, out } from "./insights";
@@ -15,6 +15,8 @@ type Ready = Extract<AdsData, { state: "ready" }>;
 type Visits = Map<string, { visits: number; leads: number; checkouts: number }>;
 const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const num = (n: number) => n.toLocaleString("en-US");
+/** Out of every 100 people who saw it, how many clicked. */
+const rate = (clicks: number, shown: number) => (shown ? `${((clicks / shown) * 100).toFixed(1)}%` : "-");
 const nice = (iso: string) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }) : "-");
 
 /** What people did after the click, from Google Analytics, by campaign number. */
@@ -116,13 +118,65 @@ export default function Ads() {
           {note}
         </p>
       )}
-      {!d ? !wrong && <Wait /> : d.state !== "ready" ? <AdsSetup why={d} /> : <Results d={d} visits={visits} paid={paid} hasSales={!!sales} act={boss && !busy ? { flip, block: (id, text) => void act({ id, block: text }, `Your ad won't show for "${text}" anymore.`) } : null} />}
+      {!d ? !wrong && <Wait /> : d.state !== "ready" ? <AdsSetup why={d} /> : <Results d={d} days={days} visits={visits} paid={paid} hasSales={!!sales} act={boss && !busy ? { flip, block: (id, text) => void act({ id, block: text }, `Your ad won't show for "${text}" anymore.`) } : null} />}
       {boss && <Builder ready={d?.state === "ready"} made={(name) => { setNote(`${name} is ready and switched off. Look it over, then turn it on when you want it to start.`); load(); }} />}
     </div>
   );
 }
 
-function Results({ d, visits, paid, hasSales, act }: { d: Ready; visits: Visits | null; paid: Sale[]; hasSales: boolean; act: { flip: (c: Campaign) => void; block: (id: string, text: string) => void } | null }) {
+/** One ad that's on: where it is between "switched on" and "people are clicking", in plain words. */
+function Progress({ c, days }: { c: Campaign; days: number }) {
+  const r = c.review?.is;
+  const steps: [string, "done" | "now" | "bad" | "next", string][] = [
+    ["Switched on", "done", plainStatus(c)],
+    ["Checked by Google", r === "approved" || r === "limited" ? "done" : r === "refused" || r === "none" ? "bad" : "now", plainReview(c.review)],
+    ["Shown to people", c.shown ? "done" : "next", c.shown ? `${num(c.shown)} ${c.shown === 1 ? "time" : "times"} in the last ${days} days.` : "Not yet."],
+    ["Clicked", c.clicks ? "done" : "next", c.clicks ? `${num(c.clicks)} ${c.clicks === 1 ? "click" : "clicks"}, ${rate(c.clicks, c.shown)} of the times it was shown.` : "Not yet. You only pay when someone clicks."],
+  ];
+  const { shown, budget, rank } = c.reach ?? { shown: null, budget: null, rank: null };
+  const big = (budget ?? 0) > (rank ?? 0);
+  return (
+    <section className="rounded-2xl border border-line p-5 md:p-6">
+      <h3 className="text-xl font-bold">{c.name}</h3>
+      <ol className="mt-5 grid gap-5 md:grid-cols-4">
+        {steps.map(([name, is, say], i) => (
+          <li key={name} className="flex gap-3 md:block">
+            <span aria-hidden className={`grid h-9 w-9 shrink-0 place-items-center rounded-full font-bold ${is === "done" ? "bg-iris text-white" : is === "next" ? "border border-line text-mute" : "border-2 border-accent text-accent"}`}>{is === "done" ? "✓" : is === "bad" ? "!" : i + 1}</span>
+            <div className="min-w-0 md:mt-3">
+              <p className="font-semibold">
+                {name}
+                <span className="sr-only">{is === "done" ? " (done)" : is === "bad" ? " (problem)" : is === "now" ? " (happening now)" : " (not yet)"}</span>
+              </p>
+              <p className="text-mute">{say}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-6 border-t border-line pt-5">
+        <h4 className="font-semibold">Out of every 100 searches you could have shown for</h4>
+        {shown === null ? (
+          <p className="mt-1 text-mute">{c.reach ? "Google fills this in after enough searches, often a day or two later." : "Google didn't answer this one. Try again in a few minutes."}</p>
+        ) : (
+          <div className="mt-3">
+            <Split parts={[["You showed", Math.round(shown)], ["Missed, budget too small", Math.round(budget ?? 0)], ["Missed, ranked too low", Math.round(rank ?? 0)]]} />
+            {!!(budget || rank) && <p className="mt-3 text-mute">{big ? "Budget is the bigger reason: the money runs out before the searches do." : "Ranking is the bigger reason: others bid more, or Google likes their ad or page better."}</p>}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+const slow = "Google didn't answer this one. Try again in a few minutes.";
+function Who({ title, note, head, rows, children }: { title: string; note: string; head: string; rows: Slice[] | null; children: (rows: Slice[]) => React.ReactNode }) {
+  return (
+    <Card title={title} note={note} head={[head, "Shown", "Clicks", "Click rate", "Spent"]} rows={(rows ?? []).filter((x) => x[1]).map(([name, shown, clicks, spent]) => [name, shown, clicks, rate(clicks, shown), usd(spent)])}>
+      {!rows ? <p className="viz-note">{slow}</p> : rows.some((x) => x[1]) ? children(rows) : <p className="viz-note">Nothing yet. This fills in once your ad has been shown.</p>}
+    </Card>
+  );
+}
+
+function Results({ d, days, visits, paid, hasSales, act }: { d: Ready; days: number; visits: Visits | null; paid: Sale[]; hasSales: boolean; act: { flip: (c: Campaign) => void; block: (id: string, text: string) => void } | null }) {
   const idOf = (s: Sale) => s.ad!.campaign.match(TAG)?.[2];
   const sum = (f: (c: Campaign) => number) => d.campaigns.reduce((n, c) => n + f(c), 0);
   const spent = sum((c) => c.spent), clicks = sum((c) => c.clicks), shown = sum((c) => c.shown);
@@ -134,36 +188,35 @@ function Results({ d, visits, paid, hasSales, act }: { d: Ready; visits: Visits 
   return (
     <div className="space-y-6">
       {d.account.test && <p className="rounded-2xl border border-line p-4">This is a Google test account, so its ads never really show.</p>}
-      <div className="grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+      {d.campaigns.filter((c) => c.on).map((c) => (
+        <Progress key={c.id} c={c} days={days} />
+      ))}
+      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         <Stat label="Spent" value={usd(spent)} trend={d.daily.map((x) => x[1])} means="What Google has charged for clicks." />
-        <Stat label="Clicks" value={num(clicks)} trend={d.daily.map((x) => x[2])} means={shown ? `${((clicks / shown) * 100).toFixed(1)} of every 100 people who saw it.` : "Nobody has seen it yet."} />
+        <Stat label="Clicks" value={num(clicks)} trend={d.daily.map((x) => x[2])} means="People who came to your page from the ad." />
+        <Stat label="Times shown" value={num(shown)} means="How often your ad was on someone's screen. Free." />
+        <Stat label="Click rate" value={rate(clicks, shown)} means={shown ? `${((clicks / shown) * 100).toFixed(1)} clicks for every 100 times it was shown. Higher means the ad fits the search.` : "Nobody has seen it yet."} />
         <Stat label="Each click cost" value={clicks ? usd(spent / clicks) : "-"} means="Lower is better, if they're the right people." />
         <Stat label="Sales from ads" value={hasSales ? usd(earned) : "-"} means={spent && earned ? `${usd(earned / spent)} back for every $1 spent.` : "From Stripe, matched to the ad that brought them."} />
-      </div>
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Card title="From seeing the ad to buying" note="The biggest drop is the part to work on first." head={["Step", "People"]} rows={[["Saw the ad", shown], ["Clicked", clicks], ["Started checkout", seen("checkouts")], ["Bought", paid.length]]}>
-          <Funnel steps={[["Saw the ad", shown], ["Clicked", clicks], ["Started checkout", seen("checkouts")], ["Bought", paid.length]]} />
-        </Card>
-        <Card title="Spent each day" note="Google can spend more on one day and less on the next, but never more than the campaign's total." head={["Day", "Spent", "Clicks"]} rows={d.daily.map(([l, a, b]) => [l, usd(a), b])}>
-          <Columns data={d.daily.map((x) => [x[0], x[1]])} show={(n) => `$${n}`} />
-        </Card>
       </div>
       <section>
         <h2 className="mb-4 text-2xl font-bold">Your ads</h2>
         <Table
-          head={["Campaign", "Status", "Spent of budget", "Runs", "Clicks", "Visits", "Leads", "Sales", ""]}
+          head={["Campaign", "Status", "Spent of budget", "Runs", "Shown", "Clicks", "Click rate", "Visits", "Leads", "Sales", ""]}
           rows={d.campaigns.map((c) => {
             const v = visits?.get(c.id), s = paid.filter((x) => idOf(x) === c.id);
             return {
               key: c.id,
               cells: [
                 <strong key="n">{c.name}</strong>,
-                <span key="s" title={c.why.join(". ")}><Tag on={c.on}>{c.on ? c.status : "Off"}</Tag></span>,
+                <Tag key="s" on={c.on}>{c.on ? c.status : "Off"}</Tag>,
                 <span key="b">{usd(c.spentEver)} of {c.total !== null ? usd(c.total) : `${usd(c.daily ?? 0)} a day`}
                   {!!c.total && <span aria-hidden className="mt-1 block h-2 w-full min-w-[90px] rounded bg-card"><span className="block h-2 rounded bg-iris" style={{ width: `${Math.min(100, (c.spentEver / c.total) * 100)}%` }} /></span>}
                 </span>,
                 `${nice(c.start)} to ${c.end ? nice(c.end) : "no end"}`,
+                num(c.shown),
                 num(c.clicks),
+                rate(c.clicks, c.shown),
                 visits ? num(v?.visits ?? 0) : "-",
                 visits ? num(v?.leads ?? 0) : "-",
                 hasSales ? (s.length ? `${s.length}, ${usd(s.reduce((n, x) => n + x.cents, 0) / 100)}` : "0") : "-",
@@ -181,15 +234,31 @@ function Results({ d, visits, paid, hasSales, act }: { d: Ready; visits: Visits 
         <p className="mt-3 text-mute">Visits and leads come from Google Analytics, so they miss people who turned measuring off.</p>
       </section>
       <section>
-        <h2 className="mb-1 text-2xl font-bold">Which keywords earn their keep</h2>
-        <p className="mb-4 text-mute">Impression share is how often you showed, out of all the times you could have.</p>
+        <h2 className="mb-1 text-2xl font-bold">Your keywords</h2>
+        <p className="mb-4 text-mute">When someone searches one of these, your ad can show. Impression share is how often it did, out of all the times it could have.</p>
         {d.keywords.length ? (
-          <Table
-            head={["Keyword", "Spent", "Clicks", "Impression share", "Top of page share", "Sales"]}
-            rows={d.keywords.map((k) => ({ key: k.campaign + k.text, cells: [<strong key="k" title={nameOf(k.campaign)}>{k.text}</strong>, usd(k.spent), num(k.clicks), k.share === null ? "-" : `${k.share}%`, k.top === null ? "-" : `${k.top}%`, hasSales ? num(paid.filter((s) => idOf(s) === k.campaign && s.ad!.term.toLowerCase() === k.text.toLowerCase()).length) : "-"] }))}
-          />
+          <>
+            <div className="hidden md:block">
+              <Table
+                head={["Keyword", "Right now", "Shown", "Clicks", "Click rate", "Spent", "Each click", "Impression share", "Top of page share", "Sales"]}
+                rows={d.keywords.map((k) => ({ key: k.campaign + k.text, cells: [<strong key="k" title={nameOf(k.campaign)}>{k.text}</strong>, k.note, num(k.shown), num(k.clicks), rate(k.clicks, k.shown), <span key="m" className="whitespace-nowrap">{usd(k.spent)}</span>, k.clicks ? usd(k.spent / k.clicks) : "-", sharePct(k.share), sharePct(k.top), hasSales ? num(paid.filter((s) => idOf(s) === k.campaign && s.ad!.term.toLowerCase() === k.text.toLowerCase()).length) : "-"] }))}
+              />
+            </div>
+            <ul className="divide-y divide-line rounded-2xl border border-line md:hidden">
+              {d.keywords.map((k) => (
+                <li key={k.campaign + k.text} className="px-4 py-3">
+                  <p className="flex items-baseline justify-between gap-4">
+                    <strong className="min-w-0 [overflow-wrap:anywhere]">{k.text}</strong>
+                    <span className="shrink-0">{usd(k.spent)}</span>
+                  </p>
+                  <p className="text-mute">{k.shown ? `Shown ${num(k.shown)}, clicked ${num(k.clicks)} (${rate(k.clicks, k.shown)})${k.clicks ? `, ${usd(k.spent / k.clicks)} a click` : ""}` : `${k.note}. Not shown yet.`}</p>
+                  {k.share !== null && <p className="text-mute">Impression share: {sharePct(k.share).toLowerCase()}</p>}
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
-          <Empty>Nothing yet. This fills in once an ad has been shown.</Empty>
+          <Empty>No keywords in an ad that&apos;s on.</Empty>
         )}
       </section>
       <section>
@@ -197,16 +266,38 @@ function Results({ d, visits, paid, hasSales, act }: { d: Ready; visits: Visits 
         <p className="mb-4 text-mute">See one that would never buy? Block it, and your money goes to the others.</p>
         {d.searches.length ? (
           <Table
-            head={["Search", "Spent", "Clicks", "Seen", ""]}
+            head={["Search", "Shown", "Clicks", "Click rate", "Spent", ""]}
             rows={d.searches.map((s) => ({
               key: s.campaign + s.text,
-              cells: [s.text, usd(s.spent), num(s.clicks), num(s.shown), /EXCLUDED/.test(s.state) ? <Tag key="x">Blocked</Tag> : <button key="b" type="button" disabled={!act} onClick={() => act?.block(s.campaign, s.text)} aria-label={`Block ${s.text}`} className={`btn-line ${small}`}>Block</button>],
+              cells: [<strong key="s">{s.text}</strong>, num(s.shown), num(s.clicks), rate(s.clicks, s.shown), usd(s.spent), /EXCLUDED/.test(s.state) ? <Tag key="x">Blocked</Tag> : <button key="b" type="button" disabled={!act} onClick={() => act?.block(s.campaign, s.text)} aria-label={`Block ${s.text}`} className={`btn-line ${small}`}>Block</button>],
             }))}
           />
         ) : (
           <Empty>Nothing yet. Google lists a search once enough people have typed it.</Empty>
         )}
       </section>
+      <section>
+        <h2 className="mb-4 text-2xl font-bold">Who sees it, and when</h2>
+        <div className="grid gap-6 xl:grid-cols-3">
+          <Who title="Phone or computer" note="Times shown on each." head="Device" rows={d.devices}>
+            {(rows) => <RankBars rows={rows.map((x) => [x[0], x[1]])} />}
+          </Who>
+          <Who title="Where they were" note="Times shown, top 10 states." head="Place" rows={d.places}>
+            {(rows) => <RankBars rows={rows.map((x) => [x[0], x[1]])} />}
+          </Who>
+          <Who title="Time of day" note="Times shown in each hour, in your ads account's time." head="Hour" rows={d.hours}>
+            {(rows) => <Columns data={rows.map((x) => [x[0], x[1]])} unit="times shown" />}
+          </Who>
+        </div>
+      </section>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Card title="From seeing the ad to buying" note="The biggest drop is the part to work on first." head={["Step", "People"]} rows={[["Saw the ad", shown], ["Clicked", clicks], ["Started checkout", seen("checkouts")], ["Bought", paid.length]]}>
+          <Funnel steps={[["Saw the ad", shown], ["Clicked", clicks], ["Started checkout", seen("checkouts")], ["Bought", paid.length]]} />
+        </Card>
+        <Card title="Spent each day" note="Google can spend more on one day and less on the next, but never more than the campaign's total." head={["Day", "Spent", "Clicks"]} rows={d.daily.map(([l, a, b]) => [l, usd(a), b])}>
+          <Columns data={d.daily.map((x) => [x[0], x[1]])} show={(n) => `$${n}`} />
+        </Card>
+      </div>
     </div>
   );
 }
