@@ -102,7 +102,7 @@ export default function PaperPlan() {
         <div className="rounded-2xl border border-line bg-card p-5">
           <a href="https://arxiv.org/abs/2309.14322" target="_blank" rel="noopener noreferrer" className="display text-lg text-accent underline underline-offset-4">Wortsman, Liu, Xiao and others (Google DeepMind), Small-scale proxies for large-scale Transformer training instabilities (2023)</a>
           <p className="mt-2 text-lg"><strong>What they found.</strong> Large models fail when attention scores blow up, and the blow-up comes from the query and key weights growing in size, not from them lining up better. Normalizing the queries and keys (qk-layernorm) fixes it. They also found that gradients shrink toward Adam&apos;s epsilon as models grow, which makes updates too small.</p>
-          <p className="mt-2 text-lg"><strong>What this research adds.</strong> The Noether lens says the query-minus-key balance is exactly what Adam leaves unprotected, so it predicts which weights are free to grow and by how much per step. It also predicts that qk-layernorm swaps one symmetry for two: each side&apos;s size stops mattering on its own, so under ideal learning each side&apos;s size is kept separately. That is a testable claim about why their fix works.</p>
+          <p className="mt-2 text-lg"><strong>What this research adds.</strong> The Noether lens says the query-minus-key balance is exactly what Adam leaves unprotected, so it predicts which weights are free to grow and by how much per step. It also explains their fix: qk-layernorm swaps one symmetry for two, so each side&apos;s size is kept on its own under ideal learning. That part is a known result applied here (normalization makes a weight&apos;s scale invisible, as shown by van Laarhoven 2017 and Zhang and others 2026), not a new finding. What is still open is measuring how much logit growth moves into the layer-norm gains instead.</p>
         </div>
         <div className="rounded-2xl border border-line bg-card p-5">
           <a href="https://arxiv.org/abs/2407.05872" target="_blank" rel="noopener noreferrer" className="display text-lg text-accent underline underline-offset-4">Everett, Xiao, Wortsman and others (Google DeepMind), Scaling Exponents Across Parameterizations and Optimizers (2024)</a>
@@ -126,7 +126,7 @@ export default function PaperPlan() {
         <li>The controlled experiments use small models and few random seeds.</li>
         <li>That rounding noise grew Pythia&apos;s key bias is a hypothesis: Pythia&apos;s own training run hasn&apos;t been repeated.</li>
         <li>The stakes model is a toy, not a result.</li>
-        <li>Two literature searches are not a full review. The general effect, Adam drifting along invisible directions, is already published (Shirodkar, June 2026).</li>
+        <li>A full literature check (January 2027) found the mechanism already published: Adam drifts along symmetry directions (Shirodkar 2026), epsilon is the brake on tiny one-sided gradients (Han and others 2026), and adaptive optimizers amplify rounding residuals along null directions (Sun and Wang 2026). None tests Adam-atan2, which is what this work adds.</li>
       </ul>
     </div>
   );

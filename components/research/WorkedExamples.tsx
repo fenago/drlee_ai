@@ -202,7 +202,7 @@ const EXAMPLES: Example[] = [
     ),
     result: (
       <>
-        The mechanism is confirmed in a small model: Adam moves a direction the loss can&apos;t see. A June 2026 paper (Shirodkar, Dead-Direction Conditioners) shows this kind of drift in general. What hasn&apos;t been shown is that it grew the key bias in a real
+        The mechanism is confirmed in a small model: Adam moves a direction the loss can&apos;t see. Recent papers show this kind of drift in general (Shirodkar 2026; Han and others 2026; Sun and Wang 2026). What hasn&apos;t been shown is that it grew the key bias in a real
         pretrained model, or how much it depends on rounding precision. Pythia trained in noisier 16-bit arithmetic, and that part is not proven yet.
       </>
     ),
