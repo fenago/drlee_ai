@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabaseBrowser";
 import { NEXT } from "@/components/site/BookGate";
 import { experiment, type Kind } from "@/lib/research/experiment";
 import type { Paper } from "@/lib/research/triage";
+import WorkedExamples from "./WorkedExamples";
+import PaperPlan from "./PaperPlan";
 
 type Pt = [number, number];
 type Results = {
@@ -24,6 +26,8 @@ type Saved = Paper & { found?: string };
 
 const TABS = [
   ["lab", "Lab"],
+  ["paper", "The paper"],
+  ["examples", "Worked examples"],
   ["predictions", "Predictions"],
   ["scoreboard", "Scoreboard"],
   ["radar", "Radar"],
@@ -402,7 +406,7 @@ export default function ResearchLab() {
         ))}
       </nav>
       <div className="mt-6">
-        {tab === "radar" ? <Radar token={token} /> : !data ? <p role="status" className="text-lg text-mute">Loading the results…</p> : tab === "lab" ? <LabTab d={data} /> : tab === "predictions" ? <Predictions d={data} /> : <Scoreboard d={data} />}
+        {tab === "radar" ? <Radar token={token} /> : tab === "paper" ? <PaperPlan /> : tab === "examples" ? <WorkedExamples /> : !data ? <p role="status" className="text-lg text-mute">Loading the results…</p> : tab === "lab" ? <LabTab d={data} /> : tab === "predictions" ? <Predictions d={data} /> : <Scoreboard d={data} />}
       </div>
     </>
   );

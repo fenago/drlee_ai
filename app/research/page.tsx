@@ -187,8 +187,8 @@ export default function ResearchPage() {
                   that noise up to a full step. In a small test, starting that bias at zero, Adam moved it about a million times more than plain gradient descent did.
                 </p>
                 <p className="mt-4 text-lg text-white/85">
-                  <strong>What&apos;s still missing:</strong> proof that this is what happened inside Pythia, and why Pythia 1B didn&apos;t do it with the same code. Two literature searches found nobody who had
-                  published this. That makes it a lead, not yet a discovery.
+                  <strong>What&apos;s still missing:</strong> proof that this is what happened inside Pythia, and why Pythia 1B didn&apos;t do it with the same code. A June 2026 paper shows that Adam drifts along
+                  directions a model can't see, in general. Not yet shown: that this is what grew the key bias in real pretrained models, or that its size depends on rounding precision. That makes it a lead, not yet a discovery.
                 </p>
               </div>
               <div>
