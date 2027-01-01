@@ -7,15 +7,16 @@ import { account, ideas, NotReady, shares } from "@/lib/googleAds";
 
 export const dynamic = "force-dynamic";
 
-const KEEP = 200;
+const KEEP = 300;
 type Saved = { slug: string; source: "google" | "file"; at: string; rows: Keyword[] };
 const read = async (req: NextRequest, slug?: string): Promise<Saved[] | null> => {
   const r = await asCaller(req, "admin_keywords", slug ? { only_slug: slug } : {}).catch((): null => null);
   return r?.ok ? r.json() : null;
 };
-const save = async (req: NextRequest, slug: string, src: "google" | "file", rows: Keyword[]) => {
-  // The best fits first, so a cut never loses one that matters.
-  const list = rows.map((r) => ({ r, s: fitScore(r.text, slug) })).sort((a, b) => b.s - a.s || (b.r.avg ?? 0) - (a.r.avg ?? 0)).slice(0, KEEP).map((x) => x.r);
+const save = async (req: NextRequest, slug: string, src: "google" | "file", rows: Keyword[], asked: string[] = []) => {
+  // Words someone typed in stay, even if they look like a loose fit. Then the best fits, so a cut never loses one that matters.
+  const own = new Set(asked.map((t) => t.trim().toLowerCase()));
+  const list = rows.map((r) => ({ r, s: own.has(r.text) ? 101 : fitScore(r.text, slug) })).sort((a, b) => b.s - a.s || (b.r.avg ?? 0) - (a.r.avg ?? 0)).slice(0, KEEP).map((x) => x.r);
   const r = await asCaller(req, "admin_save_keywords", { slug, src, list }).catch((): null => null);
   return r?.ok ? list : null;
 };
@@ -53,6 +54,7 @@ export async function POST(req: NextRequest) {
   const c = typeof b?.slug === "string" ? getClass(b.slug) : undefined;
   if (!c) return fail(400, "Pick a masterclass.");
   let rows: Keyword[];
+  const extra: string[] = (Array.isArray(b.extra) ? b.extra : []).filter((x: unknown) => typeof x === "string").slice(0, 12);
   const file = Array.isArray(b.rows);
   if (file) {
     rows = b.rows.slice(0, 5000).map(tidy).filter(Boolean);
@@ -60,7 +62,6 @@ export async function POST(req: NextRequest) {
   } else {
     try {
       const a = await account();
-      const extra = (Array.isArray(b.extra) ? b.extra : []).filter((x: unknown) => typeof x === "string").slice(0, 8);
       const [found, mine] = await Promise.all([ideas(a, seeds(c, extra), `https://drlee.ai/courses/${c.slug}`), shares(a).catch(() => new Map<string, number>())]);
       rows = found.map((r) => ({ ...r, share: mine.get(r.text) ?? null }));
     } catch (e) {
@@ -69,7 +70,7 @@ export async function POST(req: NextRequest) {
     }
     if (!rows.length) return fail(502, "Google had no ideas for this one. Add a few words of your own and try again.");
   }
-  const kept = await save(req, c.slug, file ? "file" : "google", rows);
+  const kept = await save(req, c.slug, file ? "file" : "google", rows, extra);
   if (!kept) return fail(502, "The numbers didn't save. Please try again.");
   await me.log(file ? "Added a keyword file" : "Got keyword numbers", `${c.name}: ${kept.length} keywords`);
   const set: KeywordSet = { slug: c.slug, source: file ? "file" : "google", at: new Date().toISOString(), rows: rank(kept, c.slug) };

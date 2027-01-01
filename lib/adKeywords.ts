@@ -6,6 +6,8 @@ import { AdDraft, Keyword, KeywordSummary, LIMITS, Ranked, typicalBid } from "@/
 const SKIP = new Set("a an and the of for to in on with your you own from by at is it that this into how what build make using use or as".split(" "));
 const stem = (w: string) => (w.length > 3 ? w.replace(/ies$/, "y").replace(/([^s])s$/, "$1") : w);
 const words = (t: string) => (t.toLowerCase().match(/[a-z0-9][a-z0-9+#.]*/g) ?? []).map((w) => w.replace(/\.$/, "")).filter((w) => !SKIP.has(w)).map(stem);
+/** The same words in any order count as the same search. */
+const key = (t: string) => Array.from(new Set(words(t))).sort().join(" ");
 /** Someone typing these wants a class. */
 const LEARN = new Set("course class training learn learning tutorial certification certificate bootcamp masterclass workshop program".split(" ").map(stem));
 /** And these usually don't buy one. */
@@ -47,15 +49,20 @@ export function fitScore(text: string, slug: string): number {
 }
 
 export function rank(rows: Keyword[], slug: string): Ranked[] {
+  const chosen = new Set((asks[slug] ?? []).map(key));
   const list = rows.map((r): Ranked => {
-    const score = fitScore(r.text, slug);
+    // One of the searches chosen by hand for this class is always a strong match.
+    const score = Math.max(fitScore(r.text, slug), chosen.has(key(r.text)) ? 85 : 0);
     return { ...r, score, fit: score >= 65 ? "Strong" : score >= 40 ? "Good" : "Loose", pick: false };
   });
-  // First ones to try: they fit, people search for them, and the click isn't the priciest.
-  const worth = (r: Ranked) => (r.score * Math.log10((r.avg ?? 0) + 1)) / Math.sqrt(((r.low ?? 5) + (r.high ?? 15)) / 2 + 1);
+  // First ones to try: chosen by hand, then the ones that fit, get searched, come from people after a class, and aren't the priciest.
+  const wantsClass = (r: Ranked) => words(r.text).some((w) => LEARN.has(w));
+  const worth = (r: Ranked) => (chosen.has(key(r.text)) ? 1e6 : 1) * (wantsClass(r) ? 2 : 1) * (r.score * Math.log10((r.avg ?? 0) + 1)) / Math.sqrt(((r.low ?? 5) + (r.high ?? 15)) / 2 + 1);
   list
     .filter((r) => r.fit !== "Loose" && (r.avg ?? 0) >= 10)
     .sort((a, b) => worth(b) - worth(a))
+    // "ai for marketing" and "marketing ai" are one search to Google, so only one of them gets a place.
+    .filter((r, i, all) => all.findIndex((x) => key(x.text) === key(r.text)) === i)
     .slice(0, 8)
     .forEach((r) => (r.pick = true));
   return list.sort((a, b) => b.score - a.score || (b.avg ?? 0) - (a.avg ?? 0));

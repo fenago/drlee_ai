@@ -139,7 +139,7 @@ export function fromIdea(x: Idea): Keyword {
 
 /** Asks Keyword Planner for ideas from some seed words plus the class's own page. United States, English, Google Search only. */
 export async function ideas(a: Account, keywords: string[], url: string): Promise<Keyword[]> {
-  // 13 months, because last year's same month is what the year-over-year change needs. Google fills in what it has.
+  // The year-over-year change needs 13 months of numbers. Google posts a month's numbers weeks after it ends, so ask for 14.
   const now = new Date();
   const back = (n: number) => {
     const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 1));
@@ -147,7 +147,7 @@ export async function ideas(a: Account, keywords: string[], url: string): Promis
   };
   const out = await a.ask<{ results?: Idea[] }>(
     `customers/${a.id}:generateKeywordIdeas`,
-    { language: ENGLISH, geoTargetConstants: [US], keywordPlanNetwork: "GOOGLE_SEARCH", includeAdultKeywords: false, pageSize: 1000, keywordAndUrlSeed: { url, keywords }, historicalMetricsOptions: { yearMonthRange: { start: back(13), end: back(1) } } },
+    { language: ENGLISH, geoTargetConstants: [US], keywordPlanNetwork: "GOOGLE_SEARCH", includeAdultKeywords: false, pageSize: 1000, keywordAndUrlSeed: { url, keywords }, historicalMetricsOptions: { yearMonthRange: { start: back(14), end: back(1) } } },
     "Basic"
   );
   return (out.results ?? []).map(fromIdea);
