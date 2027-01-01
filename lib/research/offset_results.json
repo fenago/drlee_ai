@@ -1,0 +1,221 @@
+{
+ "14m": {
+  "reference_precision": "float64",
+  "invisible_bias_size": 132.53935606324634,
+  "peak_score": 82110.09749329781,
+  "ref_loss": 4.411031246185303,
+  "peak_score_deleted": 130.7746612541129,
+  "reference": {
+   "loss_deleted": 4.411031246185303,
+   "loss_change": 0.0,
+   "max_logit_change": 2.1447732478918624e-11
+  },
+  "float32": {
+   "kept": {
+    "loss": 4.411032676696777,
+    "err": 1.430511474609375e-06,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 4.411031246185303,
+    "err": 0.0,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   }
+  },
+  "bfloat16": {
+   "kept": {
+    "loss": 4.871419429779053,
+    "err": 0.46038818359375,
+    "top1_agree": 0.60400390625,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 4.416193962097168,
+    "err": 0.005162715911865234,
+    "top1_agree": 0.9404296875,
+    "nan_frac": 0.0
+   }
+  },
+  "float16": {
+   "kept": {
+    "loss": NaN,
+    "err": Infinity,
+    "top1_agree": NaN,
+    "nan_frac": 1.0
+   },
+   "deleted": {
+    "loss": 4.410951614379883,
+    "err": 7.963180541992188e-05,
+    "top1_agree": 0.994140625,
+    "nan_frac": 0.0
+   }
+  }
+ },
+ "70m": {
+  "reference_precision": "float64",
+  "invisible_bias_size": 227.7539557941482,
+  "peak_score": 185800.0722094731,
+  "ref_loss": 3.866861343383789,
+  "peak_score_deleted": 2757.179918176401,
+  "reference": {
+   "loss_deleted": 3.866861343383789,
+   "loss_change": 0.0,
+   "max_logit_change": 1.0288658813806251e-10
+  },
+  "float32": {
+   "kept": {
+    "loss": 3.8668620586395264,
+    "err": 7.152557373046875e-07,
+    "top1_agree": 0.99951171875,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 3.866861343383789,
+    "err": 0.0,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   }
+  },
+  "bfloat16": {
+   "kept": {
+    "loss": 5.805264949798584,
+    "err": 1.938403606414795,
+    "top1_agree": 0.23193359375,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 5.40646505355835,
+    "err": 1.5396037101745605,
+    "top1_agree": 0.32568359375,
+    "nan_frac": 0.0
+   }
+  },
+  "float16": {
+   "kept": {
+    "loss": NaN,
+    "err": Infinity,
+    "top1_agree": NaN,
+    "nan_frac": 1.0
+   },
+   "deleted": {
+    "loss": 3.897892475128174,
+    "err": 0.031031131744384766,
+    "top1_agree": 0.81884765625,
+    "nan_frac": 0.0
+   }
+  }
+ },
+ "160m": {
+  "reference_precision": "float64",
+  "invisible_bias_size": 138.0468639305411,
+  "peak_score": 138749.32479346253,
+  "ref_loss": 3.4814066886901855,
+  "peak_score_deleted": 892.8310772772858,
+  "reference": {
+   "loss_deleted": 3.4814066886901855,
+   "loss_change": 0.0,
+   "max_logit_change": 3.0809133022557944e-11
+  },
+  "float32": {
+   "kept": {
+    "loss": 3.4814140796661377,
+    "err": 7.3909759521484375e-06,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 3.481412172317505,
+    "err": 5.4836273193359375e-06,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   }
+  },
+  "bfloat16": {
+   "kept": {
+    "loss": 4.211741924285889,
+    "err": 0.7303352355957031,
+    "top1_agree": 0.4150390625,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 3.9141814708709717,
+    "err": 0.43277478218078613,
+    "top1_agree": 0.5107421875,
+    "nan_frac": 0.0
+   }
+  },
+  "float16": {
+   "kept": {
+    "loss": NaN,
+    "err": Infinity,
+    "top1_agree": NaN,
+    "nan_frac": 1.0
+   },
+   "deleted": {
+    "loss": 3.4911062717437744,
+    "err": 0.009699583053588867,
+    "top1_agree": 0.91064453125,
+    "nan_frac": 0.0
+   }
+  }
+ },
+ "410m": {
+  "reference_precision": "float32",
+  "invisible_bias_size": 49.26502574891332,
+  "peak_score": 42602.33984375,
+  "ref_loss": 3.083333969116211,
+  "peak_score_deleted": 659.1543579101562,
+  "reference": {
+   "loss_deleted": 3.08333420753479,
+   "loss_change": 2.384185791015625e-07,
+   "max_logit_change": 0.00810694694519043
+  },
+  "float32": {
+   "kept": {
+    "loss": 3.083333969116211,
+    "err": 0.0,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 3.08333420753479,
+    "err": 2.384185791015625e-07,
+    "top1_agree": 1.0,
+    "nan_frac": 0.0
+   }
+  },
+  "bfloat16": {
+   "kept": {
+    "loss": 3.166240692138672,
+    "err": 0.08290672302246094,
+    "top1_agree": 0.83935546875,
+    "nan_frac": 0.0
+   },
+   "deleted": {
+    "loss": 3.0845015048980713,
+    "err": 0.0011675357818603516,
+    "top1_agree": 0.9765625,
+    "nan_frac": 0.0
+   }
+  },
+  "float16": {
+   "kept": {
+    "loss": NaN,
+    "err": Infinity,
+    "top1_agree": NaN,
+    "nan_frac": 1.0
+   },
+   "deleted": {
+    "loss": 3.0832624435424805,
+    "err": 7.152557373046875e-05,
+    "top1_agree": 0.99755859375,
+    "nan_frac": 0.0
+   }
+  }
+ },
+ "1b": {
+  "not_run": "needs more memory than this machine has (7 GB)"
+ }
+}
