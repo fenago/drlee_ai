@@ -4656,13 +4656,13 @@
       "id": "traffic",
       "slug": "get-traffic-to-your-app",
       "name": "Get Traffic to the App You Vibe Coded",
-      "subtitle": "Build a marketing department of synthetic employees with Claude. They set up your site, bring in organic and paid visitors, and show you who becomes a customer",
+      "subtitle": "Build a marketing department of synthetic employees with Claude. Then run a real campaign on your own app, from the goal to the result, and track the traffic it brings",
       "formerly": null,
       "track": "software",
       "status": "open",
       "early": true,
       "level": "vibe",
-      "leaveWith": "Your own app live, tracked and listed in Google and Bing, a marketing team of AI agents, one admin page with your numbers, and a 30-day traffic plan.",
+      "leaveWith": "A marketing department of AI agents, a four-week campaign you ran on your own app from goal to result, and one admin page that tracks the traffic and shows what worked.",
       "own": "the app or site you've already built",
       "need": "An app or site you built, live or ready to go live. If you can vibe code, you're ready.",
       "runsOn": "A paid Claude plan, Google Chrome on a computer, and free accounts for the tools. The AgentRoster membership that holds the agent teams is included for your first 6 months. After that it's $15 a month until you cancel. Ads are optional, and you set the budget",
@@ -4732,7 +4732,7 @@
         {
           "title": "Buy traffic without burning money: pick the audience, bring people back, choose the right ads",
           "theory": "An ad makes a working funnel bigger. It makes a broken one expensive. Google, Meta and LinkedIn each suit a different buyer, and sometimes TikTok, Reddit, Microsoft, ChatGPT or a newsletter sponsorship suits yours better.",
-          "build": "Work out what a click is worth to you, test your tracking before you spend, choose who should see your ad, and set up a way to bring past visitors back. Plan one small test with a hard limit, check whether ads in ChatGPT are open to you and worth testing, and learn when cold email makes sense and what rules it follows. Add an ads section to your admin page, and learn when to keep it and when to stop it."
+          "build": "Work out what a click is worth to you, test your tracking before you spend, choose who should see your ad, and set up a way to bring past visitors back. Run a practice campaign with play money first. Then, if your numbers say ads make sense, run one small test of your own: you choose the budget, switch it on yourself, and it stops on the day you set. Check whether ads in ChatGPT are open to you, and learn when cold email makes sense and what rules it follows. Put the results on your admin page, and decide to keep it, fix it or stop it."
         },
         {
           "title": "Get on TV, and into the shows people trust",
@@ -4742,13 +4742,13 @@
         {
           "title": "Capstone: Your app, your marketing department, your numbers",
           "theory": "Check it, set it up, plan it, grow it, then pay for more. The same department works for your next app.",
-          "build": "Run the whole department on your app. Leave with the before and after, a live admin page and your next 30 days planned."
+          "build": "Run one four-week campaign on your own app, with the whole department. Put the goal on one page, take a before picture, and check that everything is ready. Each Monday, read the numbers and change one thing. Finish with an honest before and after: what the campaign brought, what it cost, and what you'll do next month. Paid ads are your choice, and so is the budget."
         }
       ],
-      "promise": "You can vibe code an app. Now build the marketing department that gets people to it: synthetic employees that work as a team, with you as the boss.",
+      "promise": "You can vibe code an app. Now build the department that gets people to it. The agents come ready to hire. You brief them on your app, and they find the searches, draft the pages and pitches, fix the funnel and build the ads. You approve the work, set the budget and read the results.",
       "wins": {
-        "own": "A marketing department of synthetic employees, one admin page that shows how your app is doing, a working funnel and a 30-day traffic plan",
-        "able": "Take anything you build from zero visitors to a steady plan for organic and paid traffic, and know which part is working",
+        "own": "A marketing department of synthetic employees set up for your app, a four-week campaign you ran yourself, pages and posts that are out in the world, a funnel you've repaired, and one admin page that shows where your visitors came from and what they did",
+        "able": "Run a campaign from start to finish: pick the goal, find what people search for, get found, get featured, test an ad within your own limit, and say honestly what each part brought",
         "use": "The app you just finished, the next one, a client's site, a side business, a shop, a cause"
       },
       "gpu": false,
@@ -4975,7 +4975,7 @@
           "name": "Step 4. Grow without buying ads",
           "team": "Red Team",
           "command": "/grow",
-          "does": "They work on search, AI answers, your own channels and getting you featured. In Module 9 you add /daily-outreach."
+          "does": "They find what people search for and improve your pages. Then they work on AI answers, your social posts, video and newsletter, and getting you featured. In Module 9 you add /daily-outreach, and you approve every message."
         },
         {
           "from": 10,
@@ -4989,7 +4989,7 @@
           "name": "Step 5. Pay for more",
           "team": "Pink Team",
           "command": "/run-ads",
-          "does": "They check that ads can pay for themselves and that your tracking works. Then they pick the audience and build the ads and the follow-up emails. In Module 12 they look at TV and sponsorships. No money is spent without your yes."
+          "does": "They check that ads can pay for themselves and that your tracking works. Then they look at your rivals' ads, pick the audience, and build the ads and the follow-up emails. In Module 12 they look at TV and sponsorships. No money is spent without your yes."
         },
         {
           "from": 13,

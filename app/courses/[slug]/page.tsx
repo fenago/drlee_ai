@@ -278,7 +278,7 @@ export default async function ClassPage({ params }: Props) {
                   goal: "get people to the app you built",
                   tools: "Google Analytics, PostHog or tawk.to",
                   title: "Meet your new marketing department",
-                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. Four teams work from one plan, and you run the department. You bring each team in when its module starts. A fifth, for phone calls, is optional.",
+                  intro: "These are synthetic employees: AI agents with a job title, a boss and a list of things to do. You don't write them from scratch. You install four ready-made teams, brief them on your app, and run one real campaign with them. Each team goes to work when its module starts. A fifth, for phone calls, is optional.",
                 }
               : { goal: "get more people to your site and your socials", tools: "GoHighLevel, GA4 or tawk.to" })}
           />
@@ -312,7 +312,7 @@ export default async function ClassPage({ params }: Props) {
                   <div className="mb-6 mt-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-line bg-card p-8">
                     <div>
                       <h3 className="text-2xl font-bold text-ink">Rather have it done for you?</h3>
-                      <p className="mt-1 max-w-[52ch] text-mute">Dr. Lee and his team of AI agents set it all up on your app, run it for 30 days, then hand it over. Only {DONE_FOR_YOU.seats} seats, by application.</p>
+                      <p className="mt-1 max-w-[52ch] text-mute">We build your team of synthetic employees, run a real campaign on your app for 30 days, then hand it over. Only {DONE_FOR_YOU.seats} seats, by application.</p>
                     </div>
                     <p className="text-4xl font-extrabold tracking-tight text-ink">{money(DONE_FOR_YOU.price)}</p>
                     <Link href={DONE_FOR_YOU.path} data-track="class_to_done_for_you" className="rounded-xl bg-ink px-8 py-4 font-semibold text-paper">
