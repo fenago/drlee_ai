@@ -1,0 +1,133 @@
+import type { ReactNode } from "react";
+import { A, B, C, Eq, Eta } from "./MathBits";
+
+// The foundation of a paper: what it claims, what it tests, how the work got here, and what it builds on.
+// Kept plain enough for a first-year college student. Numbers match the Lab's runs.
+
+const H = ({ children }: { children: ReactNode }) => <h2 className="display mt-12 text-2xl md:text-3xl">{children}</h2>;
+const P = ({ children }: { children: ReactNode }) => <p className="mt-3 max-w-[70ch] text-lg">{children}</p>;
+
+const genesis: [string, string][] = [
+  ["Start with a question", "Noether's theorem has predicted new physics for a century. Can the same lens predict what else must be true when something new shows up in AI? We chose AI first because anyone can run the experiments on an ordinary computer."],
+  ["Pick a symmetry every transformer has", "Scaling the query up and the key down by the same amount leaves every attention score unchanged. It's in every attention head of every transformer, so a law built on it applies everywhere."],
+  ["Work out the law", "Noether says the balance |query|² − |key|² is kept by ideal learning. Working the algebra for real learning gave the exact leak per step (η² times the difference of the squared pushes), how weight decay drains it, and that Adam obeys no such law."],
+  ["Test it where you control everything", "A small attention model trained on Shakespeare. The per-step law matched to rounding error, smaller steps leaked less, and weight decay drained the balance exactly on schedule."],
+  ["Test it in a real model", "Pythia, a family of language models trained in public with saved snapshots. The symmetry is exact there (output change 0.0), and the per-step law held in all 24 heads to about 1 part in 50 million."],
+  ["See what real training did", "Under Adam, every head of Pythia 14M lost its balance. It started even and ended with the key side about 8 times bigger."],
+  ["Check the literature, and replicate", "A paper from October 2026 had already measured this drift in Pythia. I reproduced its headline number, 1.864 against its 1.86. That shows the measurements are right and marks which part is already known."],
+  ["Write predictions before looking", "Five predictions were written down before the data they were tested on was downloaded or run. Two held, one held partly and two failed. The failures showed that the direction of the drift isn't a law."],
+  ["Follow the surprise", "The key side grew mainly through a part of its bias that attention can't use. Its true push is zero, so learning can't explain the growth. Testing Adam in a small model, it moved that direction about a million times more than plain learning did."],
+  ["Check the literature again", "A June 2026 paper shows Adam drifts along directions the model can't see, in general. Not yet shown: that this is what grew the key bias in real pretrained models, or that the size of the drift depends on rounding precision. That narrower question became the open lead."],
+  ["Step back to the bigger question", "Physics keeps some quantities for free. Living things pay to keep theirs. That contrast became the stakes hypothesis, which links this work to basal cognition."],
+];
+
+const hypotheses: [string, string, string, string][] = [
+  ["H1", "The exact laws hold inside real language models.", "Supported", "Symmetry exact (0.0). Per-step law within 1 part in 50 million across 24 heads of Pythia 14M."],
+  ["H2", "Adam, amplified by rounding noise, moves directions the loss can't see, and this is what grew the key bias in Pythia.", "Partly supported", "Shown in a small model: about a million times more drift under Adam than plain learning, and strongly dependent on precision. Not yet shown in a real training run."],
+  ["H3", "Something in the training recipe decides which side wins, the query or the key.", "Open", "The key side won in Pythia 14M to 410M. The query side won in Pythia 1B and GPT-2."],
+  ["H4", "Stakes can be measured as the effort a system must spend to hold a quantity no symmetry holds for it.", "Proposed", "A toy model only (Worked example 5). The test is an agent built with a setpoint it must pay to keep."],
+];
+
+const next: [string, string][] = [
+  ["Retrain Pythia 14M three ways", "Same data and seed in 32-bit, 16-bit, and 16-bit with a larger Adam epsilon. If H2 is right, the invisible key bias grows most in 16-bit and least with the larger epsilon. This fits on one cloud GPU."],
+  ["Remove the key bias", "Train with the invisible part of the key bias deleted. If it only ever carried noise, the loss curve should not change."],
+  ["Explain Pythia 1B", "Compare its recipe line by line with 14M to 410M and test the candidates one at a time in a small model."],
+  ["Build the first agent with stakes", "A small agent that must spend effort to keep an internal value near a setpoint while doing a task, compared with the same agent whose value is held for free. Measure what changes in what it learns and how it acts."],
+];
+
+export default function PaperPlan() {
+  return (
+    <div className="max-w-[860px]">
+      <p className="text-base text-mute">Working draft: the foundation for a paper. Every number here comes from the runs in this Lab.</p>
+      <h2 className="display mt-3 text-3xl md:text-4xl">Broken balances: Noether&apos;s theorem as a tool for finding what AI training does when nothing is watching</h2>
+
+      <H>The main idea</H>
+      <P>
+        Every symmetry in a model&apos;s design comes with a quantity that ideal learning must keep, by Noether&apos;s theorem. Real learning breaks those laws in ways that can be calculated exactly. The gap between what the law says and what
+        actually happened is a measuring tool: it shows what the optimizer did that learning did not ask for. Pointed at a real language model, that tool found something growing that learning can&apos;t explain.
+      </P>
+      <P>
+        The same lens points beyond AI. Physics keeps some quantities for free, through symmetry. Living things have to pay to keep theirs. The paper proposes that this difference is a way to measure stakes: what a system has to lose.
+      </P>
+
+      <H>What is being tested</H>
+      <div className="mt-4 space-y-3">
+        {hypotheses.map(([id, claim, status, evidence]) => (
+          <div key={id} className="grid gap-2 rounded-2xl border border-line bg-card p-4 md:grid-cols-[3em_minmax(0,1fr)_9em]">
+            <span className="display text-xl">{id}</span>
+            <div>
+              <p className="text-lg font-semibold">{claim}</p>
+              <p className="mt-1 text-base">{evidence}</p>
+            </div>
+            <span className={`text-base font-semibold md:text-right ${status === "Supported" ? "text-accent" : status === "Open" || status === "Proposed" ? "text-mute" : "text-rosa"}`}>{status}</span>
+          </div>
+        ))}
+      </div>
+
+      <H>The symmetries</H>
+      <P>Three symmetries carry the work. Each is a change the model can&apos;t notice, and each comes with something that ideal learning keeps.</P>
+      <ul className="mt-3 max-w-[70ch] list-disc space-y-3 pl-6 text-lg">
+        <li>
+          <strong>Rescaling.</strong> Multiply the query weights by any number and divide the key weights by it. What&apos;s kept: <C /> = |<A>W<sub>q</sub></A>|² − |<B>W<sub>k</sub></B>|².
+        </li>
+        <li>
+          <strong>Shift.</strong> Add the same number to every score in a row. The shares stay the same. What&apos;s kept: anything that only moves every score together, such as the invisible part of the key bias, gets no push at all.
+        </li>
+        <li>
+          <strong>Kept at a cost (the contrast).</strong> A quantity no symmetry protects, which a system must spend effort to hold. This is where basal cognition comes in.
+        </li>
+      </ul>
+      <P>The law that ties them together, for one plain learning step of size <Eta />:</P>
+      <Eq say="The balance moves only by the tiny last term. Ideal learning, with endlessly small steps, would keep it exactly.">
+        change in <C /> = <Eta>η</Eta>² × ( |push on <A>query</A>|² − |push on <B>key</B>|² )
+      </Eq>
+
+      <H>How we got here</H>
+      <P>The paper&apos;s method is the path the work took, in this order.</P>
+      <ol className="mt-4 space-y-4">
+        {genesis.map(([t, d], i) => (
+          <li key={t} className="grid grid-cols-[2.5em_minmax(0,1fr)] gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-base font-semibold text-paper">{i + 1}</span>
+            <div>
+              <p className="display text-lg">{t}</p>
+              <p className="mt-1 text-lg">{d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <H>Building on Google&apos;s research</H>
+      <P>Two Google DeepMind papers studied the exact part of the transformer this work measures, from the engineering side. This research adds the symmetry lens to their findings and makes predictions they did not.</P>
+      <div className="mt-4 space-y-4">
+        <div className="rounded-2xl border border-line bg-card p-5">
+          <a href="https://arxiv.org/abs/2309.14322" target="_blank" rel="noopener noreferrer" className="display text-lg text-accent underline underline-offset-4">Wortsman, Liu, Xiao and others (Google DeepMind), Small-scale proxies for large-scale Transformer training instabilities (2023)</a>
+          <p className="mt-2 text-lg"><strong>What they found.</strong> Large models fail when attention scores blow up, and the blow-up comes from the query and key weights growing in size, not from them lining up better. Normalizing the queries and keys (qk-layernorm) fixes it. They also found that gradients shrink toward Adam&apos;s epsilon as models grow, which makes updates too small.</p>
+          <p className="mt-2 text-lg"><strong>What this research adds.</strong> The Noether lens says the query-minus-key balance is exactly what Adam leaves unprotected, so it predicts which weights are free to grow and by how much per step. It also predicts that qk-layernorm swaps one symmetry for two: each side&apos;s size stops mattering on its own, so under ideal learning each side&apos;s size is kept separately. That is a testable claim about why their fix works.</p>
+        </div>
+        <div className="rounded-2xl border border-line bg-card p-5">
+          <a href="https://arxiv.org/abs/2407.05872" target="_blank" rel="noopener noreferrer" className="display text-lg text-accent underline underline-offset-4">Everett, Xiao, Wortsman and others (Google DeepMind), Scaling Exponents Across Parameterizations and Optimizers (2024)</a>
+          <p className="mt-2 text-lg"><strong>What they found.</strong> Adam&apos;s epsilon, the tiny number added to avoid dividing by zero, matters at scale. They proposed Adam-atan2, which removes epsilon and makes Adam scale-invariant.</p>
+          <p className="mt-2 text-lg" id="atan2-result"><strong>What this research adds.</strong> Along a direction the loss can&apos;t see, epsilon is the only thing that limits how far noise moves the weights. Remove it and the limit is gone. So the lens predicts that Adam-atan2 drifts along invisible directions at least as much as Adam, probably more. Worked example 4 tests it. The prediction held: in 64-bit arithmetic, Adam-atan2 drifted about 10 billion times more than Adam.</p>
+        </div>
+      </div>
+
+      <H>What comes next</H>
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {next.map(([t, d]) => (
+          <div key={t} className="rounded-2xl border border-line bg-card p-5">
+            <p className="display text-lg">{t}</p>
+            <p className="mt-2 text-lg">{d}</p>
+          </div>
+        ))}
+      </div>
+
+      <H>Limits to be honest about</H>
+      <ul className="mt-3 max-w-[70ch] list-disc space-y-2 pl-6 text-lg">
+        <li>The controlled experiments use small models and few random seeds.</li>
+        <li>That rounding noise grew Pythia&apos;s key bias is a hypothesis: Pythia&apos;s own training run hasn&apos;t been repeated.</li>
+        <li>The stakes model is a toy, not a result.</li>
+        <li>Two literature searches are not a full review. The general effect, Adam drifting along invisible directions, is already published (Shirodkar, June 2026).</li>
+      </ul>
+    </div>
+  );
+}
