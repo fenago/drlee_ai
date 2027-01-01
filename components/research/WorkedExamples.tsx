@@ -140,15 +140,15 @@ const EXAMPLES: Example[] = [
           The per-step law is the same too: change in <C /> = <Eta>η</Eta>²(|<Ga />|² − |<Gb />|²).
         </Step>
         <Step n={4} title="Test it in a real model">
-          I loaded Pythia 14M, a real language model, in double precision and ran all three checks on all 24 of its attention heads:
+          I loaded Pythia 14M, a real language model, in 64-bit arithmetic and ran all three checks on all 24 of its attention heads:
           <ul className="mt-2 list-disc space-y-1 pl-6">
-            <li>Triple every query, third every key: the output changed by <strong>0.0</strong>. Triple only the queries: <strong>10.4</strong>. The symmetry is exact in the real model.</li>
-            <li>Forty real learning steps with plain gradient descent: the formula predicted each head&apos;s change to within about <strong>1 part in 50 million</strong>.</li>
-            <li>The real training run (Adam, 143,000 steps): all <strong>24 of 24</strong> heads lost their balance. They started even and ended with the key side about 8 times bigger.</li>
+            <li>Triple every query, third every key: the output changed by <strong>0.00000000003</strong>, which is rounding error. Triple only the queries: <strong>21.8</strong>. The symmetry is real in the real model.</li>
+            <li>Forty real learning steps with plain gradient descent: the formula predicted each head&apos;s change to within about <strong>1 part in 3 million</strong>.</li>
+            <li>The real training run (Adam, 143,000 steps): all <strong>24 of 24</strong> heads lost their balance. They started even and ended with the key side about 8 times bigger, once the bias is counted.</li>
           </ul>
         </Step>
         <Step n={5} title="Check against the published paper">
-          Kim&apos;s paper reports the most lopsided layer of Pythia 410M at a log-ratio of 1.86. I measured <strong>1.864</strong>. Two independent measurements agree, so the pipeline can be trusted.
+          Kim&apos;s paper reports the most lopsided layer of Pythia 410M at a log-ratio of 1.86. I measured <strong>1.864</strong>. Two independent measurements agree, so the pipeline can be trusted. That number counts the weights alone, and on weights alone the query side is the larger one. The key side only comes out ahead when its bias is counted, which is Example 3.
         </Step>
       </>
     ),
@@ -202,7 +202,7 @@ const EXAMPLES: Example[] = [
     ),
     result: (
       <>
-        The mechanism is confirmed in a small model: Adam moves a direction the loss can&apos;t see. A June 2026 paper (Shirodkar, Dead-Direction Conditioners) shows this kind of drift in general. What hasn&apos;t been shown is that it grew the key bias in a real
+        The mechanism is confirmed in a small model: Adam moves a direction the loss can&apos;t see. Recent papers show this kind of drift in general (Shirodkar 2026; Han and others 2026; Sun and Wang 2026). What hasn&apos;t been shown is that it grew the key bias in a real
         pretrained model, or how much it depends on rounding precision. Pythia trained in noisier 16-bit arithmetic, and that part is not proven yet.
       </>
     ),
@@ -251,14 +251,14 @@ const EXAMPLES: Example[] = [
             <li>Plain learning: about <strong>0.00000002</strong>. Essentially never moves.</li>
             <li>Adam with a larger ε (10⁻⁶): about <strong>0.0001</strong>.</li>
             <li>Adam with the default ε (10⁻⁸): about <strong>0.011</strong>.</li>
-            <li>Adam-atan2, no ε: about <strong>0.17</strong>, roughly <strong>16 times</strong> more than default Adam.</li>
+            <li>Adam-atan2, no ε: about <strong>0.18</strong>, roughly <strong>17 times</strong> more than default Adam.</li>
           </ul>
-          All four reached nearly the same training loss (2.38 to 2.46), so the extra drift bought nothing. It&apos;s pure movement along a direction the model can&apos;t use.
+          All four reached nearly the same training loss (about 2.4 to 2.5), so the extra drift bought nothing. It&apos;s pure movement along a direction the model can&apos;t use.
         </Step>
         <Step n={5} title="Then in 64-bit, where rounding noise is far smaller">
           <ul className="mt-2 list-disc space-y-1 pl-6">
             <li>Adam with the default ε: about <strong>0.00000000002</strong>. The noise is now far below ε, so the brake stops almost all of it.</li>
-            <li>Adam-atan2: about <strong>0.17</strong>, the same as in 32-bit. With no brake, even tiny noise gets a full step.</li>
+            <li>Adam-atan2: about <strong>0.19</strong>, the same as in 32-bit. With no brake, even tiny noise gets a full step.</li>
           </ul>
           That&apos;s roughly <strong>10 billion times</strong> more drift. Higher precision protects ordinary Adam from this drift. It doesn&apos;t protect Adam-atan2.
         </Step>
