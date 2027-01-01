@@ -7,9 +7,8 @@ import type { Sale } from "@/lib/admin";
 import { Card, Columns, Funnel, Stat } from "@/components/charts/charts";
 import { AdsSetup, adsUrl } from "./AdsSetup";
 import { google, useGoogle } from "./google";
-import { Days, link, out, SampleNote, SampleSwitch } from "./insights";
+import { Days, link, out } from "./insights";
 import { PLAN_KEY } from "./Keywords";
-import { sampleAds, sampleVisits } from "./sampleAds";
 import { api, Empty, field, getSales, Problem, rpc, small, Table, Tag, useMe, Wait } from "./shared";
 
 type Ready = Extract<AdsData, { state: "ready" }>;
@@ -51,38 +50,36 @@ export default function Ads() {
   const me = useMe();
   const g = useGoogle();
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<AdsData | null>(null);
+  const [d, setD] = useState<AdsData | null>(null);
   const [visits, setVisits] = useState<Visits | null>(null);
   const [sales, setSales] = useState<Sale[] | null>(null);
   const [property, setProperty] = useState("");
-  const [sample, setSample] = useState(false);
   const [wrong, setWrong] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const boss = me.role !== "manager";
 
-  const load = useCallback((): (() => void) | undefined => {
-    if (sample) return undefined;
+  const load = useCallback((): (() => void) => {
     let here = true;
     setWrong("");
-    api<AdsData>(`ads?days=${days}`).then((x) => here && setReal(x)).catch((e) => here && setWrong(e.message));
+    api<AdsData>(`ads?days=${days}`).then((x) => here && setD(x)).catch((e) => here && setWrong(e.message));
     return () => {
       here = false;
     };
-  }, [days, sample]);
+  }, [days]);
   useEffect(() => load(), [load]);
   useEffect(() => {
     getSales().then((x) => setSales(x.sales)).catch((): void => undefined);
     rpc<{ ga_property?: string }>("admin_settings").then((s) => setProperty(s.ga_property ?? "")).catch((): void => undefined);
   }, []);
   useEffect(() => {
-    if (!property || !g.connected || sample) return;
+    if (!property || !g.connected) return;
     let here = true;
     getVisits(property, days).then((x) => here && setVisits(x)).catch(() => here && setVisits(null));
     return () => {
       here = false;
     };
-  }, [property, g.connected, days, sample]);
+  }, [property, g.connected, days]);
 
   const act = async (body: object, done: string) => {
     setBusy(true);
@@ -101,29 +98,26 @@ export default function Ads() {
     if (window.confirm(`Turn on "${c.name}"?\n\nGoogle will charge your card, up to ${usd(c.total ?? 0)} in total. You can turn it off any time, but clicks you've already had are yours to pay for.`)) void act({ id: c.id, on: true, total: c.total }, `${c.name} is on. Google usually reviews a new ad within a day before it shows.`);
   };
 
-  const d = sample ? sampleAds(days) : real;
   const since = Date.now() / 1000 - days * 86400;
-  const paid = sample ? [] : (sales ?? []).filter((s) => s.status === "paid" && s.ad && s.at >= since);
+  const paid = (sales ?? []).filter((s) => s.status === "paid" && s.ad && s.at >= since);
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
         <div className="flex flex-wrap items-center gap-x-6">
-          <SampleSwitch on={sample} set={setSample} />
           <a href={adsUrl} {...out} className={link}>
             Open Google Ads
           </a>
         </div>
       </div>
-      {sample && <SampleNote />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void load()} />}
+      {wrong && <Problem text={wrong} retry={() => void load()} />}
       {note && (
         <p role="status" className="rounded-2xl border border-line bg-card p-4 font-semibold">
           {note}
         </p>
       )}
-      {!d ? !wrong && <Wait /> : d.state !== "ready" ? <AdsSetup why={d} /> : <Results d={d} visits={sample ? sampleVisits : visits} paid={paid} hasSales={sample || !!sales} act={boss && !sample && !busy ? { flip, block: (id, text) => void act({ id, block: text }, `Your ad won't show for "${text}" anymore.`) } : null} />}
-      {boss && <Builder ready={!sample && real?.state === "ready"} made={(name) => { setNote(`${name} is ready and switched off. Look it over, then turn it on when you want it to start.`); load(); }} />}
+      {!d ? !wrong && <Wait /> : d.state !== "ready" ? <AdsSetup why={d} /> : <Results d={d} visits={visits} paid={paid} hasSales={!!sales} act={boss && !busy ? { flip, block: (id, text) => void act({ id, block: text }, `Your ad won't show for "${text}" anymore.`) } : null} />}
+      {boss && <Builder ready={d?.state === "ready"} made={(name) => { setNote(`${name} is ready and switched off. Look it over, then turn it on when you want it to start.`); load(); }} />}
     </div>
   );
 }

@@ -4,9 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AdDraft, clicksFor, decodeFile, Fit, KeywordSet, KeywordSummary, LIMITS, Missing, Ranked, readPlannerFile, typicalBid } from "@/lib/ads";
 import { Stat } from "@/components/charts/charts";
-import { link, SampleNote, SampleSwitch } from "./insights";
+import { link } from "./insights";
 import { AdsSetup, plannerUrl } from "./AdsSetup";
-import { sampleSet, sampleSummaries } from "./sampleAds";
 import { api, Empty, field, Problem, saveCsv, small, Tag, useMe, Wait, when } from "./shared";
 
 /** Where the picked keywords wait while the Google Ads page opens. */
@@ -18,7 +17,6 @@ type Page = { set: KeywordSet; draft: AdDraft; asks: string[] };
 export default function Keywords() {
   const me = useMe();
   const [slug, setSlug] = useState("");
-  const [sample, setSample] = useState(false);
   const [budget, setBudget] = useState(30);
   const [list, setList] = useState<KeywordSummary[] | null>(null);
   const [page, setPage] = useState<Page | null>(null);
@@ -31,7 +29,6 @@ export default function Keywords() {
   const boss = me.role !== "manager";
 
   const load = useCallback(() => {
-    if (sample) return;
     let here = true;
     setWrong("");
     if (slug) setPage(null);
@@ -39,7 +36,7 @@ export default function Keywords() {
     return () => {
       here = false;
     };
-  }, [slug, sample]);
+  }, [slug]);
   useEffect(() => load(), [load]);
   useEffect(() => () => void (stop.current = true), []);
 
@@ -96,8 +93,7 @@ export default function Keywords() {
     setBusy("");
   };
 
-  const set = sample ? sampleSet(slug) : page?.set;
-  const sums = sample ? sampleSummaries(me.classes) : list;
+  const set = page?.set;
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -112,13 +108,11 @@ export default function Keywords() {
             ))}
           </select>
         </label>
-        <SampleSwitch on={sample} set={setSample} />
       </div>
-      {sample && <SampleNote />}
-      {!sample && missing && <AdsSetup why={missing} forKeywords />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void load()} />}
+      {missing && <AdsSetup why={missing} forKeywords />}
+      {wrong && <Problem text={wrong} retry={() => void load()} />}
 
-      {boss && !sample && (
+      {boss && (
         <div className="flex flex-wrap items-end gap-3">
           {slug ? (
             <>
@@ -152,7 +146,7 @@ export default function Keywords() {
       {slug ? (
         set ? (
           set.rows.length ? (
-            <One key={`${slug}${set.at}${sample}`} set={set} budget={budget} setBudget={setBudget} canAdvertise={boss && !sample} name={me.classes.find((c) => c.slug === slug)!.name} price={Math.min(...me.classes.find((c) => c.slug === slug)!.prices.map((p) => p.price))} />
+            <One key={`${slug}${set.at}`} set={set} budget={budget} setBudget={setBudget} canAdvertise={boss} name={me.classes.find((c) => c.slug === slug)!.name} price={Math.min(...me.classes.find((c) => c.slug === slug)!.prices.map((p) => p.price))} />
           ) : (
             <Empty>
               No numbers for this one yet. Press Get numbers from Google. Until Google approves the site, you can download them from{" "}
@@ -165,8 +159,8 @@ export default function Keywords() {
         ) : (
           !wrong && <Wait />
         )
-      ) : sums ? (
-        <All sums={sums} budget={budget} setBudget={setBudget} open={setSlug} />
+      ) : list ? (
+        <All sums={list} budget={budget} setBudget={setBudget} open={setSlug} />
       ) : (
         !wrong && <Wait />
       )}

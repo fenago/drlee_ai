@@ -5,8 +5,7 @@ import Link from "next/link";
 import type { Search as SearchData, SearchSide } from "@/lib/admin";
 import { bingTools, googleApi, searchConsole, searchConsoleUsers } from "@/lib/searchLinks";
 import { Card, Lines, Stat } from "@/components/charts/charts";
-import { Days, link, out, SampleNote, SampleSwitch, Step } from "./insights";
-import { sampleSearch } from "./sample";
+import { Days, link, out, Step } from "./insights";
 import { api, Empty, Problem, Table, Tag, useLoad, Wait, when } from "./shared";
 
 type Ready = Extract<SearchSide, { state: "ready" }>;
@@ -23,26 +22,23 @@ const num = (n: number) => n.toLocaleString("en-US");
 
 export default function Search() {
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<SearchData | null>(null);
+  const [d, setD] = useState<SearchData | null>(null);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
   const get = useCallback(() => {
-    if (sample) return;
     let here = true;
     setWrong("");
     setBusy(true);
     api<SearchData>(`search?days=${days}`)
-      .then((x) => here && setReal(x))
+      .then((x) => here && setD(x))
       .catch((e) => here && setWrong(e.message))
       .finally(() => here && setBusy(false));
     return () => {
       here = false;
     };
-  }, [days, sample]);
+  }, [days]);
   useEffect(() => get(), [get]);
 
-  const d = sample ? sampleSearch(days) : real;
   const on = d ? engines.flatMap((e) => (d[e.id].state === "ready" ? [{ ...e, x: d[e.id] as Ready }] : [])) : [];
   const labels = on[0]?.x.daily.map((r) => r[0]) ?? [];
   const chart = (title: string, note: string, k: 1 | 2) => (
@@ -55,7 +51,6 @@ export default function Search() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
         <div className="flex flex-wrap items-center gap-x-6">
-          <SampleSwitch on={sample} set={setSample} />
           {engines.map((e) => (
             <a key={e.id} href={e.url} {...out} className={link}>
               Open {e.tool}
@@ -63,12 +58,11 @@ export default function Search() {
           ))}
         </div>
       </div>
-      {sample && <SampleNote />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void get()} />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
       {!d ? (
         !wrong && <Wait />
       ) : (
-        <div className={`space-y-12 transition-opacity ${busy && !sample ? "opacity-60" : ""}`}>
+        <div className={`space-y-12 transition-opacity ${busy ? "opacity-60" : ""}`}>
           {on.length > 0 && (
             <div className="grid gap-6 xl:grid-cols-2">
               {chart("Clicks each day", "People who clicked through to your site from the results.", 1)}
@@ -81,7 +75,7 @@ export default function Search() {
               <section key={e.id}>
                 <h2 className="mb-4 text-2xl font-bold">{e.name}</h2>
                 {x.state === "ready" ? <Side e={e} x={x} /> : <NotYet e={e} x={x} retry={() => void get()} />}
-                {e.id === "bing" && x.state === "ready" && !sample && <AskBing />}
+                {e.id === "bing" && x.state === "ready" && <AskBing />}
               </section>
             );
           })}
