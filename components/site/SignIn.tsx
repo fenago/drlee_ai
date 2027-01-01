@@ -33,7 +33,7 @@ function countSignIn(u: User) {
   }
 }
 
-// A paid chapter sends people here to sign in, then they go back to it (see BookGate.tsx).
+// A paid chapter or the research Lab sends people here to sign in, then they go back to it (see BookGate.tsx).
 // Someone switching accounts is still signed in when they arrive, so they aren't sent back until they sign in again.
 function nextStop() {
   try {
@@ -41,7 +41,7 @@ function nextStop() {
     const next = sessionStorage.getItem(NEXT);
     sessionStorage.removeItem(TRYING_NEXT);
     sessionStorage.removeItem(NEXT);
-    return next && /^\/read\/[a-z0-9-]+\/\d+$/.test(next) ? next : null;
+    return next && /^(\/read\/[a-z0-9-]+\/\d+|\/research\/lab)$/.test(next) ? next : null;
   } catch {
     return null;
   }
