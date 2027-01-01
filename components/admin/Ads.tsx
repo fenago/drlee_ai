@@ -297,7 +297,7 @@ const lines = (t: string) => t.split("\n").map((x) => x.trim()).filter(Boolean);
 
 function Builder({ ready, made }: { ready: boolean; made: (name: string) => void }) {
   const { classes } = useMe();
-  const [slug, setSlug] = useState("vibe-marketing");
+  const [slug, setSlug] = useState("get-traffic-to-your-app");
   const [heads, setHeads] = useState("");
   const [descs, setDescs] = useState("");
   const [keys, setKeys] = useState("");
@@ -332,7 +332,7 @@ function Builder({ ready, made }: { ready: boolean; made: (name: string) => void
     }
     if (saved?.total) setTotal(saved.total);
     if (saved?.maxClick) setMaxClick(Math.min(saved.maxClick, saved.total ?? 30));
-    void start(saved?.slug ?? "vibe-marketing", saved?.keywords).then(() => saved && document.getElementById("new-ad")?.scrollIntoView());
+    void start(saved?.slug ?? "get-traffic-to-your-app", saved?.keywords).then(() => saved && document.getElementById("new-ad")?.scrollIntoView());
   }, [start]);
 
   const plan: AdPlan = { slug, headlines: lines(heads), descriptions: lines(descs), keywords: lines(keys), blocked: lines(blocked), total, days, maxClick, places };
