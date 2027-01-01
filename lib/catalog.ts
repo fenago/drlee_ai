@@ -62,7 +62,7 @@ export const classes = data.classes as CatalogClass[];
 /** The ones Dr. Lee wants out front, in the order to take them. */
 export const flagships = (data.flagships as string[][]).map(([id, line]) => ({ line, c: classes.find((c) => c.id === id)! }));
 /** What someone joining a live cohort with no dates yet agrees to. The same words go on the page and at checkout. */
-export const COHORT_TBA = "The live cohort's dates aren't set yet. Every chapter opens as soon as you join, and we'll email you the dates. Your 14-day money-back guarantee starts the day of the first live session.";
+export const COHORT_TBA = "Every chapter opens as soon as you join. Joining the live cohort? Its dates aren't set yet. We'll email them to you, and your 14-day money-back guarantee starts the day of the first live session.";
 export const isFlagship = (c: CatalogClass) => flagships.some((f) => f.c.id === c.id);
 export const openClasses = classes.filter((c) => c.status === "open");
 export const soonClasses = classes.filter((c) => c.status === "soon");
