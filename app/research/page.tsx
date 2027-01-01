@@ -41,14 +41,14 @@ const pairs = [
 ];
 
 const facts = [
-  ["0.0", "How much the model's answers changed when every query was tripled and every key cut to a third. The symmetry is real in a real model. Tripling only the query changed them by 10.4."],
-  ["1 in 50 million", "How closely the math predicted, step by step, how that balance moves during real training with plain gradient descent, in all 24 attention heads of a real Pythia model."],
-  ["24 of 24", "Heads where the balance broke by the end of real training with Adam, the optimizer almost everyone uses. At birth it was even. By the end the key side was about 8 times bigger."],
-  ["1.864", "My number for the most lopsided layer of Pythia 410M. A separate study published in October 2026 reports 1.86. The same answer from two teams means the measurement can be trusted."],
+  ["Rounding error", "How much the model's answers changed when every query was tripled and every key cut to a third: 0.00000000003, which is only rounding. Tripling only the query changed them by 21.8. The symmetry is real in a real model."],
+  ["1 in 3 million", "How closely the math predicted, step by step, how that balance moves during real training with plain gradient descent, in all 24 attention heads of a real Pythia model."],
+  ["24 of 24", "Heads where the balance broke by the end of real training with Adam, the optimizer almost everyone uses. At birth it was even. By the end the key side was about 8 times bigger, once its bias is counted."],
+  ["1.864", "My number for the most lopsided layer of Pythia 410M. A separate study published in October 2026 reports 1.86. The same answer from two teams means the measurement can be trusted. This number counts the weights alone, where the query side is the larger one."],
 ];
 
 const questions = [
-  ["Which direction does AI training really push, and why?", "Whether the key side or the query side wins changes from model to model: Pythia 14M to 410M go one way, Pythia 1B and GPT-2 the other. Same code, different outcome. Something in the recipe decides it, and nobody has said what."],
+  ["Which direction does AI training really push, and why?", "The balance broke badly in Pythia 14M to 410M and barely moved in Pythia 1B and GPT-2. One recipe difference is on record: Pythia 1B was trained in a different 16-bit number format (bf16) from its smaller siblings (fp16). Whether that is the cause hasn't been tested."],
   ["Does noise, not learning, move parts of today's AI?", "Part of the key bias can't change a single attention score, so learning never pushes it. Yet it grew 50 times larger than the key weights in Pythia. My small tests point at Adam magnifying rounding noise. The next step is to prove it in the real models."],
   ["What would it take to give an AI something at stake?", "Physics conserves things for free. Life has to spend energy to keep things steady. If an agent had a quantity it must spend effort to hold, and the math could measure that effort, would that be the start of stakes? That's the bridge to basal cognition, and it's the question I care most about."],
 ];
@@ -187,7 +187,7 @@ export default function ResearchPage() {
                   that noise up to a full step. In a small test, starting that bias at zero, Adam moved it about a million times more than plain gradient descent did.
                 </p>
                 <p className="mt-4 text-lg text-white/85">
-                  <strong>What&apos;s still missing:</strong> proof that this is what happened inside Pythia, and why Pythia 1B didn&apos;t do it with the same code. A June 2026 paper shows that Adam drifts along
+                  <strong>What&apos;s still missing:</strong> proof that this is what happened inside Pythia, and why Pythia 1B didn&apos;t do it. Its one documented difference is the 16-bit number format it trained in. A June 2026 paper shows that Adam drifts along
                   directions a model can't see, in general. Not yet shown: that this is what grew the key bias in real pretrained models, or that its size depends on rounding precision. That makes it a lead, not yet a discovery.
                 </p>
               </div>

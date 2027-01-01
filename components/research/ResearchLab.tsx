@@ -209,12 +209,12 @@ function cards(d: Results): Card[] {
   const small = d.seeds.filter((r) => Math.abs(r.sgd) < 0.05 * Math.abs(r.adam)).length;
   const typical = (d.seeds.reduce((a, r) => a + Math.abs(r.sgd) / Math.abs(r.adam), 0) / d.seeds.length) * 100;
   return [
-    { id: "1", s: "pass", t: "The symmetry is real in Pythia", sym: "Query ×c, key ÷c", math: "scores unchanged, so the output is unchanged", wrong: "Any change in the output", res: `Change: ${rm.both_change}. Control, query only ×3: ${rm.query_only_change.toFixed(1)}.` },
+    { id: "1", s: "pass", t: "The symmetry is real in Pythia", sym: "Query ×c, key ÷c", math: "scores unchanged, so the output is unchanged", wrong: "A change bigger than rounding error", res: `Change: ${rm.both_change.toExponential(0)} (rounding). Control, query only ×3: ${rm.query_only_change.toFixed(1)}.` },
     { id: "2", s: "pass", t: "Exact law for every step", sym: "Same", math: "ΔC = η²(|g_q|² − |g_k|²) each step", wrong: "A mismatch bigger than rounding", res: `Small model: worst ${d.scan[d.scan.length - 1].err.toExponential(1)}. Real Pythia, 24 heads × 40 steps: worst ${rm.max_rel_err.toExponential(1)}.` },
     { id: "3", s: "pass", t: "Drift shrinks with the step size", sym: "Same", math: "over the same training time, drift ∝ step size", wrong: "A slope far from 1", res: `Measured slope ${d.slope.toFixed(2)} across four step sizes.` },
     { id: "4", s: "pass", t: "Weight decay drains it on schedule", sym: "Same", math: "C ← (1−ηλ)² C + η²(…)", wrong: "The final value is off", res: `Predicted ${d.wd[d.wd.length - 1][2].toFixed(6)}, measured ${d.wd[d.wd.length - 1][1].toFixed(6)}.` },
     { id: "A", s: "part", t: "The key side wins in bigger Pythias", sym: "Adam breaks the law", math: "at least 75% of heads key-bigger in 160M, 410M and 1B", wrong: "Any model under 75%", res: `160M ${pct("160m@143000")}, 410M ${pct("410m@143000")}, 1B ${pct("1b@143000")}.` },
-    { id: "B", s: "fail", t: "The same in GPT-2", sym: "Same", math: "at least 75% key-bigger", wrong: "Under 75%", res: `GPT-2 ${pct("gpt2")}. The query side wins there.` },
+    { id: "B", s: "fail", t: "The same in GPT-2", sym: "Same", math: "at least 75% key-bigger", wrong: "Under 75%", res: `GPT-2 ${pct("gpt2")}. It stays close to even there.` },
     { id: "C", s: "fail", t: "Adam pushes it the same way every time", sym: "Same", math: "the balance falls in at least 15 of 20 fresh runs", wrong: "Fewer than 15", res: `Fell in ${fell} of 20. The direction isn't fixed.` },
     { id: "D", s: "pass", t: "Plain gradient descent holds it", sym: "Same", math: "drift under 5% of Adam's in all 20 runs", wrong: "Any run over 5%", res: `${small} of 20. Typically ${typical.toFixed(1)}% of Adam's.` },
     { id: "E", s: "pass", t: "Adam moves what the loss can't see", sym: "Key bias shift: invisible to attention", math: "true signal 0, so plain descent never moves it; Adam scales noise up", wrong: "Adam moves it no more than plain descent", res: `Adam, 32-bit: ${d.blind["adam-float32"].final.toExponential(1)}. Plain: ${d.blind["sgd-float32"].final.toExponential(0)}. About a million times more.` },
@@ -266,8 +266,8 @@ function Scoreboard({ d }: { d: Results }) {
         ))}
       </div>
       <h2 className="display mt-10 text-2xl">What the failures taught</h2>
-      <p className="mt-3 max-w-[64ch] text-lg"><strong>Which way the balance tips isn&apos;t a law.</strong> The law only says the balance is free to drift under Adam. Pythia 1B and GPT-2 tipped the other way, and in the small model Adam pushed it down in only {d.seeds.filter((r) => r.adam < 0).length} of 20 runs.</p>
-      <p className="mt-3 max-w-[64ch] text-lg"><strong>The invisible bias explains the split.</strong> The key side won in Pythia 14M to 410M through the key bias&apos;s invisible part. In Pythia 1B that part stayed small, about {d.bias["1b@143000"].kb_free.toFixed(1)} against {d.bias["14m@143000"].kb_free.toFixed(0)} in 14M. Why 1B is different with the same code is the next open question.</p>
+      <p className="mt-3 max-w-[64ch] text-lg"><strong>Which way the balance tips isn&apos;t a law.</strong> The law only says the balance is free to drift under Adam. Pythia 1B and GPT-2 stayed close to even, and in the small model Adam pushed it down in only {d.seeds.filter((r) => r.adam < 0).length} of 20 runs.</p>
+      <p className="mt-3 max-w-[64ch] text-lg"><strong>The invisible bias explains the split.</strong> The key side won in Pythia 14M to 410M through the key bias&apos;s invisible part. In Pythia 1B that part stayed small, about {d.bias["1b@143000"].kb_free.toFixed(1)} against {d.bias["14m@143000"].kb_free.toFixed(0)} in 14M. One recipe difference is on record: Pythia 1B trained in bf16 where the others used fp16. Testing whether that is the cause is the next step.</p>
     </>
   );
 }

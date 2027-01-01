@@ -12,9 +12,9 @@ const genesis: [string, string][] = [
   ["Pick a symmetry every transformer has", "Scaling the query up and the key down by the same amount leaves every attention score unchanged. It's in every attention head of every transformer, so a law built on it applies everywhere."],
   ["Work out the law", "Noether says the balance |query|² − |key|² is kept by ideal learning. Working the algebra for real learning gave the exact leak per step (η² times the difference of the squared pushes), how weight decay drains it, and that Adam obeys no such law."],
   ["Test it where you control everything", "A small attention model trained on Shakespeare. The per-step law matched to rounding error, smaller steps leaked less, and weight decay drained the balance exactly on schedule."],
-  ["Test it in a real model", "Pythia, a family of language models trained in public with saved snapshots. The symmetry is exact there (output change 0.0), and the per-step law held in all 24 heads to about 1 part in 50 million."],
-  ["See what real training did", "Under Adam, every head of Pythia 14M lost its balance. It started even and ended with the key side about 8 times bigger."],
-  ["Check the literature, and replicate", "A paper from October 2026 had already measured this drift in Pythia. I reproduced its headline number, 1.864 against its 1.86. That shows the measurements are right and marks which part is already known."],
+  ["Test it in a real model", "Pythia, a family of language models trained in public with saved snapshots. The symmetry holds there to rounding error, and the per-step law held in all 24 heads to about 1 part in 3 million."],
+  ["See what real training did", "Under Adam, every head of Pythia 14M lost its balance. It started even and ended with the key side about 8 times bigger, counting its bias."],
+  ["Check the literature, and replicate", "A paper from October 2026 had already measured this drift in Pythia. I reproduced its headline number, 1.864 against its 1.86 (weights only, where the query side is the larger). That shows the measurements are right and marks which part is already known."],
   ["Write predictions before looking", "Five predictions were written down before the data they were tested on was downloaded or run. Two held, one held partly and two failed. The failures showed that the direction of the drift isn't a law."],
   ["Follow the surprise", "The key side grew mainly through a part of its bias that attention can't use. Its true push is zero, so learning can't explain the growth. Testing Adam in a small model, it moved that direction about a million times more than plain learning did."],
   ["Check the literature again", "A June 2026 paper shows Adam drifts along directions the model can't see, in general. Not yet shown: that this is what grew the key bias in real pretrained models, or that the size of the drift depends on rounding precision. That narrower question became the open lead."],
@@ -22,16 +22,16 @@ const genesis: [string, string][] = [
 ];
 
 const hypotheses: [string, string, string, string][] = [
-  ["H1", "The exact laws hold inside real language models.", "Supported", "Symmetry exact (0.0). Per-step law within 1 part in 50 million across 24 heads of Pythia 14M."],
+  ["H1", "The exact laws hold inside real language models.", "Supported", "Symmetry holds to rounding error. Per-step law within 1 part in 3 million across 24 heads of Pythia 14M."],
   ["H2", "Adam, amplified by rounding noise, moves directions the loss can't see, and this is what grew the key bias in Pythia.", "Partly supported", "Shown in a small model: about a million times more drift under Adam than plain learning, and strongly dependent on precision. Not yet shown in a real training run."],
-  ["H3", "Something in the training recipe decides which side wins, the query or the key.", "Open", "The key side won in Pythia 14M to 410M. The query side won in Pythia 1B and GPT-2."],
+  ["H3", "Something in the training recipe decides which side wins, the query or the key.", "Open", "The balance broke in Pythia 14M to 410M and stayed close to even in Pythia 1B and GPT-2. Pythia 1B trained in bf16; the smaller ones in fp16."],
   ["H4", "Stakes can be measured as the effort a system must spend to hold a quantity no symmetry holds for it.", "Proposed", "A toy model only (Worked example 5). The test is an agent built with a setpoint it must pay to keep."],
 ];
 
 const next: [string, string][] = [
-  ["Retrain Pythia 14M three ways", "Same data and seed in 32-bit, 16-bit, and 16-bit with a larger Adam epsilon. If H2 is right, the invisible key bias grows most in 16-bit and least with the larger epsilon. This fits on one cloud GPU."],
+  ["Retrain Pythia 14M three ways", "Same data and seed in 32-bit, fp16, bf16, and fp16 with a larger Adam epsilon. If H2 is right, the invisible key bias grows least in 32-bit and with the larger epsilon. Comparing fp16 with bf16 tests the one documented difference between Pythia 1B and the rest. This fits on one cloud GPU."],
   ["Remove the key bias", "Train with the invisible part of the key bias deleted. If it only ever carried noise, the loss curve should not change."],
-  ["Explain Pythia 1B", "Compare its recipe line by line with 14M to 410M and test the candidates one at a time in a small model."],
+  ["Explain Pythia 1B", "Its one documented difference is the number format: bf16 where the others used fp16. Test that first, then compare the rest of the recipe line by line."],
   ["Build the first agent with stakes", "A small agent that must spend effort to keep an internal value near a setpoint while doing a task, compared with the same agent whose value is held for free. Measure what changes in what it learns and how it acts."],
 ];
 
