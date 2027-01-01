@@ -7,8 +7,10 @@ import { eventGroups, keyEvents } from "@/lib/events";
 import { Card, Columns, Flow, Funnel, Gauge, Goal, Heat, Lines, RankBars, scoreZones, Split, Stat } from "@/components/charts/charts";
 import { google, useGoogle } from "./google";
 import { SearchCards } from "./Search";
-import { dayNames, hourNames, longHours, sampleBehavior, sampleChecks, sampleErrors, sampleEvents, sampleTraffic } from "./sample";
 import { api, Empty, field, Problem, rpc, small, Table, Tag, useLoad, useMe, Wait, when } from "./shared";
+
+const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const hourNames = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`);
 
 type Settings = Partial<Record<"ga_id" | "ga_property" | "posthog_token" | "posthog_project" | "posthog_host" | "posthog_replay" | "sentry_dsn" | "sentry_org", string>>;
 const getSettings = () => rpc<Settings>("admin_settings");
@@ -23,18 +25,6 @@ export const Days = ({ days, set }: { days: number; set: (n: number) => void }) 
       </button>
     ))}
   </div>
-);
-
-/** Switches a page to made-up numbers, so the charts can be seen before there are visitors. */
-export const SampleSwitch = ({ on, set }: { on: boolean; set: (b: boolean) => void }) => (
-  <button type="button" aria-pressed={on} onClick={() => set(!on)} className="min-h-[44px] font-semibold text-accent underline underline-offset-4">
-    {on ? "Back to my real numbers" : "Show me with sample numbers"}
-  </button>
-);
-export const SampleNote = () => (
-  <p role="status" className="rounded-2xl border-2 border-dashed border-accent p-4 text-lg">
-    <strong>These are sample numbers.</strong> They&apos;re made up to show you the charts. None of them are yours.
-  </p>
 );
 
 const NeedsGoogle = ({ g, why }: { g: ReturnType<typeof useGoogle>; why: string }) => g.checking ? <Wait /> : (
@@ -203,35 +193,33 @@ export function Traffic() {
   const g = useGoogle();
   const { data: s, error, load } = useLoad(getSettings);
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<TrafficData | null>(null);
+  const [t, setT] = useState<TrafficData | null>(null);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
   const property = s?.ga_property;
 
   const get = useCallback(() => {
-    if (!property || !g.connected || sample) return;
+    if (!property || !g.connected) return;
     let here = true;
     setWrong("");
     setBusy(true);
     getTraffic(property, days)
-      .then((x) => here && setReal(x))
+      .then((x) => here && setT(x))
       .catch((e) => here && setWrong(e.message))
       .finally(() => here && setBusy(false));
     // The live part keeps itself fresh while the page is in front of you.
     const tick = setInterval(() => {
-      if (document.visibilityState === "visible") void getNow(property).then((x) => here && setReal((old) => old && { ...old, ...x })).catch((): void => undefined);
+      if (document.visibilityState === "visible") void getNow(property).then((x) => here && setT((old) => old && { ...old, ...x })).catch((): void => undefined);
     }, 30000);
     return () => {
       here = false;
       clearInterval(tick);
     };
-  }, [property, days, g.connected, sample]);
+  }, [property, days, g.connected]);
   useEffect(() => get(), [get]);
 
   if (error) return <Problem text={error} retry={() => void load()} />;
   if (!s) return <Wait />;
-  const t = sample ? sampleTraffic(days) : real;
   const ready = !!property && g.connected;
 
   const diff = t && t.before ? Math.round(((t.visitors - t.before) / t.before) * 100) : null;
@@ -240,20 +228,18 @@ export function Traffic() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
         <div className="flex flex-wrap items-center gap-x-6">
-          <SampleSwitch on={sample} set={setSample} />
           <a href="https://analytics.google.com/" {...out} className={link}>
             Open Google Analytics
           </a>
         </div>
       </div>
-      {sample && <SampleNote />}
-      {!sample && !property && <NotSetUp what="Google Analytics" />}
-      {!sample && property && !g.connected && <NeedsGoogle g={g} why="Connect your Google account to see your numbers here. Google asks for this about once an hour, to keep them private." />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void get()} />}
+      {!property && <NotSetUp what="Google Analytics" />}
+      {property && !g.connected && <NeedsGoogle g={g} why="Connect your Google account to see your numbers here. Google asks for this about once an hour, to keep them private." />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
       {!t ? (
         ready && !wrong && <Wait />
       ) : (
-        <div className={`space-y-6 transition-opacity ${busy && !sample ? "opacity-60" : ""}`}>
+        <div className={`space-y-6 transition-opacity ${busy ? "opacity-60" : ""}`}>
           <div className="grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
             <Stat label="Visitors" value={t.visitors.toLocaleString("en-US")} trend={t.daily} change={diff === null ? null : { pct: diff, than: `the ${days} days before` }} means={diff === null ? `People who came in the last ${days} days.` : undefined} />
             <Stat label="Came for the first time" value={t.fresh.toLocaleString("en-US")} means="New people finding you." />
@@ -279,7 +265,7 @@ export function Traffic() {
             <Flow links={t.paths} left="They came from" right="They landed on" />
           </Card>
           <Card title="The busiest times" note="When people visit, in your time zone. Good times to post or send an email." head={["Day", ...hourNames]} rows={t.hours.map((r, i) => [dayNames[i], ...r])}>
-            <Heat rows={dayNames} cols={longHours} values={t.hours} unit="visits" colEvery={6} />
+            <Heat rows={dayNames} cols={hourNames} values={t.hours} unit="visits" colEvery={6} />
           </Card>
           <div className="grid gap-6 xl:grid-cols-2">
             <Card title="Most opened pages">
@@ -339,29 +325,27 @@ export function Events() {
   const g = useGoogle();
   const { data: s, error, load } = useLoad(getSettings);
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<EventData | null>(null);
+  const [d, setD] = useState<EventData | null>(null);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
   const property = s?.ga_property;
   const get = useCallback(() => {
-    if (!property || !g.connected || sample) return;
+    if (!property || !g.connected) return;
     let here = true;
     setWrong("");
     setBusy(true);
     getEvents(property, days)
-      .then((x) => here && setReal(x))
+      .then((x) => here && setD(x))
       .catch((e) => here && setWrong(e.message))
       .finally(() => here && setBusy(false));
     return () => {
       here = false;
     };
-  }, [property, days, g.connected, sample]);
+  }, [property, days, g.connected]);
   useEffect(() => get(), [get]);
 
   if (error) return <Problem text={error} retry={() => void load()} />;
   if (!s) return <Wait />;
-  const d = sample ? sampleEvents(days) : real;
   const seen = d?.seen;
   const extra = Array.from(seen?.keys() ?? []).filter((n) => !eventName.has(n));
   const count = (name: string, k: "times" | "people") => (seen ? (seen.get(name)?.[k] ?? 0).toLocaleString("en-US") : "");
@@ -370,15 +354,13 @@ export function Events() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
-        <SampleSwitch on={sample} set={setSample} />
       </div>
-      {sample && <SampleNote />}
-      {!sample && !property && <NotSetUp what="Google Analytics" />}
-      {!sample && property && !g.connected && <NeedsGoogle g={g} why="Connect your Google account to see the counts. The list below is everything being recorded." />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void get()} />}
+      {!property && <NotSetUp what="Google Analytics" />}
+      {property && !g.connected && <NeedsGoogle g={g} why="Connect your Google account to see the counts. The list below is everything being recorded." />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
       {!d && property && g.connected && !wrong && <Wait />}
       {d && seen && (
-        <div className={`space-y-6 transition-opacity ${busy && !sample ? "opacity-60" : ""}`}>
+        <div className={`space-y-6 transition-opacity ${busy ? "opacity-60" : ""}`}>
           <h2 className="pt-2 text-xl font-bold">The five that matter most, day by day</h2>
           <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
             {keyEvents.map((k) => (
@@ -428,29 +410,27 @@ export function Events() {
 export function Behavior() {
   const { data: s, error: e1, load } = useLoad(getSettings);
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<BehaviorData | null>(null);
+  const [d, setD] = useState<BehaviorData | null>(null);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
   const token = s?.posthog_token;
   const get = useCallback(() => {
-    if (!token || sample) return;
+    if (!token) return;
     let here = true;
     setWrong("");
     setBusy(true);
     api<BehaviorData>(`behavior?days=${days}`)
-      .then((x) => here && setReal(x))
+      .then((x) => here && setD(x))
       .catch((e) => here && setWrong(e.message))
       .finally(() => here && setBusy(false));
     return () => {
       here = false;
     };
-  }, [days, token, sample]);
+  }, [days, token]);
   useEffect(() => get(), [get]);
 
   if (e1) return <Problem text={e1} retry={() => void load()} />;
   if (!s) return <Wait />;
-  const d = sample ? sampleBehavior(days) : real;
   const home = `https://${s.posthog_host === "eu" ? "eu" : "us"}.posthog.com${s.posthog_project ? `/project/${s.posthog_project}` : ""}`;
   const more: [string, string, string][] = [
     ["Recordings", s.posthog_replay === "on" ? "Watch real visits like a video. What people type is hidden." : "Off right now. You can turn them on in Connections.", `${home}/replay`],
@@ -462,11 +442,9 @@ export function Behavior() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
-        <SampleSwitch on={sample} set={setSample} />
       </div>
-      {sample && <SampleNote />}
-      {!sample && !token && <NotSetUp what="PostHog" />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void get()} />}
+      {!token && <NotSetUp what="PostHog" />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
       {!d ? (
         token && !wrong && <Wait />
       ) : !d.ready ? (
@@ -477,7 +455,7 @@ export function Behavior() {
           </Link>
         </div>
       ) : (
-        <div className={`space-y-6 transition-opacity ${busy && !sample ? "opacity-60" : ""}`}>
+        <div className={`space-y-6 transition-opacity ${busy ? "opacity-60" : ""}`}>
           <div className="grid gap-6 xl:grid-cols-[1.2fr_1fr]">
             <Card title="From visitor to buyer" note="The biggest drop is the place to fix first.">
               <Funnel steps={[["Came to the site", d.visitors], ["Opened a masterclass", d.looked], ["Started checkout", d.checkout], ["Bought", d.bought]]} />
@@ -547,29 +525,27 @@ export function Behavior() {
 export function Errors() {
   const { data: s, error: e1, load } = useLoad(getSettings);
   const [days, setDays] = useState(28);
-  const [real, setReal] = useState<ErrorData | null>(null);
+  const [d, setD] = useState<ErrorData | null>(null);
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
   const on = !!s?.sentry_dsn;
   const get = useCallback(() => {
-    if (!on || sample) return;
+    if (!on) return;
     let here = true;
     setWrong("");
     setBusy(true);
     api<ErrorData>(`errors?days=${days}`)
-      .then((x) => here && setReal(x))
+      .then((x) => here && setD(x))
       .catch((e) => here && setWrong(e.message))
       .finally(() => here && setBusy(false));
     return () => {
       here = false;
     };
-  }, [days, on, sample]);
+  }, [days, on]);
   useEffect(() => get(), [get]);
 
   if (e1) return <Problem text={e1} retry={() => void load()} />;
   if (!s) return <Wait />;
-  const d = sample ? sampleErrors(days) : real;
   const total = d?.ready ? d.daily.reduce((n, x) => n + x[1], 0) : 0;
   const today = d?.ready ? d.daily[d.daily.length - 1][1] : 0;
   return (
@@ -577,15 +553,13 @@ export function Errors() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Days days={days} set={setDays} />
         <div className="flex flex-wrap items-center gap-x-6">
-          <SampleSwitch on={sample} set={setSample} />
           <a href={`https://${s.sentry_org ? `${s.sentry_org}.` : ""}sentry.io/issues/`} {...out} className={link}>
             Open Sentry
           </a>
         </div>
       </div>
-      {sample && <SampleNote />}
-      {!sample && !on && <NotSetUp what="Sentry" />}
-      {!sample && wrong && <Problem text={wrong} retry={() => void get()} />}
+      {!on && <NotSetUp what="Sentry" />}
+      {wrong && <Problem text={wrong} retry={() => void get()} />}
       {!d ? (
         on && !wrong && <Wait />
       ) : !d.ready ? (
@@ -596,7 +570,7 @@ export function Errors() {
           </Link>
         </div>
       ) : (
-        <div className={`space-y-6 transition-opacity ${busy && !sample ? "opacity-60" : ""}`}>
+        <div className={`space-y-6 transition-opacity ${busy ? "opacity-60" : ""}`}>
           <div className="grid gap-6 xl:grid-cols-[1fr_2fr]">
             <Card title="Right now">
               <Gauge
@@ -731,7 +705,6 @@ export function Health() {
   const [device, setDevice] = useState<Device>("mobile");
   const [busy, setBusy] = useState(false);
   const [wrong, setWrong] = useState("");
-  const [sample, setSample] = useState(false);
 
   const go = async () => {
     setBusy(true);
@@ -748,17 +721,12 @@ export function Health() {
 
   if (error) return <Problem text={error} retry={() => void load()} />;
   if (!data) return <Wait />;
-  const shown = sample ? sampleChecks(path, device) : data;
-  const past = shown.filter((c) => c.path === path && c.device === device);
+  const past = data.filter((c) => c.path === path && c.device === device);
   const last = past[0];
   const line = past.slice(0, 20).reverse();
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
-        <SampleSwitch on={sample} set={setSample} />
-      </div>
-      {sample && <SampleNote />}
-      {!g.connected && !sample && <NeedsGoogle g={g} why="Connect your Google account to run a check. It's free, and Google asks again about once an hour." />}
+      {!g.connected && <NeedsGoogle g={g} why="Connect your Google account to run a check. It's free, and Google asks again about once an hour." />}
       <div className={g.connected ? "flex flex-wrap items-end gap-4" : "hidden"}>
         <label className="min-w-[240px] flex-1 font-semibold sm:max-w-[380px]">
           Page
@@ -824,12 +792,12 @@ export function Health() {
       ) : (
         !busy && <Empty>This page hasn&apos;t been checked yet on a {device === "mobile" ? "phone" : "computer"}.</Empty>
       )}
-      {shown.length > 0 && (
+      {data.length > 0 && (
         <section>
           <h2 className="mb-3 text-xl font-bold">Past checks, out of 100</h2>
           <Table
             head={["When", "Page", "On", "Speed", "Easy to use", "Built safely", "Found by Google"]}
-            rows={shown.slice(0, 20).map((c) => ({
+            rows={data.slice(0, 20).map((c) => ({
               key: String(c.id),
               cells: [when(c.at), nameOf(c.path), c.device === "mobile" ? "Phone" : "Computer", c.result.scores.performance, c.result.scores.accessibility, c.result.scores["best-practices"], c.result.scores.seo],
             }))}
