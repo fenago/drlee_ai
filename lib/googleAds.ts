@@ -1,5 +1,5 @@
 import { googleEmail, googlePass } from "@/lib/googlePass";
-import { AdPlan, AdsData, Campaign, change, EVERYWHERE, Keyword, Missing, Place, SUFFIX } from "@/lib/ads";
+import { AdPlan, AdsData, Campaign, Review, Slice, change, EVERYWHERE, Keyword, Missing, Place, SUFFIX } from "@/lib/ads";
 
 // Server only. Talks to the Google Ads API as the site's own Google identity (GOOGLE_SERVICE_ACCOUNT).
 // There's no developer token: Google ended those in September 2026, and now approves the Google Cloud project instead.
@@ -76,9 +76,11 @@ interface Row {
   customer?: { id: string; descriptiveName?: string; currencyCode?: string; timeZone?: string; manager?: boolean; testAccount?: boolean; status?: string };
   campaign?: { id: string; name: string; status: string; primaryStatus?: string; primaryStatusReasons?: string[]; startDateTime?: string; endDateTime?: string; finalUrlSuffix?: string };
   campaignBudget?: { period?: string; amountMicros?: string; totalAmountMicros?: string };
-  adGroupCriterion?: { keyword?: { text: string } };
+  adGroupCriterion?: { keyword?: { text: string }; primaryStatus?: string; primaryStatusReasons?: string[] };
+  adGroupAd?: { policySummary?: { approvalStatus?: string; reviewStatus?: string; policyTopicEntries?: { topic?: string; type?: string }[] } };
+  geoTargetConstant?: { resourceName: string; name: string };
   searchTermView?: { searchTerm: string; status: string };
-  segments?: { date: string };
+  segments?: { date: string; device?: string; hour?: number; geoTargetRegion?: string };
   metrics?: Record<string, string | number | undefined>;
 }
 const search = async (a: Pick<Account, "id" | "ask">, query: string) =>
@@ -185,15 +187,72 @@ const plus = (iso: string, days: number) => new Date(Date.parse(iso) + days * 86
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const words = (s: string) => s.toLowerCase().replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
 
+const KEYWORD_NOTE: Record<string, string> = {
+  AD_GROUP_CRITERION_DISAPPROVED: "Google turned it down",
+  AD_GROUP_CRITERION_RARELY_SERVED: "Too few people search this",
+  AD_GROUP_CRITERION_LOW_QUALITY: "Google thinks the page isn't a close match",
+  AD_GROUP_CRITERION_UNDER_REVIEW: "Google is checking it",
+  AD_GROUP_CRITERION_PENDING_REVIEW: "Google is checking it",
+  AD_GROUP_CRITERION_BELOW_FIRST_PAGE_BID: "Your top price is too low for page one",
+  AD_GROUP_CRITERION_RESTRICTED: "Google limits where it can show",
+  AD_GROUP_CRITERION_PAUSED: "Switched off",
+  AD_GROUP_CRITERION_PAUSED_DUE_TO_LOW_ACTIVITY: "Google switched it off, too few searches",
+};
+const keywordNote = (c: Row["adGroupCriterion"]) => (c?.primaryStatusReasons ?? []).map((r) => KEYWORD_NOTE[r]).find(Boolean) ?? (!c?.primaryStatus || c.primaryStatus === "ELIGIBLE" ? "Ready to show" : words(c.primaryStatus));
+
+/** One answer for a campaign's ads. One approved ad is enough for it to run. */
+export function reviewOf(rows: Row[]): Review {
+  const all = rows.map((r) => r.adGroupAd?.policySummary ?? {});
+  const has = (k: "approvalStatus" | "reviewStatus", ...v: string[]) => all.some((x) => v.includes(x[k] ?? ""));
+  const why = () => Array.from(new Set(all.flatMap((x) => (x.policyTopicEntries ?? []).filter((t) => t.type !== "DESCRIPTIVE" && t.type !== "BROADENING").map((t) => words(t.topic ?? ""))))).filter(Boolean);
+  if (!all.length) return { is: "none", why: [] };
+  if (has("approvalStatus", "APPROVED")) return { is: "approved", why: [] };
+  if (has("approvalStatus", "APPROVED_LIMITED", "AREA_OF_INTEREST_ONLY")) return { is: "limited", why: why() };
+  if (has("reviewStatus", "REVIEW_IN_PROGRESS", "UNDER_APPEAL", "ELIGIBLE_MAY_SERVE") || !has("approvalStatus", "DISAPPROVED")) return { is: "checking", why: [] };
+  return { is: "refused", why: why() };
+}
+
+/** Adds rows up by name. */
+function slices(rows: Row[], name: (r: Row) => string): Slice[] {
+  const m = new Map<string, Slice>();
+  for (const r of rows) {
+    const k = name(r), x = m.get(k) ?? [k, 0, 0, 0];
+    m.set(k, [k, x[1] + n(r.metrics?.impressions), x[2] + n(r.metrics?.clicks), x[3] + dollars(r.metrics?.costMicros)]);
+  }
+  return Array.from(m.values()).sort((a, b) => b[1] - a[1]);
+}
+const DEVICE: Record<string, string> = { MOBILE: "Phone", DESKTOP: "Computer", TABLET: "Tablet", CONNECTED_TV: "TV" };
+const HOUR = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
+
 export async function report(a: Account, days: number): Promise<Extract<AdsData, { state: "ready" }>> {
   const last = today(a.zone);
   const first = plus(last, 1 - days);
   const span = `segments.date BETWEEN '${first}' AND '${last}'`;
-  const [ever, daily, kw, terms] = await Promise.all([
+  const sums = "metrics.cost_micros, metrics.clicks, metrics.impressions";
+  // Extra detail. If Google won't answer one of these, the rest of the page still works.
+  const extra = (q: string) =>
+    search(a, q).catch((e): null => {
+      console.error("Google Ads detail:", e instanceof NotReady ? JSON.stringify(e.why) : e);
+      return null;
+    });
+  const where = async () => {
+    const rows = await extra(`SELECT campaign.id, segments.geo_target_region, ${sums} FROM user_location_view WHERE ${span}`);
+    const ids = Array.from(new Set((rows ?? []).map((r) => r.segments?.geoTargetRegion).filter((x): x is string => !!x && /^geoTargetConstants\/\d+$/.test(x))));
+    const names = ids.length ? await extra(`SELECT geo_target_constant.resource_name, geo_target_constant.name FROM geo_target_constant WHERE geo_target_constant.resource_name IN (${ids.map((x) => `'${x}'`).join(", ")})`) : [];
+    const by = new Map((names ?? []).map((r) => [r.geoTargetConstant!.resourceName, r.geoTargetConstant!.name]));
+    return rows && names && slices(rows, (r) => by.get(r.segments?.geoTargetRegion ?? "") ?? "Somewhere else");
+  };
+  const [ever, daily, kw, terms, mine, ads, missed, devices, hours, places] = await Promise.all([
     search(a, "SELECT campaign.id, campaign.name, campaign.status, campaign.primary_status, campaign.primary_status_reasons, campaign.start_date_time, campaign.end_date_time, campaign.final_url_suffix, campaign_budget.period, campaign_budget.amount_micros, campaign_budget.total_amount_micros, metrics.cost_micros FROM campaign WHERE campaign.status != 'REMOVED' ORDER BY campaign.id DESC LIMIT 100"),
     search(a, `SELECT campaign.id, segments.date, metrics.cost_micros, metrics.clicks, metrics.impressions FROM campaign WHERE ${span}`),
     search(a, `SELECT campaign.id, ad_group_criterion.keyword.text, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.search_impression_share, metrics.search_top_impression_share FROM keyword_view WHERE ${span} AND metrics.impressions > 0 ORDER BY metrics.cost_micros DESC LIMIT 100`),
     search(a, `SELECT campaign.id, search_term_view.search_term, search_term_view.status, metrics.cost_micros, metrics.clicks, metrics.impressions FROM search_term_view WHERE ${span} ORDER BY metrics.cost_micros DESC LIMIT 100`),
+    extra("SELECT campaign.id, campaign.status, ad_group_criterion.keyword.text, ad_group_criterion.primary_status, ad_group_criterion.primary_status_reasons FROM ad_group_criterion WHERE ad_group_criterion.type = 'KEYWORD' AND ad_group_criterion.negative = FALSE AND ad_group_criterion.status != 'REMOVED' AND campaign.status = 'ENABLED' LIMIT 200"),
+    extra("SELECT campaign.id, ad_group_ad.policy_summary.approval_status, ad_group_ad.policy_summary.review_status, ad_group_ad.policy_summary.policy_topic_entries FROM ad_group_ad WHERE ad_group_ad.status = 'ENABLED' AND campaign.status != 'REMOVED' LIMIT 500"),
+    extra(`SELECT campaign.id, metrics.search_impression_share, metrics.search_budget_lost_impression_share, metrics.search_rank_lost_impression_share FROM campaign WHERE ${span} AND campaign.advertising_channel_type = 'SEARCH' AND campaign.status != 'REMOVED'`),
+    extra(`SELECT campaign.id, segments.device, ${sums} FROM campaign WHERE ${span}`),
+    extra(`SELECT campaign.id, segments.hour, ${sums} FROM campaign WHERE ${span}`),
+    where(),
   ]);
   const sum = new Map<string, { spent: number; clicks: number; shown: number }>();
   const dates = new Map<string, [number, number]>();
@@ -204,8 +263,13 @@ export async function report(a: Account, days: number): Promise<Extract<AdsData,
     const d = dates.get(r.segments!.date) ?? [0, 0];
     dates.set(r.segments!.date, [d[0] + cost, d[1] + clicks]);
   }
-  const share = (v: string | number | undefined) => (v === undefined ? null : Math.round(Number(v) * 100));
+  const share = (v: string | number | undefined) => (v === undefined ? null : Math.round(Number(v) * 10000) / 100);
+  const reachOf = (m: Row["metrics"]) => ({ shown: share(m?.searchImpressionShare), budget: share(m?.searchBudgetLostImpressionShare), rank: share(m?.searchRankLostImpressionShare) });
   const some = (r: Row) => ({ campaign: r.campaign!.id, spent: dollars(r.metrics?.costMicros), clicks: n(r.metrics?.clicks), shown: n(r.metrics?.impressions) });
+  const byHour = hours && new Map(slices(hours, (r) => HOUR(n(r.segments?.hour))).map((x) => [x[0], x]));
+  const key = (r: Row) => `${r.campaign!.id} ${r.adGroupCriterion!.keyword!.text.toLowerCase()}`;
+  const notes = new Map((mine ?? []).map((r) => [key(r), keywordNote(r.adGroupCriterion)]));
+  const seen = new Set(kw.map(key));
   return {
     state: "ready",
     account: { id: a.id.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"), name: a.name, money: a.money, test: a.test },
@@ -225,11 +289,17 @@ export async function report(a: Account, days: number): Promise<Extract<AdsData,
         daily: whole ? null : dollars(b.amountMicros),
         spentEver: dollars(r.metrics?.costMicros),
         ...(sum.get(c.id) ?? { spent: 0, clicks: 0, shown: 0 }),
+        review: ads && reviewOf(ads.filter((x) => x.campaign!.id === c.id)),
+        reach: missed && reachOf(missed.find((x) => x.campaign!.id === c.id)?.metrics),
       };
     }),
     daily: Array.from({ length: days }, (_, i) => plus(first, i)).map((d) => [day(d), ...(dates.get(d) ?? ([0, 0] as [number, number]))]),
-    keywords: kw.map((r) => ({ ...some(r), text: r.adGroupCriterion!.keyword!.text, share: share(r.metrics?.searchImpressionShare), top: share(r.metrics?.searchTopImpressionShare) })),
+    // The ones that have shown, then every other keyword in an ad that's on.
+    keywords: [...kw, ...(mine ?? []).filter((r) => !seen.has(key(r)))].map((r) => ({ ...some(r), text: r.adGroupCriterion!.keyword!.text, share: share(r.metrics?.searchImpressionShare), top: share(r.metrics?.searchTopImpressionShare), note: notes.get(key(r)) ?? (mine ? "Switched off" : "-") })),
     searches: terms.map((r) => ({ ...some(r), text: r.searchTermView!.searchTerm, state: r.searchTermView!.status })),
+    devices: devices && slices(devices, (r) => DEVICE[r.segments?.device ?? ""] ?? "Other").filter((x) => x[1]),
+    hours: byHour && Array.from({ length: 24 }, (_, h) => byHour.get(HOUR(h)) ?? ([HOUR(h), 0, 0, 0] as Slice)),
+    places: places && places.filter((x) => x[1]).slice(0, 10),
   };
 }
 
