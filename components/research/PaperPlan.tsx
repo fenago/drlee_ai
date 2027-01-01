@@ -22,10 +22,10 @@ const genesis: [string, string][] = [
 ];
 
 const hypotheses: [string, string, string, string][] = [
-  ["H1", "The exact laws hold inside real language models.", "Supported", "Symmetry holds to rounding error. Per-step law within 1 part in 3 million across 24 heads of Pythia 14M."],
-  ["H2", "Adam, amplified by rounding noise, moves directions the loss can't see, and this is what grew the key bias in Pythia.", "Partly supported", "Shown in a small model: about a million times more drift under Adam than plain learning, and strongly dependent on precision. Not yet shown in a real training run."],
-  ["H3", "Something in the training recipe decides which side wins, the query or the key.", "Open", "The balance broke in Pythia 14M to 410M and stayed close to even in Pythia 1B and GPT-2. Pythia 1B trained in bf16; the smaller ones in fp16."],
-  ["H4", "Stakes can be measured as the effort a system must spend to hold a quantity no symmetry holds for it.", "Proposed", "A toy model only (Worked example 5). The test is an agent built with a setpoint it must pay to keep."],
+  ["H1", "The math really works inside a real AI model: the balance moves exactly as much as the formula says, and no more.", "Supported", "It does. In the Pythia 14M language model, the formula matched the measurement to about 1 part in 3 million in all 24 places tested."],
+  ["H2", "Adam blows up rounding noise in parts of the model that can't affect its answers, and that is what made one part of Pythia grow so large.", "Partly supported", "Shown in a small model: that part moved about a million times more under Adam than under plain learning, and far less when the computer kept more digits. Not yet shown in a full-size training run."],
+  ["H3", "Something in how a model is trained decides whether its balance breaks.", "Open", "The balance broke in four sizes of Pythia and stayed close to even in Pythia 1B and GPT-2. One known difference: Pythia 1B stored its numbers in a different format (bf16) from the smaller ones (fp16)."],
+  ["H4", "Stakes can be measured: they are the work a system must keep doing to hold something steady that nothing holds steady for it.", "Proposed", "A simple model only so far (Worked example 5). The real test is an AI agent that has to work to keep one of its own values on target."],
 ];
 
 const next: [string, string][] = [
@@ -43,12 +43,27 @@ export default function PaperPlan() {
 
       <H>The main idea</H>
       <P>
-        Every symmetry in a model&apos;s design comes with a quantity that ideal learning must keep, by Noether&apos;s theorem. Real learning breaks those laws in ways that can be calculated exactly. The gap between what the law says and what
-        actually happened is a measuring tool: it shows what the optimizer did that learning did not ask for. Pointed at a real language model, that tool found something growing that learning can&apos;t explain.
+        Some changes make no difference. Turn a square a quarter turn and it looks the same. Scientists call a change like that a <strong>symmetry</strong>. Over a hundred years ago, Emmy Noether proved that every symmetry comes with
+        something that can never change, like a bank balance nobody can touch.
       </P>
       <P>
-        The same lens points beyond AI. Physics keeps some quantities for free, through symmetry. Living things have to pay to keep theirs. The paper proposes that this difference is a way to measure stakes: what a system has to lose.
+        An AI model has symmetries too: changes to its inner numbers that leave its answers exactly the same. So each one should come with a balance that stays put while the model learns. This research measures those balances in real AI
+        models. <strong>When a balance moves, something other than learning moved it.</strong> That makes the balance a kind of alarm. Pointed at a real language model, the alarm went off: part of the model had grown huge, and learning
+        can&apos;t explain why.
       </P>
+      <P>
+        The same idea reaches past AI. Physics keeps some things steady for free. A living cell has to work every second to keep itself steady, and if it stops, it dies. The paper proposes that this work is a way to measure{" "}
+        <strong>stakes</strong>: what a system has to lose. Today&apos;s AI has nothing to lose, and that may be what it&apos;s missing.
+      </P>
+
+      <H>Words you need</H>
+      <ul className="mt-3 max-w-[70ch] list-disc space-y-2 pl-6 text-lg">
+        <li><strong>Weights.</strong> The millions of numbers inside an AI model. Learning means nudging them a little at a time.</li>
+        <li><strong>Query and key.</strong> Two sets of weights that work as a pair. Together they decide how much each word pays attention to each other word.</li>
+        <li><strong>The balance.</strong> The size of the query weights minus the size of the key weights. Noether&apos;s theorem says perfect learning never changes it.</li>
+        <li><strong>Adam.</strong> The recipe almost every AI model uses to decide how big each nudge is. It is fast, but it doesn&apos;t respect the balance.</li>
+        <li><strong>Rounding noise.</strong> Computers keep only so many digits, so every answer is off by a tiny amount. Usually that doesn&apos;t matter. Sometimes it adds up.</li>
+      </ul>
 
       <H>What is being tested</H>
       <div className="mt-4 space-y-3">
@@ -65,20 +80,20 @@ export default function PaperPlan() {
       </div>
 
       <H>The symmetries</H>
-      <P>Three symmetries carry the work. Each is a change the model can&apos;t notice, and each comes with something that ideal learning keeps.</P>
+      <P>Three ideas carry the work. The first two are changes the model can&apos;t notice, and each comes with something perfect learning keeps. The third is the opposite case.</P>
       <ul className="mt-3 max-w-[70ch] list-disc space-y-3 pl-6 text-lg">
         <li>
-          <strong>Rescaling.</strong> Multiply the query weights by any number and divide the key weights by it. What&apos;s kept: <C /> = |<A>W<sub>q</sub></A>|² − |<B>W<sub>k</sub></B>|².
+          <strong>Rescaling.</strong> Multiply the query weights by any number and divide the key weights by it. The model&apos;s answers don&apos;t change. What&apos;s kept, the balance: <C /> = |<A>W<sub>q</sub></A>|² − |<B>W<sub>k</sub></B>|².
         </li>
         <li>
-          <strong>Shift.</strong> Add the same number to every score in a row. The shares stay the same. What&apos;s kept: anything that only moves every score together, such as the invisible part of the key bias, gets no push at all.
+          <strong>Shift.</strong> Add the same number to every attention score in a row, like giving every student 5 bonus points: the ranking doesn&apos;t change. So any part of the model that only moves all the scores together can&apos;t affect the answer, and learning never pushes it. One such part is hidden in the key, and it&apos;s the part that grew.
         </li>
         <li>
-          <strong>Kept at a cost (the contrast).</strong> A quantity no symmetry protects, which a system must spend effort to hold. This is where basal cognition comes in.
+          <strong>Kept at a cost (the opposite case).</strong> Something no symmetry protects, so the system has to work to hold it, the way your body works to stay at 98.6°F. This is where basal cognition comes in: the study of how even single cells act to keep themselves on target.
         </li>
       </ul>
-      <P>The law that ties them together, for one plain learning step of size <Eta />:</P>
-      <Eq say="The balance moves only by the tiny last term. Ideal learning, with endlessly small steps, would keep it exactly.">
+      <P>The formula behind the first idea, for one plain learning step of size <Eta />. A &ldquo;push&rdquo; is how hard learning is nudging that set of weights:</P>
+      <Eq say="The step size is squared, so small steps move the balance only a tiny bit. With endlessly small steps it would not move at all.">
         change in <C /> = <Eta>η</Eta>² × ( |push on <A>query</A>|² − |push on <B>key</B>|² )
       </Eq>
 

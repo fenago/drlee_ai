@@ -40,6 +40,12 @@ const pairs = [
   ["The rules don't care which way you face", "Spin is conserved", "Turn the table and nothing changes. So spin is kept, which is why a skater pulling in her arms speeds up."],
 ];
 
+const plain = [
+  ["The idea", "Some changes make no difference, like turning a square a quarter turn. Emmy Noether proved that every change like that comes with something that can never change. AI models have changes like that too, so each one should come with a balance that stays put while the model learns."],
+  ["What I do", "I measure those balances in real AI models, from the first step of training to the last. When a balance moves, something other than learning moved it. The balance works like an alarm: it shows what training did that nobody asked for."],
+  ["The hypothesis", "Two parts. First: much of what moves those balances isn't learning at all. It's tiny rounding errors in the computer, blown up by the recipe used to train the model. Second, and bigger: a living cell must work to keep itself steady, and AI doesn't. That work is a way to measure what a system has at stake."],
+];
+
 const facts = [
   ["Rounding error", "How much the model's answers changed when every query was tripled and every key cut to a third: 0.00000000003, which is only rounding. Tripling only the query changed them by 21.8. The symmetry is real in a real model."],
   ["1 in 3 million", "How closely the math predicted, step by step, how that balance moves during real training with plain gradient descent, in all 24 attention heads of a real Pythia model."],
@@ -64,8 +70,8 @@ export default function ResearchPage() {
               <p className="font-semibold text-aqua">Research</p>
               <h1 className="display mt-3 text-[clamp(2.3rem,1.5rem+2.8vw,3.8rem)]">What must stay the same when a mind learns?</h1>
               <p className="mt-5 max-w-[58ch] text-xl text-white/85">
-                My research sits where three fields meet: Noether&apos;s theorem, the physics rule that ties every symmetry to something that never changes; how AI models learn; and basal cognition, the study of
-                goal-seeking in cells and tissues. The overlap asks one question: what does a learning system keep, what does it lose, and what does it have at stake?
+                My research sits where three fields meet. Noether&apos;s theorem is the physics rule that says: if a change makes no difference, something else can never change. The second field is how AI models learn. The third is basal
+                cognition, the study of how even single cells work toward goals. Together they ask one question: when a system learns, what does it keep, what does it lose, and what does it have at stake?
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <OpenLab className="btn-iris" />
@@ -77,6 +83,18 @@ export default function ResearchPage() {
             <div className="text-white">
               <Overlap />
             </div>
+          </div>
+        </section>
+
+        <section className="wrap py-16 md:py-20">
+          <h2 className="display text-3xl md:text-5xl">The research in plain words</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {plain.map(([a, b]) => (
+              <div key={a} className="rounded-3xl border border-line bg-card p-6">
+                <p className="display text-2xl">{a}</p>
+                <p className="mt-3 text-lg">{b}</p>
+              </div>
+            ))}
           </div>
         </section>
 
