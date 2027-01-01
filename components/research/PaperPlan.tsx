@@ -26,6 +26,7 @@ const hypotheses: [string, string, string, string][] = [
   ["H2", "Adam blows up rounding noise in parts of the model that can't affect its answers, and that is what made one part of Pythia grow so large.", "Partly supported", "Shown in a small model: that part moved about a million times more under Adam than under plain learning, and far less when the computer kept more digits. Not yet shown in a full-size training run."],
   ["H3", "Something in how a model is trained decides whether its balance breaks.", "Open", "The balance broke in four sizes of Pythia and stayed close to even in Pythia 1B and GPT-2. One known difference: Pythia 1B stored its numbers in a different format (bf16) from the smaller ones (fp16)."],
   ["H4", "Stakes can be measured: they are the work a system must keep doing to hold something steady that nothing holds steady for it.", "Proposed", "A simple model only so far (Worked example 5). The real test is an AI agent that has to work to keep one of its own values on target."],
+  ["H5", "A part of a model that can't change its answers in exact math can still break it on a real computer, and deleting it is a free fix.", "Partly supported", "In four released Pythia models, deleting the invisible part of the key bias changed nothing in high precision, turned fp16 from broken to working in all four, and cut the bf16 error about 70 to 90 times in two of them (Worked example 6). Not yet repeated on a GPU or on other model families."],
 ];
 
 const next: [string, string][] = [

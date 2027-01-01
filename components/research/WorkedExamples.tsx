@@ -303,6 +303,77 @@ const EXAMPLES: Example[] = [
     result: <>This one is a toy model, not a finding. It turns &ldquo;stakes&rdquo; from a metaphor into a number that experiments can test.</>,
     takeaway: "Examples 1 to 3 show what happens when nothing protects a balance. This one asks what it would mean for an AI to have to protect one itself.",
   },
+  {
+    id: "precision",
+    status: ["New, tested on released models: 2 predictions held, 1 held partly, 1 not yet run", "done"],
+    title: "Attention Is All You Need: the number attention can't see, but the computer can",
+    paper: {
+      cite: "Vaswani, Shazeer, Parmar and others (Google), Attention Is All You Need (2017)",
+      url: "https://arxiv.org/abs/1706.03762",
+      said: "The paper that started modern AI. It introduced the transformer and its attention formula: multiply queries by keys, scale, and turn the scores into shares with softmax. Every major language model today is built on it.",
+    },
+    question: "Example 3 found a part of the key that can't change any answer in exact math. Is that still true on a real computer, which keeps only so many digits?",
+    symmetry: <>The shift symmetry again: add the same number to every score in a row and the shares don&apos;t change.</>,
+    testing: "Four predictions, written down before running: deleting the invisible part of the key bias changes nothing in high precision, and rescues the model in low precision.",
+    body: (
+      <>
+        <Step n={1} title="The formula from the paper">
+          Attention in one line:
+          <Eq say="Multiply queries by keys to get scores, shrink them by a fixed amount, turn each row of scores into shares that add to 1, and use the shares to mix the values.">
+            Attention = softmax( <A>Q</A> · <B>K</B> / √d ) · V
+          </Eq>
+          Softmax only cares about the <strong>gaps</strong> between scores. Scores of (2, 1, 0) and scores of (80,002, 80,001, 80,000) give exactly the same shares: (0.665, 0.245, 0.090).
+        </Step>
+        <Step n={2} title="On paper, a big offset is free. On a computer, it isn't">
+          To save memory and time, AI models usually run with 16-bit numbers. Those come in two kinds, and each has a weakness:
+          <ul className="mt-2 list-disc space-y-1 pl-6">
+            <li><strong>fp16</strong> can&apos;t hold anything bigger than 65,504. Go past that and the number becomes &ldquo;infinity&rdquo;, and the model&apos;s output turns into garbage.</li>
+            <li><strong>bf16</strong> can hold huge numbers but keeps only about 3 digits. To it, 80,002, 80,001 and 80,000 are all the same number.</li>
+          </ul>
+          <Eq say="The gaps were the whole message. Rounding erased them, so every word now gets an equal share.">
+            bf16 sees (80,000, 80,000, 80,000) → shares (0.333, 0.333, 0.333)
+          </Eq>
+          So an offset that means nothing in exact math can erase the part that means everything.
+        </Step>
+        <Step n={3} title="How big is the offset in real models?">
+          I measured the biggest attention score inside four finished Pythia models, then measured again after setting the invisible part of the key bias to zero:
+          <ul className="mt-2 list-disc space-y-1 pl-6">
+            <li>Pythia 14M: <strong>82,110</strong> → 131</li>
+            <li>Pythia 70M: <strong>185,800</strong> → 2,757</li>
+            <li>Pythia 160M: <strong>138,749</strong> → 893</li>
+            <li>Pythia 410M: <strong>42,602</strong> → 659</li>
+          </ul>
+          Almost all of each score is offset. It comes from the part that grew during training with no learning signal (Example 3).
+        </Step>
+        <Step n={4} title="Delete it and see what happens">
+          Same models, same text, scored by loss (lower is better). &ldquo;Reference&rdquo; is the untouched model in high precision.
+          <ul className="mt-2 list-disc space-y-1 pl-6">
+            <li><strong>High precision:</strong> deleting it changed the loss by 0 in three models and by 0.0000002 in the fourth. It really is invisible.</li>
+            <li><strong>fp16:</strong> all four untouched models broke completely (the output was &ldquo;not a number&rdquo;). After deleting, all four worked. Pythia 14M and 410M landed within 0.0001 of the reference.</li>
+            <li><strong>bf16, Pythia 14M:</strong> loss 4.87 untouched, 4.42 after deleting, against a reference of 4.41. The error fell 89 times. The model&apos;s top guess matched the reference 60% of the time before and 94% after.</li>
+            <li><strong>bf16, Pythia 410M:</strong> 3.17 untouched, 3.08 after, reference 3.08. The error fell 71 times.</li>
+            <li><strong>bf16, Pythia 70M and 160M:</strong> only a little better (1.3 and 1.7 times). These two still carry a large offset from somewhere else, so deleting the bias isn&apos;t the whole fix for them.</li>
+          </ul>
+        </Step>
+        <Step n={5} title="Score the predictions">
+          <ul className="mt-2 list-disc space-y-1 pl-6">
+            <li><strong>Held:</strong> in high precision, deleting changes nothing.</li>
+            <li><strong>Held:</strong> in fp16, at least one model is broken untouched and works after. It was all four.</li>
+            <li><strong>Held partly:</strong> in 16-bit, deleting cuts the error at least 10 times. True for fp16 everywhere and for bf16 in two models, false for bf16 in the other two.</li>
+            <li><strong>Not yet run:</strong> Pythia 1B should gain little, because its invisible bias stayed small. It needs a bigger computer than this Lab used.</li>
+          </ul>
+        </Step>
+      </>
+    ),
+    result: (
+      <>
+        A part of the model that provably can&apos;t change its answers still breaks it on a real computer, and deleting that part fixes or helps every model tested, at no cost. Others have shown that a shared offset in the keys hurts
+        low-precision attention (Cheng and others 2025; two December 2026 papers on compressed key caches), and that the key bias is redundant (Namazifar and others 2023). What looks new here is the link: in these models much of the offset
+        sits in one deletable part, and training grew it with no learning signal at all. This ran on short text, on a CPU, with one library, so it needs repeating on a GPU and on more models before it&apos;s a finding.
+      </>
+    ),
+    takeaway: "\"Invisible to the math\" is not the same as \"harmless to the machine\". The same symmetry that says a number can't matter also tells you exactly which number is safe to delete.",
+  },
 ];
 
 export default function WorkedExamples() {
@@ -310,8 +381,8 @@ export default function WorkedExamples() {
   return (
     <>
       <p className="max-w-[66ch] text-lg">
-        Five worked examples, each built on a published paper, with every step of the maths shown and explained. The first three use the same idea at growing scale: a tiny network, a real attention head, then a direction the model can&apos;t
-        see. The fourth follows up Google DeepMind&apos;s research with a new prediction and tests it. The fifth is the bridge to basal cognition. Each one shows the paper, the question, the symmetry, what&apos;s being tested, the maths and the result.
+        Six worked examples, each built on a published paper, with every step of the maths shown and explained. The first three use the same idea at growing scale: a tiny network, a real attention head, then a direction the model can&apos;t
+        see. The fourth follows up Google DeepMind&apos;s research with a new prediction and tests it. The fifth is the bridge to basal cognition. The sixth goes back to the paper that started modern AI and tests a new prediction on released models. Each one shows the paper, the question, the symmetry, what&apos;s being tested, the maths and the result.
       </p>
       <div className="mt-4"><ColorKey /></div>
       <div className="mt-6 flex flex-wrap gap-2">
