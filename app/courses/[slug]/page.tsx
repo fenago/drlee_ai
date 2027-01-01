@@ -21,7 +21,7 @@ import StoryDemo from "@/components/site/StoryDemo";
 import MindDemo from "@/components/site/MindDemo";
 import { sampleLab } from "@/lib/samples";
 import { lessonFor } from "@/lib/learn";
-import { classes, EARLY, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
+import { classes, COHORT_TBA, getClass, isFlagship, joinLink, levelLabel, listLink, money, tracks } from "@/lib/catalog";
 import { priced } from "@/lib/prices";
 import { DONE_FOR_YOU } from "@/lib/doneForYou";
 import LabCard from "@/components/site/LabCard";
@@ -69,7 +69,7 @@ export default async function ClassPage({ params }: Props) {
     ["Modules", String(c.chapters.length)],
     ...(c.hours ? ([["Time", `About ${c.hours} hours`]] as [string, string][]) : []),
     ["What you need", c.need],
-    ["Hands-on labs", "CourseLabs.io, in your browser"],
+    ["Hands-on labs", c.ownComputer ? "On your own app, with practice files for your computer" : "CourseLabs.io, in your browser"],
     ["Your AI partner", c.id === "copilot101" ? "Microsoft Copilot" : c.id === "subs" ? "Claude Code or Codex" : c.id === "consult" ? "Claude Code and Codex, together" : `${c.level === "start" ? "Claude" : "Claude Code"}, or any AI you like`],
     ...(c.gpu ? ([["Big training runs", "On a GPU you rent by the hour"]] as [string, string][]) : []),
     ...(c.runsOn ? ([["Also have ready", c.runsOn]] as [string, string][]) : []),
@@ -84,7 +84,7 @@ export default async function ClassPage({ params }: Props) {
     : [];
   const steps: [string, string, string, string][] = [
     ["1", "Understand it", "The idea underneath, explained so it sticks, with the reasons most people never hear.", "text-accent"],
-    ["2", "Build it", "Hands on the keyboard, in your own lab on CourseLabs.io, with an AI beside you. We build it, break it, and figure out why.", "text-accent"],
+    ["2", "Build it", `Hands on the keyboard, ${c.ownComputer ? "on your own computer" : "in your own lab on CourseLabs.io"}, with an AI beside you. We build it, break it, and figure out why.`, "text-accent"],
     ["3", "Make it yours", c.own ? `You do it again on your own project. Bring ${c.own}.` : "You do it again on your own project, and that's the one you keep.", "text-accent"],
   ];
 
@@ -103,7 +103,7 @@ export default async function ClassPage({ params }: Props) {
                 <Link href={`/catalog#${track.id}`} className="hover:text-aqua">{track.name}</Link>
               </nav>
               <div className="mb-5 flex flex-wrap gap-2 text-sm font-medium">
-                <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? (c.early ? "Open for early students" : "Open now") : "Coming soon"}</span>
+                <span className={`lit rounded-full px-3 py-1 text-ink ${open ? "bg-aqua" : "bg-lilac"}`}>{open ? "Open now" : "Coming soon"}</span>
                 <span className="rounded-full bg-white/10 px-3 py-1">{levelLabel[c.level]}</span>
                 {c.id === "dl" && <span className="lit rounded-2xl bg-aqua px-3 py-1 text-ink">Start here: the foundation for every AI class that follows</span>}
                 {isFlagship(c) && <span className="rounded-full bg-white px-3 py-1 text-[#0B0E17]">Flagship</span>}
@@ -206,7 +206,6 @@ export default async function ClassPage({ params }: Props) {
                   </a>
                 )}
                 {!open && <p className="mt-3 text-center text-sm text-mute">It&apos;s free to be on the list.</p>}
-                {open && c.early && <p className="mt-4 text-sm text-mute">{EARLY}</p>}
                 <dl className="mt-6 space-y-3 border-t border-line pt-5 text-sm">
                   {facts.map(([k, v]) => (
                     <div key={k} className="grid grid-cols-[7.5rem_1fr] gap-3">
@@ -284,14 +283,14 @@ export default async function ClassPage({ params }: Props) {
           />
         )}
         <SampleLab slug={c.slug} />
-        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "consult" ? "both" : c.id === "subs"} />
+        <Setup gpu={c.gpu} copilot={c.id === "copilot101"} codex={c.id === "consult" ? "both" : c.id === "subs"} ownComputer={c.ownComputer} />
 
         <section id="join" className="scroll-mt-20 bg-paper py-24">
           <div className="mx-auto max-w-[1240px] px-5 lg:px-10">
             {open ? (
               <>
                 <h2 className="display mb-10 text-4xl md:text-6xl">Three ways in</h2>
-                {c.early && <p className="-mt-4 mb-10 max-w-[62ch] text-lg text-ink">{EARLY}</p>}
+                {c.cohortTba && <p className="-mt-4 mb-10 max-w-[62ch] text-lg text-ink">{COHORT_TBA}</p>}
                 {c.headline && (
                   <div className="mb-8 rounded-3xl lit bg-iris p-[2px]">
                     <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-card p-8">
@@ -357,7 +356,7 @@ export default async function ClassPage({ params }: Props) {
               <p className="font-semibold uppercase tracking-wide text-accent">Hands-on labs · CourseLabs</p>
               <h2 id="more-labs" className="mt-2 display text-3xl md:text-4xl">Want more practice? Lab courses that go with this one</h2>
               <p className="mt-3 max-w-[60ch] text-lg text-mute">
-                This masterclass&apos;s own labs are included and run on CourseLabs. These separate lab courses, also on CourseLabs, are for more practice on your own: a real environment in your browser, with hints when you&apos;re stuck. Each is sold on CourseLabs, and some are free.
+                {c.ownComputer ? "These separate lab courses, on CourseLabs, are" : "This masterclass's own labs are included and run on CourseLabs. These separate lab courses, also on CourseLabs, are"} for more practice on your own: a real environment in your browser, with hints when you&apos;re stuck. Each is sold on CourseLabs, and some are free.
               </p>
               <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {labs.map((l) => (

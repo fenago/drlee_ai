@@ -7,12 +7,14 @@ const clouds: [string, string, string, string][] = [
 ];
 
 /** How you'll work: the lab, the AI partner, the rented GPU and the computer at home. */
-export default function Setup({ gpu = true, home = false, copilot = false, codex = false }: { gpu?: boolean; home?: boolean; copilot?: boolean; codex?: boolean | "both" }) {
+export default function Setup({ gpu = true, home = false, copilot = false, codex = false, ownComputer = false }: { gpu?: boolean; home?: boolean; copilot?: boolean; codex?: boolean | "both"; ownComputer?: boolean }) {
   const parts: [string, string, string][] = [
     [
       "The lab",
-      "CourseLabs.io",
-      "Every hands-on lab runs there, in your browser. Your workspace is already set up when you open it, so you spend your time building instead of installing.",
+      ownComputer ? "Your own app" : "CourseLabs.io",
+      ownComputer
+        ? "You do the work on the app you built, from your own computer. When something is safer to rehearse first, you get a practice app to try it on."
+        : "Every hands-on lab runs there, in your browser. Your workspace is already set up when you open it, so you spend your time building instead of installing.",
     ],
     [
       "Your partner",
