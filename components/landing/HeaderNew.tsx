@@ -39,6 +39,9 @@ export default function HeaderNew() {
           <div className="mr-2 hidden min-[1360px]:block">
             <ThemeToggle />
           </div>
+          <Link href="/research" className="mr-2 hidden whitespace-nowrap text-[15px] font-medium text-mute hover:text-accent md:block">
+            Research
+          </Link>
           <StaffLink className="mr-2 whitespace-nowrap font-medium text-mute hover:text-accent" />
           <SignInLink className="mr-2 hidden whitespace-nowrap font-medium text-ink hover:text-accent sm:block" />
           <Link href="/#build" className="btn-ink !min-h-[44px] whitespace-nowrap !px-4 !py-2 text-[15px] sm:!px-5 sm:text-base">
@@ -58,6 +61,11 @@ export default function HeaderNew() {
               </Link>
             </li>
           ))}
+          <li>
+            <Link href="/research" onClick={() => setOpen(false)} className="block py-3 text-xl font-semibold text-mute">
+              Research
+            </Link>
+          </li>
           <li>
             <SignInLink onClick={() => setOpen(false)} className="block py-3 text-xl font-semibold text-ink" />
           </li>
