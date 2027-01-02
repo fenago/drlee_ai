@@ -63,6 +63,8 @@ export default function PaperPlan() {
         <li><strong>Query and key.</strong> Two sets of weights that work as a pair. Together they decide how much each word pays attention to each other word.</li>
         <li><strong>The balance.</strong> The size of the query weights minus the size of the key weights. Noether&apos;s theorem says perfect learning never changes it.</li>
         <li><strong>Adam.</strong> The recipe almost every AI model uses to decide how big each nudge is. It is fast, but it doesn&apos;t respect the balance.</li>
+        <li><strong>Pythia.</strong> A family of AI language models, the same kind of thing as ChatGPT but much smaller. A nonprofit lab called EleutherAI built them for researchers and saved a copy at many points during training, so anyone can see how the inside changed as the model learned. &ldquo;Pythia 14M&rdquo; has about 14 million weights.</li>
+        <li><strong>GPT-2.</strong> An early language model from OpenAI (2019), small enough to study on an ordinary computer.</li>
         <li><strong>Rounding noise.</strong> Computers keep only so many digits, so every answer is off by a tiny amount. Usually that doesn&apos;t matter. Sometimes it adds up.</li>
       </ul>
 
