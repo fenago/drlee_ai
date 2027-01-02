@@ -8,6 +8,7 @@ import { experiment, type Kind } from "@/lib/research/experiment";
 import type { Paper } from "@/lib/research/triage";
 import WorkedExamples from "./WorkedExamples";
 import PaperPlan from "./PaperPlan";
+import Ideas from "./Ideas";
 
 type Pt = [number, number];
 type Results = {
@@ -28,6 +29,7 @@ const TABS = [
   ["lab", "Lab"],
   ["paper", "My paper plan"],
   ["examples", "Worked examples"],
+  ["ideas", "Ideas"],
   ["predictions", "Predictions"],
   ["scoreboard", "Scoreboard"],
   ["radar", "Radar"],
@@ -367,6 +369,7 @@ const MAP: [Tab, string, string][] = [
   ["lab", "Lab", "The first experiment. Move the sliders and watch the balance hold or break, then see the same measurement in real AI models."],
   ["paper", "My paper plan", "The outline of a paper I could write. It isn't written yet. It has the main idea, the five guesses to test, the evidence so far and the limits."],
   ["examples", "Worked examples", "Six experiments written out step by step, with the math and pictures. Each starts from a paper someone else published, named under \"Built on\"."],
+  ["ideas", "Ideas", "More research ideas, each checked against what other researchers have already published."],
   ["predictions", "Predictions", "What I wrote down before running anything, so nobody can say the answer was fitted afterwards."],
   ["scoreboard", "Scoreboard", "Which predictions held and which failed."],
   ["radar", "Radar", "New papers from other researchers, sorted so I know what to read first."],
@@ -471,7 +474,7 @@ export default function ResearchLab() {
         ))}
       </nav>
       <div className="mt-6">
-        {tab === "radar" ? <Radar token={token} /> : tab === "paper" ? <PaperPlan /> : tab === "examples" ? <WorkedExamples /> : !data ? <p role="status" className="text-lg text-mute">Loading the results…</p> : tab === "lab" ? <LabTab d={data} /> : tab === "predictions" ? <Predictions d={data} /> : <Scoreboard d={data} />}
+        {tab === "radar" ? <Radar token={token} /> : tab === "paper" ? <PaperPlan /> : tab === "examples" ? <WorkedExamples /> : tab === "ideas" ? <Ideas /> : !data ? <p role="status" className="text-lg text-mute">Loading the results…</p> : tab === "lab" ? <LabTab d={data} /> : tab === "predictions" ? <Predictions d={data} /> : <Scoreboard d={data} />}
       </div>
     </>
   );
