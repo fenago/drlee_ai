@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { A, B, C, ColorKey, Eq, Eta, Ga, Gb } from "./MathBits";
+import ExampleVisuals from "./ExampleVisuals";
 
 // Every number below was computed before it was written here; the small-model and Pythia numbers
 // come from the same runs as the rest of the Lab.
@@ -431,6 +432,7 @@ export default function WorkedExamples() {
               <li><strong>4. What that tells us.</strong> {e.noether[2]}</li>
             </ol>
           </div>
+          <ExampleVisuals id={e.id} />
           <div className="mt-4 rounded-2xl border border-line p-5">
             <p className="text-base font-semibold text-mute">Words and names in this example</p>
             <dl className="mt-2 space-y-2 text-lg">
