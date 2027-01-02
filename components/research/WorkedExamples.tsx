@@ -11,6 +11,7 @@ type Example = {
   title: string;
   paper: { cite: string; url: string; said: string };
   status: [string, "done" | "lead" | "open"];
+  why: string;
   question: string;
   symmetry: ReactNode;
   testing: string;
@@ -32,6 +33,7 @@ const Step = ({ n, title, children }: { n: number; title: string; children: Reac
 const EXAMPLES: Example[] = [
   {
     id: "balance",
+    why: "Nobody can watch a billion numbers change inside an AI model. An accountant has the same problem with a big company, and solves it with one trick: don't follow every purchase, just check that the books balance. This research uses that trick on AI. Before trusting it on a real model, we test it on the smallest network possible, one with only two numbers, where every step can be checked by hand.",
     status: ["Tested: every number reproduced", "done"],
     title: "The smallest network there is, and the balance it can't lose",
     paper: {
@@ -39,13 +41,13 @@ const EXAMPLES: Example[] = [
       url: "https://arxiv.org/abs/2012.04728",
       said: "Symmetries in a network's design give Noether-style conserved quantities while it learns, and finite steps and weight decay break them in ways you can predict.",
     },
-    question: "If a network can be rescaled without changing its answers, what does learning have to keep the same?",
+    question: "Is there a \"books must balance\" rule for a learning network, and is it exact?",
     symmetry: (
       <>
         Multiply <A /> by any number and divide <B /> by the same number. The network gives the same answer.
       </>
     ),
-    testing: "Whether the balance a² − b² stays put, and whether the exact formula predicts how much one real step moves it.",
+    testing: "I trained the two-number network for one step by hand. Then I checked two things: did the balance land where the rule says, and did a simple formula predict the tiny change exactly?",
     body: (
       <>
         <Step n={1} title="The network">
@@ -97,11 +99,12 @@ const EXAMPLES: Example[] = [
         </Step>
       </>
     ),
-    result: <>Every number matched the math exactly. The balance is kept perfectly by ideal, smooth learning and leaks by an amount you can calculate in advance.</>,
-    takeaway: "This is the whole method in miniature: find what the model can't tell apart, name what must be kept, predict how real training breaks it, then check.",
+    result: <>Every number matched the formula exactly. Perfectly smooth learning would keep the books balanced forever. Real learning, which moves in small jumps, lets a little leak out, and you can calculate how much before it happens.</>,
+    takeaway: "The rule is exact, to the last decimal. That gives us one number to watch in place of billions. If that number moves more than the formula allows, something other than learning is at work. Every later example uses this same check on bigger and bigger models.",
   },
   {
     id: "attention",
+    why: "Attention is the part of an AI model that decides which words matter to which. ChatGPT, Claude and Gemini are all built from it. This example takes the books-balance rule from Example 1 and asks whether it holds inside a real language model that researchers everywhere download and study, and whether the standard way of training AI respects it.",
     status: ["Tested in Pythia and replicated (1.864 vs 1.86)", "done"],
     title: "The same balance inside every attention head",
     paper: {
@@ -109,13 +112,13 @@ const EXAMPLES: Example[] = [
       url: "https://arxiv.org/abs/2506.06194",
       said: "The first derived the exact conservation laws for an attention layer. The second measured that in real training the query and key sizes drift far apart.",
     },
-    question: "Does the Example 1 balance exist in real language models, and does real training keep it?",
+    question: "Does the balance rule hold inside a real AI model, and does real training keep the books balanced?",
     symmetry: (
       <>
         Multiply the query weights <A>W<sub>q</sub></A> by a number and divide the key weights <B>W<sub>k</sub></B> by the same number. Every attention score stays the same.
       </>
     ),
-    testing: "Whether the symmetry is exact in Pythia, whether the per-step law holds there, and what Adam does to the balance over a full training run.",
+    testing: "Three checks on a real model. Is the swap truly invisible to the model? Does the formula predict each small change? And after the model's real training, were the books still balanced?",
     body: (
       <>
         <Step n={1} title="What attention does">
@@ -152,11 +155,12 @@ const EXAMPLES: Example[] = [
         </Step>
       </>
     ),
-    result: <>The law is exact in a real model, and real training with Adam breaks it everywhere. Nothing protects the balance once Adam is doing the steps.</>,
-    takeaway: "The law isn't wrong. Real training just doesn't follow the smooth path the law assumes, and the size of the break tells you how far off that path it went.",
+    result: <>The rule is exact in a real model. But Adam, the recipe used to train it, broke the balance in all 24 places. Nothing protects the books once Adam is doing the steps.</>,
+    takeaway: "The rule holds in a real model, and standard training broke it in every one of the 24 places we looked. Nearly every AI model in the world is trained this way. So inside these models, things are moving that learning never asked for, and now there's a measuring stick for how much.",
   },
   {
     id: "invisible",
+    why: "Example 2 left a mystery. When the books went out of balance, the thing that had grown wasn't doing anything. It was a set of numbers that can't change a single decision the model makes. Picture a company whose biggest expense turns out to be a department with no job. Why would training pour growth into something useless?",
     status: ["Open lead: shown in a small model, not yet in Pythia", "lead"],
     title: "A direction the loss can't see, and why it still moves",
     paper: {
@@ -164,9 +168,9 @@ const EXAMPLES: Example[] = [
       url: "https://arxiv.org/abs/2609.34272",
       said: "In 16-bit arithmetic, rounding breaks an exact symmetry of attention and makes gradients blow up late in training.",
     },
-    question: "Why did the key side grow in Pythia, when the part that grew can't affect a single score?",
+    question: "Why did a part of the model that does nothing grow bigger than the parts that do the work?",
     symmetry: <>Add the same number to every score in a row. The attention weights (softmax) don&apos;t change at all.</>,
-    testing: "Whether the push along that direction is exactly zero, and whether Adam turns rounding noise into real movement there. This is our open lead.",
+    testing: "First, arithmetic: show that learning gives these numbers a push of exactly zero. Then an experiment: train the same small model two ways, with plain learning and with Adam (the recipe real models use), and see which one moves them anyway.",
     body: (
       <>
         <Step n={1} title="Softmax turns scores into shares">
@@ -206,10 +210,11 @@ const EXAMPLES: Example[] = [
         pretrained model, or how much it depends on rounding precision. Pythia trained in noisier 16-bit arithmetic, and that part is not proven yet.
       </>
     ),
-    takeaway: "Not everything that grows during training was learned. Some of it is the optimizer amplifying noise along directions the model is blind to. That's the lead this research follows next.",
+    takeaway: "If this is right, part of what sits inside today's AI models isn't knowledge. It's rounding error, piled up by the training recipe. That changes how to read a model: \"it grew, so the model must have learned it\" is not always true. And Example 6 shows this junk isn't harmless. It crashes real models.",
   },
   {
     id: "google",
+    why: "Google DeepMind proposed an upgrade to Adam, the recipe that trains nearly every AI model. Their upgrade removes a small safety number called epsilon. The idea from Example 3 predicts a side effect they never tested: that safety number was also quietly holding back the noise drift. Take it away and the drift should get much worse. This example makes that prediction about a top lab's method first, and then runs the test.",
     status: ["New prediction, tested: held in all 24 runs", "done"],
     title: "Following up Google: remove Adam's epsilon and the brake comes off",
     paper: {
@@ -217,9 +222,9 @@ const EXAMPLES: Example[] = [
       url: "https://arxiv.org/abs/2407.05872",
       said: "Adam's epsilon matters at scale. They propose Adam-atan2, which removes epsilon and makes Adam scale-invariant: the size of the push no longer matters, only its direction.",
     },
-    question: "What happens to a direction the loss can't see when epsilon, the one thing that limits noise there, is removed?",
+    question: "Google removed a safety number from the training recipe. Did it have a second job nobody noticed?",
     symmetry: <>The shift symmetry from Example 3: the invisible part of the key bias adds the same amount to every score, so its true push is zero.</>,
-    testing: "A prediction written down before running: Adam-atan2 drifts along the invisible direction at least as much as Adam, and a larger epsilon drifts less.",
+    testing: "I wrote the prediction down before running anything: Google's version drifts more than standard Adam, and a bigger safety number drifts less. Then I ran 24 training runs to check.",
     body: (
       <>
         <Step n={1} title="Adam's update, with the brake">
@@ -265,11 +270,11 @@ const EXAMPLES: Example[] = [
       </>
     ),
     result: <>The prediction held in all 24 runs (four optimizers, two precisions, three random starts). Removing the brake made drift along the invisible direction much bigger, a stronger brake made it smaller, and with no brake, more precision stopped helping.</>,
-    takeaway:
-      "This isn't a flaw in Google's idea, which was about scale and worked for that. It shows a side effect their paper didn't look at: on directions a model is blind to, epsilon was quietly doing a second job. That's a concrete, testable follow-up to their work, and the Noether lens is what predicted it.",
+    takeaway: "The prediction came true in all 24 runs, by a factor of about 10 billion in the most precise test. This is what a theory is for: it said where to look in someone else's work and what would be there. It isn't a flaw in Google's idea, which solved the problem they aimed at. It's a caution their paper doesn't contain, for anyone who adopts it.",
   },
   {
     id: "stakes",
+    why: "Everything so far is about what AI models fail to keep. This example turns the question around. A rock stays a rock for free. You stay alive only because your body works every second to hold its temperature, its chemistry and its shape. Stop the work and you're gone. Today's AI does no work like that. It has nothing it must fight to keep. That may be the most important thing missing from AI.",
     status: ["Proposed: toy model, next experiment", "open"],
     title: "Kept for free, or kept at a cost: a first model of stakes",
     paper: {
@@ -277,9 +282,9 @@ const EXAMPLES: Example[] = [
       url: "https://arxiv.org/abs/2601.14096",
       said: "Proposes that cognition in living and artificial systems alike works by cutting the error between where a system is and where it needs to be.",
     },
-    question: "What is the difference between a quantity physics keeps and a quantity life keeps, and can it be measured?",
+    question: "What's the difference between something that stays the same for free and something that has to fight to stay the same? Can you put a number on it?",
     symmetry: <>None. That&apos;s the point: nothing in the rules holds this quantity steady, so the system has to do it.</>,
-    testing: "A toy version of the stakes hypothesis: the effort a system spends to hold a value is a number you can compute. This is a model to build on, not a result.",
+    testing: "A simple model, not an experiment yet. Put a number on how hard a cell must work to stay warm in a cold world, and use that number as a first measure of what the cell has at stake.",
     body: (
       <>
         <Step n={1} title="Kept for free">
@@ -301,20 +306,21 @@ const EXAMPLES: Example[] = [
       </>
     ),
     result: <>This one is a toy model, not a finding. It turns &ldquo;stakes&rdquo; from a metaphor into a number that experiments can test.</>,
-    takeaway: "Examples 1 to 3 show what happens when nothing protects a balance. This one asks what it would mean for an AI to have to protect one itself.",
+    takeaway: "If stakes are a number, then \"does this AI have anything to lose?\" stops being a debate and becomes an experiment. Build an AI agent that must work to keep something, measure the work, and see whether it starts acting like it cares. That's the experiment this whole line of research is heading toward.",
   },
   {
     id: "precision",
+    why: "To make AI cheaper and faster, almost everyone runs models using small 16-bit numbers instead of big, precise ones. It cuts the memory in half. Example 3 found a set of numbers inside real models that do no work at all. This example shows those do-nothing numbers have grown so large that the small format can't hold them, and the model stops working. Then it shows the fix, which costs nothing: delete them.",
     status: ["New, tested on released models: 2 predictions held, 1 held partly, 1 not yet run", "done"],
-    title: "Attention Is All You Need: the number attention can't see, but the computer can",
+    title: "Attention Is All You Need: numbers that do nothing, and crash real AI models",
     paper: {
       cite: "Vaswani, Shazeer, Parmar and others (Google), Attention Is All You Need (2017)",
       url: "https://arxiv.org/abs/1706.03762",
       said: "The paper that started modern AI. It introduced the transformer and its attention formula: multiply queries by keys, scale, and turn the scores into shares with softmax. Every major language model today is built on it.",
     },
-    question: "Example 3 found a part of the key that can't change any answer in exact math. Is that still true on a real computer, which keeps only so many digits?",
+    question: "Can a part of the model that does nothing still break the model?",
     symmetry: <>The shift symmetry again: add the same number to every score in a row and the shares don&apos;t change.</>,
-    testing: "Four predictions, written down before running: deleting the invisible part of the key bias changes nothing in high precision, and rescues the model in low precision.",
+    testing: "I took four real, publicly released AI models and set the do-nothing numbers to zero. Before running, I wrote down what should happen. With big, precise numbers, nothing changes at all, which proves they do nothing. With small 16-bit numbers, models that were broken start working.",
     body: (
       <>
         <Step n={1} title="The formula from the paper">
@@ -336,7 +342,7 @@ const EXAMPLES: Example[] = [
           So an offset that means nothing in exact math can erase the part that means everything.
         </Step>
         <Step n={3} title="How big is the offset in real models?">
-          I measured the biggest attention score inside four finished Pythia models, then measured again after setting the invisible part of the key bias to zero:
+          I measured the biggest attention score inside four finished Pythia models, then measured again after setting the do-nothing numbers to zero. (They are the invisible part of the key bias from Example 3.)
           <ul className="mt-2 list-disc space-y-1 pl-6">
             <li>Pythia 14M: <strong>82,110</strong> → 131</li>
             <li>Pythia 70M: <strong>185,800</strong> → 2,757</li>
@@ -367,12 +373,12 @@ const EXAMPLES: Example[] = [
     ),
     result: (
       <>
-        A part of the model that provably can&apos;t change its answers still breaks it on a real computer, and deleting that part fixes or helps every model tested, at no cost. Others have shown that a shared offset in the keys hurts
+        Numbers that provably can&apos;t change the model&apos;s answers still broke it on a real computer. Deleting them fixed or helped every model tested, at no cost. Others have shown that a shared offset in the keys hurts
         low-precision attention (Cheng and others 2025; two December 2026 papers on compressed key caches), and that the key bias is redundant (Namazifar and others 2023). What looks new here is the link: in these models much of the offset
         sits in one deletable part, and training grew it with no learning signal at all. This ran on short text, on a CPU, with one library, so it needs repeating on a GPU and on more models before it&apos;s a finding.
       </>
     ),
-    takeaway: "\"Invisible to the math\" is not the same as \"harmless to the machine\". The same symmetry that says a number can't matter also tells you exactly which number is safe to delete.",
+    takeaway: "All four models produced pure garbage in fp16, a common money-saving format. After deleting numbers that do nothing, all four worked. No retraining, no cost, no change to what the model knows. \"Invisible to the math\" turned out not to mean \"harmless to the machine\". And the symmetry idea didn't only say these numbers were useless. It said exactly which ones were safe to delete.",
   },
 ];
 
@@ -396,23 +402,28 @@ export default function WorkedExamples() {
         <article key={e.id} className="mt-6 rounded-3xl border border-line bg-card p-5 md:p-8">
           <p className={`font-semibold ${e.status[1] === "done" ? "text-accent" : e.status[1] === "lead" ? "text-rosa" : "text-mute"}`}>Status: {e.status[0]}</p>
           <h2 className="display mt-1 text-2xl md:text-3xl">{e.title}</h2>
+          <div className="mt-5 rounded-2xl bg-paper p-5">
+            <p className="text-base font-semibold text-mute">Start here</p>
+            <p className="mt-1 text-lg">{e.why}</p>
+          </div>
           <dl className="mt-5 grid gap-x-6 gap-y-3 text-lg md:grid-cols-[10em_minmax(0,1fr)]">
-            <dt className="font-semibold text-mute">The paper</dt>
+            <dt className="font-semibold text-mute">Built on</dt>
             <dd>
               <a href={e.paper.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">{e.paper.cite}</a>
               <span className="block">{e.paper.said}</span>
             </dd>
             <dt className="font-semibold text-mute">The question</dt>
             <dd>{e.question}</dd>
-            <dt className="font-semibold text-mute">The symmetry</dt>
+            <dt className="font-semibold text-mute">The change that makes no difference</dt>
             <dd>{e.symmetry}</dd>
-            <dt className="font-semibold text-mute">What I&apos;m testing</dt>
+            <dt className="font-semibold text-mute">What I did</dt>
             <dd>{e.testing}</dd>
           </dl>
-          <div className="mt-4 border-t border-line pt-2">{e.body}</div>
+          <p className="mt-8 text-base font-semibold text-mute">The work, step by step</p>
+          <div className="mt-1 border-t border-line pt-2">{e.body}</div>
           <div className="mt-8 rounded-2xl bg-paper p-5">
-            <p className="text-lg"><strong>Result.</strong> {e.result}</p>
-            <p className="mt-2 text-lg"><strong>Why it matters.</strong> {e.takeaway}</p>
+            <p className="text-lg"><strong>What happened.</strong> {e.result}</p>
+            <p className="mt-3 text-lg"><strong>Why it matters.</strong> {e.takeaway}</p>
           </div>
         </article>
       ))}
