@@ -25,6 +25,12 @@ export default function ResearchLabPage() {
             size. Run it yourself, then see what happened in real language models.
           </p>
           <ResearchLab />
+          <p className="mt-16 text-sm text-mute">
+            My editor:{" "}
+            <a href="https://www.editage.com/services/publishing-services-packs/platinum-pack" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-ink">
+              Editage
+            </a>
+          </p>
         </section>
       </main>
       <Footer />
