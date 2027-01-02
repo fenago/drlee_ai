@@ -3,7 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 
 // Five further research ideas, each starting from a different symmetry, with a literature check on each.
-// Checked on 1 January 2027. A paper marked "summary only" was read from its abstract, not in full.
+// Checked on 1 and 2 January 2027. A paper marked "summary only" was read from its abstract, not in full.
 
 type Src = { cite: string; url: string; said: string; summaryOnly?: true };
 type Idea = {
@@ -142,6 +142,56 @@ const IDEAS: Idea[] = [
     test: "Idea 3 is the first experiment: measure what recovery costs an AI model and check it against the bacterial law.",
     use: "A ruler for what any system has at stake. This is the long-term flagship for the basal cognition work, and it carries H4.",
   },
+  {
+    n: 8,
+    name: "Fresh area: does AI break the economy's oldest conservation law?",
+    verdict: "Open: nobody has applied this math to AI",
+    level: 2,
+    plain: "For most of the 1900s, workers took home about the same share of a country's income every year. Mathematicians later showed that this steady share is a conserved quantity, the kind Noether's theorem describes. It holds only while the economy grows in one particular way. AI changes the way it grows, because work itself can now be manufactured as computing power. The question is whether the law breaks, and what is conserved in its place.",
+    symmetry: "An economy where capital, labor and output all grow at steady rates looks the same from one year to the next. That sameness is the symmetry.",
+    constant: "The share of income paid to workers, known as Bowley's law.",
+    known: [
+      { cite: "Smirnov and Wang (2024)", url: "https://arxiv.org/abs/2308.02609", said: "Show the wage share is an invariant of a symmetry group, and that the law stops holding when growth has a ceiling.", summaryOnly: true },
+      { cite: "Finkle and Smirnov (2026)", url: "https://arxiv.org/abs/2609.01661", said: "Tie the law to steady exponential growth and link its failure to the data after 1980. I read an automatic summary of the full text. It does not mention AI or automation.", summaryOnly: true },
+      { cite: "Sato (1981) and Sato and Ramachandran (2014)", url: "https://doi.org/10.1007/978-4-431-54430-2_8", said: "The founding work: Noether-style conservation laws for income and wealth in growth models.", summaryOnly: true },
+    ],
+    open: "Three searches found no paper that applies this symmetry math to AI, automation or computing power. Economists do study AI and wages, with other tools. The symmetry route is empty.",
+    test: "Write the growth model with a third input, computing power that can be built. Work out which symmetry survives and what it conserves. Then check the prediction against the wage-share data from 1980 to now.",
+    use: "A law that says what stays fixed in an AI economy, and an early sign of when the old rule is about to fail. It is the math under The Cognition Economy.",
+  },
+  {
+    n: 9,
+    name: "Fresh area: a conservation law for the order you teach things",
+    verdict: "Open: tested on surveys and AI models, never on teaching",
+    level: 2,
+    plain: "Ask people two questions and the order changes their answers. Yet one exact combination of the answers does not change with the order, and that was predicted before it was measured. Teaching has order effects too: lesson A then B is not the same as B then A. Nobody has asked whether something is conserved there as well.",
+    symmetry: "Swapping the order of two steps.",
+    constant: "In surveys: the share of people who give two different answers (yes then no, or no then yes) is the same in both orders. The open question is what plays that role for two lessons.",
+    known: [
+      { cite: "Wang and Busemeyer (2013), as described by Yearsley", url: "https://my.vanderbilt.edu/jamesyearsley/quantum-cognition/the-quantum-question-equality/", said: "The equality was predicted from a model and then seen in experiments on question order.", summaryOnly: true },
+      { cite: "Auditing Question-Order Effects in Large Language Models (2026)", url: "https://arxiv.org/abs/2607.17219", said: "Runs the same test on AI language models and works out which mechanisms pass it.", summaryOnly: true },
+      { cite: "Ritter and others (2007), In Order to Learn", url: "https://academic.oup.com/book/10528", said: "A whole book on how lesson order changes learning. It measures which order is better, not whether anything is conserved.", summaryOnly: true },
+    ],
+    open: "Three searches found no test of an order-invariant quantity in teaching. The risk is plain: the equality may simply fail for learning, because a lesson is not a survey question. A clean failure is still a result worth publishing.",
+    test: "Pick two short lessons. Give half a class A then B and the other half B then A, chosen at random. Test both topics at the end and check whether the share who master exactly one of the two is the same in both groups.",
+    use: "If it holds, a rule for course design: which lesson pairs can be swapped freely and which cannot. The data would come from my own classrooms.",
+  },
+  {
+    n: 10,
+    name: "Fresh area: a Kleiber's law for AI",
+    verdict: "Open, and the thinnest of the three",
+    level: 2,
+    plain: "An elephant is far bigger than a mouse but burns much less energy for each pound of body. Across animals, energy use grows with size by one fixed power. That is Kleiber's law. The question is whether AI models obey a law like it: as models grow, does the energy for each unit of ability follow one fixed power?",
+    symmetry: "Scale. If a system works the same way at every size, its numbers must follow a power law.",
+    constant: "The exponent: the one number that links size to energy.",
+    known: [
+      { cite: "Statistical Laws in Complex Systems (2024)", url: "https://arxiv.org/abs/2407.19874", said: "Reviews Kleiber's law and the evidence that no single exponent fits every group of animals.", summaryOnly: true },
+      { cite: "Allometric scaling of brain activity explained by avalanche criticality (2025)", url: "https://arxiv.org/abs/2512.10834", said: "Derives the same kind of law for brain activity across mammals.", summaryOnly: true },
+    ],
+    open: "Two searches found this law studied for animals and brains, and not for AI models. The risk: it could turn out to be a curve through points with no deep cause behind it. I would do this one third.",
+    test: "Collect public figures for model size, energy per answer and benchmark score. Fit the exponent. Check whether one exponent holds across model families.",
+    use: "A way to forecast the energy bill of the next generation of models, and a direct link between AI and the biology in the basal cognition work.",
+  },
 ];
 
 // Ideas that were already published when checked (1 and 2 January 2027). Read from summaries only.
@@ -154,6 +204,8 @@ const DROPPED: [string, string, string][] = [
   ["Warning early when an AI agent drifts from its goal", "Goal-Drift Probes (ICML 2026)", "https://icml.cc/virtual/2026/67962"],
   ["Measuring when a team of AI agents acts as one", "Riedl (2026)", "https://arxiv.org/abs/2510.05174"],
   ["Reading conservation laws out of a trained network", "Mototake (2020)", "https://arxiv.org/abs/2001.00111"],
+  ["Checking whether exam questions behave differently for people and chatbots", "Assessment Design in the AI Era (2026)", "https://arxiv.org/abs/2603.23682"],
+  ["Conservation laws that come from the training data", "arXiv 2606.10913 (2026)", "https://arxiv.org/abs/2606.10913"],
 ];
 
 const tone = ["text-mute", "text-rosa", "text-accent"] as const;
@@ -194,7 +246,7 @@ export default function Ideas() {
   return (
     <>
       <p className="max-w-[66ch] text-lg">
-        Everything else in this Lab grew from one idea: the balance between queries and keys. These are seven more. Four are focused projects and three are bigger bets. Before keeping any of them I checked what other researchers
+        Everything else in this Lab grew from one idea: the balance between queries and keys. These are ten more. Four are focused projects, three are bigger bets, and the last three are fresh areas outside AI theory that I searched before writing down. Before keeping any of them I checked what other researchers
         have already published, because an idea that is already done is not worth a paper.
       </p>
       <div className="mt-6 rounded-2xl border-2 border-accent/50 p-5">
@@ -208,10 +260,10 @@ export default function Ideas() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1 to 4 are focused projects. Ideas 5 to 7 are bigger bets: each aims at a law or a measurement that other people would build on, and each carries more risk.</p>
+        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1 to 4 are focused projects. Ideas 5 to 7 are bigger bets: each aims at a law or a measurement that other people would build on, and each carries more risk. Ideas 8 to 10 are fresh areas outside AI theory, in economics, teaching and energy. I would start with 8, then 9, then 10.</p>
       </div>
       <p className="mt-4 max-w-[66ch] text-base text-mute">
-        Checked on 1 January 2027. This was a search of the published papers, not a full review, so &quot;open&quot; means I found nobody who has done it, not that nobody has. Papers marked &quot;summary only&quot; I read from
+        Checked on 1 and 2 January 2027. This was a search of the published papers, not a full review, so &quot;open&quot; means I found nobody who has done it, not that nobody has. Papers marked &quot;summary only&quot; I read from
         their summary, not in full. None of these ideas has been tested yet.
       </p>
       <details className="group mt-4 max-w-[66ch] rounded-2xl border border-line">
