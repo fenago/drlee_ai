@@ -9,7 +9,7 @@ import { COLORS } from "./MathBits";
 const QA = COLORS.a, KB = COLORS.b, ETA = COLORS.eta, BAL = COLORS.c, GOOD = "#22c58b", BAD = "#ff5c5c";
 
 /** A value that sweeps back and forth by itself until the reader takes over. Stays still if the reader prefers less motion. */
-function useSweep(lo: number, hi: number, seconds = 6, start?: number) {
+function useSweep(lo: number, hi: number, seconds = 26, start?: number) {
   const [v, setV] = useState(start ?? lo);
   const [auto, setAuto] = useState(true);
   useEffect(() => {
@@ -113,7 +113,7 @@ function Shares({ shares, label, tone }: { shares: number[]; label: string; tone
 
 /* ---------- Example 1: two weights, one balance ---------- */
 function BalanceVisuals() {
-  const c = useSweep(0.5, 4, 7, 1);
+  const c = useSweep(0.5, 4, 26, 1);
   const a = 2 * c.v, b = 0.5 / c.v;
   const [eta, setEta] = useState(0.1);
   const path = (() => {
@@ -147,11 +147,11 @@ function BalanceVisuals() {
 const HEAD_END = [-0.84, -1.99, -2.61, -2.29, -1.27, -0.93, -1.88, -1.52, -1.36, -1.26, -0.69, -1.29, -3.12, -3.79, -1.41, -3.63, -2.71, -3.14, -3.02, -2.61, -2.76, -3.23, -2.0, -1.93];
 const HEAD_START = [0.0, -0.01, -0.02, 0, -0.02, -0.02, 0, -0.01, 0, 0.02, 0.01, 0, -0.01, 0, 0.01, 0.01, -0.02, -0.04, 0.05, -0.01, -0.02, 0, -0.01, 0];
 function AttentionVisuals() {
-  const c = useSweep(0.4, 3, 7, 1);
+  const c = useSweep(0.4, 3, 26, 1);
   const [both, setBoth] = useState(true);
   const q = [3 * c.v, -0.5 * c.v], k = both ? [4 / c.v, 1 / c.v] : [4, 1];
   const score = (q[0] * k[0] + q[1] * k[1]) / Math.SQRT2;
-  const t = useSweep(0, 1, 8, 0);
+  const t = useSweep(0, 1, 30, 0);
   const arrow = (v: number[], col: string) => <line x1="40" y1="84" x2={40 + v[0] * 17} y2={84 - v[1] * 17} stroke={col} strokeWidth="5" strokeLinecap="round" />;
   return (
     <>
@@ -187,7 +187,7 @@ function AttentionVisuals() {
 
 /* ---------- Example 3: the invisible direction ---------- */
 function InvisibleVisuals() {
-  const off = useSweep(0, 50, 6, 0);
+  const off = useSweep(0, 50, 26, 0);
   const base = [2, 1, 0];
   return (
     <>
@@ -208,7 +208,7 @@ function InvisibleVisuals() {
 
 /* ---------- Example 4: epsilon is a brake ---------- */
 function GoogleVisuals() {
-  const lg = useSweep(-12, -4, 8, -9);
+  const lg = useSweep(-12, -4, 30, -9);
   const n = 10 ** lg.v, eps = 1e-8;
   const adam = n / (n + eps), atan = Math.PI / 4;
   return (
@@ -285,7 +285,7 @@ function StakesVisuals() {
 
 /* ---------- Example 6: invisible to the math, not to the machine ---------- */
 function PrecisionVisuals() {
-  const lg = useSweep(0, 5, 9, 0);
+  const lg = useSweep(0, 5, 40, 0);
   const off = lg.v < 0.05 ? 0 : Math.round(10 ** lg.v);
   const s = [2, 1, 0].map((x) => x + off);
   const exact = softmax([2, 1, 0]);
@@ -340,10 +340,9 @@ export default function ExampleVisuals({ id }: { id: string }) {
   const V = MAP[id];
   if (!V) return null;
   return (
-    <section className="mt-6 min-w-0">
-      <p className="text-base font-semibold text-mute">See it</p>
-      <p className="text-lg">These pictures move by themselves. Drag a slider to take over, and press Play to let it run again.</p>
+    <div className="min-w-0">
+      <p className="text-lg">These pictures move slowly by themselves. Drag a slider to take over and go at your own pace, and press Play to let it run again.</p>
       <div className="mt-3 grid grid-cols-1 gap-4"><V /></div>
-    </section>
+    </div>
   );
 }

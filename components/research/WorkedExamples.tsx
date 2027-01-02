@@ -33,6 +33,17 @@ const Step = ({ n, title, children }: { n: number; title: string; children: Reac
   </div>
 );
 
+/** A section that opens and closes when its heading is pressed. */
+const Acc = ({ title, open, accent, children }: { title: string; open?: boolean; accent?: boolean; children: ReactNode }) => (
+  <details open={open} className={`group mt-4 min-w-0 rounded-2xl border ${accent ? "border-2 border-accent/50" : "border-line"}`}>
+    <summary className={`flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden ${accent ? "text-accent" : ""}`}>
+      <span>{title}</span>
+      <span aria-hidden className="text-mute transition-transform group-open:rotate-180">▾</span>
+    </summary>
+    <div className="px-5 pb-5">{children}</div>
+  </details>
+);
+
 const EXAMPLES: Example[] = [
   {
     id: "balance",
@@ -418,24 +429,23 @@ export default function WorkedExamples() {
         <article key={e.id} className="mt-6 rounded-3xl border border-line bg-card p-5 md:p-8">
           <p className={`font-semibold ${e.status[1] === "done" ? "text-accent" : e.status[1] === "lead" ? "text-rosa" : "text-mute"}`}>Status: {e.status[0]}</p>
           <h2 className="display mt-1 text-2xl md:text-3xl">{e.title}</h2>
-          <div className="mt-5 rounded-2xl bg-paper p-5">
-            <p className="text-base font-semibold text-mute">Start here</p>
-            <p className="mt-1 text-lg">{e.why}</p>
-          </div>
-          <div className="mt-4 rounded-2xl border-2 border-accent/50 p-5">
-            <p className="text-base font-semibold text-accent">Where Noether&apos;s theorem comes in</p>
-            <p className="mt-1 text-lg">Noether&apos;s theorem says: if a change makes no difference, then something can never change. Here is that idea in this example.</p>
+          <Acc title="Start here" open>
+            <p className="text-lg">{e.why}</p>
+          </Acc>
+          <Acc title="Where Noether's theorem comes in" open accent>
+            <p className="text-lg">Noether&apos;s theorem says: if a change makes no difference, then something can never change. Here is that idea in this example.</p>
             <ol className="mt-3 space-y-3 text-lg">
               <li><strong>1. The change that makes no difference.</strong> {e.symmetry}</li>
               <li><strong>2. What should never change.</strong> {e.noether[0]}</li>
               <li><strong>3. What I found.</strong> {e.noether[1]}</li>
               <li><strong>4. What that tells us.</strong> {e.noether[2]}</li>
             </ol>
-          </div>
-          <ExampleVisuals id={e.id} />
-          <div className="mt-4 rounded-2xl border border-line p-5">
-            <p className="text-base font-semibold text-mute">Words and names in this example</p>
-            <dl className="mt-2 space-y-2 text-lg">
+          </Acc>
+          <Acc title="See it: pictures you can move" open>
+            <ExampleVisuals id={e.id} />
+          </Acc>
+          <Acc title="Words and names in this example">
+            <dl className="space-y-2 text-lg">
               {e.terms.map(([t, d]) => (
                 <div key={t}>
                   <dt className="inline font-semibold">{t}. </dt>
@@ -443,24 +453,27 @@ export default function WorkedExamples() {
                 </div>
               ))}
             </dl>
-          </div>
-          <dl className="mt-5 grid gap-x-6 gap-y-3 text-lg md:grid-cols-[10em_minmax(0,1fr)]">
-            <dt className="font-semibold text-mute">Built on</dt>
-            <dd>
-              <a href={e.paper.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">{e.paper.cite}</a>
-              <span className="block">{e.paper.said}</span>
-            </dd>
-            <dt className="font-semibold text-mute">The question</dt>
-            <dd>{e.question}</dd>
-            <dt className="font-semibold text-mute">What I did</dt>
-            <dd>{e.testing}</dd>
-          </dl>
-          <p className="mt-8 text-base font-semibold text-mute">The work, step by step</p>
-          <div className="mt-1 border-t border-line pt-2">{e.body}</div>
-          <div className="mt-8 rounded-2xl bg-paper p-5">
+          </Acc>
+          <Acc title="The paper, the question and what I did" open>
+            <dl className="grid gap-x-6 gap-y-3 text-lg md:grid-cols-[10em_minmax(0,1fr)]">
+              <dt className="font-semibold text-mute">Built on</dt>
+              <dd>
+                <a href={e.paper.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">{e.paper.cite}</a>
+                <span className="block">{e.paper.said}</span>
+              </dd>
+              <dt className="font-semibold text-mute">The question</dt>
+              <dd>{e.question}</dd>
+              <dt className="font-semibold text-mute">What I did</dt>
+              <dd>{e.testing}</dd>
+            </dl>
+          </Acc>
+          <Acc title="The work, step by step" open>
+            {e.body}
+          </Acc>
+          <Acc title="What happened, and why it matters" open>
             <p className="text-lg"><strong>What happened.</strong> {e.result}</p>
             <p className="mt-3 text-lg"><strong>Why it matters.</strong> {e.takeaway}</p>
-          </div>
+          </Acc>
         </article>
       ))}
     </>
