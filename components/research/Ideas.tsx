@@ -40,22 +40,41 @@ const IDEAS: Idea[] = [
   },
   {
     n: 2,
-    name: "What a living system ignores shows what it protects",
-    verdict: "Partly open: two known halves nobody has joined",
-    level: 1,
-    plain: "Bacteria respond the same way whether a food signal goes from 1 to 2 or from 2 to 4. They ignore the amount and respond to the ratio. That is a symmetry. The idea: whatever a system ignores points to the thing it is working to keep steady, and the work it spends is the measure of what is at stake.",
-    symmetry: "Multiply every input by the same number and the response doesn't change.",
-    constant: "The system's inner activity returns to the same level after every change. Unlike a law of physics, this is not free. The cell pays to hold it.",
+    name: "A crash test for the next generation of AI designs",
+    verdict: "Open, as far as this search found",
+    level: 2,
+    plain: "Worked example 6 found numbers inside released AI models that do nothing, grew anyway, and crashed the models in 16-bit. That was found after the fact. The idea: for any new AI design, work out its symmetries first, list every do-nothing direction, and predict where it will break in small number formats before anyone spends money training it.",
+    symmetry: "Whatever the new design has. Transformers have the query and key stretch and the softmax shift. Newer designs that may replace them, such as state-space models, have their own, and nobody has listed them.",
+    constant: "Each do-nothing direction should never move. Under Adam and small number formats it can grow from rounding noise until the numbers overflow.",
     known: [
-      { cite: "Shoval and others (2010)", url: "https://doi.org/10.1073/pnas.1002352107", said: "Proved that responding only to ratios is exactly what makes a search independent of how strong the signal is. They did not look at what it costs." },
-      { cite: "Lan and others (2012)", url: "https://doi.org/10.1038/nphys2276", said: "Showed that holding the steady state takes a constant supply of energy, and that more energy buys faster or more exact recovery. Tested in living E. coli: starved cells recovered about three times more slowly. They did not connect it to symmetry." },
+      { cite: "Cheng and others (2025)", url: "https://arxiv.org/abs/2503.01873", said: "A large shared offset in attention breaks low-precision arithmetic. They fix it inside the attention calculation. This is the failure in Worked example 6, found by engineering, not predicted from symmetry.", summaryOnly: true },
+      { cite: "Halloran, Gulati and Roysdon (2025)", url: "https://arxiv.org/abs/2406.00209", said: "Compared a state-space model (Mamba) with Pythia in 16-bit formats and found both drift from their full-precision answers. Their analysis is about stability over time. It does not look at symmetries, do-nothing directions or constant quantities." },
+      { cite: "Tran and others (2026)", url: "https://arxiv.org/abs/2606.17816", said: "Worked out the balance rules for today's attention and feedforward designs. Number formats are not part of it." },
     ],
-    open: "The two papers don't mention each other's half. Nobody in this search uses the pair as one method: find what a system ignores, then measure what it pays to hold the matching quantity. And nobody has tried it on an AI agent.",
-    test: "Build a simple model of the bacterial sensor and confirm both published results in it. Then give an AI agent a value it must keep on target, find what it learns to ignore, and measure the work it spends.",
-    use: "A way to measure stakes in cells and in AI with one ruler. This is the strongest route into basal cognition, and it supports H4 in my paper plan. Note that Lan and others already measured the cost side in bacteria, so H4 must credit them.",
+    open: "I found no paper that lists the symmetries of a post-transformer design and uses them to predict low-precision failures ahead of training. The pieces exist separately: the symmetry math for transformers, and reports of precision trouble in newer designs.",
+    test: "Take one small state-space model. Work out its do-nothing directions by hand. Train it with Adam in 32-bit and 16-bit and measure whether those directions grow as predicted. If they do, run the same scan on a second design.",
+    use: "A design check a lab can run in an afternoon, before a training run that costs millions. It is the forward-looking version of H5: predicting the failure, not explaining it afterwards.",
   },
   {
     n: 3,
+    name: "Do AI models obey the same law as bacteria when they correct themselves?",
+    verdict: "Open, as far as this search found",
+    level: 2,
+    plain: "Biology has a measured law: holding a steady state costs energy, and more energy buys a faster or more exact recovery. AI models also recover when pushed off course. Nobody has measured what that recovery costs, or checked whether the same law holds. If it does, the cost is a measure of what the model has at stake.",
+    symmetry: "What the system ignores. Bacteria ignore the size of a signal and respond only to ratios, which tells you what they are working to hold steady.",
+    constant: "The inner state returns to the same level after each push. Unlike a law of physics, this is not free. The system pays to hold it.",
+    known: [
+      { cite: "Lan and others (2012)", url: "https://doi.org/10.1038/nphys2276", said: "The law itself. Holding the steady state takes a constant supply of energy, and more energy buys faster or more exact recovery. Tested in living E. coli: starved cells recovered about three times more slowly but just as exactly." },
+      { cite: "Shoval and others (2010)", url: "https://doi.org/10.1073/pnas.1002352107", said: "Proved that responding only to ratios is exactly what makes a search independent of signal strength. They did not look at cost." },
+      { cite: "McKenzie and others (2026)", url: "https://arxiv.org/abs/2602.06941", said: "Pushed AI models off topic from the inside and found the largest one sometimes catches itself and recovers, in about 4 of every 100 tries. They did not measure what the recovery costs, and do not relate its speed to its accuracy." },
+      { cite: "Finlayson and others (2026)", url: "https://arxiv.org/abs/2610.04183", said: "Showed that a model's inner states are pulled back toward normal regions after being disturbed, in four models of about 8 billion parameters each. They call the work exploratory and did not measure a cost." },
+    ],
+    open: "The biology papers don't mention AI. The AI papers don't mention the biology law, and neither measures cost. Nobody in this search has tested whether AI self-correction follows the energy, speed and accuracy trade-off. Part of the research is deciding what counts as energy in an AI model.",
+    test: "Take a small open model. Push its inner state off course by a known amount. Measure how many layers it takes to come back and how exactly it returns. Then limit the computation it can use and see whether recovery gets slower, less exact, or both, as the law predicts.",
+    use: "One ruler for stakes in cells and in AI, which is the link to basal cognition and to H4. For AI safety, it would show which behaviors a model actively defends and which it only happens to have.",
+  },
+  {
+    n: 4,
     name: "Why single neurons become readable",
     verdict: "Partly open: the cause is known, the prediction is not",
     level: 1,
@@ -72,40 +91,18 @@ const IDEAS: Idea[] = [
     test: "Train a small model twice, once with plain learning and once with Adam. Track the rotation quantity in every attention head. Check whether the heads where it moved most are the heads with stand-out numbers.",
     use: "People who study the inside of AI models rely on readable numbers. Knowing where they will appear, and why, would tell them where to look.",
   },
-  {
-    n: 4,
-    name: "The balance rule in fine-tuning adapters",
-    verdict: "Mostly done by others: one narrow angle left",
-    level: 0,
-    plain: "Most people customize an AI model by training a small add-on called a LoRA adapter. It is two small tables of numbers multiplied together. Stretch one and shrink the other to match, and nothing changes. So there should be a balance rule, as in Worked example 1.",
-    symmetry: "Stretch one table and shrink the other by the same amount. The adapter does exactly the same job.",
-    constant: "The size balance between the two tables.",
-    known: [
-      { cite: "Castin, Nadjahi, Ablin and Peyré (2026)", url: "https://arxiv.org/abs/2605.31484", said: "Proved that balanced adapters are the best-behaved ones and built a method that rebalances after every step. It beats the standard method by small margins, not in every test." },
-      { cite: "Li, Sha, Yang and Shi (2026)", url: "https://arxiv.org/abs/2610.12728", said: "Wrote down the exact constant quantity for adapters and called it a Noether charge. They say plainly that Adam is not covered." },
-      { cite: "Singh (2026)", url: "https://arxiv.org/abs/2608.05136", said: "Showed Adam breaks the adapter's symmetry from the first step." },
-      { cite: "Yen and others, Google (2025)", url: "https://arxiv.org/abs/2410.20625", said: "Built a training method for adapters that gives the same result however the two tables are scaled.", summaryOnly: true },
-    ],
-    open: "The main idea is taken. What the papers I read in full do not cover: whether the do-nothing directions of an adapter grow under Adam in 16-bit numbers, the way Pythia's key bias did in Worked examples 3 and 6.",
-    test: "Train one small adapter with Adam in 32-bit and in 16-bit. Measure how far its do-nothing directions moved in each.",
-    use: "If they do grow, the free fix from Worked example 6 would apply to the adapters people ship every day. Treat this as an extension of H5, not a paper of its own.",
-  },
-  {
-    n: 5,
-    name: "Lining up two models before merging them",
-    verdict: "Already done by others",
-    level: 0,
-    plain: "Two models can compute the same thing while their inner numbers are arranged differently. Averaging them as they are gives a broken model. The idea was to use the constant quantities to line them up first.",
-    symmetry: "The same stretches and rotations as in the other ideas.",
-    constant: "The balance and rotation quantities say where along each symmetry a model sits.",
-    known: [
-      { cite: "Zhang, Zheng, Chen and Li (2025)", url: "https://arxiv.org/abs/2502.00264", said: "Line up two models using the rotation symmetry of attention, with an exact formula, then also match the query and key sizes. Merging improved in most of their tests." },
-      { cite: "da Silva, Adnan, Dangel and Oore (2026)", url: "https://arxiv.org/abs/2604.27155", said: "Treat all models that compute the same thing as one point and average there. It covers adapters too, and gave a small gain over the best earlier method." },
-    ],
-    open: "Only a small variation is left: neither paper uses the balanced position as the fixed place to line models up. That is a shortcut to test inside someone else's method, not a new idea.",
-    test: "Not worth running first. If idea 4 is tested, rebalancing two adapters and averaging them is a cheap extra check.",
-    use: "Low. I would drop this one.",
-  },
+];
+
+// Ideas that were already published when checked (1 and 2 January 2027). Read from summaries only.
+const DROPPED: [string, string, string][] = [
+  ["The balance rule in fine-tuning adapters", "Castin and others (2026)", "https://arxiv.org/abs/2605.31484"],
+  ["Lining up two models before merging them", "Zhang and others (2025)", "https://arxiv.org/abs/2502.00264"],
+  ["Hiding a 16-bit failure inside a model that looks fine in 32-bit", "Towards Quantization-Adversarial Reparameterizations (NeurIPS 2025)", "https://neurips.cc/virtual/2025/loc/san-diego/128600"],
+  ["Proving which model a copy came from", "Zeng and others (2024)", "https://arxiv.org/abs/2312.04828"],
+  ["Checking which ways of reading a model give a different answer after a do-nothing change", "Same Function, Different Gradients (2026)", "https://arxiv.org/abs/2611.02052"],
+  ["Warning early when an AI agent drifts from its goal", "Goal-Drift Probes (ICML 2026)", "https://icml.cc/virtual/2026/67962"],
+  ["Measuring when a team of AI agents acts as one", "Riedl (2026)", "https://arxiv.org/abs/2510.05174"],
+  ["Reading conservation laws out of a trained network", "Mototake (2020)", "https://arxiv.org/abs/2001.00111"],
 ];
 
 const tone = ["text-mute", "text-rosa", "text-accent"] as const;
@@ -146,7 +143,7 @@ export default function Ideas() {
   return (
     <>
       <p className="max-w-[66ch] text-lg">
-        Everything else in this Lab grew from one idea: the balance between queries and keys. These are five more, each starting from a different change that makes no difference. Before keeping any of them I checked what other researchers
+        Everything else in this Lab grew from one idea: the balance between queries and keys. These are four more, each starting from a different change that makes no difference. Before keeping any of them I checked what other researchers
         have already published, because an idea that is already done is not worth a paper.
       </p>
       <div className="mt-6 rounded-2xl border-2 border-accent/50 p-5">
@@ -160,12 +157,23 @@ export default function Ideas() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1 and 2 are the ones to pursue. Ideas 4 and 5 are mostly done by others.</p>
+        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1, 2 and 3 are open. Idea 4 is partly open: the cause is published, the prediction is not.</p>
       </div>
       <p className="mt-4 max-w-[66ch] text-base text-mute">
         Checked on 1 January 2027. This was a search of the published papers, not a full review, so &quot;open&quot; means I found nobody who has done it, not that nobody has. Papers marked &quot;summary only&quot; I read from
         their summary, not in full. None of these ideas has been tested yet.
       </p>
+      <details className="group mt-4 max-w-[66ch] rounded-2xl border border-line">
+        <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden"><span>Ideas I checked and dropped</span><span aria-hidden className="text-mute transition-transform group-open:rotate-180">▾</span></summary>
+        <div className="px-5 pb-5 text-lg">
+          <p>Each of these looked new until I searched. Someone has already published it, so it is not worth chasing. I read these from their summaries only.</p>
+          <ul className="mt-3 list-disc space-y-2 pl-6">
+            {DROPPED.map(([idea, cite, url]) => (
+              <li key={idea}>{idea}: <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">{cite}</a></li>
+            ))}
+          </ul>
+        </div>
+      </details>
       {IDEAS.map((d) => (
         <details key={d.n} id={`ideas-${d.n}`} open={d.level > 0} className="group mt-6 min-w-0 scroll-mt-40 rounded-3xl border border-line bg-card">
           <summary className="flex min-h-[56px] cursor-pointer list-none items-start justify-between gap-3 p-5 md:px-8 [&::-webkit-details-marker]:hidden">

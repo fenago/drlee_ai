@@ -369,7 +369,7 @@ const MAP: [Tab, string, string][] = [
   ["lab", "Lab", "The first experiment. Move the sliders and watch the balance hold or break, then see the same measurement in real AI models."],
   ["paper", "My paper plan", "The outline of a paper I could write. It isn't written yet. It has the main idea, the five guesses to test, the evidence so far and the limits."],
   ["examples", "Worked examples", "Six experiments written out step by step, with the math and pictures. Each starts from a paper someone else published, named under \"Built on\"."],
-  ["ideas", "Ideas", "Five more research ideas, each checked against what other researchers have already published."],
+  ["ideas", "Ideas", "More research ideas, each checked against what other researchers have already published."],
   ["predictions", "Predictions", "What I wrote down before running anything, so nobody can say the answer was fitted afterwards."],
   ["scoreboard", "Scoreboard", "Which predictions held and which failed."],
   ["radar", "Radar", "New papers from other researchers, sorted so I know what to read first."],
