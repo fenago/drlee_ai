@@ -91,6 +91,57 @@ const IDEAS: Idea[] = [
     test: "Train a small model twice, once with plain learning and once with Adam. Track the rotation quantity in every attention head. Check whether the heads where it moved most are the heads with stand-out numbers.",
     use: "People who study the inside of AI models rely on readable numbers. Knowing where they will appear, and why, would tell them where to look.",
   },
+  {
+    n: 5,
+    name: "Big bet: what does Adam conserve?",
+    verdict: "Open, and the riskiest",
+    level: 2,
+    plain: "Plain learning keeps the balance. Adam, which trains nearly every AI model, does not. But Adam may keep a different quantity that nobody has written down. Finding it would be Noether's theorem for the method everyone uses. Proving that no such quantity exists would also be a result people cite.",
+    symmetry: "The same ones as everywhere in this Lab: stretch one part, shrink its partner, and no answer changes.",
+    constant: "Unknown. That is the question. In a simple case I worked by hand, a different kind of balance does hold under a stripped-down Adam. It fails in the full attention case as I set it up.",
+    known: [
+      { cite: "Marcotte, Gribonval and Peyré (2024)", url: "https://arxiv.org/abs/2405.12888", said: "Worked out every conservation law for training with momentum and with some other training rules. Their method needs a rule that does not depend on the data, which leaves Adam out. With momentum, many of the laws disappear.", summaryOnly: true },
+      { cite: "Singh (2026)", url: "https://arxiv.org/abs/2608.05136", said: "Showed the usual balance holds only when every number is scaled by the same amount. Adam scales each number differently, so the balance drifts, at a rate he bounds. He does not look for a replacement quantity." },
+      { cite: "Li, Sha, Yang and Shi (2026)", url: "https://arxiv.org/abs/2610.12728", said: "State plainly that their constant quantity does not cover Adam." },
+    ],
+    open: "Nobody in this search gives an exact constant quantity for Adam, or a proof that none exists. The strongest group on these laws works right next to the question, so they could answer it first.",
+    test: "Cheap to start. Train tiny models with Adam and search by computer for any combination of the numbers that stays fixed. If one appears, try to prove it. If none appears across many searches, that is evidence for the no-law result.",
+    use: "One exact statement that every later paper on AI training would cite. It is pure mathematics, so it needs no large computer, but it may take a mathematician as a co-author.",
+  },
+  {
+    n: 6,
+    name: "Big bet: numerical anomalies, a general law",
+    verdict: "Partly open: single cases are published, the general law is not",
+    level: 1,
+    plain: "Every symmetry in an AI model's math is a place where the computer's finite numbers can break it. The bet is that this is one phenomenon with one law, not a collection of separate bugs, and that the law predicts where any design will fail. Worked example 6 is the founding observation: released models that crash this way, and a free fix.",
+    symmetry: "All of them. Each symmetry gives a direction the math cannot see but the computer's arithmetic can.",
+    constant: "Each such direction should stay put. Rounding, overflow and Adam together can make it grow.",
+    known: [
+      { cite: "Liu, Cao, Li and Zhou (2026)", url: "https://arxiv.org/abs/2605.06152", said: "Proved one case. When rounding sets one gradient to exactly zero, a rule that should always hold breaks, and a shared average grows without limit under Adam. They trained their own models, tested no released ones, and give no general rule. They do not connect it to symmetry." },
+      { cite: "Cheng and others (2025)", url: "https://arxiv.org/abs/2503.01873", said: "A second case: a large shared offset in attention breaks low-precision arithmetic.", summaryOnly: true },
+    ],
+    open: "Each paper treats its case alone. I found none that says these are the same thing, ties them to the list of a model's symmetries, or predicts the next case before it is seen. That unifying law is the open part. Others are close, so speed matters.",
+    test: "Show that the Liu case and Worked example 6 are the same mechanism on two different symmetries. Then use the rule to predict a third case nobody has reported, and go and find it.",
+    use: "It would turn a list of bugs into a field with a name and a law. Idea 2, the crash test, is the tool this law would power.",
+  },
+  {
+    n: 7,
+    name: "Big bet: the paid invariance principle",
+    verdict: "Partly open: the idea is in print, the measurement is not",
+    level: 1,
+    plain: "Everything a system keeps constant is either free, because a symmetry guarantees it, or paid, because the system spends work to hold it. The paid ones are what it has at stake. The bet is to turn that sentence into a number that can be measured in a cell and in an AI model.",
+    symmetry: "The dividing line itself. If a symmetry explains why something stays constant, it is free. If no symmetry does, something is paying.",
+    constant: "Whatever the system holds steady. The measurement is how much work the holding takes.",
+    known: [
+      { cite: "Ruffini and Castaldo (2026, not peer reviewed)", url: "https://www.preprints.org/manuscript/202607.0418", said: "Already make the free and paid distinction in other words, and argue that holding an identity has an energy cost. Their only test is in a simple grid game. No stakes number, and nothing measured in bacteria or AI. I read the first third of this long paper." },
+      { cite: "Kolchinsky and Wolpert (2018)", url: "https://doi.org/10.1098/rsfs.2018.0041", said: "Define agency through the information a system needs to keep itself in existence, using the physics of energy and disorder.", summaryOnly: true },
+      { cite: "Lan and others (2012)", url: "https://doi.org/10.1038/nphys2276", said: "Measured the cost in one living system: E. coli spends energy to hold its steady state." },
+      { cite: "Gopalakrishnan (2026)", url: "https://arxiv.org/abs/2610.38925", said: "A physics result: a lower limit on the energy needed to hold certain steady states, which depends on whether a conservation law protects them." },
+    ],
+    open: "The principle as a sentence is not new, and I should be plain about that. What I did not find: a stakes number defined the same way for a cell and an AI model, or any measurement of it in AI. The ownable part is the measurement, not the slogan.",
+    test: "Idea 3 is the first experiment: measure what recovery costs an AI model and check it against the bacterial law.",
+    use: "A ruler for what any system has at stake. This is the long-term flagship for the basal cognition work, and it carries H4.",
+  },
 ];
 
 // Ideas that were already published when checked (1 and 2 January 2027). Read from summaries only.
@@ -143,7 +194,7 @@ export default function Ideas() {
   return (
     <>
       <p className="max-w-[66ch] text-lg">
-        Everything else in this Lab grew from one idea: the balance between queries and keys. These are four more, each starting from a different change that makes no difference. Before keeping any of them I checked what other researchers
+        Everything else in this Lab grew from one idea: the balance between queries and keys. These are seven more. Four are focused projects and three are bigger bets. Before keeping any of them I checked what other researchers
         have already published, because an idea that is already done is not worth a paper.
       </p>
       <div className="mt-6 rounded-2xl border-2 border-accent/50 p-5">
@@ -157,7 +208,7 @@ export default function Ideas() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1, 2 and 3 are open. Idea 4 is partly open: the cause is published, the prediction is not.</p>
+        <p className="mt-4 max-w-[66ch] text-lg"><strong>What to notice.</strong> More filled boxes means more room left for new work. Ideas 1 to 4 are focused projects. Ideas 5 to 7 are bigger bets: each aims at a law or a measurement that other people would build on, and each carries more risk.</p>
       </div>
       <p className="mt-4 max-w-[66ch] text-base text-mute">
         Checked on 1 January 2027. This was a search of the published papers, not a full review, so &quot;open&quot; means I found nobody who has done it, not that nobody has. Papers marked &quot;summary only&quot; I read from
