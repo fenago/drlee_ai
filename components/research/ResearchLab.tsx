@@ -26,7 +26,7 @@ type Saved = Paper & { found?: string };
 
 const TABS = [
   ["lab", "Lab"],
-  ["paper", "The paper"],
+  ["paper", "My paper plan"],
   ["examples", "Worked examples"],
   ["predictions", "Predictions"],
   ["scoreboard", "Scoreboard"],
@@ -318,7 +318,16 @@ function Radar({ token }: { token: string }) {
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <p className="max-w-[60ch] text-lg">New papers where symmetry meets AI or basal cognition. Each one is run through the loop: which symmetry, what must follow, what would prove it wrong, and whether it touches one of our open leads.</p>
+        <p className="max-w-[60ch] text-lg">New papers where symmetry meets AI or basal cognition. This page is a sorting desk. It runs no math and tests nothing. It reads each paper&apos;s summary and labels it, so you know what to read first.</p>
+        <details className="group mt-4 max-w-[60ch] rounded-2xl border border-line">
+          <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-lg font-semibold [&::-webkit-details-marker]:hidden"><span>How the Radar works</span><span aria-hidden className="text-mute transition-transform group-open:rotate-180">▾</span></summary>
+          <div className="space-y-3 px-5 pb-5 text-lg">
+            <p><strong>Where it looks.</strong> arXiv, the free site where researchers post papers. It pulls the newest papers in three lanes: AI papers that mention a symmetry or a conservation law, basal cognition papers, and papers that connect the two.</p>
+            <p><strong>The four labels on each paper.</strong> Which symmetry it is about (a change that makes no difference). What must follow (the thing that should then stay constant). What would prove that wrong. And whether it touches an open lead.</p>
+            <p><strong>Our open leads.</strong> Things our own experiments found but haven&apos;t nailed down: the key bias that grew with no learning signal, Adam magnifying rounding noise, noise pushing a model along a symmetry, and the stakes question in basal cognition. Papers that use Pythia, the models we tested, are flagged too. Read a flagged paper before calling a finding new.</p>
+            <p><strong>Its limits.</strong> It matches on words in the summary, so it can mislabel a paper or miss one. Two papers on the same symmetry get the same &quot;what must follow&quot; text. A paper counts as tested only after we run it in the Lab.</p>
+          </div>
+        </details>
         <button type="button" onClick={pull} disabled={busy} className="btn-ink !min-h-[48px] disabled:opacity-60">{busy ? "Searching…" : "Get new research"}</button>
       </div>
       {note && <p role="status" className="mt-4 rounded-2xl border border-line bg-card px-4 py-3 text-base">{note}</p>}
@@ -351,6 +360,61 @@ function Radar({ token }: { token: string }) {
       </div>
       <p className="mt-6 text-base text-mute">Source: arXiv. Tags come from rules that read each abstract, so every tag can be traced to the paper&apos;s own words. A tag is a lead to check, not a result.</p>
     </>
+  );
+}
+
+const MAP: [Tab, string, string][] = [
+  ["lab", "Lab", "The first experiment. Move the sliders and watch the balance hold or break, then see the same measurement in real AI models."],
+  ["paper", "My paper plan", "The outline of a paper I could write. It isn't written yet. It has the main idea, the five guesses to test, the evidence so far and the limits."],
+  ["examples", "Worked examples", "Six experiments written out step by step, with the math and pictures. Each starts from a paper someone else published, named under \"Built on\"."],
+  ["predictions", "Predictions", "What I wrote down before running anything, so nobody can say the answer was fitted afterwards."],
+  ["scoreboard", "Scoreboard", "Which predictions held and which failed."],
+  ["radar", "Radar", "New papers from other researchers, sorted so I know what to read first."],
+];
+const STORY: [number, number, string, string, boolean][] = [
+  [8, 8, "1 Balance", "a toy network", false],
+  [124, 8, "2 Attention", "real AI models", false],
+  [124, 84, "3 Invisible", "the surprise", false],
+  [8, 160, "4 Google", "drift gets worse", false],
+  [124, 160, "6 Precision", "the crash and fix", false],
+  [8, 84, "5 Stakes", "living cells", true],
+];
+
+/** A plain map of the Lab: what each view is, and how the six examples connect. */
+export function LabMap() {
+  return (
+    <details open className="group mt-6 min-w-0 rounded-2xl border-2 border-accent/50">
+      <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-lg font-semibold text-accent [&::-webkit-details-marker]:hidden">
+        <span>Start here: how this page fits together</span>
+        <span aria-hidden className="text-mute transition-transform group-open:rotate-180">▾</span>
+      </summary>
+      <div className="px-5 pb-5">
+        <p className="max-w-[64ch] text-lg">This is my workbench. It asks one question: when a change makes no difference to an AI model, does the thing that should stay constant really stay constant? Each button below is one part of the answer.</p>
+        <dl className="mt-4 space-y-3 text-lg">
+          {MAP.map(([id, name, what]) => (
+            <div key={id}>
+              <dt className="inline"><a href={`#${id}`} className="font-semibold text-accent underline underline-offset-4">{name}</a>. </dt>
+              <dd className="inline">{what}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-lg font-semibold">How the six worked examples connect</p>
+        <svg viewBox="0 0 240 218" role="img" aria-label="Example 1 leads to 2, which leads to 3. Example 3 leads to both 4 and 6. Example 5 stands to the side, in a dashed box." className="mx-auto mt-2 w-full max-w-[22rem] text-ink">
+          <defs><marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="currentColor" /></marker></defs>
+          {[[116, 33, 123, 33], [178, 58, 178, 83], [178, 134, 178, 159], [150, 134, 90, 159]].map(([x1, y1, x2, y2]) => (
+            <line key={`${x1}-${x2}-${y2}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="currentColor" strokeWidth="1.5" markerEnd="url(#map-arrow)" />
+          ))}
+          {STORY.map(([x, y, a, b, side]) => (
+            <g key={a}>
+              <rect x={x} y={y} width="108" height="50" rx="10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray={side ? "5 4" : undefined} opacity={side ? 0.7 : 1} />
+              <text x={x + 54} y={y + 22} textAnchor="middle" fontSize="13" fontWeight="600" fill="currentColor">{a}</text>
+              <text x={x + 54} y={y + 39} textAnchor="middle" fontSize="11" fill="currentColor" opacity="0.8">{b}</text>
+            </g>
+          ))}
+        </svg>
+        <p className="mt-2 max-w-[64ch] text-lg"><strong>What to notice.</strong> Examples 1, 2 and 3 are one story: the idea on a toy, the idea in real models, then the surprise. Example 3 leads to both 4 and 6. Example 5, in the dashed box, is a side branch that takes the same idea to living cells. You can still read any one of them alone.</p>
+      </div>
+    </details>
   );
 }
 
@@ -398,6 +462,7 @@ export default function ResearchLab() {
   if (error) return <p role="alert" className="mt-10 text-lg">{error}</p>;
   return (
     <>
+      <LabMap />
       <nav aria-label="Lab views" className="sticky top-[72px] z-10 -mx-1 mt-6 flex gap-2 overflow-x-auto bg-paper px-1 py-3">
         {TABS.map(([id, label]) => (
           <a key={id} href={`#${id}`} aria-current={tab === id ? "page" : undefined} className={`flex min-h-[44px] flex-none items-center rounded-full px-5 text-base font-semibold ${tab === id ? "bg-ink text-paper" : "border border-line"}`}>
