@@ -9,7 +9,7 @@ import { COLORS } from "./MathBits";
 const QA = COLORS.a, KB = COLORS.b, ETA = COLORS.eta, BAL = COLORS.c, GOOD = "#22c58b", BAD = "#ff5c5c";
 
 /** A value that sweeps back and forth by itself until the reader takes over. Stays still if the reader prefers less motion. */
-function useSweep(lo: number, hi: number, seconds = 6, start?: number) {
+function useSweep(lo: number, hi: number, seconds = 26, start?: number) {
   const [v, setV] = useState(start ?? lo);
   const [auto, setAuto] = useState(true);
   useEffect(() => {
@@ -56,8 +56,9 @@ function Slide({ id, label, value, min, max, step, onChange, auto, play }: { id:
 }
 
 /** Horizontal bars. With log, each step along the bar is 10 times bigger. */
-function Bars({ rows, log, unit = "" }: { rows: { label: string; v: number; c: string; text?: string }[]; log?: [number, number]; unit?: string }) {
-  const max = Math.max(...rows.map((r) => r.v));
+/** Pass max when the bars move, so every bar is measured against the same fixed ruler. */
+function Bars({ rows, log, unit = "", max: fixed }: { rows: { label: string; v: number; c: string; text?: string }[]; log?: [number, number]; unit?: string; max?: number }) {
+  const max = fixed ?? Math.max(...rows.map((r) => r.v));
   const w = (v: number) => (log ? Math.max(2, ((Math.log10(Math.max(v, 10 ** log[0])) - log[0]) / (log[1] - log[0])) * 100) : Math.max(1.5, (v / max) * 100));
   return (
     <div className="space-y-2">
@@ -65,7 +66,7 @@ function Bars({ rows, log, unit = "" }: { rows: { label: string; v: number; c: s
         <div key={r.label} className="grid grid-cols-[minmax(0,9em)_minmax(0,1fr)] items-center gap-2 text-base md:grid-cols-[minmax(0,13em)_minmax(0,1fr)]">
           <span>{r.label}</span>
           <span className="flex items-center gap-2">
-            <i className="block h-5 rounded" style={{ width: `${w(r.v) * 0.72}%`, background: r.c, transition: "width .25s" }} />
+            <i className="block h-5 rounded" style={{ width: `${Math.min(100, w(r.v)) * 0.72}%`, background: r.c }} />
             <span className="tabular-nums font-semibold">{r.text ?? r.v.toLocaleString()}{unit}</span>
           </span>
         </div>
@@ -112,7 +113,7 @@ function Shares({ shares, label, tone }: { shares: number[]; label: string; tone
 
 /* ---------- Example 1: two weights, one balance ---------- */
 function BalanceVisuals() {
-  const c = useSweep(0.5, 4, 7, 1);
+  const c = useSweep(0.5, 4, 26, 1);
   const a = 2 * c.v, b = 0.5 / c.v;
   const [eta, setEta] = useState(0.1);
   const path = (() => {
@@ -123,8 +124,8 @@ function BalanceVisuals() {
   const lo = 3.45, hi = 3.8;
   return (
     <>
-      <Card kind="Move it yourself" title="Stretch one weight, shrink the other: the answer never moves" notice={<>The blue and pink bars change a lot. The white bar, the network&apos;s answer, stays at exactly 1. That is the change that makes no difference.</>}>
-        <Bars rows={[{ label: "first weight, a", v: a, c: QA, text: a.toFixed(2) }, { label: "second weight, b", v: b, c: KB, text: b.toFixed(2) }, { label: "answer, a × b", v: a * b, c: "currentColor", text: (a * b).toFixed(2) }]} />
+      <Card kind="Move it yourself" title="Stretch one weight, shrink the other: the answer never moves" notice={<>The blue bar grows while the pink bar shrinks, or the other way round. The white bar, the network&apos;s answer, never moves: it stays at exactly 1. That is the change that makes no difference.</>}>
+        <Bars max={8} rows={[{ label: "first weight, a", v: a, c: QA, text: a.toFixed(2) }, { label: "second weight, b", v: b, c: KB, text: b.toFixed(2) }, { label: "answer, a × b", v: a * b, c: "currentColor", text: (a * b).toFixed(2) }]} />
         <Slide id="v1c" label={<>Multiply a by {c.v.toFixed(2)} and divide b by {c.v.toFixed(2)}</>} value={c.v} min={0.5} max={4} step={0.01} onChange={c.set} auto={c.auto} play={c.play} />
       </Card>
       <Card kind="Move it yourself" title="Watch the balance while the network learns" notice={<>The balance starts at 3.75. Big steps let it slip a little. Make the steps smaller and the line goes flat: with tiny enough steps the balance would never move at all.</>}>
@@ -146,11 +147,11 @@ function BalanceVisuals() {
 const HEAD_END = [-0.84, -1.99, -2.61, -2.29, -1.27, -0.93, -1.88, -1.52, -1.36, -1.26, -0.69, -1.29, -3.12, -3.79, -1.41, -3.63, -2.71, -3.14, -3.02, -2.61, -2.76, -3.23, -2.0, -1.93];
 const HEAD_START = [0.0, -0.01, -0.02, 0, -0.02, -0.02, 0, -0.01, 0, 0.02, 0.01, 0, -0.01, 0, 0.01, 0.01, -0.02, -0.04, 0.05, -0.01, -0.02, 0, -0.01, 0];
 function AttentionVisuals() {
-  const c = useSweep(0.4, 3, 7, 1);
+  const c = useSweep(0.4, 3, 26, 1);
   const [both, setBoth] = useState(true);
   const q = [3 * c.v, -0.5 * c.v], k = both ? [4 / c.v, 1 / c.v] : [4, 1];
   const score = (q[0] * k[0] + q[1] * k[1]) / Math.SQRT2;
-  const t = useSweep(0, 1, 8, 0);
+  const t = useSweep(0, 1, 30, 0);
   const arrow = (v: number[], col: string) => <line x1="40" y1="84" x2={40 + v[0] * 17} y2={84 - v[1] * 17} stroke={col} strokeWidth="5" strokeLinecap="round" />;
   return (
     <>
@@ -186,7 +187,7 @@ function AttentionVisuals() {
 
 /* ---------- Example 3: the invisible direction ---------- */
 function InvisibleVisuals() {
-  const off = useSweep(0, 50, 6, 0);
+  const off = useSweep(0, 50, 26, 0);
   const base = [2, 1, 0];
   return (
     <>
@@ -207,13 +208,13 @@ function InvisibleVisuals() {
 
 /* ---------- Example 4: epsilon is a brake ---------- */
 function GoogleVisuals() {
-  const lg = useSweep(-12, -4, 8, -9);
+  const lg = useSweep(-12, -4, 30, -9);
   const n = 10 ** lg.v, eps = 1e-8;
   const adam = n / (n + eps), atan = Math.PI / 4;
   return (
     <>
       <Card kind="Move it yourself" title="The safety number is a brake on small signals" notice={<>Slide the signal down toward pure noise. Standard Adam&apos;s step shrinks to almost nothing: the brake is on. Google&apos;s version takes the same big step no matter how small the signal is. On noise, that means full-size steps in a random direction.</>}>
-        <Bars rows={[{ label: "Standard Adam", v: adam, c: QA, text: `${(adam * 100).toFixed(adam < 0.01 ? 3 : 0)}% of a full step` }, { label: "Google's Adam-atan2", v: atan, c: KB, text: "79% of a full step" }]} />
+        <Bars max={1} rows={[{ label: "Standard Adam", v: adam, c: QA, text: `${(adam * 100).toFixed(adam < 0.01 ? 3 : 0)}% of a full step` }, { label: "Google's Adam-atan2", v: atan, c: KB, text: "79% of a full step" }]} />
         <Slide id="v4n" label={<>Size of the signal: {Number(n.toPrecision(1)).toFixed(12).replace(/0+$/, "")} {n < 3e-8 ? "(this small, it is only rounding noise)" : "(a real learning signal)"}</>} value={lg.v} min={-12} max={-4} step={0.05} onChange={lg.set} auto={lg.auto} play={lg.play} />
       </Card>
       <Card kind="Real data" title="How far the do-nothing numbers drifted, four training recipes" notice={<>The more brake, the less drift. No brake at all (Google&apos;s version) drifted most, and in 64-bit it drifted about 10 billion times more than standard Adam. The prediction was written down before these runs.</>}>
@@ -284,7 +285,7 @@ function StakesVisuals() {
 
 /* ---------- Example 6: invisible to the math, not to the machine ---------- */
 function PrecisionVisuals() {
-  const lg = useSweep(0, 5, 9, 0);
+  const lg = useSweep(0, 5, 40, 0);
   const off = lg.v < 0.05 ? 0 : Math.round(10 ** lg.v);
   const s = [2, 1, 0].map((x) => x + off);
   const exact = softmax([2, 1, 0]);
@@ -339,10 +340,9 @@ export default function ExampleVisuals({ id }: { id: string }) {
   const V = MAP[id];
   if (!V) return null;
   return (
-    <section className="mt-6 min-w-0">
-      <p className="text-base font-semibold text-mute">See it</p>
-      <p className="text-lg">These pictures move by themselves. Drag a slider to take over, and press Play to let it run again.</p>
+    <div className="min-w-0">
+      <p className="text-lg">These pictures move slowly by themselves. Drag a slider to take over and go at your own pace, and press Play to let it run again.</p>
       <div className="mt-3 grid grid-cols-1 gap-4"><V /></div>
-    </section>
+    </div>
   );
 }
