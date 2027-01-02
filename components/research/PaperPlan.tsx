@@ -21,6 +21,9 @@ const genesis: [string, string][] = [
   ["Step back to the bigger question", "Physics keeps some quantities for free. Living things pay to keep theirs. That contrast became the stakes hypothesis, which links this work to basal cognition."],
 ];
 
+// Which worked examples are the evidence for each hypothesis.
+const examplesFor: Record<string, number[]> = { H1: [1, 2], H2: [3, 4], H3: [], H4: [5], H5: [6] };
+
 const hypotheses: [string, string, string, string][] = [
   ["H1", "The math really works inside a real AI model: the balance moves exactly as much as the formula says, and no more.", "Supported", "It does. In the Pythia 14M language model, the formula matched the measurement to about 1 part in 3 million in all 24 places tested."],
   ["H2", "Adam blows up rounding noise in parts of the model that can't affect its answers, and that is what made one part of Pythia grow so large.", "Partly supported", "Shown in a small model: that part moved about a million times more under Adam than under plain learning, and far less when the computer kept more digits. Not yet shown in a full-size training run."],
@@ -76,6 +79,16 @@ export default function PaperPlan() {
             <div>
               <p className="text-lg font-semibold">{claim}</p>
               <p className="mt-1 text-base">{evidence}</p>
+              <p className="mt-2 text-base">
+                <strong>Where to see it: </strong>
+                {examplesFor[id].length === 0 ? (
+                  <>no worked example yet. The measurements are in the <a href="#lab" className="font-semibold text-accent underline underline-offset-4">Lab view</a>, under &quot;The same measurement in real language models&quot;.</>
+                ) : (
+                  examplesFor[id].map((n, i) => (
+                    <span key={n}>{i > 0 ? " and " : ""}<a href={`#examples-${n}`} className="font-semibold text-accent underline underline-offset-4">Worked example {n}</a></span>
+                  ))
+                )}
+              </p>
             </div>
             <span className={`text-base font-semibold md:text-right ${status === "Supported" ? "text-accent" : status === "Open" || status === "Proposed" ? "text-mute" : "text-rosa"}`}>{status}</span>
           </div>

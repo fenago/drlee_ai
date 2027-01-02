@@ -427,7 +427,7 @@ export default function ResearchLab() {
 
   useEffect(() => {
     const read = () => {
-      const h = window.location.hash.slice(1);
+      const h = window.location.hash.slice(1).split("-")[0]; // "#examples-3" opens the examples view at Example 3
       setTab((TABS.find(([id]) => id === h)?.[0] ?? "lab") as Tab);
     };
     read();
