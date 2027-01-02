@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode, useEffect } from "react";
 import { A, B, C, ColorKey, Eq, Eta, Ga, Gb } from "./MathBits";
 import ExampleVisuals from "./ExampleVisuals";
 
@@ -15,6 +15,8 @@ type Example = {
   why: string;
   terms: [string, string][];
   noether: [string, string, string];
+  tests: [string, string]; // the hypothesis in the paper plan, and what this example adds to it
+  value: { uses: [string, string][]; future: string; first: string }; // what it could be used for if it holds up, and what must be shown first
   question: string;
   symmetry: ReactNode;
   testing: string;
@@ -44,9 +46,19 @@ const Acc = ({ title, open, accent, children }: { title: string; open?: boolean;
   </details>
 );
 
+// The hypotheses in the paper plan, in short form, so each example can say which one it tests.
+const HYP: Record<string, string> = {
+  H1: "the math really works inside a real AI model",
+  H2: "Adam blows up rounding noise in parts of a model that can't affect its answers",
+  H4: "stakes can be measured",
+  H5: "a part that can't change a model's answers can still break it on a real computer",
+};
+
 const EXAMPLES: Example[] = [
   {
     id: "balance",
+    value: {"uses": [["A smoke detector for training", "If the rule is exact, the balance can only move by the amount the formula allows. Any extra movement means something is wrong: a bug, a bad setting, or numbers stored too small. The check costs almost nothing, so it could run during every training job."], ["A way to test AI software", "New training code could be checked against the rule the way an accountant checks that the books add up. If the books don't balance, the code has a mistake."], ["A first lesson", "Two numbers are enough to see a deep idea from physics at work inside AI. That makes it something a student can hold in their head."]], "future": "Today people mostly learn how an AI model trains by trying things and watching. A rule like this says in advance what training can and can't change. That is the difference between a craft and a science.", "first": "The rule is proven on paper and confirmed here on a toy. Example 2 is the test in a real model."},
+    tests: ["H1", "It sets up the formula on the smallest network there is. Example 2 then checks it in a real AI model."],
     terms: [["Weights", "The numbers inside an AI model. Learning means nudging them a little at a time."], ["Push", "How hard, and in which direction, learning wants to nudge a weight. Researchers call it the gradient."], ["Step size", "How big each nudge is. Written η (the Greek letter eta)."], ["The balance", "The size of one set of weights minus the size of its partner. Noether's theorem says perfect learning never changes it."]],
     noether: ["So the difference between the two weights' squares, a² − b², should never change while the network learns. That difference is the balance.", "It holds. The balance moved only by the tiny amount the formula predicts for real learning, which moves in small jumps.", "This is Noether's theorem at its smallest: one change that makes no difference, one thing kept, all of it checked by hand."],
     why: "Nobody can watch a billion numbers change inside an AI model. An accountant has the same problem with a big company, and solves it with one trick: don't follow every purchase, just check that the books balance. This research uses that trick on AI. Before trusting it on a real model, we test it on the smallest network possible, one with only two numbers, where every step can be checked by hand.",
@@ -120,6 +132,8 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "attention",
+    value: {"uses": [["A health check for any downloaded model", "Anyone can measure the balance in a released model in seconds, with no training data. A badly lopsided balance is a fingerprint of how that model was trained."], ["Choosing a training recipe on purpose", "Plain learning keeps the balance. Adam, the recipe almost everyone uses, doesn't. Engineers already add fixes that even out queries and keys. This would explain why those fixes work and say when they are needed."], ["Rebalancing for free", "Tripling the queries and cutting the keys to a third changes no answer. So a lopsided model can be evened out after training at no cost, which may make it easier to shrink models to run on small devices."]], "future": "ChatGPT, Claude and Gemini are all built from attention. A rule that holds in every attention head is a rule about all of them, including the ones not built yet.", "first": "The formula matched one real model, Pythia 14M. It needs repeating on larger models and other model families."},
+    tests: ["H1", "This is the main test: the formula matched a real language model to about 1 part in 3 million."],
     terms: [["Pythia", "A family of AI language models, the same kind of thing as ChatGPT but much smaller. A nonprofit lab called EleutherAI built them for researchers and saved a copy at many points during training, so anyone can see how the inside changed as the model learned. \"Pythia 14M\" has about 14 million inner numbers; \"Pythia 410M\" has about 410 million."], ["Attention", "The part of an AI model that decides how much each word should listen to each other word. It gives every pair of words a score."], ["Attention head", "One attention unit. A model has many. Pythia 14M has 24."], ["Query and key", "Two sets of weights that work as a pair. Each word makes a query (what am I looking for?) and a key (what do I offer?). A word's score for another word is its query multiplied by the other word's key."], ["Adam", "The recipe nearly every AI model uses to decide how big each nudge should be. Plain learning just follows the push. Adam also rescales each push by how big that weight's recent pushes were."], ["The balance", "The size of one set of weights minus the size of its partner. Noether's theorem says perfect learning never changes it."]],
     noether: ["So in every attention head, the size of the query weights minus the size of the key weights should never change during training.", "In a real model the rule is exact under plain learning. Under Adam, the recipe the model was really trained with, it broke in 24 of 24 heads.", "It shows Noether's rule reaches inside real AI, and that the standard training recipe doesn't obey it."],
     why: "Attention is the part of an AI model that decides which words matter to which. ChatGPT, Claude and Gemini are all built from it. This example takes the books-balance rule from Example 1 and asks whether it holds inside a real language model that researchers everywhere download and study, and whether the standard way of training AI respects it.",
@@ -178,6 +192,8 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "invisible",
+    value: {"uses": [["Finding dead weight", "Symmetry says exactly which numbers in a model can't affect its answers. If training noise is what makes them grow, they can be found and removed in any model."], ["A small fix to the tools everyone uses", "If Adam turns rounding noise into growth, the cure is short: stop updating the do-nothing directions, or reset them now and then. That could be a few lines in standard training software."], ["Knowing when small numbers are safe", "Companies train with 16-bit numbers to save money. This would tell them which parts of a model are at risk before they pay for a long training run."]], "future": "Models are being trained for longer and with smaller numbers. Both give rounding noise more time and more room to build up, so this problem should grow, not shrink.", "first": "It is shown in a small model only. The test that settles it is retraining a real model several ways and watching whether the do-nothing numbers grow as predicted."},
+    tests: ["H2", "It shows the effect in a small model. A full-size training run has not been done."],
     terms: [["Pythia", "A family of AI language models, the same kind of thing as ChatGPT but much smaller. A nonprofit lab called EleutherAI built them for researchers and saved a copy at many points during training, so anyone can see how the inside changed as the model learned. \"Pythia 14M\" has about 14 million inner numbers; \"Pythia 410M\" has about 410 million."], ["Query and key", "Two sets of weights that work as a pair. Each word makes a query (what am I looking for?) and a key (what do I offer?). A word's score for another word is its query multiplied by the other word's key."], ["Key bias", "A fixed set of numbers added to every key, the same for every word. Part of it adds the same amount to every score in a row. That part is the \"do-nothing numbers\": it can't change which word wins."], ["Softmax", "The step that turns a row of scores into shares that add up to 1. Bigger score, bigger share. Only the gaps between scores matter."], ["Adam", "The recipe nearly every AI model uses to decide how big each nudge should be. Plain learning just follows the push. Adam also rescales each push by how big that weight's recent pushes were."], ["Rounding noise", "A computer keeps only so many digits, so every result is off by a tiny amount. That tiny error is rounding noise."], ["32-bit and 64-bit", "How many digits the computer keeps. 64-bit keeps about 16 digits, 32-bit about 7. Fewer digits means more rounding noise."]],
     noether: ["So learning's push on anything that only slides every score up or down together is exactly zero. The do-nothing numbers should stay where they started, at zero.", "They didn't stay. In Pythia 14M they ended about 50 times larger than the key weights that do the real work.", "A broken Noether rule works as an alarm. Learning can't have moved these numbers, so something else did. The test points at Adam blowing up rounding noise."],
     why: "Example 2 left a mystery. When the books went out of balance, the thing that had grown wasn't doing anything. It was a set of numbers that can't change a single decision the model makes. Picture a company whose biggest expense turns out to be a department with no job. Why would training pour growth into something useless?",
@@ -234,6 +250,8 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "google",
+    value: {"uses": [["Checking a new training method before it is trusted", "Google's method was built to fix one problem. The symmetry idea predicted a side effect nobody had listed, and the test found it. The same check could be run on any new method before it is used to train an expensive model."], ["A fix that keeps the benefit", "Nothing here says Google's method is bad. It says one safety brake is gone. The brake could be put back only on the do-nothing directions, leaving the rest of the method as designed."], ["A real follow-up to a Google DeepMind paper", "This is a specific, testable addition to published work from a leading lab. That is what a research paper is built from."]], "future": "Training methods are redesigned every year. A checklist of symmetries would let researchers predict a side effect instead of finding it after the money is spent.", "first": "The effect is shown in a small model, in 24 of 24 runs. It has not been measured in a full-size model trained with Google's method."},
+    tests: ["H2", "It adds a second check from a different angle: remove the brake in Adam and the drift gets worse, as H2 predicts."],
     terms: [["Adam", "The recipe nearly every AI model uses to decide how big each nudge should be. Plain learning just follows the push. Adam also rescales each push by how big that weight's recent pushes were."], ["Epsilon", "A tiny safety number inside Adam, usually 0.00000001. It stops Adam from dividing by zero."], ["Adam-atan2", "Google DeepMind's version of Adam. It removes epsilon."], ["Key bias", "A fixed set of numbers added to every key, the same for every word. Part of it adds the same amount to every score in a row. That part is the \"do-nothing numbers\": it can't change which word wins."], ["Rounding noise", "A computer keeps only so many digits, so every result is off by a tiny amount. That tiny error is rounding noise."], ["32-bit and 64-bit", "How many digits the computer keeps. 64-bit keeps about 16 digits, 32-bit about 7. Fewer digits means more rounding noise."]],
     noether: ["So the do-nothing numbers should stay at zero, whatever recipe trains the model, because learning never pushes them.", "Under Google's recipe they moved about 17 times further than under standard Adam, and about 10 billion times further in the most precise test.", "Noether's rule used as a forecasting tool: it predicted a side effect in another lab's method before anyone ran the test."],
     why: "Google DeepMind proposed an upgrade to Adam, the recipe that trains nearly every AI model. Their upgrade removes a small safety number called epsilon. The idea from Example 3 predicts a side effect they never tested: that safety number was also quietly holding back the noise drift. Take it away and the drift should get much worse. This example makes that prediction about a top lab's method first, and then runs the test.",
@@ -296,6 +314,8 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "stakes",
+    value: {"uses": [["A number for something people only argue about", "Whether a system has anything to lose is usually a debate. This turns it into a measurement: how much work the system spends to hold steady something that nothing holds steady for it."], ["Telling which AI systems have stakes", "An AI agent that must keep working to hold one of its own values on target has something to lose. Measuring that work would say which systems have stakes, and how large."], ["One ruler for cells, animals and machines", "The same measurement applies to a cell holding its temperature and to a program holding a goal. That gives basal cognition research a way to compare living and artificial systems on one scale."]], "future": "As AI systems run for longer on their own, people will ask whether they care about anything. A measurement is a better starting point for that question than an opinion.", "first": "This is only a simple model so far. The real test is an AI agent that has to work to keep one of its own values on target, with the work measured."},
+    tests: ["H4", "It is a first simple model, not yet a test on a real AI system."],
     terms: [["Basal cognition", "The study of how simple living things, even single cells, act to keep themselves on target."]],
     noether: ["So Noether's theorem promises nothing here. No symmetry, nothing kept for free. Whatever stays steady stays steady because the system works at it.", "In the simple model, a cell must spend 8.5 units of heat every second to hold its temperature. Stop, and it loses it within seconds.", "This is the flip side of Noether. What a system keeps without a symmetry's help is what it has at stake."],
     why: "Everything so far is about what AI models fail to keep. This example turns the question around. A rock stays a rock for free. You stay alive only because your body works every second to hold its temperature, its chemistry and its shape. Stop the work and you're gone. Today's AI does no work like that. It has nothing it must fight to keep. That may be the most important thing missing from AI.",
@@ -334,6 +354,8 @@ const EXAMPLES: Example[] = [
   },
   {
     id: "precision",
+    value: {"uses": [["Fixing models that are already released", "No retraining and no cost: delete the do-nothing numbers and a model that printed garbage in 16-bit works again. 16-bit numbers take half the memory of 32-bit ones."], ["Cheaper AI on phones and small devices", "Small devices need small numbers. A model that breaks in a small format can't run there. This is a way to make some of them run."], ["A check before a model ships", "A lab could scan a model for do-nothing numbers that have grown large, and remove them before release, the way software is scanned for known bugs."]], "future": "AI is moving onto smaller and cheaper chips. \"Invisible to the math\" will break more models as numbers shrink. Symmetry gives a list of exactly where to look.", "first": "It worked on four released models, on an ordinary computer chip with one software library. It needs repeating on a graphics chip and on other model families."},
+    tests: ["H5", "It is the only test of H5 so far: four released models, on a CPU."],
     terms: [["Pythia", "A family of AI language models, the same kind of thing as ChatGPT but much smaller. A nonprofit lab called EleutherAI built them for researchers and saved a copy at many points during training, so anyone can see how the inside changed as the model learned. \"Pythia 14M\" has about 14 million inner numbers; \"Pythia 410M\" has about 410 million."], ["Attention", "The part of an AI model that decides how much each word should listen to each other word. It gives every pair of words a score."], ["Query and key", "Two sets of weights that work as a pair. Each word makes a query (what am I looking for?) and a key (what do I offer?). A word's score for another word is its query multiplied by the other word's key."], ["Key bias", "A fixed set of numbers added to every key, the same for every word. Part of it adds the same amount to every score in a row. That part is the \"do-nothing numbers\": it can't change which word wins."], ["Softmax", "The step that turns a row of scores into shares that add up to 1. Bigger score, bigger share. Only the gaps between scores matter."], ["16-bit, fp16 and bf16", "Small, cheap number formats that halve a model's memory. fp16 keeps about 3 to 4 digits and can't hold anything above 65,504. bf16 holds huge numbers but keeps only 2 to 3 digits."], ["High precision", "Running the model with 32-bit or 64-bit numbers, which keep 7 to 16 digits. Slower and bigger, but accurate."], ["Loss", "The model's error score on a piece of text. Lower is better. A loss that comes out as \"not a number\" means the model has broken."]],
     noether: ["So learning never pushes the do-nothing numbers, and the extra they add to every score should stay at zero. (This is the rule from Example 3.)", "It didn't stay at zero. In Pythia 14M the extra grew to 82,110 on every score. Small 16-bit numbers can't hold that, so the model crashes.", "Two payoffs from one symmetry. The broken rule explains the crash. And because sliding every score together never changes an answer, sliding them back to zero is a free and safe fix. That is exactly what deleting the numbers does."],
     why: "To make AI cheaper and faster, almost everyone runs models using small 16-bit numbers instead of big, precise ones. It cuts the memory in half. Example 3 found a set of numbers inside real models that do no work at all. This example shows those do-nothing numbers have grown so large that the small format can't hold them, and the model stops working. Then it shows the fix, which costs nothing: delete them.",
@@ -410,6 +432,16 @@ const EXAMPLES: Example[] = [
 
 export default function WorkedExamples() {
   const [open, setOpen] = useState(EXAMPLES[0].id);
+  useEffect(() => {
+    // A link such as "#examples-3" from the paper plan opens Example 3.
+    const read = () => {
+      const n = Number(window.location.hash.split("-")[1]);
+      if (EXAMPLES[n - 1]) setOpen(EXAMPLES[n - 1].id);
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
   return (
     <>
       <p className="max-w-[66ch] text-lg">
@@ -429,6 +461,10 @@ export default function WorkedExamples() {
         <article key={e.id} className="mt-6 rounded-3xl border border-line bg-card p-5 md:p-8">
           <p className={`font-semibold ${e.status[1] === "done" ? "text-accent" : e.status[1] === "lead" ? "text-rosa" : "text-mute"}`}>Status: {e.status[0]}</p>
           <h2 className="display mt-1 text-2xl md:text-3xl">{e.title}</h2>
+          <p className="mt-3 max-w-[66ch] text-lg">
+            <strong>Which hypothesis this tests.</strong>{" "}
+            <a href="#paper" className="font-semibold text-accent underline underline-offset-4">{e.tests[0]} in my paper plan</a>: {HYP[e.tests[0]]}. {e.tests[1]}
+          </p>
           <Acc title="Start here" open>
             <p className="text-lg">{e.why}</p>
           </Acc>
@@ -473,6 +509,16 @@ export default function WorkedExamples() {
           <Acc title="What happened, and why it matters" open>
             <p className="text-lg"><strong>What happened.</strong> {e.result}</p>
             <p className="mt-3 text-lg"><strong>Why it matters.</strong> {e.takeaway}</p>
+          </Acc>
+          <Acc title="If this is proven right: what it could be used for" open accent>
+            <p className="text-lg">These are not results. They are what becomes possible if <a href="#paper" className="font-semibold text-accent underline underline-offset-4">{e.tests[0]} in my paper plan</a> holds up.</p>
+            <ol className="mt-3 space-y-3 text-lg">
+              {e.value.uses.map(([t, d], i) => (
+                <li key={t}><strong>{i + 1}. {t}.</strong> {d}</li>
+              ))}
+            </ol>
+            <p className="mt-4 text-lg"><strong>How this touches the future.</strong> {e.value.future}</p>
+            <p className="mt-3 text-lg"><strong>What has to be proven first.</strong> {e.value.first}</p>
           </Acc>
         </article>
       ))}
