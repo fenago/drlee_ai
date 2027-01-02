@@ -56,8 +56,9 @@ function Slide({ id, label, value, min, max, step, onChange, auto, play }: { id:
 }
 
 /** Horizontal bars. With log, each step along the bar is 10 times bigger. */
-function Bars({ rows, log, unit = "" }: { rows: { label: string; v: number; c: string; text?: string }[]; log?: [number, number]; unit?: string }) {
-  const max = Math.max(...rows.map((r) => r.v));
+/** Pass max when the bars move, so every bar is measured against the same fixed ruler. */
+function Bars({ rows, log, unit = "", max: fixed }: { rows: { label: string; v: number; c: string; text?: string }[]; log?: [number, number]; unit?: string; max?: number }) {
+  const max = fixed ?? Math.max(...rows.map((r) => r.v));
   const w = (v: number) => (log ? Math.max(2, ((Math.log10(Math.max(v, 10 ** log[0])) - log[0]) / (log[1] - log[0])) * 100) : Math.max(1.5, (v / max) * 100));
   return (
     <div className="space-y-2">
@@ -65,7 +66,7 @@ function Bars({ rows, log, unit = "" }: { rows: { label: string; v: number; c: s
         <div key={r.label} className="grid grid-cols-[minmax(0,9em)_minmax(0,1fr)] items-center gap-2 text-base md:grid-cols-[minmax(0,13em)_minmax(0,1fr)]">
           <span>{r.label}</span>
           <span className="flex items-center gap-2">
-            <i className="block h-5 rounded" style={{ width: `${w(r.v) * 0.72}%`, background: r.c, transition: "width .25s" }} />
+            <i className="block h-5 rounded" style={{ width: `${Math.min(100, w(r.v)) * 0.72}%`, background: r.c }} />
             <span className="tabular-nums font-semibold">{r.text ?? r.v.toLocaleString()}{unit}</span>
           </span>
         </div>
@@ -123,8 +124,8 @@ function BalanceVisuals() {
   const lo = 3.45, hi = 3.8;
   return (
     <>
-      <Card kind="Move it yourself" title="Stretch one weight, shrink the other: the answer never moves" notice={<>The blue and pink bars change a lot. The white bar, the network&apos;s answer, stays at exactly 1. That is the change that makes no difference.</>}>
-        <Bars rows={[{ label: "first weight, a", v: a, c: QA, text: a.toFixed(2) }, { label: "second weight, b", v: b, c: KB, text: b.toFixed(2) }, { label: "answer, a × b", v: a * b, c: "currentColor", text: (a * b).toFixed(2) }]} />
+      <Card kind="Move it yourself" title="Stretch one weight, shrink the other: the answer never moves" notice={<>The blue bar grows while the pink bar shrinks, or the other way round. The white bar, the network&apos;s answer, never moves: it stays at exactly 1. That is the change that makes no difference.</>}>
+        <Bars max={8} rows={[{ label: "first weight, a", v: a, c: QA, text: a.toFixed(2) }, { label: "second weight, b", v: b, c: KB, text: b.toFixed(2) }, { label: "answer, a × b", v: a * b, c: "currentColor", text: (a * b).toFixed(2) }]} />
         <Slide id="v1c" label={<>Multiply a by {c.v.toFixed(2)} and divide b by {c.v.toFixed(2)}</>} value={c.v} min={0.5} max={4} step={0.01} onChange={c.set} auto={c.auto} play={c.play} />
       </Card>
       <Card kind="Move it yourself" title="Watch the balance while the network learns" notice={<>The balance starts at 3.75. Big steps let it slip a little. Make the steps smaller and the line goes flat: with tiny enough steps the balance would never move at all.</>}>
@@ -213,7 +214,7 @@ function GoogleVisuals() {
   return (
     <>
       <Card kind="Move it yourself" title="The safety number is a brake on small signals" notice={<>Slide the signal down toward pure noise. Standard Adam&apos;s step shrinks to almost nothing: the brake is on. Google&apos;s version takes the same big step no matter how small the signal is. On noise, that means full-size steps in a random direction.</>}>
-        <Bars rows={[{ label: "Standard Adam", v: adam, c: QA, text: `${(adam * 100).toFixed(adam < 0.01 ? 3 : 0)}% of a full step` }, { label: "Google's Adam-atan2", v: atan, c: KB, text: "79% of a full step" }]} />
+        <Bars max={1} rows={[{ label: "Standard Adam", v: adam, c: QA, text: `${(adam * 100).toFixed(adam < 0.01 ? 3 : 0)}% of a full step` }, { label: "Google's Adam-atan2", v: atan, c: KB, text: "79% of a full step" }]} />
         <Slide id="v4n" label={<>Size of the signal: {Number(n.toPrecision(1)).toFixed(12).replace(/0+$/, "")} {n < 3e-8 ? "(this small, it is only rounding noise)" : "(a real learning signal)"}</>} value={lg.v} min={-12} max={-4} step={0.05} onChange={lg.set} auto={lg.auto} play={lg.play} />
       </Card>
       <Card kind="Real data" title="How far the do-nothing numbers drifted, four training recipes" notice={<>The more brake, the less drift. No brake at all (Google&apos;s version) drifted most, and in 64-bit it drifted about 10 billion times more than standard Adam. The prediction was written down before these runs.</>}>
